@@ -520,7 +520,10 @@ export const INDUSTRIES = [
     icon: Landmark,
     color: "#0f766e",
     desc: "United Kingdom retail bank · NatWest Retail",
-    roles: [{ ...NATWEST_ROLE_COPY[0], icon: Headphones, defaultLens: "ops", primaryTile: 0 }],
+    roles: [
+      { ...NATWEST_ROLE_COPY[0], icon: Headphones, defaultLens: "ops", primaryTile: 0 },
+      { ...NATWEST_ROLE_COPY[1], icon: Landmark, defaultLens: "ops", primaryTile: 0 },
+    ],
   },
   {
     // Swedbank (SW-D13): Banking, one role, opening /swedbank-pulse/v1/head-of-cx (swedbankBankIndustry.ts).

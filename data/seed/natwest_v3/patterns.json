@@ -1,0 +1,119 @@
+{
+ "themesTracked": 286,
+ "patterns": [
+  {
+   "id": "p01", "title": "App update: customers on older phones say they can no longer bank", "anchor": "public",
+   "promiseId": "works", "businessId": "retail", "productLine": "current", "attention": "breaking", "attentionTag": "Decision today",
+   "type": "rising", "status": "needs_executive", "brandIds": ["natwest"], "brandStates": { "natwest": "strain" },
+   "groupId": "g_older_device", "ownerId": "digital", "onsetDate": "2026-11-08", "detail": "full",
+   "ownerLine": "Digital lead · confirmed the change is deliberate, for security",
+   "decision": "Write to affected customers today with their other ways to bank?",
+   "businessView": null,
+   "builtFrom": "App Store, Google Play and Trustpilot reviews (public). Illustrative: telephone contact summaries, branch notes, device and app-version file, by customer group."
+  },
+  {
+   "id": "p02", "title": "Savers reading a maturity letter as a rate cut", "anchor": "illustrative",
+   "promiseId": "clear", "businessId": "retail", "productLine": "savings", "attention": "breaking", "attentionTag": "Decision by Tuesday",
+   "type": "rising", "status": "needs_executive", "brandIds": ["natwest", "rbs", "ulster"],
+   "brandStates": { "natwest": "strain", "rbs": "strain", "ulster": "building" }, "brandNotes": { "ulster": "starting" },
+   "groupId": "g_maturing", "ownerId": "savings_comms", "onsetDate": "2026-10-22", "aboveRangeDate": "2026-10-22", "flaggedDate": "2026-10-26", "detail": "full",
+   "ownerLine": "Savings Communications lead · confirmed what changed on 28 Oct",
+   "decision": "Next letter batch goes Tuesday 17 November. Hold it until the corrected letter is approved?",
+   "rowText": "Contacts up 45% among savers whose fixed term is ending, and those savers are moving more money out.",
+   "facts": ["Since Thu 22 Oct", "Flagged 14 days before the complaints report", "About £26m left above the usual rate"],
+   "businessView": "Savers are rate-shopping after the rate change.",
+   "builtFrom": "Illustrative: telephone contact summaries, Cora chat, secure messages, branch notes, complaints log, balances at maturity, by customer group."
+  },
+  {
+   "id": "p03", "title": "Customers with a support need going quiet after a missed card payment", "anchor": "illustrative",
+   "promiseId": "there", "businessId": "retail", "productLine": "cards", "attention": "hot",
+   "type": "falling_contact", "status": "colleague_review", "brandIds": ["natwest", "rbs"],
+   "brandStates": { "natwest": "strain", "rbs": "strain" },
+   "groupId": "g_support_missed", "ownerId": "fin_health", "onsetDate": "2026-10-05", "aboveRangeDate": "2026-10-05", "flaggedDate": "2026-10-19", "detail": "full",
+   "phrase": "With a colleague for review · reports Fri 20 Nov",
+   "rowText": "Fewer are getting in touch after a missed payment, and more are missing a second one.",
+   "businessView": "Fewer calls to the support line: demand is easing.",
+   "builtFrom": "Illustrative: telephone contact summaries, secure messages, missed card payments, the bank's own support-need register, by customer group."
+  },
+  {
+   "id": "p05", "title": "Scam warnings: customers abandoning genuine payments", "anchor": "illustrative",
+   "promiseId": "safe", "businessId": "retail", "productLine": "payments", "attention": "hot",
+   "type": "building", "status": "owner_informed", "brandIds": ["natwest", "rbs", "ulster"],
+   "brandStates": { "natwest": "building", "rbs": "building", "ulster": "building" },
+   "ownerId": "pay_fraud", "onsetDate": "2026-10-19", "detail": "inline", "changePct": 18,
+   "phrase": "+18%, below the 30% line · owner informed",
+   "rowText": "+18%, below the 30% line. Owner informed.",
+   "builtFrom": "Illustrative: payment journeys abandoned after a scam warning, telephone contact summaries."
+  },
+  {
+   "id": "p06", "title": "Switch offer: what people are asking", "anchor": "public",
+   "promiseId": "clear", "businessId": "retail", "productLine": "current", "attention": "hot",
+   "type": "campaign", "status": "no_action", "brandIds": ["natwest"], "brandStates": {},
+   "ownerId": "marketing", "onsetDate": "2026-09-21", "detail": "inline",
+   "phrase": "Talked about on Reddit and X · with Retail Marketing",
+   "builtFrom": "Reddit and X posts (public)."
+  },
+  {
+   "id": "p04", "title": "Cards declined at the till after a reissue", "anchor": "illustrative",
+   "promiseId": "works", "businessId": "retail", "productLine": "cards", "attention": "stable",
+   "type": "fixed", "status": "fixed", "brandIds": ["natwest"], "brandStates": { "natwest": "fixed" },
+   "groupId": "g_reissued", "ownerId": "cards_ops", "onsetDate": "2026-09-28", "aboveRangeDate": "2026-09-28", "flaggedDate": "2026-09-30", "detail": "full",
+   "pill": "Fixed", "phrase": "Flagged 12 days early. Back to normal in 8 days.",
+   "rowText": "Flagged 12 days before the complaints report. Back to normal in 8 days.",
+   "builtFrom": "Illustrative: telephone contact summaries, Cora chat, card reissue file, debit card spending by postcode area."
+  },
+  {
+   "id": "p07", "title": "The app: \"easy to use\" is still the most common praise", "anchor": "public",
+   "promiseId": "works", "businessId": "retail", "productLine": "current", "attention": "stable",
+   "type": "good_news", "status": "no_action", "brandIds": ["natwest"], "brandStates": {},
+   "ownerId": "digital", "detail": "inline", "pill": "Good news",
+   "builtFrom": "App Store and Google Play reviews (public)."
+  },
+  {
+   "id": "p08", "title": "Rooster Money: parents' reviews", "anchor": "public",
+   "promiseId": "works", "businessId": "retail", "productLine": "children", "attention": "stable",
+   "type": "good_news", "status": "no_action", "brandIds": ["natwest"], "brandStates": {},
+   "ownerId": "digital", "detail": "inline", "pill": "Good news",
+   "builtFrom": "App Store and Google Play reviews of Rooster Money (public)."
+  },
+  {
+   "id": "p09", "title": "\"Mortgage\" mentions jumped on 24 Sep", "anchor": "public",
+   "promiseId": null, "businessId": "retail", "productLine": "mortgages", "attention": "stable",
+   "type": "noise", "status": "no_action", "brandIds": ["natwest"], "brandStates": {},
+   "ownerId": null, "detail": "inline", "pill": "Noise, set aside",
+   "phrase": "News about tokenised deposits, not customers",
+   "builtFrom": "X posts (public)."
+  },
+  {
+   "id": "p10", "title": "Coutts statement redesign: questions settling", "shortTitle": "Coutts statement redesign", "anchor": "illustrative",
+   "promiseId": "clear", "businessId": "private", "productLine": "private", "attention": "stable",
+   "type": "settling", "status": "no_action", "brandIds": ["coutts"], "brandStates": { "coutts": "settling" },
+   "ownerId": "private_service", "detail": "inline", "pill": "Settling",
+   "rowText": "Rose after the redesign on 19 Oct, now back within range.",
+   "builtFrom": "Illustrative: private banker notes, secure messages."
+  },
+  {
+   "id": "p11", "title": "Mettle invoicing: requests for an accounting export", "shortTitle": "Mettle invoicing: accounting export", "anchor": "illustrative",
+   "promiseId": "works", "businessId": "commercial", "productLine": "business", "attention": "stable",
+   "type": "request", "status": "no_action", "brandIds": ["mettle"], "brandStates": {},
+   "ownerId": "business_product", "detail": "inline", "pill": "Request, with the product owner",
+   "rowText": "A steady request, not a problem. With the product owner.",
+   "builtFrom": "Illustrative: in-app messages, secure messages."
+  }
+ ],
+ "extraProductLines": [
+  { "id": "children", "label": "Children's money" },
+  { "id": "private", "label": "Private banking" },
+  { "id": "business", "label": "Business" }
+ ],
+ "groups": [
+  { "id": "g_older_device", "label": "App customers on a phone or tablet that cannot run the current version", "basis": "Device and app version", "size": 310000 },
+  { "id": "g_maturing", "label": "Savers whose fixed term ends within 30 days", "basis": "Product and maturity date", "size": 61400 },
+  { "id": "g_support_missed", "label": "Customers with a support need recorded who missed a card payment", "basis": "The bank's own register (Banking My Way)", "size": 9800 },
+  { "id": "g_reissued", "label": "Customers sent a replacement card in the last 30 days", "basis": "Card reissue file", "size": 48600 }
+ ],
+ "reportingSchedule": {
+  "label": "Weekly complaints report", "cadence": "Mondays, covering the previous week",
+  "firstShows": { "p01": "2026-11-16", "p02": "2026-11-09", "p04": "2026-10-12" }
+ }
+}

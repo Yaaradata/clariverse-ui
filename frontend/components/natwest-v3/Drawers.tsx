@@ -1,0 +1,120 @@
+"use client";
+
+import { MEASURED } from "@/lib/natwest-v3/copy";
+
+import { useV3 } from "./state";
+import { LayerChip, QuoteCard } from "./ui";
+
+/** P3 drawers: "Why LisN flagged this" (per pattern) and "How this is measured" (global). */
+export function Drawers() {
+  const { drawer, setDrawer, b, pattern } = useV3();
+  if (!drawer) return null;
+  const close = () => setDrawer(null);
+  let title = "How this is measured";
+  let body: React.ReactNode = null;
+  if (drawer.kind === "why") {
+    const p = pattern(drawer.patternId);
+    const ex = b.explain[drawer.patternId];
+    const action = b.actions.find((a) => a.patternId === drawer.patternId);
+    title = "Why LisN flagged this";
+    body = ex ? (
+      <>
+        <div className="chips">
+          <LayerChip layer={p.layer} />
+        </div>
+        <h3>{p.title}</h3>
+        <section>
+          <div className="ia-t">The rule</div>
+          <p style={{ margin: "4px 0 0" }}>{ex.rule}</p>
+        </section>
+        <section>
+          <div className="ia-t">Seen in</div>
+          <p style={{ margin: "4px 0 0" }}>
+            {ex.seenIn
+              .map((s) => `${s.channel} ${s.count.toLocaleString("en-GB")}`)
+              .join(" · ")}
+          </p>
+        </section>
+        <section>
+          <div className="ia-t">Compared with</div>
+          <p style={{ margin: "4px 0 0" }}>{ex.compared}</p>
+        </section>
+        {action?.ruleFired ? (
+          <section>
+            <div className="ia-t">Why this recommendation</div>
+            <p style={{ margin: "4px 0 0" }}>
+              {action.ruleFired} ({action.templateId}).
+            </p>
+          </section>
+        ) : null}
+        <section style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+          <div className="ia-t">Sample items</div>
+          {ex.samples.map((q) => (
+            <QuoteCard key={q.text} q={q} />
+          ))}
+        </section>
+        <section>
+          <div className="ia-t">What LisN did not use</div>
+          <p style={{ margin: "4px 0 0" }}>{MEASURED.notUsed}</p>
+        </section>
+        <p className="small muted" style={{ margin: 0 }}>
+          {MEASURED.check}
+        </p>
+      </>
+    ) : (
+      <p>This pattern expands in place on the brief.</p>
+    );
+  } else {
+    body = (
+      <>
+        {MEASURED.lines.map(([k, v]) => (
+          <div key={k}>
+            <div style={{ fontWeight: 600 }}>{k}</div>
+            <div className="small muted">{v}</div>
+          </div>
+        ))}
+        <table className="t">
+          <thead>
+            <tr>
+              <th>Phase 1: the 12-week test</th>
+              <th>Phase 2</th>
+            </tr>
+          </thead>
+          <tbody>
+            {MEASURED.phase.map(([a, c]) => (
+              <tr key={a}>
+                <td>{a}</td>
+                <td>{c}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p style={{ margin: 0, fontWeight: 600 }}>{MEASURED.closing}</p>
+      </>
+    );
+  }
+  return (
+    <>
+      <button
+        type="button"
+        className="drawer-bg"
+        aria-label="Close"
+        onClick={close}
+      />
+      <aside className="drawer" aria-label={title}>
+        <div className="drawer-h">
+          <h2>{title}</h2>
+          <button
+            type="button"
+            className="iconbtn"
+            onClick={close}
+            aria-label="Close"
+          >
+            ×
+          </button>
+        </div>
+        <div className="drawer-b">{body}</div>
+      </aside>
+    </>
+  );
+}

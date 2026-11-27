@@ -49,6 +49,9 @@ const nextConfig = {
       { source: '/swedbank-pulse/:path*', headers: noindex },
       { source: '/role-based/natwest_bank', headers: noindex },
       { source: '/role-based/natwest_bank/:path*', headers: noindex },
+      // v3 Group Executive brief (docs/spec 00_NOTE "Vercel"): neutral path, never indexed.
+      { source: '/signal-brief', headers: noindex },
+      { source: '/signal-brief/:path*', headers: noindex },
     ];
   },
   experimental: {

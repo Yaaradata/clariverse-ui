@@ -29,7 +29,8 @@ export default function ConditionalSidebar({
   const isStandardCharteredRoute = pathname?.startsWith("/standard-chartered");
   const isHdfcRoute = pathname?.startsWith("/hdfc");
   // NatWest Group pulse (docs/natwest): a full-width demo with its own rail, like /hdfc-pulse.
-  const isNatWestRoute = pathname?.startsWith("/natwest-pulse");
+  const isNatWestRoute =
+    pathname?.startsWith("/natwest-pulse") || pathname?.startsWith("/signal-brief");
   const isRootPage = pathname === "/";
   const isRoleBasedRoute =
     pathname === "/role-based" || pathname?.startsWith("/role-based/");

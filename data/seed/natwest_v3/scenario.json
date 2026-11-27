@@ -1,0 +1,21 @@
+{
+ "today": "2026-11-13T07:45:00Z",
+ "todayLabel": "Friday 13 November 2026, 07:45 GMT",
+ "windowStart": "2026-08-01",
+ "windowEnd": "2026-11-12",
+ "defaultPeriod": "last14",
+ "periods": [
+  { "id": "last14", "label": "Last 14 days", "start": "2026-10-30", "end": "2026-11-12" },
+  { "id": "full", "label": "Full window (1 Aug – 12 Nov)", "start": "2026-08-01", "end": "2026-11-12" }
+ ],
+ "banner": "Public voice is real, collected 1 Aug – 13 Nov 2026. Internal figures are illustrative until discovery. Not NatWest internal data.",
+ "footer": "LisN recommends. People decide. Every pattern is routed to an owner; LisN does not contact customers, execute or authorise. Group-level figures only.",
+ "chips": { "public": "Public · real, to 13 Nov", "internal": "Internal · illustrative" },
+ "productName": "LisN · Customer Signal Brief",
+ "headerCentre": "NatWest Group",
+ "risingRule": {
+  "public": "A theme is above range on a day when its count exceeds the highest daily count of the previous 90 days.",
+  "internal": "Outside the seasonal range for 3 days running, in at least 2 channels."
+ },
+ "buildingThreshold": 30
+}

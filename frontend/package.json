@@ -8,7 +8,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "biome check",
-    "format": "biome format --write"
+    "format": "biome format --write",
+    "check:v3": "python ../scripts/natwest_v3/build_bundle.py && python ../scripts/natwest_v3/check_v3.py"
   },
   "dependencies": {
     "@radix-ui/react-dialog": "^1.1.15",

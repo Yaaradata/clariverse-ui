@@ -1,0 +1,363 @@
+"use client";
+
+import Link from "next/link";
+import type { ReactNode } from "react";
+
+import { COPY, STATE_LABEL } from "@/lib/natwest-v3/copy";
+import type {
+  Action,
+  Layer,
+  Pattern,
+  Quote,
+  Weekly,
+} from "@/lib/natwest-v3/types";
+
+import { useV3 } from "./state";
+
+export const nf = (n: number) => n.toLocaleString("en-GB");
+
+/** Exactly one per panel: "Public · real, to 13 Nov" or "Internal · illustrative". */
+export function LayerChip({ layer }: { layer: Layer }) {
+  const { b } = useV3();
+  return (
+    <span className={`chip layer-${layer}`}>{b.scenario.chips[layer]}</span>
+  );
+}
+
+export function PromiseChip({ id }: { id: string | null }) {
+  const { b } = useV3();
+  const p = b.bank.promises.find((x) => x.id === id);
+  return p ? <span className="chip promise">{p.label}</span> : null;
+}
+
+export function BrandChips({
+  ids,
+  notes,
+}: {
+  ids: string[];
+  notes?: Record<string, string>;
+}) {
+  const { b, brandChip } = useV3();
+  const order = new Map(b.bank.brands.map((x) => [x.id, x.order]));
+  return (
+    <>
+      {[...ids]
+        .sort((a, c) => (order.get(a) ?? 0) - (order.get(c) ?? 0))
+        .map((id) => (
+          <span key={id} className="chip brand">
+            {brandChip(id)}
+            {notes?.[id] ? ` (${notes[id]})` : ""}
+          </span>
+        ))}
+    </>
+  );
+}
+
+export function StatusPill({ p }: { p: Pattern }) {
+  const cls =
+    p.pill === "Fixed"
+      ? "pill is-fixed"
+      : p.pill === "Good news"
+        ? "pill good"
+        : "pill";
+  return <span className={cls}>{p.pill ?? p.statusLabel}</span>;
+}
+
+/** Small-sample rule: a share on fewer than 30 items shows the count and "too few to show a share". */
+export function Share({
+  part,
+  of,
+  suffix = "",
+}: {
+  part: number;
+  of: number;
+  suffix?: string;
+}) {
+  if (of < 30) {
+    return (
+      <span>
+        {nf(of)} items · <span className="muted">{COPY.insight.tooFew}</span>
+      </span>
+    );
+  }
+  return (
+    <span className="mono">
+      {Math.round((100 * part) / of)}%{suffix}
+    </span>
+  );
+}
+
+/** The InsightAction footer: "What this tells you", then "Recommended" with owner role, state chip and buttons. */
+export function InsightAction({
+  insight,
+  action,
+}: {
+  insight: string;
+  action: Action | null | "nothing";
+}) {
+  const { actionState, decide } = useV3();
+  return (
+    <div className="ia">
+      <div className="ia-t">{COPY.insight.tells}</div>
+      <div className="ia-s">{insight}</div>
+      {action && action !== "nothing" ? (
+        <ActionLine
+          a={action}
+          st={actionState(action)}
+          onDecide={(s) => decide(action.id, s)}
+        />
+      ) : (
+        <div className="ia-row small">
+          <span className="ia-t">{COPY.insight.recommended}</span>
+          <span>{COPY.insight.nothing}</span>
+        </div>
+      )}
+    </div>
+  );
+}
+
+export function ActionLine({
+  a,
+  st,
+  onDecide,
+  compact,
+}: {
+  a: Action;
+  st: { state: string; date: string | null; by?: string };
+  onDecide: (s: "accepted" | "reassigned" | "not_taken") => void;
+  compact?: boolean;
+}) {
+  const caption = useV3().b.acceptCaption;
+  const label =
+    st.state === "accepted"
+      ? `Accepted by ${st.by ?? a.ownerRole ?? "the owner"}${st.date ? `, ${fmtDay(st.date)}` : ""}`
+      : STATE_LABEL[st.state];
+  return (
+    <>
+      <div className="ia-row small">
+        <span className="ia-t">{COPY.insight.recommended}</span>
+        <span>
+          {a.text}
+          {a.ownerRole ? <> → {a.ownerRole}</> : null}
+        </span>
+        <span className={`chip${st.state === "recommended" ? " accent" : ""}`}>
+          {label}
+        </span>
+      </div>
+      {st.state === "recommended" ? (
+        <div className="ia-row">
+          <button
+            type="button"
+            className="btn small"
+            onClick={() => onDecide("accepted")}
+          >
+            {COPY.insight.buttons[0]}
+          </button>
+          <button
+            type="button"
+            className="btn small ghost"
+            onClick={() => onDecide("reassigned")}
+          >
+            {COPY.insight.buttons[1]}
+          </button>
+          <button
+            type="button"
+            className="btn small ghost"
+            onClick={() => onDecide("not_taken")}
+          >
+            {COPY.insight.buttons[2]}
+          </button>
+        </div>
+      ) : null}
+      {compact ? null : <div className="ia-cap">{caption}</div>}
+    </>
+  );
+}
+
+const MONTHS = [
+  "Jan",
+  "Feb",
+  "Mar",
+  "Apr",
+  "May",
+  "Jun",
+  "Jul",
+  "Aug",
+  "Sep",
+  "Oct",
+  "Nov",
+  "Dec",
+];
+const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+export function fmtDay(iso: string) {
+  if (!/^\d{4}-\d{2}-\d{2}/.test(iso)) return iso;
+  const d = new Date(`${iso.slice(0, 10)}T12:00:00Z`);
+  return `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]}`;
+}
+export function fmtWDay(iso: string) {
+  const d = new Date(`${iso.slice(0, 10)}T12:00:00Z`);
+  return `${DAYS[d.getUTCDay()]} ${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]}`;
+}
+
+/** A widget: question title, one layer chip, one picture, then the InsightAction footer. */
+export function Panel({
+  title,
+  layer,
+  insight,
+  action,
+  children,
+  right,
+  id,
+}: {
+  title: string;
+  layer: Layer;
+  insight?: string;
+  action?: Action | null | "nothing";
+  children: ReactNode;
+  right?: ReactNode;
+  id?: string;
+}) {
+  return (
+    <section className="panel" id={id}>
+      <div className="panel-h">
+        <h3>{title}</h3>
+        <div className="chips">
+          {right}
+          <LayerChip layer={layer} />
+        </div>
+      </div>
+      {children}
+      {insight ? (
+        <InsightAction insight={insight} action={action ?? "nothing"} />
+      ) : null}
+    </section>
+  );
+}
+
+export function QuoteCard({ q }: { q: Quote }) {
+  return (
+    <figure className="quote" style={{ margin: 0 }}>
+      <q>{q.text}</q>
+      <figcaption className="src">
+        {q.channel}, {q.dateLabel}
+      </figcaption>
+    </figure>
+  );
+}
+
+export function Sparkline({
+  data,
+  w = 110,
+  h = 30,
+}: {
+  data: Weekly[];
+  w?: number;
+  h?: number;
+}) {
+  if (!data.length) return null;
+  const max = Math.max(...data.map((d) => d.count), 1);
+  const min = Math.min(...data.map((d) => d.count));
+  const span = Math.max(1, max - min);
+  const pts = data.map(
+    (d, i) =>
+      `${(i / Math.max(1, data.length - 1)) * w},${h - 3 - ((d.count - min) / span) * (h - 6)}`,
+  );
+  return (
+    <svg width={w} height={h} viewBox={`0 0 ${w} ${h}`} aria-hidden="true">
+      <polyline
+        points={pts.join(" ")}
+        fill="none"
+        stroke="var(--mut)"
+        strokeWidth="1.6"
+      />
+    </svg>
+  );
+}
+
+/** Weekly bars for inline expands: one series, the last bar picked out. */
+export function WeeklyBars({ data, h = 90 }: { data: Weekly[]; h?: number }) {
+  const max = Math.max(...data.map((d) => d.count), 1);
+  const w = 100 / data.length;
+  return (
+    <div>
+      <svg
+        width="100%"
+        height={h}
+        viewBox={`0 0 100 ${h}`}
+        preserveAspectRatio="none"
+        role="img"
+        aria-label="Weekly count"
+      >
+        <title>Weekly count</title>
+        {data.map((d, i) => (
+          <rect
+            key={d.week}
+            x={i * w + w * 0.15}
+            width={w * 0.7}
+            y={h - (d.count / max) * (h - 4)}
+            height={(d.count / max) * (h - 4)}
+            fill={i === data.length - 1 ? "var(--text)" : "var(--grey)"}
+          />
+        ))}
+      </svg>
+      <div
+        className="xs muted"
+        style={{ display: "flex", justifyContent: "space-between" }}
+      >
+        <span>w/c {fmtDay(data[0].week)}</span>
+        <span>w/c {fmtDay(data[data.length - 1].week)}</span>
+      </div>
+    </div>
+  );
+}
+
+export function BarRow({
+  label,
+  value,
+  max,
+  accent,
+  unit = "%",
+}: {
+  label: string;
+  value: number;
+  max: number;
+  accent?: boolean;
+  unit?: string;
+}) {
+  return (
+    <div
+      style={{
+        display: "grid",
+        gridTemplateColumns: "minmax(0,1fr) 60px",
+        gap: 10,
+        alignItems: "center",
+      }}
+    >
+      <div>
+        <div className="small" style={{ marginBottom: 4 }}>
+          {label}
+        </div>
+        <div className="bar">
+          <span
+            className={accent ? "accent" : ""}
+            style={{ width: `${(Math.abs(value) / Math.max(1, max)) * 100}%` }}
+          />
+        </div>
+      </div>
+      <div className="mono" style={{ textAlign: "right", fontWeight: 700 }}>
+        {value}
+        {unit}
+      </div>
+    </div>
+  );
+}
+
+export function PatternLink({
+  id,
+  children,
+}: {
+  id: string;
+  children: ReactNode;
+}) {
+  return <Link href={`/signal-brief/pattern/${id}`}>{children}</Link>;
+}
