@@ -19,6 +19,7 @@ import { AskBar } from "./Ask";
 import { Drawers } from "./Drawers";
 import { useV3, V3Provider } from "./state";
 import { V3_CSS } from "./styles";
+import { YaaraMark } from "./ui";
 
 /** Keys 1–8 jump to the eight beats of the four-minute script (02 §3); R resets to the top of the brief. */
 const BEATS: Record<string, string> = {
@@ -171,6 +172,10 @@ function Header() {
           <Link href="/signal-brief" style={{ textDecoration: "none" }}>
             {b.scenario.productName}
           </Link>
+          <span className="maker">
+            <YaaraMark size={20} />
+            {COPY.frame.byMaker}
+          </span>
         </div>
         <div className="hdr-c">
           {neutral ? b.bank.groupLabel.neutral : b.scenario.headerCentre} ·{" "}
@@ -206,6 +211,10 @@ function Footer() {
   return (
     <footer className="foot">
       <div className="wrap foot-in">
+        <span className="maker-line">
+          <YaaraMark size={16} />
+          {COPY.frame.makerLine}
+        </span>
         <p>{b.scenario.footer}</p>
         {pid ? (
           <button

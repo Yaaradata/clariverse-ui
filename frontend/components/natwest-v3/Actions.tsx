@@ -6,7 +6,7 @@ import { COPY, STATE_LABEL } from "@/lib/natwest-v3/copy";
 
 import { Dot } from "./Brief";
 import { useV3 } from "./state";
-import { fmtDay, LayerChip } from "./ui";
+import { fmtDay, LayerChip, YaaraMark } from "./ui";
 
 /** Every recommended action with pattern, owner role, state and date (promoted from the v1 action queue). */
 export function Actions() {
@@ -196,6 +196,10 @@ export function MorningNote() {
         <div className="xs muted">
           <Dot layer="internal" />
           {b.scenario.banner}
+        </div>
+        <div className="xs muted maker-line">
+          <YaaraMark size={16} />
+          {COPY.frame.makerLine}
         </div>
       </article>
     </div>

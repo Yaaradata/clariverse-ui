@@ -47,7 +47,7 @@ Rule 9 (S05) covers the Retail channels, the Cards categories (contacts, open, w
 ## Two notes
 
 - **A4, quiet day:** everything now derives: 0 need you · 4 with an owner acting · 10 patterns moving · 286 themes tracked · 276 within range · By business "0 breaking · 4 hot". The app cell reads **Fixed**, not Quiet. With the app update removed, the card-reissue pattern (It just works × NatWest, fixed) is what remains in that cell. I kept the derived value.
-- **C, logo:** waiting for the file. The header, footer, note and tab are ready for it.
+- **C, logo:** done from the PNG you sent (no SVG yet). Header: "LisN · Customer Signal Brief | [logo] by YaaraLabs" at 20px. Footer on every page and the morning note: [logo] at 16px, "LisN is a YaaraLabs product · Confidential · Demonstration". Browser tab: favicon from the logo. Stored in the repo, used as supplied, shown in both display modes. If you send the SVG, I will swap it in.
 
 ## Captures
 

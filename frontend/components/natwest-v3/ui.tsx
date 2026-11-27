@@ -452,3 +452,17 @@ export function Ring({
     </div>
   );
 }
+
+/** 09 C: the YaaraLabs mark, as supplied (no recolouring), stored in the repo so there is no network call. */
+export function YaaraMark({ size }: { size: number }) {
+  return (
+    // biome-ignore lint/performance/noImgElement: a fixed local 800px mark; next/image adds nothing here
+    <img
+      className="yaara-mark"
+      src="/natwest-v3/yaaralabs-logo.png"
+      alt="YaaraLabs"
+      width={size}
+      height={size}
+    />
+  );
+}

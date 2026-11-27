@@ -12,6 +12,8 @@ export const COPY = {
     how: "How this is measured",
     backToRoles: "Back to roles",
     actions: "Actions",
+    byMaker: "by YaaraLabs",
+    makerLine: "LisN is a YaaraLabs product · Confidential · Demonstration",
   },
   brief: {
     title: "Group Executive brief",
