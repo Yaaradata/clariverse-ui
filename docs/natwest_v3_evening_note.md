@@ -29,7 +29,13 @@ My rule counts only the NatWest app on the App Store. If your keyword pass inclu
 
 - **Answer that breaks a brief assumption:** there is no `natwest_v2`; the base is `natwest_pulse` / `/natwest-pulse/v1`. v3 is a new `natwest_v3` folder alongside it (see `docs/answers.md`).
 - **Neutral URL:** `/signal-brief`, page title "LisN · Customer Signal Brief".
-- **Fonts:** v3 uses system fonts, so it loads no outside font. `next/font/local` needs font files in the repository, which I have not added. The app's root layout still uses `next/font/google` (Inter) at build time, for every demo.
+- **Look (changed after review, FB-018):** the first pass followed "light only, one accent" and read as pale, close to black and white. v3 now uses the visual language of the v1 Head of CX screen:
+  - dark by default, with a Light switch;
+  - coloured section borders, ring gauges and gradient area charts;
+  - a left icon rail with "Back to roles", and the Ask LisN bar pinned under the header.
+
+  Purple still marks "Flagged by LisN" and Breaking, and green marks "Fixed". There is still no red. **This departs from the brief's "Light theme only"**: for the session, flip to Light with one click, or tell me to make Light the default.
+- **Fonts:** Outfit and JetBrains Mono, bundled in the repository with `next/font/local` (OFL licence), so the page loads no outside font. The app's root layout still uses `next/font/google` (Inter) at build time, for every demo.
 - **Earlier decisions kept** (from the v2 build): accent #bc6cd3, not NatWest purple; "Back to roles" (as an arrow in the header, since v3 has no sidebar); never "(n=…)": small samples read "{n} items · too few to show a share".
 - **Cards tile "High impact"** is labelled "Strongly worded", because the vocabulary bans "HIGH IMPACT". I added the "Rising theme" tile, so the row has six tiles.
 - **Not linked in v3** (step 4): priority, customer trail, my view, signal pages, Cora module, market. The code is not deleted.

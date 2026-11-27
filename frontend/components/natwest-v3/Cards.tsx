@@ -15,6 +15,7 @@ import {
   nf,
   Panel,
   QuoteCard,
+  Ring,
   Share,
 } from "./ui";
 
@@ -41,7 +42,7 @@ function Mixed({
 
 function Sub({ layer, children }: { layer: Layer; children: ReactNode }) {
   return (
-    <div className="tile" style={{ background: "#fff" }}>
+    <div className="tile" style={{ background: "var(--surface)" }}>
       <div className="chips" style={{ justifyContent: "flex-end" }}>
         <LayerChip layer={layer} />
       </div>
@@ -93,9 +94,13 @@ function Trend({
         height={y(range[0]) - y(range[1])}
         fill="var(--grey-soft)"
       />
+      <polygon
+        fill="url(#v3-area-cyan)"
+        points={`${x(0)},${H} ${data.map((d, i) => `${x(i)},${y(d.count)}`).join(" ")} ${x(data.length - 1)},${H}`}
+      />
       <polyline
         fill="none"
-        stroke="var(--text)"
+        stroke="var(--cyan)"
         strokeWidth={2.4}
         points={data.map((d, i) => `${x(i)},${y(d.count)}`).join(" ")}
       />
@@ -158,6 +163,29 @@ export function Cards() {
         action={c.pulseAction}
       >
         <Sub layer="internal">
+          <div className="grid3">
+            <Ring
+              pct={(100 * ip.resolved) / ip.contacts}
+              label="Resolved"
+              value={nf(ip.resolved)}
+              colour="var(--green)"
+              size={80}
+            />
+            <Ring
+              pct={ip.repeatPct}
+              label="Repeat contact"
+              value={`usual ${ip.usualRepeatPct}%`}
+              colour="var(--accent)"
+              size={80}
+            />
+            <Ring
+              pct={(100 * ip.escalated) / ip.contacts}
+              label="Escalated"
+              value={nf(ip.escalated)}
+              colour="var(--amber)"
+              size={80}
+            />
+          </div>
           <div className="grid3">
             <Stat
               label={`Contacts, ${periodLabel}`}
@@ -359,7 +387,7 @@ export function Cards() {
               <div
                 key={th.theme}
                 className="tile"
-                style={{ background: "#fff" }}
+                style={{ background: "var(--surface)" }}
               >
                 <div
                   className="chips"

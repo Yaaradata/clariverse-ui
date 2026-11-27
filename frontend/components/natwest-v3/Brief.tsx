@@ -317,10 +317,8 @@ export function Brief() {
             <LayerChip layer="internal" />
           </div>
         </div>
-        <div style={{ marginTop: 10 }}>
-          <div className="ia-t" style={{ marginBottom: 6 }}>
-            {COPY.brief.briefHeading}
-          </div>
+        <div style={{ marginTop: 6 }}>
+          <h2 className="sr">{COPY.brief.briefHeading}</h2>
           <div className="cols">
             <div className="col">
               <div className="col-h">

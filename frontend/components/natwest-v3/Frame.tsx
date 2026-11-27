@@ -1,5 +1,17 @@
 "use client";
 
+import {
+  Activity,
+  ArrowLeft,
+  CreditCard,
+  Headphones,
+  Landmark,
+  ListChecks,
+  Moon,
+  Send,
+  Sparkles,
+  Sun,
+} from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { type ReactNode, useEffect } from "react";
@@ -79,21 +91,66 @@ function DemoKeys() {
   return null;
 }
 
+function Rail() {
+  const path = usePathname() ?? "";
+  const items: [string, string, ReactNode][] = [
+    ["/signal-brief", COPY.brief.title, <Activity key="a" size={20} />],
+    [
+      "/signal-brief/business/retail",
+      COPY.retail.title,
+      <Landmark key="l" size={20} />,
+    ],
+    [
+      "/signal-brief/product/cards",
+      COPY.cards.title,
+      <CreditCard key="c" size={20} />,
+    ],
+    [
+      "/signal-brief/actions",
+      COPY.frame.actions,
+      <ListChecks key="k" size={20} />,
+    ],
+  ];
+  return (
+    <nav className="rail" aria-label="Pages">
+      <Link
+        href="/signal-brief"
+        className="logo"
+        title="LisN"
+        aria-label="LisN"
+      >
+        <Headphones size={20} />
+      </Link>
+      {items.map(([href, label, icon]) => (
+        <Link
+          key={href}
+          href={href}
+          title={label}
+          aria-label={label}
+          aria-current={path === href ? "page" : undefined}
+        >
+          {icon}
+        </Link>
+      ))}
+      <Link
+        href="/role-based/natwest_bank"
+        className="back"
+        title={COPY.frame.backToRoles}
+        aria-label={COPY.frame.backToRoles}
+      >
+        <ArrowLeft size={20} />
+      </Link>
+    </nav>
+  );
+}
+
 function Header() {
-  const { b, period, setPeriod, openAsk } = useV3();
+  const { b, period, setPeriod, openAsk, theme, setTheme } = useV3();
   const neutral = b.bank.displayMode === "neutral";
   return (
     <header className="hdr">
       <div className="wrap hdr-in">
         <div className="hdr-l">
-          <Link
-            href="/role-based/natwest_bank"
-            className="iconbtn"
-            title={COPY.frame.backToRoles}
-            aria-label={COPY.frame.backToRoles}
-          >
-            ←
-          </Link>
           <Link href="/signal-brief" style={{ textDecoration: "none" }}>
             {b.scenario.productName}
           </Link>
@@ -116,18 +173,28 @@ function Header() {
               </button>
             ))}
           </div>
-          <Link href="/signal-brief/actions" className="navlink">
-            {COPY.frame.actions}
-          </Link>
           <button
             type="button"
-            className="askbox"
-            onClick={() => openAsk()}
-            aria-label={COPY.frame.askPlaceholder}
+            className="themebtn"
+            onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
           >
-            <span aria-hidden="true">⌕</span> {COPY.frame.askPlaceholder}
+            {theme === "dark" ? <Sun size={15} /> : <Moon size={15} />}{" "}
+            {theme === "dark" ? "Light" : "Dark"}
           </button>
         </div>
+      </div>
+      <div className="wrap askbar">
+        <button
+          type="button"
+          className="ask"
+          onClick={() => openAsk()}
+          aria-label={COPY.frame.askPlaceholder}
+        >
+          <Sparkles size={18} className="spark" /> {COPY.frame.askPlaceholder}
+          <span className="send" aria-hidden="true">
+            <Send size={16} />
+          </span>
+        </button>
       </div>
     </header>
   );
@@ -170,19 +237,55 @@ export function V3Frame({
   children: ReactNode;
 }) {
   return (
-    <div className="v3">
+    <V3Provider bundle={bundle}>
+      <Themed>{children}</Themed>
+    </V3Provider>
+  );
+}
+
+function Themed({ children }: { children: ReactNode }) {
+  const { b, theme } = useV3();
+  return (
+    <div className="v3" data-theme={theme}>
       <style>{V3_CSS}</style>
-      <V3Provider bundle={bundle}>
-        <div className="banner">{bundle.scenario.banner}</div>
+      {/* Shared chart gradients, referenced as url(#v3-…) by every chart on the page. */}
+      <svg
+        width="0"
+        height="0"
+        style={{ position: "absolute" }}
+        aria-hidden="true"
+      >
+        <defs>
+          <linearGradient id="v3-area-accent" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="var(--accent)" stopOpacity="0.45" />
+            <stop offset="100%" stopColor="var(--accent)" stopOpacity="0" />
+          </linearGradient>
+          <linearGradient id="v3-area-cyan" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="var(--cyan)" stopOpacity="0.4" />
+            <stop offset="100%" stopColor="var(--cyan)" stopOpacity="0" />
+          </linearGradient>
+          <linearGradient id="v3-bar-accent" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="var(--accent)" />
+            <stop offset="100%" stopColor="var(--accent2)" />
+          </linearGradient>
+          <linearGradient id="v3-bar-cyan" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="var(--cyan)" stopOpacity="0.9" />
+            <stop offset="100%" stopColor="var(--cyan)" stopOpacity="0.35" />
+          </linearGradient>
+        </defs>
+      </svg>
+      <Rail />
+      <div className="shell">
+        <div className="banner">{b.scenario.banner}</div>
         <Header />
         <main>
           <div className="wrap">{children}</div>
         </main>
         <Footer />
-        <AskPanel />
-        <Drawers />
-        <DemoKeys />
-      </V3Provider>
+      </div>
+      <AskPanel />
+      <Drawers />
+      <DemoKeys />
     </div>
   );
 }

@@ -9,7 +9,7 @@ import type { ProductCard, Widget } from "@/lib/natwest-v3/types";
 import { BriefRow } from "./Brief";
 import { Mark, PromiseGrid } from "./PromiseGrid";
 import { useV3 } from "./state";
-import { LayerChip, nf, Panel, QuoteCard, Share } from "./ui";
+import { LayerChip, nf, Panel, QuoteCard, Ring, Share } from "./ui";
 
 function Who({ w }: { w: Widget }) {
   return (
@@ -139,6 +139,10 @@ function PublicSaying({ w }: { w: Widget }) {
 
 function Channels({ w }: { w: Widget }) {
   const { b, period } = useV3();
+  const sum = (k: string) =>
+    w.rows.reduce((n: number, r: Record<string, number>) => n + r[k], 0);
+  const total = sum("contacts");
+  const share = (k: string) => (100 * sum(k)) / total;
   return (
     <Panel
       title={w.title}
@@ -146,6 +150,38 @@ function Channels({ w }: { w: Widget }) {
       insight={w.insight}
       action={w.action}
     >
+      <div className="grid5">
+        <Ring
+          pct={100}
+          label="Contacts"
+          value={nf(total)}
+          colour="var(--accent)"
+        />
+        <Ring
+          pct={share("resolved")}
+          label="Resolved"
+          value={nf(sum("resolved"))}
+          colour="var(--green)"
+        />
+        <Ring
+          pct={share("open")}
+          label="Open"
+          value={nf(sum("open"))}
+          colour="var(--amber)"
+        />
+        <Ring
+          pct={share("waiting")}
+          label="Waiting on customer"
+          value={nf(sum("waiting"))}
+          colour="var(--cyan)"
+        />
+        <Ring
+          pct={share("open48")}
+          label="Open over 48 hours"
+          value={nf(sum("open48"))}
+          colour="var(--accent)"
+        />
+      </div>
       <table className="t">
         <thead>
           <tr>
@@ -359,7 +395,7 @@ function ProductLineCard({ c }: { c: ProductCard }) {
         <div className="small">Top theme: {c.topTheme}</div>
       </div>
       {c.quote ? (
-        <div className="tile" style={{ background: "#fff" }}>
+        <div className="tile" style={{ background: "var(--surface)" }}>
           <div className="chips">
             <LayerChip layer="public" />
           </div>

@@ -39,8 +39,8 @@ function DailyBars({ p }: { p: Picture }) {
           height={H - y(s.count)}
           fill={
             s.date >= (p.marks?.[1]?.date ?? "9999")
-              ? "var(--accent)"
-              : "var(--grey)"
+              ? "url(#v3-bar-accent)"
+              : "url(#v3-bar-cyan)"
           }
         />
       ))}
@@ -140,7 +140,10 @@ function LineChart({
     20;
   const y = (v: number) => H - ((v - lo) / Math.max(1, hi - lo)) * (H - top);
   const [tip, setTip] = useState<string | null>(null);
-  const colours = ["var(--accent)", "var(--text)", "var(--grey)"];
+  const colours =
+    series.length > 1
+      ? ["var(--accent)", "var(--cyan)", "var(--amber)"]
+      : ["var(--cyan)"];
   return (
     <div style={{ position: "relative" }}>
       <svg
@@ -221,6 +224,18 @@ function LineChart({
               </g>
             ))
           : null}
+        {series[0] ? (
+          <polygon
+            fill={
+              series.length > 1 ? "url(#v3-area-accent)" : "url(#v3-area-cyan)"
+            }
+            points={`${x(series[0].points[0]?.date ?? "")},${H} ${series[0].points
+              .map((p) => `${x(p.date)},${y(p.value)}`)
+              .join(
+                " ",
+              )} ${x(series[0].points[series[0].points.length - 1]?.date ?? "")},${H}`}
+          />
+        ) : null}
         {series.map((s, i) => (
           <polyline
             key={s.key}
@@ -319,7 +334,7 @@ function WeeklyLines({
 }) {
   const pts = chart.series as { week: string; group: number; others: number }[];
   return (
-    <div className="tile" style={{ background: "#fff" }}>
+    <div className="tile" style={{ background: "var(--surface)" }}>
       <div style={{ fontWeight: 600 }}>{chart.title}</div>
       <div className="mid">
         {chart.from} → <span className="flagged">{chart.to}</span>
@@ -465,7 +480,7 @@ export function PictureView({ p }: { p: Picture; opsHidden?: boolean }) {
                 <div
                   key={r.label}
                   className="tile"
-                  style={{ background: "#fff" }}
+                  style={{ background: "var(--surface)" }}
                 >
                   <div style={{ fontWeight: 600 }}>{r.label}</div>
                   <BarRow
@@ -729,7 +744,10 @@ export function PictureView({ p }: { p: Picture; opsHidden?: boolean }) {
       );
     case "single":
       return (
-        <div className="tile" style={{ background: "#fff", maxWidth: 720 }}>
+        <div
+          className="tile"
+          style={{ background: "var(--surface)", maxWidth: 720 }}
+        >
           <div className="big mono">{p.value}</div>
           <div style={{ fontSize: 20 }}>{p.label}</div>
           <div className="small muted">{p.line}</div>

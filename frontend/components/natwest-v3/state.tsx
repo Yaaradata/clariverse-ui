@@ -31,6 +31,8 @@ type V3 = {
   /** The object as it reads in the selected period: its `byPeriod[period]` fields laid over the default ones. */
   inPeriod: <T extends object>(o: T) => T;
   periodLabel: string;
+  theme: "dark" | "light";
+  setTheme: (t: "dark" | "light") => void;
   actionState: (a: Action) => {
     state: ActionState;
     date: string | null;
@@ -61,6 +63,7 @@ function demoDay(b: Bundle) {
 }
 
 const PERIOD_KEY = "v3-period";
+const THEME_KEY = "v3-theme";
 
 /** Which page's suggested Ask LisN questions to show. */
 function pageOf(path: string) {
@@ -81,6 +84,23 @@ export function V3Provider({
 }) {
   const page = pageOf(usePathname() ?? "");
   const [period, setPeriodState] = useState(bundle.scenario.defaultPeriod);
+  const [theme, setThemeState] = useState<"dark" | "light">("dark");
+  useEffect(() => {
+    try {
+      const t = sessionStorage.getItem(THEME_KEY);
+      if (t === "dark" || t === "light") setThemeState(t);
+    } catch {
+      // storage blocked: keep dark
+    }
+  }, []);
+  const setTheme = useCallback((t: "dark" | "light") => {
+    setThemeState(t);
+    try {
+      sessionStorage.setItem(THEME_KEY, t);
+    } catch {
+      // storage blocked: the choice lasts until reload
+    }
+  }, []);
   // The chosen period lasts for this browser session, so a reload or a typed URL keeps it (a viewer convenience only).
   useEffect(() => {
     try {
@@ -123,6 +143,8 @@ export function V3Provider({
       },
       period,
       setPeriod,
+      theme,
+      setTheme,
       inPeriod: <T extends object>(o: T) => {
         const over = (o as { byPeriod?: Record<string, Partial<T>> })
           .byPeriod?.[period];
@@ -155,6 +177,8 @@ export function V3Provider({
     neutral,
     period,
     setPeriod,
+    theme,
+    setTheme,
     decisions,
     askOpen,
     askQuestion,

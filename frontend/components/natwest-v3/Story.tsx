@@ -219,7 +219,7 @@ export function PatternPage({ id }: { id: string }) {
         <div
           className="tile"
           style={{
-            background: "#fff",
+            background: "var(--surface)",
             flexDirection: "row",
             gap: 10,
             alignItems: "baseline",

@@ -264,11 +264,15 @@ export function Sparkline({
   );
   return (
     <svg width={w} height={h} viewBox={`0 0 ${w} ${h}`} aria-hidden="true">
+      <polygon
+        points={`0,${h} ${pts.join(" ")} ${w},${h}`}
+        fill="url(#v3-area-cyan)"
+      />
       <polyline
         points={pts.join(" ")}
         fill="none"
-        stroke="var(--mut)"
-        strokeWidth="1.6"
+        stroke="var(--cyan)"
+        strokeWidth="1.8"
       />
     </svg>
   );
@@ -296,7 +300,11 @@ export function WeeklyBars({ data, h = 90 }: { data: Weekly[]; h?: number }) {
             width={w * 0.7}
             y={h - (d.count / max) * (h - 4)}
             height={(d.count / max) * (h - 4)}
-            fill={i === data.length - 1 ? "var(--text)" : "var(--grey)"}
+            fill={
+              i === data.length - 1
+                ? "url(#v3-bar-accent)"
+                : "url(#v3-bar-cyan)"
+            }
           />
         ))}
       </svg>
@@ -360,4 +368,82 @@ export function PatternLink({
   children: ReactNode;
 }) {
   return <Link href={`/signal-brief/pattern/${id}`}>{children}</Link>;
+}
+
+/** A ring gauge in the v1 Head of CX style: a share drawn as an arc, the figure in the middle. */
+export function Ring({
+  pct,
+  label,
+  value,
+  sub,
+  colour = "var(--cyan)",
+  size = 92,
+}: {
+  pct: number;
+  label: string;
+  value: string;
+  sub?: string;
+  colour?: string;
+  size?: number;
+}) {
+  const r = size / 2 - 7;
+  const c = 2 * Math.PI * r;
+  return (
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        gap: 6,
+        minWidth: 0,
+        textAlign: "center",
+      }}
+    >
+      <svg
+        width={size}
+        height={size}
+        viewBox={`0 0 ${size} ${size}`}
+        role="img"
+        aria-label={`${label} ${value}`}
+      >
+        <title>{`${label} ${value}`}</title>
+        <circle
+          cx={size / 2}
+          cy={size / 2}
+          r={r}
+          fill="none"
+          stroke="var(--track)"
+          strokeWidth={7}
+        />
+        <circle
+          cx={size / 2}
+          cy={size / 2}
+          r={r}
+          fill="none"
+          stroke={colour}
+          strokeWidth={7}
+          strokeLinecap="round"
+          strokeDasharray={`${(Math.max(0, Math.min(100, pct)) / 100) * c} ${c}`}
+          transform={`rotate(-90 ${size / 2} ${size / 2})`}
+          style={{ filter: `drop-shadow(0 0 4px ${colour})` }}
+        />
+        <text
+          x="50%"
+          y="54%"
+          textAnchor="middle"
+          fontSize={16}
+          fontWeight={700}
+          fill="var(--text)"
+          style={{ fontFamily: "var(--font-mono)" }}
+        >
+          {pct < 1 && pct > 0 ? pct.toFixed(1) : Math.round(pct)}%
+        </text>
+      </svg>
+      <div className="mid" style={{ fontSize: 22 }}>
+        {value}
+      </div>
+      <div className="lbl">{label}</div>
+      {sub ? <div className="xs muted">{sub}</div> : null}
+    </div>
+  );
 }
