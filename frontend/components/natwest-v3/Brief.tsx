@@ -420,7 +420,10 @@ export function Brief() {
         </div>
 
         {quiet ? (
-          <div className="quietcard">{b.quietDay.line}</div>
+          <div className="quietcard">
+            <Dot layer="internal" />
+            {b.quietDay.line}
+          </div>
         ) : (
           <>
             <div className="col-h" style={{ marginTop: 12 }}>

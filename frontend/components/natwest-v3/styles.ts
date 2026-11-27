@@ -55,7 +55,7 @@ font-family:var(--font-outfit),system-ui,sans-serif;color-scheme:dark}
 .v3 .askbar .spark{color:var(--accent)}
 .v3 .askbar .send{margin-left:auto;display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:999px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff}
 .v3 .askwrap{position:relative}
-.v3 .askbar form.ask{display:flex;align-items:center;gap:10px;width:100%;background:var(--ask);border:2px solid var(--accent);border-radius:999px;padding:4px 5px 4px 16px;box-shadow:0 0 0 4px var(--accent-soft)}
+.v3 .askbar form.ask{position:relative;z-index:33;display:flex;align-items:center;gap:10px;width:100%;background:var(--ask);border:2px solid var(--accent);border-radius:999px;padding:4px 5px 4px 16px;box-shadow:0 0 0 4px var(--accent-soft)}
 .v3 .askbar form.ask input{flex:1;border:0;outline:0;background:transparent;font:inherit;font-size:16px;color:var(--ask-text);min-width:0}
 .v3 .askbar form.ask input::placeholder{color:#6b7280}
 .v3 .askbar form.ask .spark{color:var(--accent);flex:0 0 auto}

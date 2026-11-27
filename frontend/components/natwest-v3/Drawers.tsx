@@ -19,7 +19,13 @@ export function Drawers() {
     const action = b.actions.find((a) => a.patternId === drawer.patternId);
     const steps = b.stories[drawer.patternId]?.steps ?? [];
     const sayStep = steps.find((x) => x.key === "say");
-    const moreQuotes = ((sayStep?.picture.quotes ?? []) as Quote[]).slice(2);
+    // The quotes not already on the page or in "Sample items" above.
+    const shown = new Set(
+      (b.explain[drawer.patternId]?.samples ?? []).map((q) => q.text),
+    );
+    const moreQuotes = ((sayStep?.picture.quotes ?? []) as Quote[])
+      .slice(2)
+      .filter((q) => !shown.has(q.text));
     const trail = steps.find((x) => x.key === "changed")?.picture.trail;
     const ladderCap = steps.find((x) => x.key === "earlier")?.caption;
     title = "Why LisN flagged this";
