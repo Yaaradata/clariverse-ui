@@ -8,18 +8,16 @@ import {
   Landmark,
   ListChecks,
   Moon,
-  Send,
-  Sparkles,
   Sun,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { type ReactNode, useEffect } from "react";
+import { type ReactNode, useEffect, useState } from "react";
 
 import { COPY } from "@/lib/natwest-v3/copy";
 import type { Bundle } from "@/lib/natwest-v3/types";
 
-import { AskPanel } from "./Ask";
+import { AskBar } from "./Ask";
 import { Drawers } from "./Drawers";
 import { useV3, V3Provider } from "./state";
 import { V3_CSS } from "./styles";
@@ -91,61 +89,82 @@ function DemoKeys() {
   return null;
 }
 
+/**
+ * Left sidebar, built like the v1 Head of CX one (NatWest Shell): a sticky column beside the page, 72px with icons, 280px
+ * with labels while the cursor is over it; the page moves over as it opens. "Back to roles" sits at the foot (NW-D102).
+ */
 function Rail() {
   const path = usePathname() ?? "";
+  const [open, setOpen] = useState(false);
   const items: [string, string, ReactNode][] = [
-    ["/signal-brief", COPY.brief.title, <Activity key="a" size={20} />],
+    ["/signal-brief", COPY.brief.title, <Activity key="a" size={16} />],
     [
       "/signal-brief/business/retail",
       COPY.retail.title,
-      <Landmark key="l" size={20} />,
+      <Landmark key="l" size={16} />,
     ],
     [
       "/signal-brief/product/cards",
       COPY.cards.title,
-      <CreditCard key="c" size={20} />,
+      <CreditCard key="c" size={16} />,
     ],
     [
       "/signal-brief/actions",
       COPY.frame.actions,
-      <ListChecks key="k" size={20} />,
+      <ListChecks key="k" size={16} />,
     ],
   ];
   return (
-    <nav className="rail" aria-label="Pages">
-      <Link
-        href="/signal-brief"
-        className="logo"
-        title="LisN"
-        aria-label="LisN"
-      >
-        <Headphones size={20} />
-      </Link>
-      {items.map(([href, label, icon]) => (
-        <Link
-          key={href}
-          href={href}
-          title={label}
-          aria-label={label}
-          aria-current={path === href ? "page" : undefined}
-        >
-          {icon}
-        </Link>
-      ))}
+    <aside
+      className={`rail${open ? " open" : ""}`}
+      onMouseEnter={() => setOpen(true)}
+      onMouseLeave={() => setOpen(false)}
+      onFocus={() => setOpen(true)}
+      onBlur={() => setOpen(false)}
+    >
+      <div className="rail-brand">
+        <span className="rail-logo">
+          <Headphones size={17} />
+        </span>
+        {open ? (
+          <div>
+            <div className="rail-name">LisN</div>
+            <div className="rail-sub">
+              NatWest Group · Customer Signal Brief
+            </div>
+          </div>
+        ) : null}
+      </div>
+      <nav aria-label="LisN screens" className="rail-nav">
+        {items.map(([href, label, icon]) => (
+          <Link
+            key={href}
+            href={href}
+            title={label}
+            aria-label={label}
+            aria-current={path === href ? "page" : undefined}
+          >
+            {icon}
+            {open ? <span>{label}</span> : null}
+          </Link>
+        ))}
+      </nav>
       <Link
         href="/role-based/natwest_bank"
-        className="back"
+        className="rail-back"
+        data-testid="back-to-roles"
         title={COPY.frame.backToRoles}
         aria-label={COPY.frame.backToRoles}
       >
-        <ArrowLeft size={20} />
+        <ArrowLeft size={16} />
+        {open ? <span>{COPY.frame.backToRoles}</span> : null}
       </Link>
-    </nav>
+    </aside>
   );
 }
 
 function Header() {
-  const { b, period, setPeriod, openAsk, theme, setTheme } = useV3();
+  const { b, period, setPeriod, theme, setTheme } = useV3();
   const neutral = b.bank.displayMode === "neutral";
   return (
     <header className="hdr">
@@ -184,17 +203,7 @@ function Header() {
         </div>
       </div>
       <div className="wrap askbar">
-        <button
-          type="button"
-          className="ask"
-          onClick={() => openAsk()}
-          aria-label={COPY.frame.askPlaceholder}
-        >
-          <Sparkles size={18} className="spark" /> {COPY.frame.askPlaceholder}
-          <span className="send" aria-hidden="true">
-            <Send size={16} />
-          </span>
-        </button>
+        <AskBar />
       </div>
     </header>
   );
@@ -274,16 +283,17 @@ function Themed({ children }: { children: ReactNode }) {
           </linearGradient>
         </defs>
       </svg>
-      <Rail />
-      <div className="shell">
-        <div className="banner">{b.scenario.banner}</div>
-        <Header />
-        <main>
-          <div className="wrap">{children}</div>
-        </main>
-        <Footer />
+      <div className="layout">
+        <Rail />
+        <div className="shell">
+          <div className="banner">{b.scenario.banner}</div>
+          <Header />
+          <main>
+            <div className="wrap">{children}</div>
+          </main>
+          <Footer />
+        </div>
       </div>
-      <AskPanel />
       <Drawers />
       <DemoKeys />
     </div>

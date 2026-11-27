@@ -1,5 +1,6 @@
 "use client";
 
+import { Send, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -166,7 +167,7 @@ function Answer({ intent }: { intent: AskIntent }) {
     );
   }
   return (
-    <div className="panel" style={{ padding: 16 }}>
+    <div className="askans">
       <div className="panel-h">
         <div style={{ fontWeight: 700 }}>{intent.question}</div>
         <LayerChip layer={layer} />
@@ -189,88 +190,161 @@ function Answer({ intent }: { intent: AskIntent }) {
   );
 }
 
-export function AskPanel() {
-  const { b, askOpen, askQuestion, closeAsk, page } = useV3();
+const VIEW_NAME: Record<string, string> = {
+  brief: COPY.brief.title,
+  retail: COPY.retail.title,
+  cards: COPY.cards.title,
+  pattern: "Pattern",
+  actions: COPY.frame.actions,
+  more: COPY.retail.more,
+};
+
+/**
+ * Ask LisN as on the v1 Head of CX screen: type in the bar under the header; a panel drops down beneath it with the
+ * answer on top and every prepared question for this view below, in two columns. Keyword match only, no model call.
+ */
+export function AskBar() {
+  const { b, askOpen, askQuestion, openAsk, closeAsk, page, period, pattern } =
+    useV3();
+  const path = usePathname() ?? "";
   const [text, setText] = useState("");
   const [asked, setAsked] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   useEffect(() => {
-    if (askOpen) inputRef.current?.focus();
-  }, [askOpen]);
-  useEffect(() => {
-    if (askOpen) {
+    if (!askOpen) return;
+    inputRef.current?.focus();
+    if (askQuestion) {
       setText(askQuestion);
-      setAsked(askQuestion || null);
+      setAsked(askQuestion);
     }
   }, [askOpen, askQuestion]);
-  if (!askOpen) return null;
-  const sugg = (b.askPages[page] ?? b.askPages.brief).map(
-    (n) => b.ask.find((i) => i.id === n) as AskIntent,
-  );
+  useEffect(() => {
+    if (!askOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") closeAsk();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [askOpen, closeAsk]);
+  // A new page starts with a fresh answer.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: reset on navigation only
+  useEffect(() => {
+    setAsked(null);
+    setText("");
+  }, [path]);
+  const first = b.askPages[page] ?? b.askPages.brief;
+  const sugg = [
+    ...first,
+    ...b.ask.map((i) => i.id).filter((id) => !first.includes(id)),
+  ].map((n) => b.ask.find((i) => i.id === n) as AskIntent);
   const hit = asked ? matchIntent(asked, b.ask) : null;
+  const pid = page === "pattern" ? path.split("/").pop() : null;
+  const viewName = pid
+    ? (pattern(pid)?.title ?? VIEW_NAME.pattern)
+    : VIEW_NAME[page];
+  const periodLabel =
+    b.scenario.periods.find((p) => p.id === period)?.label ?? "";
+  const ask = (q: string) => {
+    setText(q);
+    setAsked(q);
+  };
   return (
-    <>
-      <button
-        type="button"
-        className="drawer-bg"
-        aria-label="Close"
-        onClick={closeAsk}
-      />
-      <aside className="drawer" aria-label="Ask LisN">
-        <div className="drawer-h">
-          <div>
-            <h2>Ask LisN</h2>
-            <div className="xs muted">{COPY.ask.small}</div>
-          </div>
+    <div className="askwrap">
+      <form
+        className="ask"
+        onSubmit={(e) => {
+          e.preventDefault();
+          if (text.trim()) ask(text);
+          openAsk();
+        }}
+      >
+        <Sparkles size={18} className="spark" aria-hidden="true" />
+        <input
+          ref={inputRef}
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+          onFocus={() => {
+            if (!askOpen) openAsk();
+          }}
+          placeholder={COPY.frame.askPlaceholder}
+          aria-label={COPY.frame.askPlaceholder}
+        />
+        <button type="submit" className="send" aria-label="Ask">
+          <Send size={16} />
+        </button>
+      </form>
+      {askOpen ? (
+        <>
           <button
             type="button"
-            className="iconbtn"
+            className="askdrop-bg"
+            aria-label="Close Ask LisN"
             onClick={closeAsk}
-            aria-label="Close"
-          >
-            ×
-          </button>
-        </div>
-        <div className="drawer-b">
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              setAsked(text);
-            }}
-          >
-            <input
-              ref={inputRef}
-              value={text}
-              onChange={(e) => setText(e.target.value)}
-              placeholder={COPY.frame.askPlaceholder}
-              aria-label={COPY.frame.askPlaceholder}
-            />
-          </form>
-          {asked ? (
-            hit ? (
-              <Answer intent={hit} />
-            ) : (
-              <div className="panel" style={{ padding: 16 }}>
-                <div>{COPY.ask.noMatch}</div>
-              </div>
-            )
-          ) : null}
-          <div className="ia-t">{COPY.ask.suggested}</div>
-          {sugg.map((s) => (
-            <button
-              key={s.id}
-              type="button"
-              className="sugg"
-              onClick={() => {
-                setText(s.question);
-                setAsked(s.question);
-              }}
-            >
-              {s.question}
-            </button>
-          ))}
-        </div>
-      </aside>
-    </>
+          />
+          <section className="askdrop" aria-label="Ask LisN">
+            <div className="askdrop-h">
+              <span>
+                <Sparkles size={16} className="spark" aria-hidden="true" />{" "}
+                <b>Ask LisN</b>
+                <span className="muted">
+                  {" "}
+                  · {viewName} · {periodLabel}
+                </span>
+              </span>
+              <button
+                type="button"
+                className="iconbtn"
+                onClick={closeAsk}
+                aria-label="Close"
+              >
+                ×
+              </button>
+            </div>
+            {asked ? (
+              hit ? (
+                <Answer intent={hit} />
+              ) : (
+                <div className="askans">
+                  <div style={{ fontWeight: 700 }}>{asked}</div>
+                  <div>{COPY.ask.noMatch}</div>
+                  <div className="chips">
+                    {first.map((n) => {
+                      const i = b.ask.find((x) => x.id === n) as AskIntent;
+                      return (
+                        <button
+                          key={n}
+                          type="button"
+                          className="sugg"
+                          onClick={() => ask(i.question)}
+                        >
+                          {i.question}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )
+            ) : null}
+            <div className="ia-t">{COPY.ask.suggested}</div>
+            <div className="askgrid">
+              {sugg.map((s) => (
+                <button
+                  key={s.id}
+                  type="button"
+                  className="sugg"
+                  onClick={() => ask(s.question)}
+                >
+                  {s.question}
+                </button>
+              ))}
+            </div>
+            <div className="xs muted">
+              {COPY.ask.small} Prepared from this view&apos;s data for the
+              selected period; no live model call.
+            </div>
+          </section>
+        </>
+      ) : null}
+    </div>
   );
 }

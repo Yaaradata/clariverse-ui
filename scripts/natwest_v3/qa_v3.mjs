@@ -71,13 +71,15 @@ for (const id of ["p01", "p02", "p03", "p04"]) {
 }
 // Ask LisN answer (beat 7), the full-window period, and both drawers.
 await open("/signal-brief");
-await p.getByRole("button", { name: "Ask LisN about your customers" }).first().click();
-await p.locator(".drawer input").fill("Where is clear and upfront under strain");
-await p.locator(".drawer input").press("Enter");
+const askInput = p.getByRole("textbox", { name: "Ask LisN about your customers" });
+await askInput.click();
+await askInput.fill("Where is clear and upfront under strain");
+await askInput.press("Enter");
 await p.waitForTimeout(300);
+if (!(await p.locator(".askdrop").getByText("In Savings for NatWest and Royal Bank of Scotland").count())) failures.push("Ask LisN intent 2 answer missing");
 await p.screenshot({ path: path.join(OUT, "07-ask-clear-and-upfront.png") });
-await p.locator(".drawer input").fill("banana weather");
-await p.locator(".drawer input").press("Enter");
+await askInput.fill("banana weather");
+await askInput.press("Enter");
 await p.waitForTimeout(300);
 if (!(await p.getByText("I can't answer that from this demo dataset").count())) failures.push("Ask LisN no-match reply missing");
 await p.keyboard.press("Escape");

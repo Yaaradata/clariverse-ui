@@ -84,13 +84,13 @@ export function V3Provider({
 }) {
   const page = pageOf(usePathname() ?? "");
   const [period, setPeriodState] = useState(bundle.scenario.defaultPeriod);
-  const [theme, setThemeState] = useState<"dark" | "light">("dark");
+  const [theme, setThemeState] = useState<"dark" | "light">("light");
   useEffect(() => {
     try {
       const t = sessionStorage.getItem(THEME_KEY);
       if (t === "dark" || t === "light") setThemeState(t);
     } catch {
-      // storage blocked: keep dark
+      // storage blocked: keep light
     }
   }, []);
   const setTheme = useCallback((t: "dark" | "light") => {

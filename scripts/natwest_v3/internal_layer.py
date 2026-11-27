@@ -1,6 +1,6 @@
 """Internal layer (illustrative): seeded for a bank of about 20 million customers, from the numbers in the data contract.
 
-Every value here is illustrative and is shown with the chip "Internal · illustrative". Series are generated from a fixed
+Every value here is illustrative and is shown with the chip "Internal". Series are generated from a fixed
 seed so a rebuild never changes a figure.
 """
 from __future__ import annotations

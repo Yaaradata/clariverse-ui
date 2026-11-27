@@ -16,7 +16,7 @@ import { useV3 } from "./state";
 
 export const nf = (n: number) => n.toLocaleString("en-GB");
 
-/** Exactly one per panel: "Public · real, to 13 Nov" or "Internal · illustrative". */
+/** Exactly one per panel: "Public · real, to 13 Nov" or "Internal" (FB-019). */
 export function LayerChip({ layer }: { layer: Layer }) {
   const { b } = useV3();
   return (
