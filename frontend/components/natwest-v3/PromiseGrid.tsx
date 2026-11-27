@@ -79,7 +79,7 @@ export function PromiseGrid({
                     ) : (
                       <span style={{ fontWeight: 600 }}>{r.label}</span>
                     )}
-                    <div className="xs muted">{r.dutyOutcome}</div>
+                    <div className="plain">{r.plain}</div>
                   </td>
                   {r.cells.map((c) => {
                     const key = `${r.promiseId}:${c.col}`;
@@ -89,7 +89,7 @@ export function PromiseGrid({
                           type="button"
                           aria-expanded={open === key}
                           onClick={() => setOpen(open === key ? null : key)}
-                          title={c.label}
+                          title={`${c.label} · Consumer Duty outcome: ${r.dutyOutcome}`}
                         >
                           <Mark state={c.state} />
                           <span>{c.label}</span>

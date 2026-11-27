@@ -173,14 +173,14 @@ export function Cards() {
             />
             <Ring
               pct={ip.repeatPct}
-              label="Repeat contact"
+              label="Repeat contact within 7 days"
               value={`usual ${ip.usualRepeatPct}%`}
               colour="var(--accent)"
               size={80}
             />
             <Ring
               pct={(100 * ip.escalated) / ip.contacts}
-              label="Escalated"
+              label="Of which escalated"
               value={nf(ip.escalated)}
               colour="var(--amber)"
               size={80}
@@ -204,11 +204,11 @@ export function Cards() {
             <Stat label="Open over 48 hours" value={nf(ip.open48)} />
             <Stat label="Resolved" value={nf(ip.resolved)} />
             <Stat
-              label="Escalated to the complaints team"
+              label="Of which, escalated to the complaints team"
               value={nf(ip.escalated)}
             />
             <Stat
-              label="Repeat contact"
+              label="Repeat contact within 7 days"
               value={`${ip.repeatPct}%`}
               sub={`usual ${ip.usualRepeatPct}%`}
             />
@@ -338,7 +338,6 @@ export function Cards() {
                 Public items <LayerChip layer="public" />
               </th>
               <th>Moving since</th>
-              <th>Promise</th>
               <th>Owner</th>
             </tr>
           </thead>
@@ -358,7 +357,6 @@ export function Cards() {
                 <td className={r.movingSince ? "flagged" : "muted"}>
                   {r.movingLabel}
                 </td>
-                <td className="small">{r.promise ?? "—"}</td>
                 <td className="small">{r.ownerRole ?? "—"}</td>
               </tr>
             ))}

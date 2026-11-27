@@ -23,7 +23,7 @@
   "footer": "LisN recommends. People decide. Every pattern is routed to an owner; LisN does not contact customers, execute or authorise. Group-level figures only.",
   "chips": {
    "public": "Public · real, to 13 Nov",
-   "internal": "Internal"
+   "internal": "Internal · illustrative"
   },
   "productName": "LisN · Customer Signal Brief",
   "headerCentre": "NatWest Group",
@@ -86,31 +86,36 @@
     "id": "clear",
     "label": "Clear and upfront",
     "dutyOutcome": "Consumer understanding",
-    "order": 1
+    "order": 1,
+    "plain": "Customers understand what we tell them"
    },
    {
     "id": "there",
     "label": "There when it matters",
     "dutyOutcome": "Consumer support",
-    "order": 2
+    "order": 2,
+    "plain": "Customers get help when they need it"
    },
    {
     "id": "works",
     "label": "It just works",
     "dutyOutcome": "Products and services",
-    "order": 3
+    "order": 3,
+    "plain": "Products and services do what customers expect"
    },
    {
     "id": "safe",
     "label": "Keeps my money safe",
     "dutyOutcome": "Products and services",
-    "order": 4
+    "order": 4,
+    "plain": "Customers are protected from fraud and scams"
    },
    {
     "id": "value",
     "label": "Fair value",
     "dutyOutcome": "Price and value",
-    "order": 5
+    "order": 5,
+    "plain": "The price is fair for what customers get"
    }
   ],
   "businesses": [
@@ -234,7 +239,19 @@
     "id": "cards_product",
     "role": "Cards Product lead"
    }
-  ]
+  ],
+  "productNames": {
+   "current": "Current accounts",
+   "app": "Mobile app",
+   "savings": "Savings",
+   "cards": "Cards",
+   "mortgages": "Mortgages",
+   "loans": "Personal loans",
+   "payments": "Payments",
+   "children": "Children's money (Rooster Money)",
+   "private": "Private banking (Coutts)",
+   "business": "Business banking (Mettle)"
+  }
  },
  "strip": {
   "contacts": 2390100,
@@ -247,12 +264,13 @@
    "full": {
     "contacts": 17083600,
     "contactsLabel": "17.1m",
-    "volumesLine": "17.1m contacts (illustrative) and 4,946 public reviews and posts (real)"
+    "volumesLine": "17.1m contacts (illustrative) and 3,613 public reviews and posts (real)",
+    "publicItems": 3613
    }
   },
   "ownerActing": 5,
-  "publicItems": 4946,
-  "volumesLine": "2.4m contacts (illustrative) and 4,946 public reviews and posts (real)"
+  "publicItems": 669,
+  "volumesLine": "2.4m contacts (illustrative) and 669 public reviews and posts (real)"
  },
  "columns": {
   "breaking": [
@@ -421,7 +439,7 @@
      "layer": "public"
     },
     {
-     "text": "One-star share of App Store reviews 20% → 32%",
+     "text": "One-star share of App Store reviews 20% (1 Oct – 7 Nov) → 32% (since 8 Nov)",
      "layer": "public"
     }
    ],
@@ -429,7 +447,12 @@
    "whyLine": "A third are aged 65 and over, and it is already in public reviews.",
    "exposure": "Already visible in public",
    "nextSeen": "You would next see this in: weekly complaints report, Mon 16 Nov",
-   "dayBadge": "New today"
+   "dayBadge": "New today",
+   "productName": "Mobile app",
+   "metaLine": "NatWest · Mobile app",
+   "layerLabel": "Public · real, to 13 Nov",
+   "promisePlain": "Products and services do what customers expect",
+   "promiseOutcome": "Products and services"
   },
   {
    "id": "p02",
@@ -577,17 +600,18 @@
     {
      "text": "Flagged 14 days before the complaints report",
      "layer": "internal"
-    },
-    {
-     "text": "About £26m left above the usual rate",
-     "layer": "internal"
     }
    ],
    "sizeLine": "61,400 savers. 26% moved money out, against 18%. About £26m.",
    "whyLine": "One letter, three brands. The next batch goes Tuesday.",
    "exposure": "Only visible inside the bank so far",
    "nextSeen": "First appeared in the weekly complaints report on Mon 9 Nov, 14 days after LisN flagged it",
-   "dayBadge": "Decision by Tue 17 Nov · 2 working days"
+   "dayBadge": "Decision by Tue 17 Nov · 2 working days",
+   "productName": "Savings",
+   "metaLine": "NatWest, Royal Bank, Ulster Bank (starting) · Savings",
+   "layerLabel": "Internal · illustrative",
+   "promisePlain": "Customers understand what we tell them",
+   "promiseOutcome": "Consumer understanding"
   },
   {
    "id": "p03",
@@ -703,7 +727,12 @@
     "reportsOn": "2026-11-20",
     "groupSize": 9800,
     "ownerRole": "Financial Health and Support lead"
-   }
+   },
+   "productName": "Cards",
+   "metaLine": "NatWest, Royal Bank · Cards",
+   "layerLabel": "Internal · illustrative",
+   "promisePlain": "Customers get help when they need it",
+   "promiseOutcome": "Consumer support"
   },
   {
    "id": "p05",
@@ -826,7 +855,12 @@
     "threshold": 30,
     "reviewOn": "2026-11-20",
     "ownerRole": "Payments and Fraud lead"
-   }
+   },
+   "productName": "Payments",
+   "metaLine": "NatWest, Royal Bank, Ulster Bank · Payments",
+   "layerLabel": "Internal · illustrative",
+   "promisePlain": "Customers are protected from fraud and scams",
+   "promiseOutcome": "Products and services"
   },
   {
    "id": "p06",
@@ -947,7 +981,12 @@
      "trimmed": true
     }
    ],
-   "statusLine": "With Retail Marketing. No action for the executive."
+   "statusLine": "With Retail Marketing. No action for the executive.",
+   "productName": "Current accounts",
+   "metaLine": "NatWest · Current accounts",
+   "layerLabel": "Public · real, to 13 Nov",
+   "promisePlain": "Customers understand what we tell them",
+   "promiseOutcome": "Consumer understanding"
   },
   {
    "id": "p04",
@@ -1063,7 +1102,12 @@
     "ownerConfirmation": "old cards were switched off before the new cards arrived",
     "fixedInDays": 2,
     "backAfterFixDays": 7
-   }
+   },
+   "productName": "Cards",
+   "metaLine": "NatWest · Cards",
+   "layerLabel": "Internal · illustrative",
+   "promisePlain": "Products and services do what customers expect",
+   "promiseOutcome": "Products and services"
   },
   {
    "id": "p07",
@@ -1186,7 +1230,12 @@
    "statusLine": "Nothing to do. Good news worth sharing with the app team.",
    "facts2": {
     "fiveStarPct": 69
-   }
+   },
+   "productName": "Mobile app",
+   "metaLine": "NatWest · Mobile app",
+   "layerLabel": "Public · real, to 13 Nov",
+   "promisePlain": "Products and services do what customers expect",
+   "promiseOutcome": "Products and services"
   },
   {
    "id": "p08",
@@ -1306,7 +1355,12 @@
      "trimmed": false
     }
    ],
-   "statusLine": "Nothing to do. Good news worth sharing with the app team."
+   "statusLine": "Nothing to do. Good news worth sharing with the app team.",
+   "productName": "Children's money (Rooster Money)",
+   "metaLine": "NatWest · Children's money (Rooster Money)",
+   "layerLabel": "Public · real, to 13 Nov",
+   "promisePlain": "Products and services do what customers expect",
+   "promiseOutcome": "Products and services"
   },
   {
    "id": "p09",
@@ -1479,7 +1533,12 @@
      "count": 0
     }
    ],
-   "statusLine": "21 of 21 posts that day are about tokenised deposits. Excluded from every other theme."
+   "statusLine": "21 of 21 posts that day are about tokenised deposits. Excluded from every other theme.",
+   "productName": "Mortgages",
+   "metaLine": "NatWest · Mortgages",
+   "layerLabel": "Public · real, to 13 Nov",
+   "promisePlain": null,
+   "promiseOutcome": null
   },
   {
    "id": "p10",
@@ -1589,7 +1648,12 @@
      "layer": "internal"
     }
    ],
-   "statusLine": "Back within range since 2 Nov."
+   "statusLine": "Back within range since 2 Nov.",
+   "productName": "Private banking (Coutts)",
+   "metaLine": "Coutts · Private banking (Coutts)",
+   "layerLabel": "Internal · illustrative",
+   "promisePlain": "Customers understand what we tell them",
+   "promiseOutcome": "Consumer understanding"
   },
   {
    "id": "p11",
@@ -1697,7 +1761,12 @@
      "layer": "internal"
     }
    ],
-   "statusLine": "Shared with the Business Banking Product lead as a request, not a problem."
+   "statusLine": "Shared with the Business Banking Product lead as a request, not a problem.",
+   "productName": "Business banking (Mettle)",
+   "metaLine": "Mettle · Business banking (Mettle)",
+   "layerLabel": "Internal · illustrative",
+   "promisePlain": "Products and services do what customers expect",
+   "promiseOutcome": "Products and services"
   }
  ],
  "groups": [
@@ -1781,7 +1850,8 @@
       "mark": null,
       "changed": false
      }
-    ]
+    ],
+    "plain": "Customers understand what we tell them"
    },
    {
     "promiseId": "there",
@@ -1832,7 +1902,8 @@
       "mark": null,
       "changed": false
      }
-    ]
+    ],
+    "plain": "Customers get help when they need it"
    },
    {
     "promiseId": "works",
@@ -1881,7 +1952,8 @@
       "mark": null,
       "changed": false
      }
-    ]
+    ],
+    "plain": "Products and services do what customers expect"
    },
    {
     "promiseId": "safe",
@@ -1934,7 +2006,8 @@
       "mark": null,
       "changed": false
      }
-    ]
+    ],
+    "plain": "Customers are protected from fraud and scams"
    },
    {
     "promiseId": "value",
@@ -1981,7 +2054,8 @@
       "mark": null,
       "changed": false
      }
-    ]
+    ],
+    "plain": "The price is fair for what customers get"
    }
   ],
   "product": [
@@ -2027,7 +2101,8 @@
       "patternIds": [],
       "mark": null
      }
-    ]
+    ],
+    "plain": "Customers understand what we tell them"
    },
    {
     "promiseId": "there",
@@ -2071,7 +2146,8 @@
       "patternIds": [],
       "mark": null
      }
-    ]
+    ],
+    "plain": "Customers get help when they need it"
    },
    {
     "promiseId": "works",
@@ -2117,7 +2193,8 @@
       "patternIds": [],
       "mark": null
      }
-    ]
+    ],
+    "plain": "Products and services do what customers expect"
    },
    {
     "promiseId": "safe",
@@ -2161,7 +2238,8 @@
       ],
       "mark": "I"
      }
-    ]
+    ],
+    "plain": "Customers are protected from fraud and scams"
    },
    {
     "promiseId": "value",
@@ -2203,7 +2281,8 @@
       "patternIds": [],
       "mark": null
      }
-    ]
+    ],
+    "plain": "The price is fair for what customers get"
    }
   ]
  },
@@ -6135,7 +6214,7 @@
    "templateId": "A2",
    "text": "Write to affected customers with their other ways to bank. Offer help setting up Online Banking.",
    "ownerId": "digital",
-   "decisionWith": "Group Executive",
+   "decisionWith": "Group Executive, Digital lead",
    "state": "recommended",
    "stateDate": null,
    "ruleFired": "A confirmed change removes a way of banking for a group",
@@ -6148,7 +6227,7 @@
    "templateId": "A3",
    "text": "Hold the next letter batch on Tuesday 17 November until the corrected version is approved.",
    "ownerId": "savings_comms",
-   "decisionWith": "Head of Savings",
+   "decisionWith": "Group Executive, Head of Savings",
    "state": "recommended",
    "stateDate": null,
    "ruleFired": "A confirmed cause is a communication with another batch scheduled",
@@ -6320,7 +6399,8 @@
       "patternIds": [],
       "mark": null
      }
-    ]
+    ],
+    "plain": "Customers understand what we tell them"
    },
    {
     "promiseId": "there",
@@ -6364,7 +6444,8 @@
       "patternIds": [],
       "mark": null
      }
-    ]
+    ],
+    "plain": "Customers get help when they need it"
    },
    {
     "promiseId": "works",
@@ -6410,7 +6491,8 @@
       "patternIds": [],
       "mark": null
      }
-    ]
+    ],
+    "plain": "Products and services do what customers expect"
    },
    {
     "promiseId": "safe",
@@ -6454,7 +6536,8 @@
       ],
       "mark": "I"
      }
-    ]
+    ],
+    "plain": "Customers are protected from fraud and scams"
    },
    {
     "promiseId": "value",
@@ -6496,10 +6579,11 @@
       "patternIds": [],
       "mark": null
      }
-    ]
+    ],
+    "plain": "The price is fair for what customers get"
    }
   ],
-  "gridInsight": "In Retail Banking, Clear and upfront is under strain in Savings.",
+  "gridInsight": "Three promises are under strain: Clear and upfront in Savings, There when it matters in Cards, It just works in Current accounts and app.",
   "widgets": [
    {
     "id": "who",
@@ -6693,7 +6777,7 @@
      "previous": 498,
      "changePct": 34,
      "playReplies": 696,
-     "playTotal": 1025,
+     "playTotal": 1024,
      "topDay": "2026-11-09",
      "topDayLabel": "Mon 9 Nov",
      "topDayCount": 75,
@@ -6740,7 +6824,7 @@
        "previous": null,
        "changePct": null,
        "playReplies": 696,
-       "playTotal": 1025,
+       "playTotal": 1024,
        "topDay": "2026-10-06",
        "topDayLabel": "Tue 6 Oct",
        "topDayCount": 86
@@ -6913,10 +6997,10 @@
     "id": "clock",
     "title": "Complaints clock",
     "layer": "internal",
-    "insight": "1,178 complaints are within 10 days of the final-response deadline; Current accounts and app has the most.",
+    "insight": "57 complaints are past 8 weeks with no final response; 21 are in Current accounts and app.",
     "action": {
      "id": "w-clock",
-     "text": "Send the 1,178 complaints nearest the deadline to the Complaints lead today.",
+     "text": "Ask the Complaints lead to review those 57 today.",
      "ownerId": "complaints",
      "ownerRole": "Complaints lead",
      "state": "recommended",
@@ -7074,7 +7158,8 @@
     },
     "openShare": 4,
     "insight": "Current accounts and app: under strain. Top theme: the app on older phones.",
-    "href": null
+    "href": null,
+    "setAside": 0
    },
    {
     "id": "savings",
@@ -7094,7 +7179,8 @@
     "quote": null,
     "openShare": 6,
     "insight": "Savings: under strain. Top theme: maturity letters.",
-    "href": null
+    "href": null,
+    "setAside": 0
    },
    {
     "id": "cards",
@@ -7129,21 +7215,21 @@
     },
     "openShare": 8,
     "insight": "Cards: under strain. Top theme: missed payments and support.",
-    "href": "/signal-brief/product/cards"
+    "href": "/signal-brief/product/cards",
+    "setAside": 0
    },
    {
     "id": "mortgages",
     "label": "Mortgages",
     "states": [],
-    "moving": 1,
-    "patternIds": [
-     "p09"
-    ],
+    "moving": 0,
+    "patternIds": [],
     "topTheme": "Rate switch questions",
     "quote": null,
     "openShare": 5,
     "insight": "Mortgages: quiet. Top theme: rate switch questions.",
-    "href": null
+    "href": null,
+    "setAside": 1
    },
    {
     "id": "loans",
@@ -7155,7 +7241,8 @@
     "quote": null,
     "openShare": 3,
     "insight": "Personal loans: quiet. Top theme: applications and decisions.",
-    "href": null
+    "href": null,
+    "setAside": 0
    },
    {
     "id": "payments",
@@ -7175,12 +7262,21 @@
     "quote": null,
     "openShare": 7,
     "insight": "Payments and fraud: building. Top theme: scam warnings on genuine payments.",
-    "href": null
+    "href": null,
+    "setAside": 0
    }
   ],
   "periodNotes": {
    "last14": "Last 14 days, 30 Oct – 12 Nov. Change against the 14 days before.",
    "full": "1 Aug – 12 Nov. No earlier data, so no change is shown. Open figures are as at 13 Nov, 07:45."
+  },
+  "gridAction": {
+   "id": "w-grid",
+   "text": "Open the two that need a decision today.",
+   "ownerId": "group_exec",
+   "ownerRole": "Group Executive",
+   "state": "recommended",
+   "stateDate": null
   }
  },
  "cards": {
@@ -7191,7 +7287,7 @@
   "internalPulse": {
    "contacts": 118640,
    "previous": 111930,
-   "resolved": 104210,
+   "resolved": 105660,
    "open": 9870,
    "waiting": 3110,
    "open48": 1440,
@@ -7207,7 +7303,7 @@
    "replies": 38,
    "playItems": 47
   },
-  "pulseInsight": "Card contacts are up 6%; repeat contact is 17% against 13% usual.",
+  "pulseInsight": "Card contacts are up 6%; repeat contact within 7 days is 17% against 13% usual.",
   "pulseAction": {
    "id": "w-c-pulse",
    "text": "Ask the Cards Operations lead which category is driving repeats.",
@@ -7222,7 +7318,7 @@
     "internalPulse": {
      "contacts": 846100,
      "previous": null,
-     "resolved": 743200,
+     "resolved": 753500,
      "open": 9870,
      "waiting": 3110,
      "open48": 1440,
@@ -7231,7 +7327,7 @@
      "usualRepeatPct": 13,
      "changePct": null
     },
-    "pulseInsight": "Card contacts over the window are 5% of Retail Banking contacts; repeat contact is 17% against 13% usual."
+    "pulseInsight": "Card contacts over the window are 5% of Retail Banking contacts; repeat contact within 7 days is 17% against 13% usual."
    }
   },
   "clock": [
@@ -7318,7 +7414,7 @@
     "category": "Disputes, refunds and reversals",
     "contacts": 24810,
     "open": 2640,
-    "waiting48": 410,
+    "waiting48": 330,
     "movingSince": null,
     "movingLabel": "steady",
     "promise": "Keeps my money safe",
@@ -7426,8 +7522,8 @@
    },
    {
     "category": "Other",
-    "contacts": 9070,
-    "open": 130,
+    "contacts": 15380,
+    "open": 550,
     "waiting48": 0,
     "movingSince": null,
     "movingLabel": "steady",
@@ -7436,15 +7532,15 @@
     "publicItems": 100
    }
   ],
-  "categoriesInsight": "Disputes, refunds and reversals is the largest; App and online card servicing is the only one moving, since 9 Nov.",
+  "categoriesInsight": "Disputes, refunds and reversals is the largest; App and online card servicing is the only one moving, since 9 Nov. It is part of 'App update: customers on older phones say they can no longer bank'.",
   "categoriesAction": {
    "id": "w-c-cats",
-   "text": "Ask the Digital lead to review.",
+   "text": "Open that pattern.",
    "ownerId": "digital",
    "ownerRole": "Digital lead",
    "state": "recommended",
    "stateDate": null,
-   "templateId": null
+   "href": "/signal-brief/pattern/p01"
   },
   "happy": {
    "themes": [
@@ -7528,8 +7624,8 @@
   "tilesInsight": "5 customers said they would leave; closures are level with the usual rate.",
   "journey": [
    {
-    "stage": "Open",
-    "contacts": 9870,
+    "stage": "Apply and open",
+    "contacts": 9640,
     "negative": 21,
     "repeat": 9,
     "usualRepeat": 10
@@ -7543,7 +7639,7 @@
    },
    {
     "stage": "Everyday use",
-    "contacts": 38610,
+    "contacts": 38840,
     "negative": 24,
     "repeat": 13,
     "usualRepeat": 13
@@ -7841,7 +7937,15 @@
     ]
    }
   ],
-  "outcomesInsight": "Most card themes fall under Products and services."
+  "outcomesInsight": "Most card themes fall under Products and services.",
+  "sums": {
+   "categories": {
+    "contacts": 118640,
+    "open": 9870,
+    "waiting48": 1440
+   },
+   "journey": 118640
+  }
  },
  "ask": [
   {
@@ -8338,7 +8442,301 @@
  "trackRecord": "Since 1 August: 7 patterns sent to an owner — 3 confirmed by the owner, 1 under review, 1 being watched, 2 passed on as requests. 1 spike set aside as not customers.",
  "quietDay": {
   "banner": "Sample: a day when nothing needs you",
-  "line": "Nothing needs you today. 3 are with owners, on track. 1 decision is coming: maturity letter, by Tue 17 Nov."
+  "line": "Nothing needs you today. 4 are with owners, on track. 1 decision is coming: maturity letter, by Tue 17 Nov.",
+  "strip": {
+   "needYou": 0,
+   "ownerActing": 4,
+   "moving": 10,
+   "themes": 286
+  },
+  "columns": {
+   "breaking": [],
+   "hot": [
+    "p02",
+    "p03",
+    "p05",
+    "p06"
+   ],
+   "stable": [
+    "p04",
+    "p07",
+    "p08",
+    "p09",
+    "p10",
+    "p11"
+   ]
+  },
+  "tags": {
+   "p02": "Decision coming Tue 17 Nov"
+  },
+  "stableLine": "6 stable: 1 fixed · 2 good news · 1 set aside · 1 settling · 1 request. 276 themes within range.",
+  "quietThemes": 276,
+  "grid": [
+   {
+    "promiseId": "clear",
+    "label": "Clear and upfront",
+    "dutyOutcome": "Consumer understanding",
+    "cells": [
+     {
+      "col": "natwest",
+      "state": "strain",
+      "label": "Under strain",
+      "patternIds": [
+       "p02"
+      ],
+      "mark": "I",
+      "changed": false
+     },
+     {
+      "col": "rbs",
+      "state": "strain",
+      "label": "Under strain",
+      "patternIds": [
+       "p02"
+      ],
+      "mark": "I",
+      "changed": false
+     },
+     {
+      "col": "ulster",
+      "state": "building",
+      "label": "Building",
+      "patternIds": [
+       "p02"
+      ],
+      "mark": "I",
+      "changed": false
+     },
+     {
+      "col": "coutts",
+      "state": "settling",
+      "label": "Settling",
+      "patternIds": [
+       "p10"
+      ],
+      "mark": "I",
+      "changed": false
+     },
+     {
+      "col": "mettle",
+      "state": "quiet",
+      "label": "Quiet",
+      "patternIds": [],
+      "mark": null,
+      "changed": false
+     }
+    ],
+    "plain": "Customers understand what we tell them"
+   },
+   {
+    "promiseId": "there",
+    "label": "There when it matters",
+    "dutyOutcome": "Consumer support",
+    "cells": [
+     {
+      "col": "natwest",
+      "state": "strain",
+      "label": "Under strain",
+      "patternIds": [
+       "p03"
+      ],
+      "mark": "I",
+      "changed": false
+     },
+     {
+      "col": "rbs",
+      "state": "strain",
+      "label": "Under strain",
+      "patternIds": [
+       "p03"
+      ],
+      "mark": "I",
+      "changed": false
+     },
+     {
+      "col": "ulster",
+      "state": "quiet",
+      "label": "Quiet",
+      "patternIds": [],
+      "mark": null,
+      "changed": false
+     },
+     {
+      "col": "coutts",
+      "state": "quiet",
+      "label": "Quiet",
+      "patternIds": [],
+      "mark": null,
+      "changed": false
+     },
+     {
+      "col": "mettle",
+      "state": "quiet",
+      "label": "Quiet",
+      "patternIds": [],
+      "mark": null,
+      "changed": false
+     }
+    ],
+    "plain": "Customers get help when they need it"
+   },
+   {
+    "promiseId": "works",
+    "label": "It just works",
+    "dutyOutcome": "Products and services",
+    "cells": [
+     {
+      "col": "natwest",
+      "state": "fixed",
+      "label": "Fixed",
+      "patternIds": [
+       "p04"
+      ],
+      "mark": "I",
+      "changed": false
+     },
+     {
+      "col": "rbs",
+      "state": "quiet",
+      "label": "Quiet",
+      "patternIds": [],
+      "mark": null,
+      "changed": false
+     },
+     {
+      "col": "ulster",
+      "state": "quiet",
+      "label": "Quiet",
+      "patternIds": [],
+      "mark": null,
+      "changed": false
+     },
+     {
+      "col": "coutts",
+      "state": "quiet",
+      "label": "Quiet",
+      "patternIds": [],
+      "mark": null,
+      "changed": false
+     },
+     {
+      "col": "mettle",
+      "state": "quiet",
+      "label": "Quiet",
+      "patternIds": [],
+      "mark": null,
+      "changed": false
+     }
+    ],
+    "plain": "Products and services do what customers expect"
+   },
+   {
+    "promiseId": "safe",
+    "label": "Keeps my money safe",
+    "dutyOutcome": "Products and services",
+    "cells": [
+     {
+      "col": "natwest",
+      "state": "building",
+      "label": "Building",
+      "patternIds": [
+       "p05"
+      ],
+      "mark": "I",
+      "changed": false
+     },
+     {
+      "col": "rbs",
+      "state": "building",
+      "label": "Building",
+      "patternIds": [
+       "p05"
+      ],
+      "mark": "I",
+      "changed": false
+     },
+     {
+      "col": "ulster",
+      "state": "building",
+      "label": "Building",
+      "patternIds": [
+       "p05"
+      ],
+      "mark": "I",
+      "changed": false
+     },
+     {
+      "col": "coutts",
+      "state": "quiet",
+      "label": "Quiet",
+      "patternIds": [],
+      "mark": null,
+      "changed": false
+     },
+     {
+      "col": "mettle",
+      "state": "quiet",
+      "label": "Quiet",
+      "patternIds": [],
+      "mark": null,
+      "changed": false
+     }
+    ],
+    "plain": "Customers are protected from fraud and scams"
+   },
+   {
+    "promiseId": "value",
+    "label": "Fair value",
+    "dutyOutcome": "Price and value",
+    "cells": [
+     {
+      "col": "natwest",
+      "state": "quiet",
+      "label": "Quiet",
+      "patternIds": [],
+      "mark": null,
+      "changed": false
+     },
+     {
+      "col": "rbs",
+      "state": "quiet",
+      "label": "Quiet",
+      "patternIds": [],
+      "mark": null,
+      "changed": false
+     },
+     {
+      "col": "ulster",
+      "state": "quiet",
+      "label": "Quiet",
+      "patternIds": [],
+      "mark": null,
+      "changed": false
+     },
+     {
+      "col": "coutts",
+      "state": "quiet",
+      "label": "Quiet",
+      "patternIds": [],
+      "mark": null,
+      "changed": false
+     },
+     {
+      "col": "mettle",
+      "state": "quiet",
+      "label": "Quiet",
+      "patternIds": [],
+      "mark": null,
+      "changed": false
+     }
+    ],
+    "plain": "The price is fair for what customers get"
+   }
+  ],
+  "retail": {
+   "breaking": 0,
+   "hot": 4
+  }
  },
  "note": {
   "subject": "LisN · Friday 13 November · 2 need you",
@@ -8358,6 +8756,14 @@
    "full": "1 Aug – 12 Nov"
   },
   "stripFull": "contacts and posts, 1 Aug – 12 Nov",
-  "publicWindow": "1 Aug – 13 Nov"
+  "publicWindow": "1 Aug – 13 Nov",
+  "collectedNote": "4,946 items collected; 3,613 are about NatWest customers' experience and are counted here.",
+  "mixedCardNote": "○ = internal · illustrative",
+  "mixedHeaderNote": "internal panels are marked"
+ },
+ "publicCounts": {
+  "collected": 4946,
+  "onTopic": 3613,
+  "last14": 669
  }
 }

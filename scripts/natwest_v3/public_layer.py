@@ -255,7 +255,8 @@ def build():
         sent = collections.Counter(r["sentiment"] for r in full)
         row.update({"positive": sent.get("positive", 0), "neutral": sent.get("neutral", 0), "negative": sent.get("negative", 0)})
         by_src.append(row)
-    play_all = [r for r in rows if r["source"] == "playstore"]
+    # Replies are counted on the same on-topic base as every other public table (09 A3).
+    play_all = [r for r in window if r["source"] == "playstore"]
     replies = sum(1 for r in play_all if r.get("reply"))
     top_day = collections.Counter(r["_day"] for r in last14).most_common(1)[0]
     public_panel = {

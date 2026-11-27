@@ -7,7 +7,7 @@ import { COPY } from "@/lib/natwest-v3/copy";
 import type { ProductCard, Widget } from "@/lib/natwest-v3/types";
 
 import { BriefRow } from "./Brief";
-import { Mark, PromiseGrid } from "./PromiseGrid";
+import { PromiseGrid } from "./PromiseGrid";
 import { useV3 } from "./state";
 import { LayerChip, nf, Panel, QuoteCard, Ring, Share } from "./ui";
 
@@ -96,7 +96,7 @@ function PublicSaying({ w }: { w: Widget }) {
             <th>Source</th>
             <th className="n">Items, {periodLabel}</th>
             <th className="n">Average rating</th>
-            <th className="n">One-star share</th>
+            <th className="n">One-star share, {periodLabel}</th>
           </tr>
         </thead>
         <tbody>
@@ -277,6 +277,7 @@ function Clock({ w }: { w: Widget }) {
 }
 
 function Satisfaction({ w }: { w: Widget }) {
+  const { b } = useV3();
   return (
     <Panel
       title={w.title}
@@ -290,8 +291,8 @@ function Satisfaction({ w }: { w: Widget }) {
             <th>Source</th>
             <th className="n">Items in the window</th>
             <th className="n">Average rating</th>
-            <th className="n">Five-star share</th>
-            <th className="n">One-star share</th>
+            <th className="n">Five-star share, {b.copy.publicWindow}</th>
+            <th className="n">One-star share, {b.copy.publicWindow}</th>
           </tr>
         </thead>
         <tbody>
@@ -373,25 +374,32 @@ function ProductLineCard({ c }: { c: ProductCard }) {
           </button>
         )}
       </div>
-      <div className="chips">
-        {c.states.length ? (
-          c.states.map((s) => (
-            <span key={s.promise} className="chip">
-              <Mark state={s.state} /> {s.promise}: {s.label}
-            </span>
-          ))
-        ) : (
-          <span className="chip">
-            <Mark state="quiet" /> Every promise quiet
-          </span>
-        )}
+      <div className="metaline">
+        {c.states.length
+          ? (["strain", "building", "fixed", "settling"] as const)
+              .map(
+                (st) =>
+                  [st, c.states.filter((x) => x.state === st).length] as const,
+              )
+              .filter(([, n]) => n)
+              .map(
+                ([st, n]) =>
+                  `${n} promise${n > 1 ? "s" : ""} ${{ strain: "under strain", building: "building", fixed: "fixed", settling: "settling" }[st]}`,
+              )
+              .join(" · ")
+          : "Every promise quiet"}
       </div>
       <div className="tile">
         <div className="chips" style={{ justifyContent: "space-between" }}>
           <span className="lbl">Patterns moving</span>
           <LayerChip layer="internal" />
         </div>
-        <div className="mid mono">{c.moving}</div>
+        <div className="mid mono">
+          {c.moving}
+          {c.setAside ? (
+            <span className="small muted"> · {c.setAside} set aside</span>
+          ) : null}
+        </div>
         <div className="xs muted">Open share of contacts: {c.openShare}%</div>
         <div className="small">Top theme: {c.topTheme}</div>
       </div>
@@ -476,7 +484,7 @@ export function Retail() {
           title={COPY.retail.gridHeading}
           layer="internal"
           insight={r.gridInsight}
-          action="nothing"
+          action={r.gridAction ?? "nothing"}
           right={<span className="chip">{COPY.brief.gridChip}</span>}
         >
           <PromiseGrid rows={r.grid} columns={cols} />

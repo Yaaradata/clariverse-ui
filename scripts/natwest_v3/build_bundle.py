@@ -14,6 +14,7 @@ import sys
 import internal_layer as I
 import public_layer
 import revision1
+import revision2
 from common import OUT, REPORT, SEED, d, read_json, short, write_json, wshort
 
 STATE_ORDER = ["strain", "building", "fixed", "settling", "quiet"]
@@ -696,6 +697,7 @@ def main():
         a["ownerRole"] = owners.get(a["ownerId"]) if a["ownerId"] else None
         a["patternTitle"] = by_id[a["patternId"]]["title"]
     revision1.apply(bundle, pub)  # 08_REVISION-1: facts, rebuilt sentences, new brief data
+    revision2.apply(bundle, pub)  # 09 and 10: totals that agree, quiet day, labels
     write_json(OUT / "bundle.json", bundle)
 
     # Public-layer report for Ranjith (T04/T05): pipeline value next to the brief's expected value.

@@ -20,6 +20,7 @@ export type Promise_ = {
   id: string;
   label: string;
   dutyOutcome: string;
+  plain: string;
   order: number;
 };
 export type Owner = { id: string; role: string };
@@ -78,6 +79,11 @@ export type Pattern = {
   statusLine?: string;
   needsReview?: boolean;
   factLines?: { text: string; layer: Layer }[];
+  metaLine: string;
+  layerLabel: string;
+  productName: string;
+  promisePlain: string | null;
+  promiseOutcome: string | null;
   sizeLine?: string;
   whyLine?: string;
   exposure?: string;
@@ -98,6 +104,7 @@ export type GridRow = {
   promiseId: string;
   label: string;
   dutyOutcome: string;
+  plain: string;
   cells: GridCell[];
 };
 
@@ -236,6 +243,7 @@ export type Bundle = {
   retail: {
     grid: GridRow[];
     gridInsight: string;
+    gridAction?: Action;
     widgets: Widget[];
     productLines: ProductCard[];
     periodNotes: Record<string, string>;
@@ -263,7 +271,22 @@ export type Bundle = {
     patternId: string;
   }[];
   trackRecord: string;
-  quietDay: { banner: string; line: string };
+  quietDay: {
+    banner: string;
+    line: string;
+    strip: {
+      needYou: number;
+      ownerActing: number;
+      moving: number;
+      themes: number;
+    };
+    columns: Record<"breaking" | "hot" | "stable", string[]>;
+    tags: Record<string, string>;
+    stableLine: string;
+    quietThemes: number;
+    grid: GridRow[];
+    retail: { breaking: number; hot: number };
+  };
   note: { subject: string; lines: string[]; cta: string };
   copy: {
     gridLegend: string;
@@ -272,6 +295,9 @@ export type Bundle = {
     periodLabels: Record<string, string>;
     stripFull: string;
     publicWindow: string;
+    collectedNote: string;
+    mixedCardNote: string;
+    mixedHeaderNote: string;
   };
 };
 
@@ -284,6 +310,7 @@ export type ProductCard = {
   topTheme: string;
   quote: Quote | null;
   openShare: number;
+  setAside?: number;
   insight: string;
   href: string | null;
 };

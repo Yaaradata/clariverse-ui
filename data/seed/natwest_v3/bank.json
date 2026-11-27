@@ -1,48 +1,220 @@
 {
  "displayMode": "natwest",
- "groupLabel": { "natwest": "NatWest Group", "neutral": "The Group" },
+ "groupLabel": {
+  "natwest": "NatWest Group",
+  "neutral": "The Group"
+ },
  "brands": [
-  { "id": "natwest", "label": "NatWest", "chip": "NatWest", "neutralLabel": "Retail – England & Wales", "order": 1, "hasPublicLayer": true },
-  { "id": "rbs", "label": "Royal Bank of Scotland", "chip": "Royal Bank", "neutralLabel": "Retail – Scotland", "order": 2, "hasPublicLayer": false },
-  { "id": "ulster", "label": "Ulster Bank", "chip": "Ulster Bank", "neutralLabel": "Retail – Northern Ireland", "order": 3, "hasPublicLayer": false },
-  { "id": "coutts", "label": "Coutts", "chip": "Coutts", "neutralLabel": "Private Bank", "order": 4, "hasPublicLayer": false },
-  { "id": "mettle", "label": "Mettle", "chip": "Mettle", "neutralLabel": "Business App", "order": 5, "hasPublicLayer": false }
+  {
+   "id": "natwest",
+   "label": "NatWest",
+   "chip": "NatWest",
+   "neutralLabel": "Retail – England & Wales",
+   "order": 1,
+   "hasPublicLayer": true
+  },
+  {
+   "id": "rbs",
+   "label": "Royal Bank of Scotland",
+   "chip": "Royal Bank",
+   "neutralLabel": "Retail – Scotland",
+   "order": 2,
+   "hasPublicLayer": false
+  },
+  {
+   "id": "ulster",
+   "label": "Ulster Bank",
+   "chip": "Ulster Bank",
+   "neutralLabel": "Retail – Northern Ireland",
+   "order": 3,
+   "hasPublicLayer": false
+  },
+  {
+   "id": "coutts",
+   "label": "Coutts",
+   "chip": "Coutts",
+   "neutralLabel": "Private Bank",
+   "order": 4,
+   "hasPublicLayer": false
+  },
+  {
+   "id": "mettle",
+   "label": "Mettle",
+   "chip": "Mettle",
+   "neutralLabel": "Business App",
+   "order": 5,
+   "hasPublicLayer": false
+  }
  ],
  "promises": [
-  { "id": "clear", "label": "Clear and upfront", "dutyOutcome": "Consumer understanding", "order": 1 },
-  { "id": "there", "label": "There when it matters", "dutyOutcome": "Consumer support", "order": 2 },
-  { "id": "works", "label": "It just works", "dutyOutcome": "Products and services", "order": 3 },
-  { "id": "safe", "label": "Keeps my money safe", "dutyOutcome": "Products and services", "order": 4 },
-  { "id": "value", "label": "Fair value", "dutyOutcome": "Price and value", "order": 5 }
+  {
+   "id": "clear",
+   "label": "Clear and upfront",
+   "dutyOutcome": "Consumer understanding",
+   "order": 1,
+   "plain": "Customers understand what we tell them"
+  },
+  {
+   "id": "there",
+   "label": "There when it matters",
+   "dutyOutcome": "Consumer support",
+   "order": 2,
+   "plain": "Customers get help when they need it"
+  },
+  {
+   "id": "works",
+   "label": "It just works",
+   "dutyOutcome": "Products and services",
+   "order": 3,
+   "plain": "Products and services do what customers expect"
+  },
+  {
+   "id": "safe",
+   "label": "Keeps my money safe",
+   "dutyOutcome": "Products and services",
+   "order": 4,
+   "plain": "Customers are protected from fraud and scams"
+  },
+  {
+   "id": "value",
+   "label": "Fair value",
+   "dutyOutcome": "Price and value",
+   "order": 5,
+   "plain": "The price is fair for what customers get"
+  }
  ],
  "businesses": [
-  { "id": "retail", "label": "Retail Banking", "brandIds": ["natwest", "rbs", "ulster"], "active": true },
-  { "id": "private", "label": "Private Banking & Wealth Management", "brandIds": ["coutts"], "active": false },
-  { "id": "commercial", "label": "Commercial & Institutional", "brandIds": ["mettle"], "active": false }
+  {
+   "id": "retail",
+   "label": "Retail Banking",
+   "brandIds": [
+    "natwest",
+    "rbs",
+    "ulster"
+   ],
+   "active": true
+  },
+  {
+   "id": "private",
+   "label": "Private Banking & Wealth Management",
+   "brandIds": [
+    "coutts"
+   ],
+   "active": false
+  },
+  {
+   "id": "commercial",
+   "label": "Commercial & Institutional",
+   "brandIds": [
+    "mettle"
+   ],
+   "active": false
+  }
  ],
  "productLines": [
-  { "id": "current", "label": "Current accounts and app", "inGrid": true },
-  { "id": "savings", "label": "Savings", "inGrid": true },
-  { "id": "cards", "label": "Cards", "inGrid": true },
-  { "id": "mortgages", "label": "Mortgages", "inGrid": true },
-  { "id": "loans", "label": "Personal loans", "inGrid": false },
-  { "id": "payments", "label": "Payments and fraud", "inGrid": true }
+  {
+   "id": "current",
+   "label": "Current accounts and app",
+   "inGrid": true
+  },
+  {
+   "id": "savings",
+   "label": "Savings",
+   "inGrid": true
+  },
+  {
+   "id": "cards",
+   "label": "Cards",
+   "inGrid": true
+  },
+  {
+   "id": "mortgages",
+   "label": "Mortgages",
+   "inGrid": true
+  },
+  {
+   "id": "loans",
+   "label": "Personal loans",
+   "inGrid": false
+  },
+  {
+   "id": "payments",
+   "label": "Payments and fraud",
+   "inGrid": true
+  }
  ],
  "owners": [
-  { "id": "digital", "role": "Digital lead" },
-  { "id": "savings_comms", "role": "Savings Communications lead" },
-  { "id": "head_savings", "role": "Head of Savings" },
-  { "id": "fin_health", "role": "Financial Health and Support lead" },
-  { "id": "cards_ops", "role": "Cards Operations lead" },
-  { "id": "pay_fraud", "role": "Payments and Fraud lead" },
-  { "id": "marketing", "role": "Retail Marketing lead" },
-  { "id": "private_service", "role": "Private Banking Service lead" },
-  { "id": "business_product", "role": "Business Banking Product lead" },
-  { "id": "group_exec", "role": "Group Executive" },
-  { "id": "complaints", "role": "Complaints lead" },
-  { "id": "contact_ops", "role": "Contact Centre lead" },
-  { "id": "retention", "role": "Retention lead" },
-  { "id": "mortgage_retention", "role": "Mortgages Retention lead" },
-  { "id": "cards_product", "role": "Cards Product lead" }
- ]
+  {
+   "id": "digital",
+   "role": "Digital lead"
+  },
+  {
+   "id": "savings_comms",
+   "role": "Savings Communications lead"
+  },
+  {
+   "id": "head_savings",
+   "role": "Head of Savings"
+  },
+  {
+   "id": "fin_health",
+   "role": "Financial Health and Support lead"
+  },
+  {
+   "id": "cards_ops",
+   "role": "Cards Operations lead"
+  },
+  {
+   "id": "pay_fraud",
+   "role": "Payments and Fraud lead"
+  },
+  {
+   "id": "marketing",
+   "role": "Retail Marketing lead"
+  },
+  {
+   "id": "private_service",
+   "role": "Private Banking Service lead"
+  },
+  {
+   "id": "business_product",
+   "role": "Business Banking Product lead"
+  },
+  {
+   "id": "group_exec",
+   "role": "Group Executive"
+  },
+  {
+   "id": "complaints",
+   "role": "Complaints lead"
+  },
+  {
+   "id": "contact_ops",
+   "role": "Contact Centre lead"
+  },
+  {
+   "id": "retention",
+   "role": "Retention lead"
+  },
+  {
+   "id": "mortgage_retention",
+   "role": "Mortgages Retention lead"
+  },
+  {
+   "id": "cards_product",
+   "role": "Cards Product lead"
+  }
+ ],
+ "productNames": {
+  "current": "Current accounts",
+  "app": "Mobile app",
+  "savings": "Savings",
+  "cards": "Cards",
+  "mortgages": "Mortgages",
+  "loans": "Personal loans",
+  "payments": "Payments",
+  "children": "Children's money (Rooster Money)",
+  "private": "Private banking (Coutts)",
+  "business": "Business banking (Mettle)"
+ }
 }

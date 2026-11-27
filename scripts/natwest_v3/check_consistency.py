@@ -55,8 +55,11 @@ check(1, sum(len(cols[k]) for k in ("breaking", "hot", "stable")) == len(pats), 
 
 # 2
 quiet = S["themes"] - len(pats)
-quoted = [int(m) for _, t in ALL for m in re.findall(r"(\d+) (?:quiet )?themes (?:within|are within)", t)]
-check(2, B["quietThemes"] == quiet and all(q == quiet for q in quoted), f"{S['themes']} − {len(pats)} = {quiet} quiet themes; quoted as {sorted(set(quoted))}")
+quoted = [int(m) for path, t in ALL if not path.startswith(".quietDay")
+          for m in re.findall(r"(\d+) (?:quiet )?themes (?:within|are within)", t)]
+q = B["quietDay"]
+q_ok = q["quietThemes"] == S["themes"] - q["strip"]["moving"] and f"{q['quietThemes']} themes within range" in q["stableLine"]
+check(2, B["quietThemes"] == quiet and all(x == quiet for x in quoted) and q_ok, f"{S['themes']} − {len(pats)} = {quiet} quiet themes; quoted as {sorted(set(quoted))}")
 
 # 3
 chan = next(w for w in B["retail"]["widgets"] if w["id"] == "channels")
@@ -160,5 +163,61 @@ if len(sy["newNeedsYou"]) + len(sy["ownerUpdates"]) + sy["unchanged"] != len(pat
     bad3b.append("since-yesterday counts do not add up to the patterns")
 check("B3", not bad3b, "each repeated figure reads the same everywhere" + "".join(f"\n      {b}" for b in bad3b))
 
-print(f"\ncheck_consistency: {8 - len(FAILS)} of 8 passed")
+# 09 S05: every table whose rows should equal a headline
+C = B["cards"]
+ip = C["internalPulse"]
+pp = next(w for w in B["retail"]["widgets"] if w["id"] == "public")["panel"]
+sat = next(w for w in B["retail"]["widgets"] if w["id"] == "satisfaction")["rows"]
+sums = [
+    ("Retail channels, contacts = strip", sum(r["contacts"] for r in chan["rows"]), S["contacts"]),
+    ("Cards categories, contacts = card contacts", sum(r["contacts"] for r in C["categories"]), ip["contacts"]),
+    ("Cards categories, open = card open", sum(r["open"] for r in C["categories"]), ip["open"]),
+    ("Cards categories, waiting over 48h = card open over 48h", sum(r["waiting48"] for r in C["categories"]), ip["open48"]),
+    ("Cards journey stages = card contacts", sum(r["contacts"] for r in C["journey"]), ip["contacts"]),
+    ("Cards funnel, resolved + open + waiting = card contacts", ip["resolved"] + ip["open"] + ip["waiting"], ip["contacts"]),
+    ("Public items by source = public items, last 14 days", sum(r["items"] for r in pp["bySource"]), pp["items"]),
+    ("Brief public count = Retail public items, last 14 days", S["publicItems"], pp["items"]),
+    ("Full-window public count = satisfaction table total", S["byPeriod"]["full"]["publicItems"], sum(r["fullItems"] for r in sat)),
+    ("Google Play reply base = satisfaction Google Play", pp["playTotal"], next(r["fullItems"] for r in sat if r["source"] == "Google Play")),
+    ("Quiet day: owner acting = breaking + hot", q["strip"]["ownerActing"], len(q["columns"]["breaking"]) + len(q["columns"]["hot"])),
+]
+bad9 = [f"{n}: {a} ≠ {b}" for n, a, b in sums if a != b]
+check(9, not bad9, f"{len(sums)} tables sum to their headline" + "".join(f"\n      {x}" for x in bad9))
+
+# 10: promise names only in the two grids, "How this is measured" and Ask LisN
+names = [p["label"] for p in B["bank"]["promises"]]
+bad10 = []
+for f in sorted((FRONT / "components" / "natwest-v3").glob("*.tsx")):
+    if f.name in ("PromiseGrid.tsx", "Ask.tsx", "Drawers.tsx", "ui.tsx"):
+        continue
+    for n, line in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
+        if "PromiseChip" in line or "promiseLabel" in line:
+            bad10.append(f"{f.name}:{n}: {line.strip()[:90]}")
+fields = ("title", "shortTitle", "rowText", "phrase", "sizeLine", "whyLine", "metaLine", "decision", "ownerLine", "nextSeen", "exposure", "dayBadge")
+for p in pats:
+    texts = [str(p.get(k) or "") for k in fields] + [fl["text"] for fl in p.get("factLines", [])]
+    for nm in names:
+        if any(nm in t for t in texts):
+            bad10.append(f"pattern {p['id']} names the promise '{nm}' on its card or row")
+for a in B["actions"]:
+    for nm in names:
+        if nm in a["text"]:
+            bad10.append(f"action {a['id']} names '{nm}'")
+for line in B["note"]["lines"] + [B["note"]["subject"]]:
+    for nm in names:
+        if nm in line:
+            bad10.append(f"morning note names '{nm}'")
+check(10, not bad10, "no promise name on a card, row, page header, Actions or the note" + "".join(f"\n      {x}" for x in bad10))
+
+# 10: the layer is text, never a boxed chip, and internal is never shortened
+bad11 = []
+for f in sorted((FRONT / "components" / "natwest-v3").glob("*.tsx")):
+    for n, line in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
+        if "chip layer-" in line:
+            bad11.append(f"{f.name}:{n}")
+chips = B["scenario"]["chips"]
+check(11, not bad11 and chips["internal"] == "Internal · illustrative",
+      f"layer shown as text: '{chips['public']}' / '{chips['internal']}'" + "".join(f"\n      {x}" for x in bad11))
+
+print(f"\ncheck_consistency: {11 - len(FAILS)} of 11 passed")
 sys.exit(1 if FAILS else 0)

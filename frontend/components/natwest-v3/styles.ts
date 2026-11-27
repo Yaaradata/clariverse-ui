@@ -126,6 +126,20 @@ font-family:var(--font-outfit),system-ui,sans-serif;color-scheme:dark}
 .v3 .mail-h{display:flex;flex-direction:column;gap:4px;border-bottom:1px solid var(--border);padding-bottom:10px}
 .v3 .mail ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:10px;font-size:18px}
 .v3 .mail .btn{align-self:flex-start}
+.v3 .layer{font-size:12px;font-variant-caps:all-small-caps;font-size:14px;letter-spacing:.04em;font-weight:600;white-space:nowrap}
+.v3 .layer-public{color:var(--cyan)}
+.v3 .layer-internal{color:#6B7280}
+.v3 .layer-note{font-weight:500;color:#6B7280}
+.v3 .pill1{display:inline-flex;align-items:center;height:24px;border-radius:12px;padding:0 10px;font-size:13px;font-weight:600;color:var(--accent-ink);background:var(--accent-soft);white-space:nowrap;flex:0 0 auto}
+.v3 .pill1.is-fixed{color:var(--green);background:var(--green-soft)}
+.v3 .metaline{font-size:14px;color:#4B5563;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.v3 .cardtop{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.v3 .plain{font-size:14px;color:#6B7280;font-weight:400}
+.v3 .affected{font-size:16px;color:var(--sec);padding:0 4px}
+.v3 .panel,.v3 .bcard,.v3 .row,.v3 .stage{border-left:3px solid #9CA3AF !important}
+.v3 .panel:has(.layer-public),.v3 .bcard.lp-public,.v3 .row.lp-public{border-left-color:var(--cyan) !important}
+.v3 .panel>.panel-h h3::before,.v3 .panel>h3::before{background:#9CA3AF;box-shadow:none}
+.v3 .panel:has(.layer-public)>.panel-h h3::before,.v3 .panel:has(.layer-public)>h3::before{background:var(--cyan)}
 .v3 .pgwrap{overflow-x:auto}
 .v3 .askbox{display:flex;align-items:center;gap:8px;background:var(--ask);color:#6b7280;border:2px solid var(--accent);border-radius:999px;padding:8px 14px;font-size:15px;cursor:text;font-family:inherit}
 .v3 .iconbtn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:999px;border:1px solid var(--border2);background:var(--surface);color:var(--sec);text-decoration:none;cursor:pointer}

@@ -125,13 +125,13 @@ COMPLAINTS = [
 ]
 
 CARD_CHANNELS = {
-    "contacts": 118640, "previous": 111930, "resolved": 104210, "open": 9870, "waiting": 3110, "open48": 1440,
+    "contacts": 118640, "previous": 111930, "resolved": 105660, "open": 9870, "waiting": 3110, "open48": 1440,
     "escalated": 2290, "repeatPct": 17, "usualRepeatPct": 13,
 }
 
 CARD_CATEGORIES = [
     # category, contacts, open, waiting over 48h, moving since (None = steady), promise, owner
-    ("Disputes, refunds and reversals", 24810, 2640, 410, None, "safe", "cards_ops"),
+    ("Disputes, refunds and reversals", 24810, 2640, 330, None, "safe", "cards_ops"),
     ("Fees and charges", 9120, 610, 90, None, "value", "cards_product"),
     ("Rewards", 4380, 220, 30, None, "value", "cards_product"),
     ("Limits", 7240, 480, 60, None, "clear", "cards_product"),
@@ -141,7 +141,7 @@ CARD_CATEGORIES = [
     ("Closure", 3310, 260, 40, None, "value", "retention"),
     ("Eligibility and card changes", 4720, 310, 40, None, "clear", "cards_product"),
     ("App and online card servicing", 13220, 790, 130, "2026-11-09", "works", "digital"),
-    ("Other", 9070, 130, 0, None, None, None),
+    ("Other", 15380, 550, 0, None, None, None),
 ]
 
 CARD_CLOCK = [
@@ -164,9 +164,9 @@ REVIEW_LIST = [
 
 JOURNEY = [
     # stage, contacts, negative share, repeat share, usual repeat share
-    ("Open", 9870, 21, 9, 10),
+    ("Apply and open", 9640, 21, 9, 10),
     ("Activate", 12440, 18, 12, 11),
-    ("Everyday use", 38610, 24, 13, 13),
+    ("Everyday use", 38840, 24, 13, 13),
     ("Service requests", 27330, 29, 16, 15),
     ("Disputes and fraud", 22980, 41, 24, 18),
     ("Close", 7410, 33, 11, 12),

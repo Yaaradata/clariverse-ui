@@ -11,16 +11,7 @@ import type { Step } from "@/lib/natwest-v3/types";
 import { Dot } from "./Brief";
 import { PictureView } from "./Pictures";
 import { useV3 } from "./state";
-import {
-  ActionLine,
-  BarRow,
-  BrandChips,
-  LayerChip,
-  nf,
-  PromiseChip,
-  QuoteCard,
-  StatusPill,
-} from "./ui";
+import { ActionLine, BarRow, LayerChip, nf, Pill, QuoteCard } from "./ui";
 
 const ORDER = ["p01", "p02", "p03", "p04"];
 
@@ -186,7 +177,14 @@ function ThreeColumns({ id }: { id: string }) {
             <LayerChip layer={since.layer} />
           </div>
           <div className="ovhead">{since.headline}</div>
-          <PictureView p={since.picture} />
+          <PictureView
+            p={
+              since.picture.kind === "weeklyPair" &&
+              did?.picture.kind === "weeklyPair"
+                ? { ...since.picture, charts: since.picture.charts.slice(0, 1) }
+                : since.picture
+            }
+          />
         </section>
       ) : null}
       {say ? (
@@ -390,18 +388,26 @@ export function PatternPage({ id }: { id: string }) {
             {p.productLineLabel}
           </div>
           <h1 style={{ fontSize: 28 }}>{p.title}</h1>
-          <div className="chips" style={{ marginTop: 6 }}>
-            <PromiseChip id={p.promiseId} />
-            <span className="chip">{p.productLineLabel}</span>
-            <BrandChips ids={p.brandIds} notes={p.brandNotes} />
-            <StatusPill p={p} />
-            <span className="chip">{p.anchorLabel}</span>
-            {p.businessView ? (
-              <span className="chip">
-                {COPY.pattern.businessView}: “{p.businessView}”
-              </span>
-            ) : null}
+          <div className="cardtop" style={{ marginTop: 6 }}>
+            <Pill>{p.statusLabel}</Pill>
+            <span className="metaline">{p.metaLine}</span>
           </div>
+          <div style={{ marginTop: 4 }}>
+            <LayerChip
+              layer={p.layer}
+              note={
+                p.layer === "public" ? `· ${b.copy.mixedHeaderNote}` : undefined
+              }
+            />
+          </div>
+          {p.businessView ? (
+            <div
+              className="metaline"
+              style={{ fontStyle: "italic", marginTop: 4 }}
+            >
+              {COPY.pattern.businessView}: “{p.businessView}”
+            </div>
+          ) : null}
           <div className="xs muted" style={{ marginTop: 6 }}>
             Built from: {p.builtFrom} {COPY.frame.builtFromSuffix}
           </div>
@@ -510,6 +516,11 @@ export function PatternPage({ id }: { id: string }) {
       ) : (
         <>
           <DecisionBar id={id} />
+          {p.promisePlain ? (
+            <div className="affected">
+              Promise affected: <b>{p.promisePlain}.</b>
+            </div>
+          ) : null}
           <LadderLine step={get("earlier")} />
           <ThreeColumns id={id} />
           <Changed step={get("changed")} />

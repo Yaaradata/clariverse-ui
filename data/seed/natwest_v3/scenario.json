@@ -10,7 +10,7 @@
  ],
  "banner": "Public voice is real, collected 1 Aug – 13 Nov 2026. Internal figures are illustrative until discovery. Not NatWest internal data.",
  "footer": "LisN recommends. People decide. Every pattern is routed to an owner; LisN does not contact customers, execute or authorise. Group-level figures only.",
- "chips": { "public": "Public · real, to 13 Nov", "internal": "Internal" },
+ "chips": { "public": "Public · real, to 13 Nov", "internal": "Internal · illustrative" },
  "productName": "LisN · Customer Signal Brief",
  "headerCentre": "NatWest Group",
  "risingRule": {

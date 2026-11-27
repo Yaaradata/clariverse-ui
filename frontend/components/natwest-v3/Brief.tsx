@@ -10,13 +10,12 @@ import type { Pattern } from "@/lib/natwest-v3/types";
 import { PromiseGrid } from "./PromiseGrid";
 import { useV3 } from "./state";
 import {
-  BrandChips,
   LayerChip,
+  MetaLine,
   nf,
-  PromiseChip,
+  Pill,
   QuoteCard,
   Sparkline,
-  StatusPill,
   WeeklyBars,
 } from "./ui";
 
@@ -31,41 +30,43 @@ export function Dot({ layer }: { layer: "public" | "internal" }) {
   );
 }
 
-/** Breaking card, 08 C2: tags → title → size → facts → decision → owner → exposure and next seen → Open. */
+/** Breaking card, 10 §3: [deadline pill] brand · product, the layer line, the title; hollow dots only on a public card. */
 function BreakingCard({ p }: { p: Pattern }) {
+  const { b } = useV3();
+  const mixed = p.layer === "public";
   return (
-    <article className="bcard">
-      <div className="chips">
-        <span className="chip accent">{p.dayBadge ?? p.attentionTag}</span>
-        <PromiseChip id={p.promiseId} />
-        <BrandChips ids={p.brandIds} notes={p.brandNotes} />
-        <span className="chip">{p.anchorLabel}</span>
+    <article className={`bcard lp-${p.layer}`}>
+      <div className="cardtop">
+        <Pill>{p.dayBadge ?? p.attentionTag}</Pill>
+        <span className="metaline">{p.metaLine}</span>
       </div>
+      <LayerChip
+        layer={p.layer}
+        note={mixed ? b.copy.mixedCardNote : undefined}
+      />
       <h3>{p.title}</h3>
       {p.sizeLine ? (
         <p className="size">
-          <Dot layer="internal" />
+          {mixed ? <Dot layer="internal" /> : null}
           {p.sizeLine}
         </p>
       ) : null}
       <ul className="facts">
         {(p.factLines ?? []).map((f) => (
           <li key={f.text}>
-            <Dot layer={f.layer} />
+            {mixed && f.layer === "internal" ? <Dot layer="internal" /> : null}
             {f.text}
           </li>
         ))}
       </ul>
       <div className="decision">{p.decision}</div>
       <div className="small">
-        <Dot layer="internal" />
+        {mixed ? <Dot layer="internal" /> : null}
         Owner: {p.ownerLine}
       </div>
       {p.whyLine ? <div className="small muted">{p.whyLine}</div> : null}
       <div className="expo">
-        <span className={`chip ${p.anchor === "public" ? "layer-public" : ""}`}>
-          {p.exposure}
-        </span>
+        <span className="small">{p.exposure}.</span>
         <span className="xs muted">{p.nextSeen}</span>
         <Link
           className="btn small"
@@ -79,20 +80,20 @@ function BreakingCard({ p }: { p: Pattern }) {
   );
 }
 
-/** Hot rows, 08 C1: one line each. Full patterns open their page; the others expand in place. */
-function HotRow({ p }: { p: Pattern }) {
+/** Hot rows, 10 §3: no pill (except the quiet day's "Decision coming"), the title, then one grey line. */
+function HotRow({ p, tag }: { p: Pattern; tag?: string }) {
   const [open, setOpen] = useState(false);
   const full = p.detail === "full";
   const line = (
     <span className="hotline">
+      {tag ? <Pill>{tag}</Pill> : null}
       <b>{p.shortTitle ?? p.title}</b>
-      <PromiseChip id={p.promiseId} />
-      <LayerChip layer={p.layer} />
       <span className="muted">{p.phrase}</span>
+      <MetaLine p={p} layer />
     </span>
   );
   return (
-    <div className="row hot">
+    <div className={`row hot lp-${p.layer}`}>
       {full ? (
         <Link
           href={`/signal-brief/pattern/${p.id}`}
@@ -162,30 +163,15 @@ function DecisionsStrip() {
 export function BriefRow({ p, stable }: { p: Pattern; stable?: boolean }) {
   const [open, setOpen] = useState(false);
   const full = p.detail === "full";
-  const head = stable ? (
+  const head = (
     <>
-      <div className="chips rowhead" style={{ display: "flex" }}>
-        <span className="rt">{p.shortTitle ?? p.title}</span>
-        <StatusPill p={p} />
-      </div>
-      {p.phrase ? (
-        <div className="rp" style={{ fontSize: 14 }}>
-          {p.phrase}
-        </div>
-      ) : null}
-    </>
-  ) : (
-    <>
-      <div className="rt">{p.shortTitle ?? p.title}</div>
-      <div className="chips">
-        <PromiseChip id={p.promiseId} />
-        <LayerChip layer={p.layer} />
-      </div>
-      <div className="rp">{p.phrase}</div>
+      <span className="rt">{p.shortTitle ?? p.title}</span>
+      <MetaLine p={p} layer />
+      {p.phrase ? <div className="rp">{p.phrase}</div> : null}
     </>
   );
   return (
-    <div className={`row${stable ? " stable" : ""}`}>
+    <div className={`row${stable ? " stable" : ""} lp-${p.layer}`}>
       {full ? (
         <Link
           href={`/signal-brief/pattern/${p.id}`}
@@ -193,7 +179,7 @@ export function BriefRow({ p, stable }: { p: Pattern; stable?: boolean }) {
             textDecoration: "none",
             display: "flex",
             flexDirection: "column",
-            gap: 5,
+            gap: 4,
           }}
         >
           {head}
@@ -306,7 +292,7 @@ function PatternList() {
         {seg(
           promise,
           setPromise,
-          b.bank.promises.map((x) => ({ id: x.id, label: x.label })),
+          b.bank.promises.map((x) => ({ id: x.id, label: x.plain })),
           "Promise",
         )}
         {seg(
@@ -324,7 +310,6 @@ function PatternList() {
           <thead>
             <tr>
               <th>Pattern</th>
-              <th>Promise</th>
               <th>Product line</th>
               <th>Brands</th>
               <th>Weekly</th>
@@ -346,19 +331,14 @@ function PatternList() {
                     p.title
                   )}
                 </td>
-                <td>{p.promiseLabel ?? "—"}</td>
-                <td>{p.productLineLabel}</td>
-                <td>
-                  <div className="chips">
-                    <BrandChips ids={p.brandIds} />
-                  </div>
-                </td>
+                <td>{p.productName}</td>
+                <td className="small">{p.metaLine.split(" · ")[0]}</td>
                 <td>
                   <Sparkline data={p.weekly} />
                 </td>
                 <td>{p.sinceLabel ?? "—"}</td>
                 <td>
-                  <StatusPill p={p} />
+                  <Pill>{p.pill ?? p.statusLabel}</Pill>
                 </td>
                 <td>{p.ownerRole ?? "—"}</td>
                 <td>
@@ -379,7 +359,10 @@ export function Brief() {
   const quiet = params.get("view") === "quiet";
   const [promiseFilter, setPromiseFilter] = useState<string | null>(null);
   const [stableOpen, setStableOpen] = useState(false);
-  const s = inPeriod(b.strip);
+  const s = quiet
+    ? { ...inPeriod(b.strip), ...b.quietDay.strip }
+    : inPeriod(b.strip);
+  const cols = quiet ? b.quietDay.columns : b.columns;
   const brandCols = b.bank.brands.map((x) => ({
     id: x.id,
     label: brandChip(x.id),
@@ -402,7 +385,7 @@ export function Brief() {
         </div>
         <div className="strip2">
           <div className="needyou">
-            <span className="v mono">{quiet ? 0 : s.needYou}</span>
+            <span className="v mono">{s.needYou}</span>
             <span className="k">{COPY.brief.stripLabels[4]}</span>
           </div>
           <div className="steps2">
@@ -429,8 +412,7 @@ export function Brief() {
             <div className="col-h" style={{ marginTop: 12 }}>
               <h2 className="flagged">{COPY.brief.colBreaking}</h2>
               <span className="small muted">
-                {b.columns.breaking.length} patterns · <Dot layer="public" />{" "}
-                Public · real <Dot layer="internal" /> Internal
+                {b.columns.breaking.length} patterns
               </span>
             </div>
             <div className="grid2" style={{ marginTop: 8 }}>
@@ -443,11 +425,15 @@ export function Brief() {
 
         <div className="col-h hot-h" style={{ marginTop: 12 }}>
           <h2>{COPY.brief.colHot}</h2>
-          <span className="small muted">{b.columns.hot.length} patterns</span>
+          <span className="small muted">{cols.hot.length} patterns</span>
         </div>
         <div className="hotlist">
-          {b.columns.hot.map((id) => (
-            <HotRow key={id} p={pattern(id)} />
+          {cols.hot.map((id) => (
+            <HotRow
+              key={id}
+              p={pattern(id)}
+              tag={quiet ? b.quietDay.tags[id] : undefined}
+            />
           ))}
         </div>
 
@@ -458,12 +444,13 @@ export function Brief() {
             aria-expanded={stableOpen}
             onClick={() => setStableOpen(!stableOpen)}
           >
-            <b>{COPY.brief.colStable}</b> <span>{b.stableLine}</span>{" "}
+            <b>{COPY.brief.colStable}</b>{" "}
+            <span>{quiet ? b.quietDay.stableLine : b.stableLine}</span>{" "}
             <span className="muted">{stableOpen ? "▴" : "▾"}</span>
           </button>
           {stableOpen ? (
             <div className="grid3" style={{ marginTop: 10 }}>
-              {b.columns.stable.map((id) => (
+              {cols.stable.map((id) => (
                 <BriefRow key={id} p={pattern(id)} stable />
               ))}
             </div>
@@ -480,14 +467,21 @@ export function Brief() {
         </div>
         <div className="panel">
           <PromiseGrid
-            rows={b.grids.brand}
+            rows={quiet ? b.quietDay.grid : b.grids.brand}
             columns={brandCols}
             onPromise={setPromiseFilter}
             activePromise={promiseFilter}
           />
           <div className="xs muted">
-            P = public evidence · I = internal evidence ·{" "}
-            <span className="cdot" /> changed since yesterday.{" "}
+            P = public evidence · I = internal evidence
+            {quiet ? (
+              ". "
+            ) : (
+              <>
+                {" · "}
+                <span className="cdot" /> changed since yesterday.{" "}
+              </>
+            )}
             {COPY.brief.gridFootnote}
           </div>
           {promiseFilter ? (
@@ -517,8 +511,11 @@ export function Brief() {
               >
                 <h3>{biz.label}</h3>
                 <div className="small">
-                  {count(retail, "breaking")} breaking · {count(retail, "hot")}{" "}
-                  hot
+                  {quiet
+                    ? b.quietDay.retail.breaking
+                    : count(retail, "breaking")}{" "}
+                  breaking ·{" "}
+                  {quiet ? b.quietDay.retail.hot : count(retail, "hot")} hot
                 </div>
                 <span className="small" style={{ textDecoration: "underline" }}>
                   Open {biz.label}

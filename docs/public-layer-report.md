@@ -17,7 +17,7 @@ Written by `scripts/natwest_v3/build_bundle.py`. The pipeline's figure is the on
 | p08 Rooster Money reviews in the window (needs human review) | — | 148; top praise 'easy to use' | — |
 | p06 switch-offer posts on Reddit and X (needs human review) | — | 39; top question 'whether they are eligible after an earlier switch or account' | — |
 | p09 'mortgage' posts on X, peak day | 21 on 24 Sep | 21 on 2026-09-24 (21 about tokenised deposits) | differs |
-| Google Play reviews with a bank reply | 696 of 1,034 | 696 of 1025 | differs |
+| Google Play reviews with a bank reply | 696 of 1,034 | 696 of 1024 | differs |
 | Public card items by category (theme mapping in public_layer.CARD_CATEGORY_THEMES) | — | Disputes, refunds and reversals 15 · Fees and charges 4 · Rewards 13 · Limits 6 · Applications and verification 12 · Card delivery 0 · Service and complaint handling 40 · Closure 11 · Eligibility and card changes 13 · App and online card servicing 60 · Other 100 | — |
 | On-topic public items in the crawl (after the filter) | — | App Store 1200 · Google Play 1024 · X 777 · Reddit 384 · Trustpilot 228 | — |
 

@@ -149,9 +149,7 @@ export function MoreViews() {
           › {COPY.retail.more}
         </div>
         <h1>{COPY.retail.more}</h1>
-        <p className="sub">
-          Views kept from the earlier build, off the main path.
-        </p>
+        <p className="sub">Other views of the same data.</p>
       </div>
       <div className="grid3">
         {items.map(([t, h, s]) => (

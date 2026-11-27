@@ -17,11 +17,38 @@ import { useV3 } from "./state";
 
 export const nf = (n: number) => n.toLocaleString("en-GB");
 
-/** Exactly one per panel: "Public · real, to 13 Nov" or "Internal" (FB-019). */
-export function LayerChip({ layer }: { layer: Layer }) {
+/** The layer, as small-caps text (10 §4): "PUBLIC · REAL, TO 13 NOV" or "INTERNAL · ILLUSTRATIVE". Never shortened. */
+export function LayerChip({ layer, note }: { layer: Layer; note?: string }) {
   const { b } = useV3();
   return (
-    <span className={`chip layer-${layer}`}>{b.scenario.chips[layer]}</span>
+    <span className={`layer layer-${layer}`}>
+      {b.scenario.chips[layer]}
+      {note ? <span className="layer-note"> {note}</span> : null}
+    </span>
+  );
+}
+
+/** The one pill a row may carry (10 §5): a deadline or a status. "Fixed" is green. */
+export function Pill({ children }: { children: ReactNode }) {
+  return (
+    <span className={`pill1${children === "Fixed" ? " is-fixed" : ""}`}>
+      {children}
+    </span>
+  );
+}
+
+/** The grey line: brand · product, then optionally the layer label (10 §1, §3). */
+export function MetaLine({ p, layer }: { p: Pattern; layer?: boolean }) {
+  return (
+    <div className="metaline">
+      {p.metaLine}
+      {layer ? (
+        <>
+          {" · "}
+          <LayerChip layer={p.layer} />
+        </>
+      ) : null}
+    </div>
   );
 }
 

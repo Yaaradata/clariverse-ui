@@ -116,6 +116,27 @@ export function Drawers() {
         <p className="small" style={{ margin: 0 }}>
           {b.copy.periodNote}
         </p>
+        <p className="small" style={{ margin: 0 }}>
+          {b.copy.collectedNote}
+        </p>
+        <table className="t">
+          <thead>
+            <tr>
+              <th>Promise (example)</th>
+              <th>What it means</th>
+              <th>Consumer Duty outcome</th>
+            </tr>
+          </thead>
+          <tbody>
+            {b.bank.promises.map((x) => (
+              <tr key={x.id}>
+                <td>{x.label}</td>
+                <td className="small">{x.plain}</td>
+                <td className="small">{x.dutyOutcome}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
         {MEASURED.lines.map(([k, v]) => (
           <div key={k}>
             <div style={{ fontWeight: 600 }}>{k}</div>
