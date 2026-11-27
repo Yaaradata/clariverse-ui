@@ -33,7 +33,8 @@ chan = next(w for w in B["retail"]["widgets"] if w["id"] == "channels")
 ch_total = sum(r["contacts"] for r in chan["rows"])
 ch_full = sum(r["contacts"] for r in chan["byPeriod"]["full"]["rows"])
 open_same = all(a["open48"] == f["open48"] for a, f in zip(chan["rows"], chan["byPeriod"]["full"]["rows"]))
-check(1, s["moving"] == len(pats) == 11 and s["withOwner"] == with_owner == 4 and s["needYou"] == 2
+acting = len(B["columns"]["breaking"]) + len(B["columns"]["hot"])
+check(1, s["moving"] == len(pats) == 11 and s["ownerActing"] == acting == 5 and s["needYou"] == len(B["columns"]["breaking"]) == 2
       and [len(B["columns"][k]) for k in ("breaking", "hot", "stable")] == [2, 3, 6] and s["contacts"] == ch_total
       and s["byPeriod"]["full"]["contacts"] == ch_full and ch_full > ch_total and open_same
       and all(w["byPeriod"]["full"].get("action") is None and "previous period" not in w["byPeriod"]["full"]["insight"]
@@ -112,8 +113,8 @@ lint = lint_v3.run()
 check(11, not lint, f"lint_v3: {len(lint)} hit(s)")
 
 # 12. Every Ask LisN intent answers from the bundle.
-ok12 = len(B["ask"]) == 12 and all(i["answer"] or i["show"].startswith("step:") or i["show"].startswith("grid_row") for i in B["ask"])
-check(12, ok12, "twelve Ask LisN intents, each answering from the bundle")
+ok12 = len(B["ask"]) >= 12 and all(i["answer"] or i["show"].startswith("step:") or i["show"].startswith("grid_row") for i in B["ask"])
+check(12, ok12, f"{len(B['ask'])} Ask LisN intents, each answering from the bundle")
 
 print(f"\ncheck_v3: {12 - len(FAILS)} of 12 passed")
 sys.exit(1 if FAILS else 0)

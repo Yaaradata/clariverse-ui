@@ -23,7 +23,6 @@ export const COPY = {
       "with an owner",
       "need you",
     ],
-    stripFirstFull: "contacts and posts, 1 Aug – 12 Nov",
     stripLine:
       "Across NatWest, Royal Bank of Scotland, Ulster Bank, Coutts and Mettle.",
     briefHeading: "Your one-minute brief",
@@ -36,8 +35,6 @@ export const COPY = {
     gridHeading: "Where is the promise holding, and where is it under strain?",
     gridChip: "Example promises. Replaced with yours in the test.",
     gridFootnote: "Public voice so far covers NatWest-branded apps.",
-    gridLegend:
-      "Under strain: a pattern is rising against this promise and those customers then do something that costs them or the bank. Building: rising, below the 30% line. Quiet: within the normal range.",
     byBusiness: "By business",
     notInDemo: "Not in this demo",
     allPatterns: (n: number) => `All ${n} patterns`,
@@ -74,6 +71,7 @@ export const COPY = {
     stepKeys: ["since", "who", "say", "do", "changed", "earlier", "next"],
     story: "Story",
     full: "Full page",
+    walk: "Walk me through",
     customerView: "Customer view",
     opsView: "Operations view",
     opsLine: "Same finding, for the teams who fix it.",
@@ -110,6 +108,7 @@ export const STATE_LABEL: Record<string, string> = {
   accepted: "Accepted",
   not_taken: "Not taken",
   reassigned: "Assigned to someone else",
+  no_action: "No action",
 };
 
 /** "How this is measured" (P3), one line each, then the phase table. */
@@ -121,7 +120,7 @@ export const MEASURED = {
     ],
     [
       "Under strain",
-      "A pattern is rising against the promise, above the 30% line, and those customers then do something that costs them or the bank.",
+      "A pattern is rising against the promise, above the {threshold}% line, and those customers then do something that costs them or the bank.",
     ],
     [
       "Pattern",
@@ -129,7 +128,7 @@ export const MEASURED = {
     ],
     [
       "Rising and building",
-      "Rising: more than 30% above the normal range. Building: above the range, below the 30% line.",
+      "Rising: more than {threshold}% above the normal range. Building: above the range, below the {threshold}% line.",
     ],
     [
       "The two layers",

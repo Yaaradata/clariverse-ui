@@ -12,6 +12,7 @@ import { useV3 } from "./state";
 import { LayerChip, nf, Panel, QuoteCard, Ring, Share } from "./ui";
 
 function Who({ w }: { w: Widget }) {
+  const { b } = useV3();
   return (
     <Panel
       title={w.title}
@@ -29,7 +30,7 @@ function Who({ w }: { w: Widget }) {
             <div className="mid mono">{nf(t.contacts as number)}</div>
             <div className="xs">
               {t.changePct == null ? (
-                "contacts, 1 Aug – 12 Nov"
+                `contacts, ${b.copy.periodLabels.full}`
               ) : (
                 <>
                   contacts ·{" "}

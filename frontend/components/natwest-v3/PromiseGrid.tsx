@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { Fragment, useState } from "react";
 
-import { COPY, PROMISE_EVIDENCE } from "@/lib/natwest-v3/copy";
+import { PROMISE_EVIDENCE } from "@/lib/natwest-v3/copy";
 import type { GridRow } from "@/lib/natwest-v3/types";
 
 import { useV3 } from "./state";
@@ -32,7 +32,7 @@ export function PromiseGrid({
   activePromise?: string | null;
   onlyRow?: string;
 }) {
-  const { pattern } = useV3();
+  const { b, pattern } = useV3();
   const [open, setOpen] = useState<string | null>(null);
   const shown = onlyRow ? rows.filter((r) => r.promiseId === onlyRow) : rows;
   return (
@@ -96,6 +96,12 @@ export function PromiseGrid({
                           {c.mark ? (
                             <span className="pmark">{c.mark}</span>
                           ) : null}
+                          {c.changed ? (
+                            <span
+                              className="cdot"
+                              title="Changed since yesterday"
+                            />
+                          ) : null}
                         </button>
                       </td>
                     );
@@ -151,7 +157,7 @@ export function PromiseGrid({
         </tbody>
       </table>
       <p className="xs muted" style={{ margin: "10px 0 0" }}>
-        {COPY.brief.gridLegend}
+        {b.copy.gridLegend}
       </p>
     </div>
   );

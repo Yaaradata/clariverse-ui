@@ -322,7 +322,7 @@ export function Cards() {
       >
         <div className="xs muted">
           Contacts, open and waiting: internal, illustrative. Public items: real
-          reviews and posts about cards, 1 Aug – 13 Nov, by theme.
+          reviews and posts about cards, {b.copy.publicWindow}, by theme.
         </div>
         <table className="t">
           <thead>

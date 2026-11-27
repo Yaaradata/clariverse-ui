@@ -4,6 +4,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 import { COPY, STATE_LABEL } from "@/lib/natwest-v3/copy";
+import { fmtDay, fmtWDay } from "@/lib/natwest-v3/format";
 import type {
   Action,
   Layer,
@@ -174,30 +175,7 @@ export function ActionLine({
   );
 }
 
-const MONTHS = [
-  "Jan",
-  "Feb",
-  "Mar",
-  "Apr",
-  "May",
-  "Jun",
-  "Jul",
-  "Aug",
-  "Sep",
-  "Oct",
-  "Nov",
-  "Dec",
-];
-const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-export function fmtDay(iso: string) {
-  if (!/^\d{4}-\d{2}-\d{2}/.test(iso)) return iso;
-  const d = new Date(`${iso.slice(0, 10)}T12:00:00Z`);
-  return `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]}`;
-}
-export function fmtWDay(iso: string) {
-  const d = new Date(`${iso.slice(0, 10)}T12:00:00Z`);
-  return `${DAYS[d.getUTCDay()]} ${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]}`;
-}
+export { fmtDay, fmtWDay };
 
 /** A widget: question title, one layer chip, one picture, then the InsightAction footer. */
 export function Panel({

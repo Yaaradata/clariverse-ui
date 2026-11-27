@@ -7,8 +7,6 @@ import {
   Headphones,
   Landmark,
   ListChecks,
-  Moon,
-  Sun,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -164,7 +162,7 @@ function Rail() {
 }
 
 function Header() {
-  const { b, period, setPeriod, theme, setTheme } = useV3();
+  const { b, period, setPeriod } = useV3();
   const neutral = b.bank.displayMode === "neutral";
   return (
     <header className="hdr">
@@ -192,14 +190,6 @@ function Header() {
               </button>
             ))}
           </div>
-          <button
-            type="button"
-            className="themebtn"
-            onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-          >
-            {theme === "dark" ? <Sun size={15} /> : <Moon size={15} />}{" "}
-            {theme === "dark" ? "Light" : "Dark"}
-          </button>
         </div>
       </div>
       <div className="wrap askbar">

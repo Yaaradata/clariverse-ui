@@ -2,19 +2,23 @@
 
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 import { COPY } from "@/lib/natwest-v3/copy";
+import { fmtDay } from "@/lib/natwest-v3/format";
 import type { Step } from "@/lib/natwest-v3/types";
 
+import { Dot } from "./Brief";
 import { PictureView } from "./Pictures";
 import { useV3 } from "./state";
 import {
   ActionLine,
+  BarRow,
   BrandChips,
   LayerChip,
   nf,
   PromiseChip,
+  QuoteCard,
   StatusPill,
 } from "./ui";
 
@@ -33,40 +37,6 @@ function StepBody({ s, ops }: { s: Step; ops: boolean }) {
       <PictureView p={s.picture} opsHidden={ops} />
       {s.caption ? <div className="cap">{s.caption}</div> : null}
     </>
-  );
-}
-
-function SidePanel({ s }: { s: Step }) {
-  if (!s.side) return null;
-  return (
-    <section className="panel" style={{ marginTop: 16 }}>
-      <div className="panel-h">
-        <h3>{s.side.title}</h3>
-        <LayerChip layer="public" />
-      </div>
-      <PictureView p={s.side} />
-      <div className="xs muted">{s.side.note}</div>
-    </section>
-  );
-}
-
-function Recommended({ ids }: { ids: string[] }) {
-  const { b, actionState, decide } = useV3();
-  const acts = b.actions.filter((a) => ids.includes(a.id));
-  if (!acts.length) return null;
-  return (
-    <div className="ia">
-      {acts.map((a) => (
-        <ActionLine
-          key={a.id}
-          a={a}
-          st={actionState(a)}
-          onDecide={(s) => decide(a.id, s)}
-          compact
-        />
-      ))}
-      <div className="ia-cap">{b.acceptCaption}</div>
-    </div>
   );
 }
 
@@ -138,6 +108,225 @@ function OpsPanel({ id }: { id: string }) {
   );
 }
 
+/** D1: one decision bar — the question, who decides, one set of buttons, what to watch, the owner's confirmation. */
+function DecisionBar({ id }: { id: string }) {
+  const { b, actionState, decide } = useV3();
+  const dec = b.stories[id].decision;
+  if (!dec) return null;
+  const acts = b.actions.filter((a) => dec.actionIds.includes(a.id));
+  return (
+    <section className="decbar">
+      <div className="decq">{dec.question}</div>
+      {dec.outcome ? (
+        <div className="outcome" style={{ marginTop: 4 }}>
+          {dec.outcome.map((t) => (
+            <div key={t}>{t}</div>
+          ))}
+        </div>
+      ) : null}
+      <div className="small">
+        <span className="muted">Decision with: </span>
+        {dec.with}
+      </div>
+      <div className="ia" style={{ borderTop: 0, paddingTop: 0 }}>
+        {acts.map((a) => (
+          <ActionLine
+            key={a.id}
+            a={a}
+            st={actionState(a)}
+            onDecide={(st) => decide(a.id, st)}
+            compact
+          />
+        ))}
+      </div>
+      <div className="decfoot">
+        {dec.watch ? <span>{dec.watch}</span> : null}
+        <span>
+          <Dot layer="internal" />
+          {dec.confirmation}
+        </span>
+      </div>
+      <div className="ia-cap">{b.acceptCaption}</div>
+    </section>
+  );
+}
+
+/** D2: how much earlier, on one line. */
+function LadderLine({ step }: { step?: Step }) {
+  if (!step) return null;
+  return (
+    <section className="panel ladderline">
+      <div className="panel-h">
+        <h3>{step.headline}</h3>
+        <LayerChip layer={step.layer} />
+      </div>
+      <PictureView p={step.picture} />
+      {step.caption ? <div className="cap">{step.caption}</div> : null}
+    </section>
+  );
+}
+
+/** D3: three columns — since when, what they say, who and what they did next. */
+function ThreeColumns({ id }: { id: string }) {
+  const { b } = useV3();
+  const steps = b.stories[id].steps;
+  const get = (k: string) => steps.find((x) => x.key === k);
+  const since = get("since");
+  const say = get("say");
+  const who = get("who");
+  const did = get("do");
+  const sayHead =
+    (say?.picture.facts?.[0] as string | undefined) ?? say?.headline;
+  return (
+    <div className="ov3">
+      {since ? (
+        <section className="panel">
+          <div className="panel-h">
+            <h3>{COPY.pattern.steps[0]}</h3>
+            <LayerChip layer={since.layer} />
+          </div>
+          <div className="ovhead">{since.headline}</div>
+          <PictureView p={since.picture} />
+        </section>
+      ) : null}
+      {say ? (
+        <section className="panel">
+          <div className="panel-h">
+            <h3>{COPY.pattern.steps[2]}</h3>
+            <LayerChip layer={say.layer} />
+          </div>
+          <div className="ovhead">{sayHead}</div>
+          {(say.picture.quotes ?? [])
+            .slice(0, 2)
+            .map((q: { text: string; channel: string; dateLabel: string }) => (
+              <QuoteCard key={q.text} q={q} />
+            ))}
+        </section>
+      ) : null}
+      <section className="panel">
+        <div className="panel-h">
+          <h3>Who, and what they did next</h3>
+          <LayerChip layer="internal" />
+        </div>
+        {who ? <div className="ovhead">{who.headline}</div> : null}
+        <CompactPicture p={did?.picture} />
+        <CompactPicture p={who?.picture} />
+        {did?.caption ? <div className="cap">{did.caption}</div> : null}
+      </section>
+    </div>
+  );
+}
+
+/** Compact bars for the one-screen view: the same figures as the walk-through, drawn small. */
+function CompactPicture({ p }: { p?: Step["picture"] }) {
+  if (!p) return null;
+  if (p.kind === "bigBars") {
+    const max = Math.max(
+      ...p.rows.map((r: { value: number }) => Math.abs(r.value)),
+      1,
+    );
+    return (
+      <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+        {p.rows.map((r: { label: string; value: number; accent: boolean }) => (
+          <BarRow
+            key={r.label}
+            label={r.label}
+            value={r.value}
+            max={max}
+            accent={r.accent}
+          />
+        ))}
+        {p.line ? <div className="small">{p.line}</div> : null}
+      </div>
+    );
+  }
+  if (p.kind === "pairedBars") {
+    return (
+      <div className="pairs">
+        {p.rows.map((r: { label: string; value: number; compare: number }) => (
+          <div key={r.label} className="pair">
+            <span className="small">{r.label}</span>
+            <span className="mono small">
+              <b>{r.value}%</b> <span className="muted">vs {r.compare}%</span>
+            </span>
+            <div className="bar">
+              <span className="accent" style={{ width: `${r.value}%` }} />
+            </div>
+          </div>
+        ))}
+        <div className="xs muted">
+          {p.groupLabel} vs {p.compareLabel.toLowerCase()}
+        </div>
+      </div>
+    );
+  }
+  if (p.kind === "groupTable") {
+    return (
+      <table className="t">
+        <tbody>
+          {(p.rows as string[][]).slice(0, 3).map((r) => (
+            <tr key={r[0]}>
+              <td className="small">{r[0]}</td>
+              <td className="n">{r[1]}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    );
+  }
+  if (p.kind === "single") {
+    return (
+      <div>
+        <div className="mid mono">{p.value}</div>
+        <div className="small muted">{p.line}</div>
+      </div>
+    );
+  }
+  return <PictureView p={p} />;
+}
+
+/** D4: what changed — the owner's words once, and the trail as dated points. */
+function Changed({ step }: { step?: Step }) {
+  if (!step) return null;
+  const trail = (step.picture.trail ?? []) as {
+    date: string;
+    status: string;
+    by: string;
+    enteredBy: string;
+  }[];
+  const points =
+    trail.length > 5
+      ? [trail[0], trail[1], trail[3], trail[trail.length - 1]]
+      : trail;
+  return (
+    <section className="panel">
+      <div className="panel-h">
+        <h3>{COPY.pattern.steps[4]}</h3>
+        <LayerChip layer={step.layer} />
+      </div>
+      <div className="changed">
+        {step.picture.ownerCard ? (
+          <figure className="ownercard" style={{ margin: 0 }}>
+            <q>{step.picture.ownerCard.text}</q>
+            <figcaption className="small muted">
+              — {step.picture.ownerCard.by}
+            </figcaption>
+          </figure>
+        ) : null}
+        <ol className="trailrow">
+          {points.map((t) => (
+            <li key={t.date + t.status} className={t.enteredBy}>
+              <span className="mono xs">{fmtDay(t.date)}</span>
+              <span className="small">{t.status}</span>
+              <span className="xs muted">{t.by}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
+
 export function PatternPage({ id }: { id: string }) {
   const { b, pattern, openAsk, setDrawer } = useV3();
   const p = pattern(id);
@@ -146,26 +335,22 @@ export function PatternPage({ id }: { id: string }) {
   const params = useSearchParams();
   const router = useRouter();
   const [ops, setOps] = useState(false);
-  const [full, setFull] = useState(false);
-  const order = useMemo(() => {
-    if (!ops) return steps;
-    const first = ["changed", "since"];
-    return [
-      ...first.map((k) => steps.find((s) => s.key === k)).filter(Boolean),
-      ...steps.filter((s) => !first.includes(s.key)),
-    ] as Step[];
-  }, [ops, steps]);
-  const initial = Math.max(
-    0,
-    order.findIndex((s) => s.key === params.get("step")),
+  // D0: the page opens on the one-screen view; "Walk me through" keeps the seven steps for the presenter.
+  const [walk, setWalk] = useState(Boolean(params.get("step")));
+  useEffect(() => setWalk(Boolean(params.get("step"))), [params]);
+  const order = steps;
+  const [i, setI] = useState(
+    Math.max(
+      0,
+      order.findIndex((st) => st.key === params.get("step")),
+    ),
   );
-  const [i, setI] = useState(initial);
   useEffect(
     () =>
       setI(
         Math.max(
           0,
-          order.findIndex((s) => s.key === params.get("step")),
+          order.findIndex((st) => st.key === params.get("step")),
         ),
       ),
     [params, order],
@@ -179,6 +364,7 @@ export function PatternPage({ id }: { id: string }) {
     [order.length],
   );
   useEffect(() => {
+    if (!walk) return;
     const onKey = (e: KeyboardEvent) => {
       if ((e.target as HTMLElement).closest("input,textarea")) return;
       if (e.key === "ArrowRight") go(1);
@@ -186,133 +372,114 @@ export function PatternPage({ id }: { id: string }) {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [go]);
+  }, [go, walk]);
   const nextId = ORDER[ORDER.indexOf(id) + 1];
   const nextHref = nextId ? `/signal-brief/pattern/${nextId}` : "/signal-brief";
   const canOps = Boolean(story.ops);
   const labelOf = (key: string) =>
     COPY.pattern.steps[COPY.pattern.stepKeys.indexOf(key as never)];
   const cur = order[Math.min(i, order.length - 1)];
-  const last = (s: Step) =>
-    s.actionIds?.length ? <Recommended ids={s.actionIds} /> : null;
+  const get = (k: string) => steps.find((x) => x.key === k);
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-      <div>
-        <div className="crumb">
-          <Link href="/signal-brief">{COPY.brief.title}</Link> ›{" "}
-          {p.productLineLabel}
-        </div>
-        <h1>{p.title}</h1>
-        <div className="chips" style={{ marginTop: 8 }}>
-          <PromiseChip id={p.promiseId} />
-          <span className="chip">{p.productLineLabel}</span>
-          <BrandChips ids={p.brandIds} notes={p.brandNotes} />
-          <StatusPill p={p} />
-          <span className="chip">{p.anchorLabel}</span>
-        </div>
-        <div className="small muted" style={{ marginTop: 8 }}>
-          Built from: {p.builtFrom} {COPY.frame.builtFromSuffix}
-        </div>
-      </div>
-      {p.businessView ? (
-        <div
-          className="tile"
-          style={{
-            background: "var(--surface)",
-            flexDirection: "row",
-            gap: 10,
-            alignItems: "baseline",
-          }}
-        >
-          <span className="ia-t">{COPY.pattern.businessView}:</span>
-          <span style={{ fontSize: 19 }}>“{p.businessView}”</span>
-        </div>
-      ) : null}
-      <div
-        style={{
-          display: "flex",
-          gap: 12,
-          alignItems: "center",
-          flexWrap: "wrap",
-        }}
-      >
-        <div className="steps" role="tablist" aria-label="Steps">
-          {order.map((s, k) => (
-            <button
-              key={s.key}
-              type="button"
-              role="tab"
-              aria-current={!full && k === i ? "step" : undefined}
-              aria-selected={!full && k === i}
-              className={k < i ? "done" : ""}
-              onClick={() => {
-                setFull(false);
-                setI(k);
-                router.replace(`/signal-brief/pattern/${id}?step=${s.key}`, {
-                  scroll: false,
-                });
-              }}
-            >
-              {labelOf(s.key)}
-            </button>
-          ))}
-        </div>
-        {/* biome-ignore lint/a11y/useSemanticElements: a segmented button group, not a form fieldset */}
-        <div className="seg" role="group" aria-label="Layout">
-          <button
-            type="button"
-            aria-pressed={!full}
-            onClick={() => setFull(false)}
-          >
-            {COPY.pattern.story}
-          </button>
-          <button
-            type="button"
-            aria-pressed={full}
-            onClick={() => setFull(true)}
-          >
-            {COPY.pattern.full}
-          </button>
-        </div>
-        {canOps ? (
-          // biome-ignore lint/a11y/useSemanticElements: a segmented button group, not a form fieldset
-          <div className="seg" role="group" aria-label="View">
-            <button
-              type="button"
-              aria-pressed={!ops}
-              onClick={() => setOps(false)}
-            >
-              {COPY.pattern.customerView}
-            </button>
-            <button
-              type="button"
-              aria-pressed={ops}
-              onClick={() => setOps(true)}
-            >
-              {COPY.pattern.opsView}
-            </button>
+    <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+      <div className="phead">
+        <div style={{ minWidth: 0 }}>
+          <div className="crumb">
+            <Link href="/signal-brief">{COPY.brief.title}</Link> ›{" "}
+            {p.productLineLabel}
           </div>
-        ) : null}
+          <h1 style={{ fontSize: 28 }}>{p.title}</h1>
+          <div className="chips" style={{ marginTop: 6 }}>
+            <PromiseChip id={p.promiseId} />
+            <span className="chip">{p.productLineLabel}</span>
+            <BrandChips ids={p.brandIds} notes={p.brandNotes} />
+            <StatusPill p={p} />
+            <span className="chip">{p.anchorLabel}</span>
+            {p.businessView ? (
+              <span className="chip">
+                {COPY.pattern.businessView}: “{p.businessView}”
+              </span>
+            ) : null}
+          </div>
+          <div className="xs muted" style={{ marginTop: 6 }}>
+            Built from: {p.builtFrom} {COPY.frame.builtFromSuffix}
+          </div>
+        </div>
+        <div className="pctl">
+          {canOps ? (
+            // biome-ignore lint/a11y/useSemanticElements: a segmented button group, not a form fieldset
+            <div className="seg" role="group" aria-label="View">
+              <button
+                type="button"
+                aria-pressed={!ops}
+                onClick={() => setOps(false)}
+              >
+                {COPY.pattern.customerView}
+              </button>
+              <button
+                type="button"
+                aria-pressed={ops}
+                onClick={() => setOps(true)}
+              >
+                {COPY.pattern.opsView}
+              </button>
+            </div>
+          ) : null}
+          <button
+            type="button"
+            className={walk ? "btn small" : "btn small ghost"}
+            aria-pressed={walk}
+            onClick={() => {
+              const next = !walk;
+              setWalk(next);
+              router.replace(
+                next
+                  ? `/signal-brief/pattern/${id}?step=${order[i]?.key ?? "since"}`
+                  : `/signal-brief/pattern/${id}`,
+                { scroll: false },
+              );
+            }}
+          >
+            {walk ? COPY.pattern.full : COPY.pattern.walk}
+          </button>
+        </div>
       </div>
       {ops ? <div className="small muted">{COPY.pattern.opsLine}</div> : null}
       {ops ? <OpsPanel id={id} /> : null}
 
-      {full ? (
-        order.map((s) => (
-          <section key={s.key} className="stage" style={{ minHeight: 0 }}>
-            <StepBody s={s} ops={ops} />
-            {last(s)}
-            <SidePanel s={s} />
-          </section>
-        ))
-      ) : (
+      {walk ? (
         <>
+          <div className="steps" role="tablist" aria-label="Steps">
+            {order.map((st, k) => (
+              <button
+                key={st.key}
+                type="button"
+                role="tab"
+                aria-current={k === i ? "step" : undefined}
+                aria-selected={k === i}
+                className={k < i ? "done" : ""}
+                onClick={() => {
+                  setI(k);
+                  router.replace(`/signal-brief/pattern/${id}?step=${st.key}`, {
+                    scroll: false,
+                  });
+                }}
+              >
+                {labelOf(st.key)}
+              </button>
+            ))}
+          </div>
           <section className="stage" aria-live="polite">
-            <StepBody s={cur} ops={ops} />
-            {last(cur)}
+            {cur.key === "next" ? (
+              <>
+                <h2 className="headline">{cur.headline}</h2>
+                <DecisionBar id={id} />
+              </>
+            ) : (
+              <StepBody s={cur} ops={ops} />
+            )}
           </section>
-          <SidePanel s={cur} />
           <div
             style={{
               display: "flex",
@@ -339,6 +506,13 @@ export function PatternPage({ id }: { id: string }) {
               </Link>
             )}
           </div>
+        </>
+      ) : (
+        <>
+          <DecisionBar id={id} />
+          <LadderLine step={get("earlier")} />
+          <ThreeColumns id={id} />
+          <Changed step={get("changed")} />
         </>
       )}
       <div style={{ display: "flex", gap: 22, flexWrap: "wrap" }}>

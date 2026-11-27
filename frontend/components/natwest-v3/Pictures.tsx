@@ -400,16 +400,8 @@ function Ladder({ p }: { p: Picture }) {
   );
 }
 
-function Decision({
-  p,
-  onState,
-}: {
-  p: Picture;
-  onState?: (s: string) => void;
-}) {
-  const [chosen, setChosen] = useState<string | null>(null);
-  const { b } = useV3();
-  const today = fmtDay(b.scenario.today);
+/** The decision question in the walk-through. Buttons live once, in the decision bar (08 A11). */
+function Decision({ p }: { p: Picture }) {
   return (
     <div
       className="ownercard"
@@ -418,39 +410,6 @@ function Decision({
       <div style={{ fontSize: 24, fontWeight: 700, lineHeight: 1.3 }}>
         {p.question}
       </div>
-      <div className="small">
-        <span className="muted">Decision with: </span>
-        {p.with}
-      </div>
-      {p.buttons?.length ? (
-        <div className="ia-row">
-          {p.buttons.map((b: string) => (
-            <button
-              key={b}
-              type="button"
-              className="btn"
-              aria-pressed={chosen === b}
-              style={
-                chosen === b
-                  ? { background: "var(--text)", color: "#fff" }
-                  : undefined
-              }
-              onClick={() => {
-                setChosen(b);
-                onState?.(b);
-              }}
-            >
-              {b}
-            </button>
-          ))}
-          <span className="ia-cap">{COPY.pattern.illustrationCaption}</span>
-        </div>
-      ) : null}
-      {chosen ? (
-        <div className="small">
-          Recorded: “{chosen}”, by the Group Executive, {today}.
-        </div>
-      ) : null}
       <div className="small muted">{p.watch}</div>
     </div>
   );
@@ -767,7 +726,7 @@ export function PictureView({ p }: { p: Picture; opsHidden?: boolean }) {
           <thead>
             <tr>
               <th>App version</th>
-              <th>First reviewed</th>
+              <th>{p.firstSeenHeader ?? "First seen"}</th>
               <th className="n">Reviews</th>
               <th className="n">One-star</th>
               <th className="n">Mention older phones</th>

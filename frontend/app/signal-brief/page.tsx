@@ -1,5 +1,11 @@
+import { Suspense } from "react";
+
 import { Brief } from "@/components/natwest-v3/Brief";
 
 export default function GroupExecutiveBrief() {
-  return <Brief />;
+  return (
+    <Suspense>
+      <Brief />
+    </Suspense>
+  );
 }

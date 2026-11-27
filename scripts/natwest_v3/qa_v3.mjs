@@ -10,14 +10,18 @@ const OUT = path.resolve("docs/shots");
 fs.mkdirSync(OUT, { recursive: true });
 for (const f of fs.readdirSync(OUT)) if (f.endsWith(".png")) fs.unlinkSync(path.join(OUT, f));
 
-const STEPS = ["since", "who", "say", "do", "changed", "earlier", "next"];
-const LABELS = ["Since when", "Who", "What they say", "What they do next", "What changed", "How much earlier", "What next"];
 const PAGES = [
   ["01-brief", "/signal-brief", 4],
   ["02-retail", "/signal-brief/business/retail", 8],
   ["03-cards", "/signal-brief/product/cards", 10],
   ["05-actions", "/signal-brief/actions", 1],
   ["06-more", "/signal-brief/more", 1],
+  ["11-quiet-day", "/signal-brief?view=quiet", 2],
+  ["12-morning-note", "/signal-brief/note", 1],
+  ["04-p01-default", "/signal-brief/pattern/p01", 2],
+  ["04-p02-default", "/signal-brief/pattern/p02", 2],
+  ["04-p03-default", "/signal-brief/pattern/p03", 2],
+  ["04-p04-default", "/signal-brief/pattern/p04", 2],
 ];
 const host = new URL(BASE).host;
 const outside = [];
@@ -60,15 +64,24 @@ for (const [name, route, max] of PAGES) {
   await open(route);
   count += await screens(name, max);
 }
+// 08 D: each pattern page fits in two screens at most (Full page, the default view).
 for (const id of ["p01", "p02", "p03", "p04"]) {
-  for (const [i, step] of STEPS.entries()) {
-    await open(`/signal-brief/pattern/${id}?step=${step}`);
-    const shown = await p.locator(".steps button[aria-current=step]").innerText();
-    if (shown !== LABELS[i]) continue; // p03 has no "How much earlier" step
-    await p.screenshot({ path: path.join(OUT, `04-${id}-${i + 1}-${step}.png`) });
-    count++;
-  }
+  await open(`/signal-brief/pattern/${id}`);
+  const h = await p.evaluate(() => document.querySelector("main").getBoundingClientRect().height);
+  if (h > 1800) failures.push(`/signal-brief/pattern/${id} is ${Math.round(h)}px tall (two screens at most)`);
 }
+// p01 Operations view (R13).
+await open("/signal-brief/pattern/p01");
+await p.getByRole("button", { name: "Operations view" }).click();
+await p.waitForTimeout(300);
+await p.screenshot({ path: path.join(OUT, "04-p01-operations.png") });
+count++;
+// 08 C1: both Breaking cards and every Hot row above the fold at 1440×900.
+await open("/signal-brief");
+const fold = await p.evaluate(() =>
+  Math.max(...[...document.querySelectorAll(".bcard,.row.hot")].map((e) => e.getBoundingClientRect().bottom)),
+);
+if (fold > 900) failures.push(`brief: Breaking cards and Hot rows end at ${Math.round(fold)}px, below the fold`);
 // Ask LisN answer (beat 7), the full-window period, and both drawers.
 await open("/signal-brief");
 const askInput = p.getByRole("textbox", { name: "Ask LisN about your customers" });
@@ -86,7 +99,9 @@ await p.keyboard.press("Escape");
 await open("/signal-brief");
 await p.getByRole("button", { name: /Full window/ }).click();
 await p.waitForTimeout(300);
-if (!(await p.getByText("contacts and posts, 1 Aug – 12 Nov").count())) failures.push("Full-window strip label missing");
+const BUNDLE = JSON.parse(fs.readFileSync(path.resolve("data/out/natwest_v3/bundle.json"), "utf-8"));
+const fullVolumes = BUNDLE.strip.byPeriod.full.volumesLine;
+if (!(await p.getByText(fullVolumes).count())) failures.push(`Full-window strip does not show "${fullVolumes}"`);
 await p.screenshot({ path: path.join(OUT, "08-brief-full-window.png") });
 await p.getByRole("button", { name: "Last 14 days" }).click();
 await open("/signal-brief/pattern/p01");

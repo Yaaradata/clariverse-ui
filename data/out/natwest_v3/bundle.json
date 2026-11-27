@@ -241,14 +241,18 @@
   "contactsLabel": "2.4m",
   "themes": 286,
   "moving": 11,
-  "withOwner": 4,
+  "withOwner": 5,
   "needYou": 2,
   "byPeriod": {
    "full": {
     "contacts": 17083600,
-    "contactsLabel": "17.1m"
+    "contactsLabel": "17.1m",
+    "volumesLine": "17.1m contacts (illustrative) and 4,946 public reviews and posts (real)"
    }
-  }
+  },
+  "ownerActing": 5,
+  "publicItems": 4946,
+  "volumesLine": "2.4m contacts (illustrative) and 4,946 public reviews and posts (real)"
  },
  "columns": {
   "breaking": [
@@ -298,7 +302,7 @@
    "builtFrom": "App Store, Google Play and Trustpilot reviews (public). Illustrative: telephone contact summaries, branch notes, device and app-version file, by customer group.",
    "aboveRangeDate": "2026-11-12",
    "flaggedDate": "2026-11-12",
-   "rowText": "Since Thursday, App Store reviews say the latest update will not run on older iPhones and iPads.",
+   "rowText": "This week, App Store reviews say the latest update will not run on older iPhones and iPads.",
    "facts": [
     "First mention Sun 8 Nov",
     "12 reviews on Thu 12 Nov; usually under 1 a day",
@@ -381,7 +385,51 @@
      "week": "2026-11-09",
      "count": 17
     }
-   ]
+   ],
+   "facts2": {
+    "firstMention": "2026-11-08",
+    "flaggedOn": "2026-11-12",
+    "peakDayCount": 12,
+    "prior90Max": 1,
+    "oneStarBefore": 20,
+    "oneStarSince": 32,
+    "oneStarMentioning": 17,
+    "oneStarTotalSince": 38,
+    "groupSize": 310000,
+    "didNextGroup": 11,
+    "didNextOthers": 3,
+    "neverOnlineBanking": 62,
+    "neverOnlineBankingAll": 41,
+    "aged65": 34,
+    "aged65All": 17,
+    "supportNeed": 12,
+    "supportNeedAll": 7,
+    "reportDate": "2026-11-16",
+    "daysEarlier": 4,
+    "ownerRole": "Digital lead",
+    "decisionWith": "Group Executive",
+    "ownerConfirmedOn": "2026-11-12",
+    "ownerConfirmation": "deliberate, for security"
+   },
+   "factLines": [
+    {
+     "text": "First mention Sun 8 Nov",
+     "layer": "public"
+    },
+    {
+     "text": "12 reviews on Thu 12 Nov; usually under 1 a day",
+     "layer": "public"
+    },
+    {
+     "text": "One-star share of App Store reviews 20% → 32%",
+     "layer": "public"
+    }
+   ],
+   "sizeLine": "About 310,000 customers. 11% phoned or visited a branch this week, against 3%.",
+   "whyLine": "A third are aged 65 and over, and it is already in public reviews.",
+   "exposure": "Already visible in public",
+   "nextSeen": "You would next see this in: weekly complaints report, Mon 16 Nov",
+   "dayBadge": "New today"
   },
   {
    "id": "p02",
@@ -498,7 +546,48 @@
      "week": "2026-11-09",
      "count": 579
     }
-   ]
+   ],
+   "facts2": {
+    "firstAboveRange": "2026-10-22",
+    "flaggedOn": "2026-10-26",
+    "contactsUpPct": 45,
+    "groupSize": 61400,
+    "gotInTouchPct": 26,
+    "didNotPct": 18,
+    "gotInTouchN": 3380,
+    "didNotN": 58020,
+    "stayedPct": 79,
+    "stayedBeforePct": 82,
+    "moneyLeft": 26,
+    "reportDate": "2026-11-09",
+    "daysEarlier": 14,
+    "batchDate": "2026-11-17",
+    "ownerConfirmedOn": "2026-10-28",
+    "ulsterLetter": "2026-11-03",
+    "ulsterStart": "2026-11-05",
+    "ownerRole": "Savings Communications lead",
+    "decisionWith": "Head of Savings",
+    "ownerConfirmation": "the maturity letter was refreshed on 20 October"
+   },
+   "factLines": [
+    {
+     "text": "Since Thu 22 Oct",
+     "layer": "internal"
+    },
+    {
+     "text": "Flagged 14 days before the complaints report",
+     "layer": "internal"
+    },
+    {
+     "text": "About £26m left above the usual rate",
+     "layer": "internal"
+    }
+   ],
+   "sizeLine": "61,400 savers. 26% moved money out, against 18%. About £26m.",
+   "whyLine": "One letter, three brands. The next batch goes Tuesday.",
+   "exposure": "Only visible inside the bank so far",
+   "nextSeen": "First appeared in the weekly complaints report on Mon 9 Nov, 14 days after LisN flagged it",
+   "dayBadge": "Decision by Tue 17 Nov · 2 working days"
   },
   {
    "id": "p03",
@@ -600,7 +689,21 @@
      "week": "2026-11-09",
      "count": 777
     }
-   ]
+   ],
+   "facts2": {
+    "flaggedOn": "2026-10-19",
+    "contactBefore": 27,
+    "contactNow": 15,
+    "othersBefore": 31,
+    "othersNow": 30,
+    "secondBefore": 24,
+    "secondNow": 30,
+    "secondOthers": 19,
+    "sample": 40,
+    "reportsOn": "2026-11-20",
+    "groupSize": 9800,
+    "ownerRole": "Financial Health and Support lead"
+   }
   },
   {
    "id": "p05",
@@ -717,7 +820,13 @@
      "layer": "internal"
     }
    ],
-   "statusLine": "Owner informed on 9 Nov. Below the 30% line; reviewed again on 20 Nov."
+   "statusLine": "Owner informed on 9 Nov. Below the 30% line; reviewed again on 20 Nov.",
+   "facts2": {
+    "changePct": 18,
+    "threshold": 30,
+    "reviewOn": "2026-11-20",
+    "ownerRole": "Payments and Fraud lead"
+   }
   },
   {
    "id": "p06",
@@ -863,8 +972,8 @@
    "flaggedDate": "2026-09-30",
    "detail": "full",
    "pill": "Fixed",
-   "phrase": "Flagged 12 days early. Back to normal in 8 days.",
-   "rowText": "Flagged 12 days before the complaints report. Back to normal in 8 days.",
+   "phrase": "Flagged 12 days early. Fixed in 2 days. Back within range a week later.",
+   "rowText": "Flagged 12 days early. Fixed in 2 days. Back within range a week later.",
    "builtFrom": "Illustrative: telephone contact summaries, Cora chat, card reissue file, debit card spending by postcode area.",
    "ownerRole": "Cards Operations lead",
    "productLineLabel": "Cards",
@@ -939,7 +1048,22 @@
      "week": "2026-11-09",
      "count": 492
     }
-   ]
+   ],
+   "facts2": {
+    "firstAboveRange": "2026-09-28",
+    "flaggedOn": "2026-09-30",
+    "fixedOn": "2026-10-02",
+    "withinRangeOn": "2026-10-09",
+    "reportDate": "2026-10-12",
+    "daysEarlier": 12,
+    "complaints": 212,
+    "spendDrop": 6,
+    "groupSize": 48600,
+    "ownerRole": "Cards Operations lead",
+    "ownerConfirmation": "old cards were switched off before the new cards arrived",
+    "fixedInDays": 2,
+    "backAfterFixDays": 7
+   }
   },
   {
    "id": "p07",
@@ -1059,7 +1183,10 @@
      "trimmed": false
     }
    ],
-   "statusLine": "Nothing to do. Good news worth sharing with the app team."
+   "statusLine": "Nothing to do. Good news worth sharing with the app team.",
+   "facts2": {
+    "fiveStarPct": 69
+   }
   },
   {
    "id": "p08",
@@ -1613,7 +1740,8 @@
       "patternIds": [
        "p02"
       ],
-      "mark": "I"
+      "mark": "I",
+      "changed": false
      },
      {
       "col": "rbs",
@@ -1622,7 +1750,8 @@
       "patternIds": [
        "p02"
       ],
-      "mark": "I"
+      "mark": "I",
+      "changed": false
      },
      {
       "col": "ulster",
@@ -1631,7 +1760,8 @@
       "patternIds": [
        "p02"
       ],
-      "mark": "I"
+      "mark": "I",
+      "changed": false
      },
      {
       "col": "coutts",
@@ -1640,14 +1770,16 @@
       "patternIds": [
        "p10"
       ],
-      "mark": "I"
+      "mark": "I",
+      "changed": false
      },
      {
       "col": "mettle",
       "state": "quiet",
       "label": "Quiet",
       "patternIds": [],
-      "mark": null
+      "mark": null,
+      "changed": false
      }
     ]
    },
@@ -1663,7 +1795,8 @@
       "patternIds": [
        "p03"
       ],
-      "mark": "I"
+      "mark": "I",
+      "changed": false
      },
      {
       "col": "rbs",
@@ -1672,28 +1805,32 @@
       "patternIds": [
        "p03"
       ],
-      "mark": "I"
+      "mark": "I",
+      "changed": false
      },
      {
       "col": "ulster",
       "state": "quiet",
       "label": "Quiet",
       "patternIds": [],
-      "mark": null
+      "mark": null,
+      "changed": false
      },
      {
       "col": "coutts",
       "state": "quiet",
       "label": "Quiet",
       "patternIds": [],
-      "mark": null
+      "mark": null,
+      "changed": false
      },
      {
       "col": "mettle",
       "state": "quiet",
       "label": "Quiet",
       "patternIds": [],
-      "mark": null
+      "mark": null,
+      "changed": false
      }
     ]
    },
@@ -1709,35 +1846,40 @@
       "patternIds": [
        "p01"
       ],
-      "mark": "P"
+      "mark": "P",
+      "changed": true
      },
      {
       "col": "rbs",
       "state": "quiet",
       "label": "Quiet",
       "patternIds": [],
-      "mark": null
+      "mark": null,
+      "changed": false
      },
      {
       "col": "ulster",
       "state": "quiet",
       "label": "Quiet",
       "patternIds": [],
-      "mark": null
+      "mark": null,
+      "changed": false
      },
      {
       "col": "coutts",
       "state": "quiet",
       "label": "Quiet",
       "patternIds": [],
-      "mark": null
+      "mark": null,
+      "changed": false
      },
      {
       "col": "mettle",
       "state": "quiet",
       "label": "Quiet",
       "patternIds": [],
-      "mark": null
+      "mark": null,
+      "changed": false
      }
     ]
    },
@@ -1753,7 +1895,8 @@
       "patternIds": [
        "p05"
       ],
-      "mark": "I"
+      "mark": "I",
+      "changed": false
      },
      {
       "col": "rbs",
@@ -1762,7 +1905,8 @@
       "patternIds": [
        "p05"
       ],
-      "mark": "I"
+      "mark": "I",
+      "changed": false
      },
      {
       "col": "ulster",
@@ -1771,21 +1915,24 @@
       "patternIds": [
        "p05"
       ],
-      "mark": "I"
+      "mark": "I",
+      "changed": false
      },
      {
       "col": "coutts",
       "state": "quiet",
       "label": "Quiet",
       "patternIds": [],
-      "mark": null
+      "mark": null,
+      "changed": false
      },
      {
       "col": "mettle",
       "state": "quiet",
       "label": "Quiet",
       "patternIds": [],
-      "mark": null
+      "mark": null,
+      "changed": false
      }
     ]
    },
@@ -1799,35 +1946,40 @@
       "state": "quiet",
       "label": "Quiet",
       "patternIds": [],
-      "mark": null
+      "mark": null,
+      "changed": false
      },
      {
       "col": "rbs",
       "state": "quiet",
       "label": "Quiet",
       "patternIds": [],
-      "mark": null
+      "mark": null,
+      "changed": false
      },
      {
       "col": "ulster",
       "state": "quiet",
       "label": "Quiet",
       "patternIds": [],
-      "mark": null
+      "mark": null,
+      "changed": false
      },
      {
       "col": "coutts",
       "state": "quiet",
       "label": "Quiet",
       "patternIds": [],
-      "mark": null
+      "mark": null,
+      "changed": false
      },
      {
       "col": "mettle",
       "state": "quiet",
       "label": "Quiet",
       "patternIds": [],
-      "mark": null
+      "mark": null,
+      "changed": false
      }
     ]
    }
@@ -2508,46 +2660,7 @@
       ],
       "from": "2026-08-01"
      },
-     "caption": "This is small: 12 reviews. It is shown because it rose from almost nothing in one day.",
-     "side": {
-      "kind": "versionTable",
-      "title": "Reviews by app version",
-      "rows": [
-       {
-        "version": "7.70.0",
-        "firstSeen": "2026-10-01",
-        "firstSeenLabel": "1 Oct",
-        "reviews": 59,
-        "oneStarPct": 24,
-        "mentions": 0
-       },
-       {
-        "version": "7.56.0",
-        "firstSeen": "2026-10-06",
-        "firstSeenLabel": "6 Oct",
-        "reviews": 22,
-        "oneStarPct": 95,
-        "mentions": 16
-       },
-       {
-        "version": "7.71.0",
-        "firstSeen": "2026-10-07",
-        "firstSeenLabel": "7 Oct",
-        "reviews": 328,
-        "oneStarPct": 19,
-        "mentions": 1
-       },
-       {
-        "version": "7.72.0",
-        "firstSeen": "2026-11-04",
-        "firstSeenLabel": "4 Nov",
-        "reviews": 142,
-        "oneStarPct": 20,
-        "mentions": 1
-       }
-      ],
-      "note": "App Store reviews since 1 Oct. Reviews from an older phone still carry the last version it can run."
-     }
+     "caption": "This is small: 12 reviews. It is shown because it rose from almost nothing in one day."
     },
     {
      "key": "who",
@@ -2573,11 +2686,6 @@
         "label": "Never set up Online Banking",
         "value": 62,
         "compare": 41
-       },
-       {
-        "label": "Premier",
-        "value": 6,
-        "compare": 9
        }
       ]
      },
@@ -2720,19 +2828,11 @@
         "accent": true
        },
        {
-        "label": "Weekly complaints report 16 Nov"
-       },
-       {
-        "label": "Final responses due; Financial Ombudsman Service becomes an option",
-        "hatched": true
-       },
-       {
-        "label": "Press, social media, trust",
-        "hatched": true
+        "label": "Weekly complaints report, Mon 16 Nov"
        }
       ]
      },
-     "caption": "Hatched steps show the usual path if nothing is done. They are not forecasts."
+     "caption": "If nothing is done, the next places this shows are complaints and final responses. Not a forecast."
     },
     {
      "key": "next",
@@ -2756,9 +2856,9 @@
    "ops": {
     "repeatContact7dPct": 19,
     "usualRepeatPct": 11,
-    "openOver48h": 312,
-    "complaintsLogged": 146,
-    "within8Weeks": 146,
+    "openOver48h": 14,
+    "complaintsLogged": 41,
+    "within8Weeks": 41,
     "past8Weeks": 0,
     "series": [
      {
@@ -3388,7 +3488,7 @@
     ],
     "review": [
      {
-      "ref": "AP-••••-2290",
+      "ref": "AP-••••-9461",
       "reason": "Called twice since Tuesday; no Online Banking set up",
       "owner": "Digital lead"
      },
@@ -3402,6 +3502,15 @@
       "reason": "Complaint logged on 12 Nov; 8 weeks from that date",
       "owner": "Complaints lead"
      }
+    ]
+   },
+   "decision": {
+    "question": "Write to these customers today with their other ways to bank — Online Banking, telephone, branch — and offer help setting up Online Banking?",
+    "with": "Group Executive, Digital lead",
+    "watch": "What to watch: calls about app access back within 4–8 per 10,000; one-star share back to its usual level.",
+    "confirmation": "Digital lead, 12 Nov: deliberate, for security",
+    "actionIds": [
+     "a01"
     ]
    }
   },
@@ -4980,6 +5089,16 @@
       "owner": "Complaints lead"
      }
     ]
+   },
+   "decision": {
+    "question": "Next letter batch goes Tuesday 17 November. Hold it until the corrected letter is approved?",
+    "with": "Group Executive, Head of Savings",
+    "watch": "What to watch: contacts back within 34–42; balances staying back to 82%.",
+    "confirmation": "Savings Communications lead, 28 Oct: the maturity letter was refreshed on 20 October",
+    "actionIds": [
+     "a02",
+     "a03"
+    ]
    }
   },
   "p03": {
@@ -5333,7 +5452,16 @@
       "a04"
      ]
     }
-   ]
+   ],
+   "decision": {
+    "question": "No decision for you today. The specialist team reports on Friday 20 November.",
+    "with": "Financial Health and Support lead",
+    "watch": "What to watch: contact within 14 days back towards 27%; second missed payments back towards 24%.",
+    "confirmation": "Financial Health and Support lead: no cause claimed. A sample of 40 accounts is being called.",
+    "actionIds": [
+     "a04"
+    ]
+   }
   },
   "p04": {
    "steps": [
@@ -5793,27 +5921,19 @@
        },
        {
         "label": "Weekly complaints report 12 Oct"
-       },
-       {
-        "label": "Final responses due; Financial Ombudsman Service becomes an option",
-        "hatched": true
-       },
-       {
-        "label": "Press, social media, trust",
-        "hatched": true
        }
       ]
      },
-     "caption": "Stopped here. Hatched steps show the usual path if nothing is done. They are not forecasts."
+     "caption": "Stopped here, before the weekly complaints report."
     },
     {
      "key": "next",
      "layer": "internal",
-     "headline": "Back to normal in 8 days.",
+     "headline": "Fixed in 2 days. Back within range a week later.",
      "picture": {
       "kind": "outcome",
       "tiles": [
-       "Back to normal in 8 days",
+       "Fixed in 2 days, back within range a week later",
        "212 complaints logged, none after 9 Oct",
        "Card spending recovered by the week of 12 Oct"
       ]
@@ -5822,7 +5942,21 @@
       "a05"
      ]
     }
-   ]
+   ],
+   "decision": {
+    "question": "Fixed in 2 days. Back within range a week later.",
+    "with": "Cards Operations lead",
+    "watch": "",
+    "confirmation": "Cards Operations lead, 1 Oct: old cards were switched off before the new cards arrived",
+    "actionIds": [
+     "a05"
+    ],
+    "outcome": [
+     "Fixed in 2 days, back within range a week later",
+     "212 complaints logged, none after 9 Oct",
+     "Card spending recovered by the week of 12 Oct"
+    ]
+   }
   }
  },
  "explain": {
@@ -5870,7 +6004,47 @@
      "text": "How am I supposed to send money now",
      "trimmed": false
     }
-   ]
+   ],
+   "versions": {
+    "kind": "versionTable",
+    "title": "Reviews by app version",
+    "rows": [
+     {
+      "version": "7.56.0",
+      "firstSeen": "2026-10-06",
+      "firstSeenLabel": "6 Oct",
+      "reviews": 22,
+      "oneStarPct": 95,
+      "mentions": 16
+     },
+     {
+      "version": "7.70.0",
+      "firstSeen": "2026-10-01",
+      "firstSeenLabel": "1 Oct",
+      "reviews": 59,
+      "oneStarPct": 24,
+      "mentions": 0
+     },
+     {
+      "version": "7.71.0",
+      "firstSeen": "2026-10-07",
+      "firstSeenLabel": "7 Oct",
+      "reviews": 328,
+      "oneStarPct": 19,
+      "mentions": 1
+     },
+     {
+      "version": "7.72.0",
+      "firstSeen": "2026-11-04",
+      "firstSeenLabel": "4 Nov",
+      "reviews": 142,
+      "oneStarPct": 20,
+      "mentions": 1
+     }
+    ],
+    "note": "App Store reviews since 1 Oct. Reviews from an older phone still carry the last version it can run.",
+    "firstSeenHeader": "First seen since 1 Oct"
+   }
   },
   "p02": {
    "rule": "Contacts per 1,000 maturing customers were above the normal range (34–42) for 3 days running, in 4 channels. First day above range: Thursday 22 October.",
@@ -6006,18 +6180,6 @@
    "patternTitle": "Customers with a support need going quiet after a missed card payment"
   },
   {
-   "id": "a05",
-   "patternId": "p04",
-   "templateId": "A12",
-   "text": "Closed. Confirm 'card declined' contacts stay within range for two more weeks.",
-   "ownerId": "cards_ops",
-   "state": "accepted",
-   "stateDate": "2026-10-09",
-   "ruleFired": "A fixed pattern",
-   "ownerRole": "Cards Operations lead",
-   "patternTitle": "Cards declined at the till after a reissue"
-  },
-  {
    "id": "a06",
    "patternId": "p05",
    "templateId": "A8",
@@ -6035,11 +6197,23 @@
    "templateId": "A9",
    "text": "Share with the Retail Marketing lead as a request, not a problem.",
    "ownerId": "marketing",
-   "state": "accepted",
+   "state": "no_action",
    "stateDate": "2026-11-02",
    "ruleFired": "A steady request theme",
    "ownerRole": "Retail Marketing lead",
    "patternTitle": "Switch offer: what people are asking"
+  },
+  {
+   "id": "a05",
+   "patternId": "p04",
+   "templateId": "A12",
+   "text": "Closed. Confirm 'card declined' contacts stay within range for two more weeks.",
+   "ownerId": "cards_ops",
+   "state": "accepted",
+   "stateDate": "2026-10-09",
+   "ruleFired": "A fixed pattern",
+   "ownerRole": "Cards Operations lead",
+   "patternTitle": "Cards declined at the till after a reissue"
   },
   {
    "id": "a08",
@@ -6047,7 +6221,7 @@
    "templateId": "A10",
    "text": "Nothing to do. Good news worth sharing with the app team.",
    "ownerId": "digital",
-   "state": "recommended",
+   "state": "no_action",
    "stateDate": null,
    "ruleFired": "A positive theme",
    "ownerRole": "Digital lead",
@@ -6059,7 +6233,7 @@
    "templateId": "A10",
    "text": "Nothing to do. Good news worth sharing with the app team.",
    "ownerId": "digital",
-   "state": "recommended",
+   "state": "no_action",
    "stateDate": null,
    "ruleFired": "A positive theme",
    "ownerRole": "Digital lead",
@@ -6071,11 +6245,23 @@
    "templateId": "A11",
    "text": "Set aside: not customers.",
    "ownerId": null,
-   "state": "accepted",
+   "state": "no_action",
    "stateDate": "2026-09-25",
    "ruleFired": "A noise pattern",
    "ownerRole": null,
    "patternTitle": "\"Mortgage\" mentions jumped on 24 Sep"
+  },
+  {
+   "id": "a12",
+   "patternId": "p10",
+   "templateId": null,
+   "text": "No action. Settling since the redesign on 19 Oct.",
+   "ownerId": "private_service",
+   "ownerRole": "Private Banking Service lead",
+   "state": "no_action",
+   "stateDate": null,
+   "ruleFired": "A settling pattern",
+   "patternTitle": "Coutts statement redesign: questions settling"
   },
   {
    "id": "a11",
@@ -6083,7 +6269,7 @@
    "templateId": "A9",
    "text": "Share with the Business Banking Product lead as a request, not a problem.",
    "ownerId": "business_product",
-   "state": "accepted",
+   "state": "no_action",
    "stateDate": "2026-10-30",
    "ruleFired": "A steady request theme",
    "ownerRole": "Business Banking Product lead",
@@ -7725,7 +7911,7 @@
     "began",
     "since"
    ],
-   "answer": null,
+   "answer": "First mention Sun 8 Nov; 12 reviews on Thu 12 Nov.",
    "show": "step:since",
    "layer": null,
    "builtFrom": "The pattern's Since-when step.",
@@ -7841,7 +8027,7 @@
     "positive",
     "fixed"
    ],
-   "answer": "The app is still praised as easy to use, parents rate Rooster Money, and the card reissue pattern was fixed in 8 days.",
+   "answer": "The app is still praised as easy to use, parents rate Rooster Money, and the card reissue pattern was fixed in 2 days.",
    "show": "patterns:p07,p08,p04",
    "layer": "public",
    "builtFrom": "Public reviews; illustrative internal figures for the card reissue.",
@@ -7878,13 +8064,59 @@
    "layer": "internal",
    "builtFrom": "How this is measured.",
    "link": null
+  },
+  {
+   "id": 13,
+   "question": "What changed since yesterday?",
+   "keywords": [
+    "yesterday",
+    "changed since",
+    "new today",
+    "since yesterday"
+   ],
+   "answer": "1 new needs you: App update: customers on older phones say they can no longer bank. 1 owner update: Savers reading a maturity letter as a rate cut — Corrected letter drafted, awaiting approval. 9 unchanged.",
+   "show": "since_yesterday",
+   "layer": "internal",
+   "builtFrom": "Pattern statuses and owner entries since yesterday.",
+   "link": "/signal-brief/pattern/p01"
+  },
+  {
+   "id": 14,
+   "question": "What happened after earlier decisions?",
+   "keywords": [
+    "earlier decisions",
+    "happened after",
+    "decided",
+    "track record",
+    "what happened"
+   ],
+   "answer": "3 decisions, with what happened next. Since 1 August: 7 patterns sent to an owner — 3 confirmed by the owner, 1 under review, 1 being watched, 2 passed on as requests. 1 spike set aside as not customers.",
+   "show": "decisions",
+   "layer": "internal",
+   "builtFrom": "Owner decisions and what customers did afterwards.",
+   "link": null
+  },
+  {
+   "id": 15,
+   "question": "Show me every pattern",
+   "keywords": [
+    "every pattern",
+    "all patterns",
+    "list",
+    "everything moving"
+   ],
+   "answer": "All 11 patterns moving, with owner and status.",
+   "show": "patterns:p01,p02,p03,p05,p06,p04,p07,p08,p09,p10,p11",
+   "layer": "internal",
+   "builtFrom": "The one-minute brief: every pattern, its owner and status.",
+   "link": null
   }
  ],
  "askPages": {
   "brief": [
    1,
-   2,
-   10
+   13,
+   2
   ],
   "retail": [
    2,
@@ -7902,14 +8134,14 @@
    7
   ],
   "actions": [
+   14,
    1,
-   10,
-   12
+   15
   ],
   "more": [
-   1,
-   12,
-   9
+   13,
+   14,
+   15
   ]
  },
  "acceptCaption": "Recommended by LisN. A person decides. LisN records the decision; it does not act on it.",
@@ -7941,20 +8173,20 @@
    "oneStarAfterN": 38,
    "versions": [
     {
-     "version": "7.70.0",
-     "firstSeen": "2026-10-01",
-     "firstSeenLabel": "1 Oct",
-     "reviews": 59,
-     "oneStarPct": 24,
-     "mentions": 0
-    },
-    {
      "version": "7.56.0",
      "firstSeen": "2026-10-06",
      "firstSeenLabel": "6 Oct",
      "reviews": 22,
      "oneStarPct": 95,
      "mentions": 16
+    },
+    {
+     "version": "7.70.0",
+     "firstSeen": "2026-10-01",
+     "firstSeenLabel": "1 Oct",
+     "reviews": 59,
+     "oneStarPct": 24,
+     "mentions": 0
     },
     {
      "version": "7.71.0",
@@ -7975,5 +8207,157 @@
    ],
    "total": 20
   }
+ },
+ "facts": {
+  "p01": {
+   "firstMention": "2026-11-08",
+   "flaggedOn": "2026-11-12",
+   "peakDayCount": 12,
+   "prior90Max": 1,
+   "oneStarBefore": 20,
+   "oneStarSince": 32,
+   "oneStarMentioning": 17,
+   "oneStarTotalSince": 38,
+   "groupSize": 310000,
+   "didNextGroup": 11,
+   "didNextOthers": 3,
+   "neverOnlineBanking": 62,
+   "neverOnlineBankingAll": 41,
+   "aged65": 34,
+   "aged65All": 17,
+   "supportNeed": 12,
+   "supportNeedAll": 7,
+   "reportDate": "2026-11-16",
+   "daysEarlier": 4,
+   "ownerRole": "Digital lead",
+   "decisionWith": "Group Executive",
+   "ownerConfirmedOn": "2026-11-12",
+   "ownerConfirmation": "deliberate, for security"
+  },
+  "p02": {
+   "firstAboveRange": "2026-10-22",
+   "flaggedOn": "2026-10-26",
+   "contactsUpPct": 45,
+   "groupSize": 61400,
+   "gotInTouchPct": 26,
+   "didNotPct": 18,
+   "gotInTouchN": 3380,
+   "didNotN": 58020,
+   "stayedPct": 79,
+   "stayedBeforePct": 82,
+   "moneyLeft": 26,
+   "reportDate": "2026-11-09",
+   "daysEarlier": 14,
+   "batchDate": "2026-11-17",
+   "ownerConfirmedOn": "2026-10-28",
+   "ulsterLetter": "2026-11-03",
+   "ulsterStart": "2026-11-05",
+   "ownerRole": "Savings Communications lead",
+   "decisionWith": "Head of Savings",
+   "ownerConfirmation": "the maturity letter was refreshed on 20 October"
+  },
+  "p03": {
+   "flaggedOn": "2026-10-19",
+   "contactBefore": 27,
+   "contactNow": 15,
+   "othersBefore": 31,
+   "othersNow": 30,
+   "secondBefore": 24,
+   "secondNow": 30,
+   "secondOthers": 19,
+   "sample": 40,
+   "reportsOn": "2026-11-20",
+   "groupSize": 9800,
+   "ownerRole": "Financial Health and Support lead"
+  },
+  "p04": {
+   "firstAboveRange": "2026-09-28",
+   "flaggedOn": "2026-09-30",
+   "fixedOn": "2026-10-02",
+   "withinRangeOn": "2026-10-09",
+   "reportDate": "2026-10-12",
+   "daysEarlier": 12,
+   "complaints": 212,
+   "spendDrop": 6,
+   "groupSize": 48600,
+   "ownerRole": "Cards Operations lead",
+   "ownerConfirmation": "old cards were switched off before the new cards arrived",
+   "fixedInDays": 2,
+   "backAfterFixDays": 7
+  },
+  "p05": {
+   "changePct": 18,
+   "threshold": 30,
+   "reviewOn": "2026-11-20",
+   "ownerRole": "Payments and Fraud lead"
+  },
+  "p07": {
+   "fiveStarPct": 69
+  }
+ },
+ "stableLine": "6 stable: 1 fixed · 2 good news · 1 set aside · 1 settling · 1 request. 275 themes within range.",
+ "sinceYesterday": {
+  "newNeedsYou": [
+   "p01"
+  ],
+  "ownerUpdates": [
+   {
+    "patternId": "p02",
+    "text": "Corrected letter drafted, awaiting approval."
+   }
+  ],
+  "unchanged": 9,
+  "line": "Since yesterday: 1 new needs you · 1 owner update · 9 unchanged"
+ },
+ "decisionsStrip": [
+  {
+   "date": "2026-10-02",
+   "dateLabel": "2 Oct",
+   "who": "Cards Operations lead",
+   "decision": "Old cards switched back on until the new card is first used",
+   "next": "Back within range by 9 Oct. 212 complaints, none after 9 Oct",
+   "patternId": "p04"
+  },
+  {
+   "date": "2026-10-20",
+   "dateLabel": "20 Oct",
+   "who": "Financial Health and Support lead",
+   "decision": "A colleague reviews a sample of 40 accounts",
+   "next": "Open. Reports Fri 20 Nov",
+   "patternId": "p03"
+  },
+  {
+   "date": "2026-11-05",
+   "dateLabel": "5 Nov",
+   "who": "Head of Savings",
+   "decision": "Check Ulster Bank for the same letter",
+   "next": "Same pattern confirmed there from 5 Nov; now counted",
+   "patternId": "p02"
+  }
+ ],
+ "trackRecord": "Since 1 August: 7 patterns sent to an owner — 3 confirmed by the owner, 1 under review, 1 being watched, 2 passed on as requests. 1 spike set aside as not customers.",
+ "quietDay": {
+  "banner": "Sample: a day when nothing needs you",
+  "line": "Nothing needs you today. 3 are with owners, on track. 1 decision is coming: maturity letter, by Tue 17 Nov."
+ },
+ "note": {
+  "subject": "LisN · Friday 13 November · 2 need you",
+  "lines": [
+   "New: customers on older phones say the app update has locked them out. About 310,000 customers; already in public reviews. Decision today.",
+   "Maturity letter: next batch goes Tuesday 17 November. Hold it until the corrected letter is approved?",
+   "Nothing else needs you. 3 are with owners."
+  ],
+  "cta": "Open the brief →"
+ },
+ "copy": {
+  "gridLegend": "Under strain: a pattern is rising against this promise and those customers then do something that costs them or the bank. Building: rising, below the 30% line. Quiet: within the normal range.",
+  "periodNote": "Internal figures run to Thursday 12 November. Public reviews include those posted before 07:45 on Friday 13 November.",
+  "phaseTitle": "Phase 1: the 12-week test",
+  "periodLabels": {
+   "last14": "last 14 days",
+   "full": "1 Aug – 12 Nov"
+  },
+  "stripFull": "contacts and posts, 1 Aug – 12 Nov",
+  "publicWindow": "1 Aug – 13 Nov"
  }
 }

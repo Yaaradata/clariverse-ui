@@ -148,6 +148,36 @@ function Answer({ intent }: { intent: AskIntent }) {
         <div className="small">{p.statusLine}</div>
       </div>
     );
+  } else if (intent.show === "since_yesterday") {
+    const sy = b.sinceYesterday;
+    body = (
+      <ul className="small" style={{ margin: 0, paddingLeft: 18 }}>
+        {sy.newNeedsYou.map((pid) => (
+          <li key={pid}>
+            New, needs you:{" "}
+            <Link href={`/signal-brief/pattern/${pid}`}>
+              {pattern(pid).title}
+            </Link>
+          </li>
+        ))}
+        {sy.ownerUpdates.map((u) => (
+          <li key={u.patternId}>
+            Owner update: {pattern(u.patternId).title} — {u.text}
+          </li>
+        ))}
+      </ul>
+    );
+  } else if (intent.show === "decisions") {
+    body = (
+      <ul className="small" style={{ margin: 0, paddingLeft: 18 }}>
+        {b.decisionsStrip.map((r) => (
+          <li key={r.date + r.who}>
+            {r.dateLabel} · {r.who}: {r.decision}.{" "}
+            <span className="muted">{r.next}.</span>
+          </li>
+        ))}
+      </ul>
+    );
   } else if (intent.show === "phase1") {
     body = (
       <ul className="small" style={{ margin: 0, paddingLeft: 18 }}>

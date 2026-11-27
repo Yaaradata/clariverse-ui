@@ -77,6 +77,12 @@ export type Pattern = {
   quotes?: Quote[];
   statusLine?: string;
   needsReview?: boolean;
+  factLines?: { text: string; layer: Layer }[];
+  sizeLine?: string;
+  whyLine?: string;
+  exposure?: string;
+  nextSeen?: string;
+  dayBadge?: string;
   daily?: { date: string; count: number }[];
 };
 
@@ -86,6 +92,7 @@ export type GridCell = {
   label: string;
   patternIds: string[];
   mark: "P" | "I" | null;
+  changed?: boolean;
 };
 export type GridRow = {
   promiseId: string;
@@ -120,8 +127,18 @@ export type Step = {
   side?: Picture;
   actionIds?: string[];
 };
+export type Decision = {
+  question: string;
+  with: string;
+  watch: string;
+  confirmation: string;
+  actionIds: string[];
+  outcome?: string[];
+};
+
 export type Story = {
   steps: Step[];
+  decision?: Decision;
   ops?: {
     repeatContact7dPct: number;
     usualRepeatPct: number;
@@ -191,7 +208,13 @@ export type Bundle = {
     moving: number;
     withOwner: number;
     needYou: number;
-    byPeriod?: Record<string, { contacts: number; contactsLabel: string }>;
+    ownerActing: number;
+    publicItems: number;
+    volumesLine: string;
+    byPeriod?: Record<
+      string,
+      { contacts: number; contactsLabel: string; volumesLine?: string }
+    >;
   };
   columns: Record<"breaking" | "hot" | "stable", string[]>;
   quietThemes: number;
@@ -202,6 +225,7 @@ export type Bundle = {
   explain: Record<
     string,
     {
+      versions?: Picture;
       rule: string;
       seenIn: { channel: string; count: number }[];
       compared: string;
@@ -221,6 +245,34 @@ export type Bundle = {
   ask: AskIntent[];
   askPages: Record<string, number[]>;
   acceptCaption: string;
+  // biome-ignore lint/suspicious/noExplicitAny: per-pattern figure blocks, keys documented in revision1.py
+  facts: Record<string, Record<string, any>>;
+  stableLine: string;
+  sinceYesterday: {
+    newNeedsYou: string[];
+    ownerUpdates: { patternId: string; text: string }[];
+    unchanged: number;
+    line: string;
+  };
+  decisionsStrip: {
+    date: string;
+    dateLabel: string;
+    who: string;
+    decision: string;
+    next: string;
+    patternId: string;
+  }[];
+  trackRecord: string;
+  quietDay: { banner: string; line: string };
+  note: { subject: string; lines: string[]; cta: string };
+  copy: {
+    gridLegend: string;
+    periodNote: string;
+    phaseTitle: string;
+    periodLabels: Record<string, string>;
+    stripFull: string;
+    publicWindow: string;
+  };
 };
 
 export type ProductCard = {

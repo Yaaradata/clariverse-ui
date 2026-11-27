@@ -4,6 +4,7 @@ import Link from "next/link";
 
 import { COPY, STATE_LABEL } from "@/lib/natwest-v3/copy";
 
+import { Dot } from "./Brief";
 import { useV3 } from "./state";
 import { fmtDay, LayerChip } from "./ui";
 
@@ -124,6 +125,16 @@ export function MoreViews() {
     ],
     ["Cards", "/signal-brief/product/cards", "The cards owner's view."],
     [
+      "Morning note",
+      "/signal-brief/note",
+      "The three-line note sent each morning.",
+    ],
+    [
+      "Quiet-day view",
+      "/signal-brief?view=quiet",
+      "Sample: a day when nothing needs you.",
+    ],
+    [
       "Every pattern page",
       "/signal-brief/pattern/p01",
       "App update, maturity letter, going quiet, card reissue.",
@@ -150,6 +161,45 @@ export function MoreViews() {
           </Link>
         ))}
       </div>
+    </div>
+  );
+}
+
+/** E5: the morning note, styled as a short email, built from the same bundle values as the brief. */
+export function MorningNote() {
+  const { b } = useV3();
+  const n = b.note;
+  return (
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        gap: 16,
+        maxWidth: 760,
+      }}
+    >
+      <div className="crumb">
+        <Link href="/signal-brief">{COPY.brief.title}</Link> ›{" "}
+        <Link href="/signal-brief/more">{COPY.retail.more}</Link> › Morning note
+      </div>
+      <article className="mail">
+        <div className="mail-h">
+          <span className="xs muted">From: LisN · To: Group Executive</span>
+          <h2>{n.subject}</h2>
+        </div>
+        <ol>
+          {n.lines.map((l) => (
+            <li key={l}>{l}</li>
+          ))}
+        </ol>
+        <Link href="/signal-brief" className="btn">
+          {n.cta}
+        </Link>
+        <div className="xs muted">
+          <Dot layer="internal" />
+          {b.scenario.banner}
+        </div>
+      </article>
     </div>
   );
 }

@@ -1,7 +1,8 @@
 "use client";
 
 import { MEASURED } from "@/lib/natwest-v3/copy";
-
+import type { Quote } from "@/lib/natwest-v3/types";
+import { PictureView } from "./Pictures";
 import { useV3 } from "./state";
 import { LayerChip, QuoteCard } from "./ui";
 
@@ -16,6 +17,11 @@ export function Drawers() {
     const p = pattern(drawer.patternId);
     const ex = b.explain[drawer.patternId];
     const action = b.actions.find((a) => a.patternId === drawer.patternId);
+    const steps = b.stories[drawer.patternId]?.steps ?? [];
+    const sayStep = steps.find((x) => x.key === "say");
+    const moreQuotes = ((sayStep?.picture.quotes ?? []) as Quote[]).slice(2);
+    const trail = steps.find((x) => x.key === "changed")?.picture.trail;
+    const ladderCap = steps.find((x) => x.key === "earlier")?.caption;
     title = "Why LisN flagged this";
     body = ex ? (
       <>
@@ -53,6 +59,40 @@ export function Drawers() {
             <QuoteCard key={q.text} q={q} />
           ))}
         </section>
+        {ex.versions ? (
+          <section style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+            <div className="chips" style={{ justifyContent: "space-between" }}>
+              <div className="ia-t">{ex.versions.title}</div>
+              <LayerChip layer="public" />
+            </div>
+            <PictureView p={ex.versions} />
+            <div className="xs muted">{ex.versions.note}</div>
+          </section>
+        ) : null}
+        {moreQuotes.length ? (
+          <section
+            style={{ display: "flex", flexDirection: "column", gap: 10 }}
+          >
+            <div className="ia-t">More in their words</div>
+            {moreQuotes.map((q) => (
+              <QuoteCard key={q.text} q={q} />
+            ))}
+          </section>
+        ) : null}
+        {trail ? (
+          <section>
+            <div className="ia-t">Full trail</div>
+            <PictureView p={{ kind: "trail", trail }} />
+          </section>
+        ) : null}
+        {ladderCap ? (
+          <section>
+            <div className="ia-t">How much earlier</div>
+            <p className="small" style={{ margin: "4px 0 0" }}>
+              {ladderCap}
+            </p>
+          </section>
+        ) : null}
         <section>
           <div className="ia-t">What LisN did not use</div>
           <p style={{ margin: "4px 0 0" }}>{MEASURED.notUsed}</p>
@@ -67,10 +107,15 @@ export function Drawers() {
   } else {
     body = (
       <>
+        <p className="small" style={{ margin: 0 }}>
+          {b.copy.periodNote}
+        </p>
         {MEASURED.lines.map(([k, v]) => (
           <div key={k}>
             <div style={{ fontWeight: 600 }}>{k}</div>
-            <div className="small muted">{v}</div>
+            <div className="small muted">
+              {v.replace("{threshold}", String(b.scenario.buildingThreshold))}
+            </div>
           </div>
         ))}
         <table className="t">

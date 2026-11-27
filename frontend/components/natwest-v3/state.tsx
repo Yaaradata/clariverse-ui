@@ -11,6 +11,8 @@ import {
   useState,
 } from "react";
 
+import { fmtDay } from "@/lib/natwest-v3/format";
+
 import type {
   Action,
   ActionState,
@@ -58,12 +60,10 @@ export function useV3() {
 
 /** Day of the frozen demo, never the system clock. */
 function demoDay(b: Bundle) {
-  const d = new Date(b.scenario.today);
-  return `${d.getUTCDate()} ${["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][d.getUTCMonth()]}`;
+  return fmtDay(b.scenario.today);
 }
 
 const PERIOD_KEY = "v3-period";
-const THEME_KEY = "v3-theme";
 
 /** Which page's suggested Ask LisN questions to show. */
 function pageOf(path: string) {
@@ -71,7 +71,7 @@ function pageOf(path: string) {
   if (path.includes("/product/cards")) return "cards";
   if (path.includes("/business/retail")) return "retail";
   if (path.includes("/actions")) return "actions";
-  if (path.includes("/more")) return "more";
+  if (path.includes("/more") || path.includes("/note")) return "more";
   return "brief";
 }
 
@@ -84,23 +84,9 @@ export function V3Provider({
 }) {
   const page = pageOf(usePathname() ?? "");
   const [period, setPeriodState] = useState(bundle.scenario.defaultPeriod);
-  const [theme, setThemeState] = useState<"dark" | "light">("light");
-  useEffect(() => {
-    try {
-      const t = sessionStorage.getItem(THEME_KEY);
-      if (t === "dark" || t === "light") setThemeState(t);
-    } catch {
-      // storage blocked: keep light
-    }
-  }, []);
-  const setTheme = useCallback((t: "dark" | "light") => {
-    setThemeState(t);
-    try {
-      sessionStorage.setItem(THEME_KEY, t);
-    } catch {
-      // storage blocked: the choice lasts until reload
-    }
-  }, []);
+  // A12 (08_REVISION-1): light only, no Dark toggle.
+  const theme = "light" as const;
+  const setTheme = useCallback((_t: "dark" | "light") => {}, []);
   // The chosen period lasts for this browser session, so a reload or a typed URL keeps it (a viewer convenience only).
   useEffect(() => {
     try {
@@ -150,10 +136,7 @@ export function V3Provider({
           .byPeriod?.[period];
         return over ? { ...o, ...over } : o;
       },
-      periodLabel:
-        period === bundle.scenario.defaultPeriod
-          ? "last 14 days"
-          : "1 Aug – 12 Nov",
+      periodLabel: bundle.copy.periodLabels[period] ?? "",
       actionState: (a) => {
         const s = decisions[a.id];
         if (s)

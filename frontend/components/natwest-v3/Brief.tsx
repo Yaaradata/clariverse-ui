@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 
 import { COPY } from "@/lib/natwest-v3/copy";
@@ -19,39 +20,141 @@ import {
   WeeklyBars,
 } from "./ui";
 
+/** A layer dot before a line: ● public (real), ○ internal (illustrative) (08 A1). */
+export function Dot({ layer }: { layer: "public" | "internal" }) {
+  return (
+    <span
+      className={`ldot ldot-${layer}`}
+      role="img"
+      aria-label={layer === "public" ? "Public" : "Internal"}
+    />
+  );
+}
+
+/** Breaking card, 08 C2: tags → title → size → facts → decision → owner → exposure and next seen → Open. */
 function BreakingCard({ p }: { p: Pattern }) {
   return (
     <article className="bcard">
       <div className="chips">
-        <span className="chip accent">{p.attentionTag}</span>
+        <span className="chip accent">{p.dayBadge ?? p.attentionTag}</span>
         <PromiseChip id={p.promiseId} />
-        <LayerChip layer={p.layer} />
         <BrandChips ids={p.brandIds} notes={p.brandNotes} />
+        <span className="chip">{p.anchorLabel}</span>
       </div>
       <h3>{p.title}</h3>
-      <p style={{ margin: 0 }}>{p.rowText}</p>
+      {p.sizeLine ? (
+        <p className="size">
+          <Dot layer="internal" />
+          {p.sizeLine}
+        </p>
+      ) : null}
       <ul className="facts">
-        {(p.facts ?? []).map((f) => (
-          <li key={f}>{f}</li>
+        {(p.factLines ?? []).map((f) => (
+          <li key={f.text}>
+            <Dot layer={f.layer} />
+            {f.text}
+          </li>
         ))}
       </ul>
       <div className="decision">{p.decision}</div>
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          gap: 10,
-        }}
-      >
-        <span className="xs muted" style={{ fontSize: 14 }}>
-          Owner: {p.ownerLine}
+      <div className="small">
+        <Dot layer="internal" />
+        Owner: {p.ownerLine}
+      </div>
+      {p.whyLine ? <div className="small muted">{p.whyLine}</div> : null}
+      <div className="expo">
+        <span className={`chip ${p.anchor === "public" ? "layer-public" : ""}`}>
+          {p.exposure}
         </span>
-        <Link className="btn small" href={`/signal-brief/pattern/${p.id}`}>
+        <span className="xs muted">{p.nextSeen}</span>
+        <Link
+          className="btn small"
+          href={`/signal-brief/pattern/${p.id}`}
+          style={{ marginLeft: "auto" }}
+        >
           {COPY.brief.open}
         </Link>
       </div>
     </article>
+  );
+}
+
+/** Hot rows, 08 C1: one line each. Full patterns open their page; the others expand in place. */
+function HotRow({ p }: { p: Pattern }) {
+  const [open, setOpen] = useState(false);
+  const full = p.detail === "full";
+  const line = (
+    <span className="hotline">
+      <b>{p.shortTitle ?? p.title}</b>
+      <PromiseChip id={p.promiseId} />
+      <LayerChip layer={p.layer} />
+      <span className="muted">{p.phrase}</span>
+    </span>
+  );
+  return (
+    <div className="row hot">
+      {full ? (
+        <Link
+          href={`/signal-brief/pattern/${p.id}`}
+          style={{ textDecoration: "none" }}
+        >
+          {line}
+        </Link>
+      ) : (
+        <button
+          type="button"
+          className="rowbtn"
+          aria-expanded={open}
+          onClick={() => setOpen(!open)}
+        >
+          {line}
+        </button>
+      )}
+      {open && !full ? <Expand p={p} /> : null}
+    </div>
+  );
+}
+
+/** E2 and E4: decisions with what happened next, and the track record. */
+function DecisionsStrip() {
+  const { b } = useV3();
+  return (
+    <section className="sec panel" id="decisions">
+      <div className="panel-h">
+        <h3>Decisions, and what happened next</h3>
+        <LayerChip layer="internal" />
+      </div>
+      <table className="t">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Who decided</th>
+            <th>Decision</th>
+            <th>What happened next</th>
+          </tr>
+        </thead>
+        <tbody>
+          {b.decisionsStrip.map((r) => (
+            <tr key={r.date + r.who}>
+              <td className="mono" style={{ whiteSpace: "nowrap" }}>
+                {r.dateLabel}
+              </td>
+              <td className="small">{r.who}</td>
+              <td>{r.decision}</td>
+              <td className="small">
+                <Link href={`/signal-brief/pattern/${r.patternId}`}>
+                  {r.next}
+                </Link>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <div className="small">
+        <Dot layer="internal" />
+        {b.trackRecord}
+      </div>
+    </section>
   );
 }
 
@@ -271,21 +374,12 @@ function PatternList() {
 }
 
 export function Brief() {
-  const { b, pattern, brandChip, inPeriod, period } = useV3();
+  const { b, pattern, brandChip, inPeriod } = useV3();
+  const params = useSearchParams();
+  const quiet = params.get("view") === "quiet";
   const [promiseFilter, setPromiseFilter] = useState<string | null>(null);
+  const [stableOpen, setStableOpen] = useState(false);
   const s = inPeriod(b.strip);
-  const labels = COPY.brief.stripLabels.map((l, i) =>
-    i === 0 && period !== b.scenario.defaultPeriod
-      ? COPY.brief.stripFirstFull
-      : l,
-  );
-  const vals = [
-    s.contactsLabel,
-    nf(s.themes),
-    nf(s.moving),
-    nf(s.withOwner),
-    nf(s.needYou),
-  ];
   const brandCols = b.bank.brands.map((x) => ({
     id: x.id,
     label: brandChip(x.id),
@@ -295,71 +389,86 @@ export function Brief() {
     ps.filter((p) => p.attention === a).length;
   return (
     <div>
+      {quiet ? <div className="quietbanner">{b.quietDay.banner}</div> : null}
       <section id="brief">
-        <h1 style={{ fontSize: 28, marginBottom: 2 }}>{COPY.brief.title}</h1>
-        <p className="sub" style={{ fontSize: 17 }}>
-          {COPY.brief.sub}
-        </p>
-        <div style={{ marginTop: 10 }}>
-          <div className="strip">
-            {vals.map((v, i) => (
-              <div key={COPY.brief.stripLabels[i]}>
-                <span className="v mono">{v}</span>
-                <span className="k">{labels[i]}</span>
-              </div>
-            ))}
-          </div>
-          <div
-            className="chips small"
-            style={{ marginTop: 4, justifyContent: "space-between" }}
-          >
-            <span className="muted">{COPY.brief.stripLine}</span>
-            <LayerChip layer="internal" />
-          </div>
+        <div className="titlerow">
+          <h1>{COPY.brief.title}</h1>
+          {quiet ? null : (
+            <span className="since">
+              <Dot layer="internal" />
+              {b.sinceYesterday.line}
+            </span>
+          )}
         </div>
-        <div style={{ marginTop: 6 }}>
-          <h2 className="sr">{COPY.brief.briefHeading}</h2>
-          <div className="cols">
-            <div className="col">
-              <div className="col-h">
-                <h2 className="flagged">{COPY.brief.colBreaking}</h2>
-                <span className="small muted">
-                  {b.columns.breaking.length} patterns
-                </span>
-              </div>
+        <div className="strip2">
+          <div className="needyou">
+            <span className="v mono">{quiet ? 0 : s.needYou}</span>
+            <span className="k">{COPY.brief.stripLabels[4]}</span>
+          </div>
+          <div className="steps2">
+            <span>
+              <b className="mono">{s.ownerActing}</b> with an owner acting
+            </span>
+            <span>
+              <b className="mono">{s.moving}</b> {COPY.brief.stripLabels[2]}
+            </span>
+            <span>
+              <b className="mono">{nf(s.themes)}</b> {COPY.brief.stripLabels[1]}
+            </span>
+          </div>
+          <div className="vol xs muted">{s.volumesLine}</div>
+        </div>
+
+        {quiet ? (
+          <div className="quietcard">{b.quietDay.line}</div>
+        ) : (
+          <>
+            <div className="col-h" style={{ marginTop: 12 }}>
+              <h2 className="flagged">{COPY.brief.colBreaking}</h2>
+              <span className="small muted">
+                {b.columns.breaking.length} patterns · <Dot layer="public" />{" "}
+                Public · real <Dot layer="internal" /> Internal
+              </span>
+            </div>
+            <div className="grid2" style={{ marginTop: 8 }}>
               {b.columns.breaking.map((id) => (
                 <BreakingCard key={id} p={pattern(id)} />
               ))}
             </div>
-            <div className="col">
-              <div className="col-h">
-                <h2>{COPY.brief.colHot}</h2>
-                <span className="small muted">
-                  {b.columns.hot.length} patterns
-                </span>
-              </div>
-              {b.columns.hot.map((id) => (
-                <BriefRow key={id} p={pattern(id)} />
-              ))}
-            </div>
-            <div className="col" id="stable">
-              <div className="col-h">
-                <h2>{COPY.brief.colStable}</h2>
-                <span className="small muted">
-                  {b.columns.stable.length} patterns and {b.quietThemes} quiet
-                  themes
-                </span>
-              </div>
+          </>
+        )}
+
+        <div className="col-h hot-h" style={{ marginTop: 12 }}>
+          <h2>{COPY.brief.colHot}</h2>
+          <span className="small muted">{b.columns.hot.length} patterns</span>
+        </div>
+        <div className="hotlist">
+          {b.columns.hot.map((id) => (
+            <HotRow key={id} p={pattern(id)} />
+          ))}
+        </div>
+
+        <div className="stableline" id="stable">
+          <button
+            type="button"
+            className="rowbtn"
+            aria-expanded={stableOpen}
+            onClick={() => setStableOpen(!stableOpen)}
+          >
+            <b>{COPY.brief.colStable}</b> <span>{b.stableLine}</span>{" "}
+            <span className="muted">{stableOpen ? "▴" : "▾"}</span>
+          </button>
+          {stableOpen ? (
+            <div className="grid3" style={{ marginTop: 10 }}>
               {b.columns.stable.map((id) => (
                 <BriefRow key={id} p={pattern(id)} stable />
               ))}
-              <div className="small muted">
-                {COPY.brief.quietClose(b.quietThemes)}
-              </div>
             </div>
-          </div>
+          ) : null}
         </div>
       </section>
+
+      {quiet ? null : <DecisionsStrip />}
 
       <section className="sec" id="promises">
         <div className="sec-h">
@@ -374,7 +483,8 @@ export function Brief() {
             activePromise={promiseFilter}
           />
           <div className="xs muted">
-            P = public evidence · I = internal evidence.{" "}
+            P = public evidence · I = internal evidence ·{" "}
+            <span className="cdot" /> changed since yesterday.{" "}
             {COPY.brief.gridFootnote}
           </div>
           {promiseFilter ? (
