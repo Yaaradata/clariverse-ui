@@ -228,8 +228,8 @@ def main():
         "steps": [
             {"key": "since", "layer": "public",
              "headline": f"It began with one review on {wshort(d(p01['onsetDate'])).replace('Sun', 'Sunday')}. On Thursday there were {n12}.".replace(" 8 Nov", " 8 November"),
-             "picture": {"kind": "dailyBars", "series": p1["daily"], "maxLine": p1["prevMax"], "maxLabel": f"Highest day in the previous 90 days: {p1['prevMax']}",
-                         "marks": marks01, "versionMarks": version_marks, "from": "2026-08-01"},
+             "picture": {"kind": "dailyBars", "series": p1["daily"][-30:], "maxLine": p1["prevMax"], "maxLabel": f"Highest day in the previous 90 days: {p1['prevMax']}",
+                         "marks": marks01, "versionMarks": version_marks, "from": p1["daily"][-30]["date"]},
              "caption": f"This is small: {n12} reviews. It is shown because it rose from almost nothing in one day.",
              "side": {"kind": "versionTable", "title": "Reviews by app version", "rows": p1["versions"],
                       "note": "App Store reviews since 1 Oct. Reviews from an older phone still carry the last version it can run."}},

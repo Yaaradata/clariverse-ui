@@ -21,7 +21,11 @@ function DailyBars({ p }: { p: Picture }) {
   const y = (v: number) => H - (v / max) * (H - top);
   const xOf = (d: string) =>
     series.findIndex((s) => s.date === d) * bw + bw / 2;
-  const ticks = series.filter((s) => s.date.endsWith("-01"));
+  // A long window ticks the 1st of each month; a short one (the last 30 days) ticks every 7 days back from the end.
+  const ticks =
+    series.length > 45
+      ? series.filter((s) => s.date.endsWith("-01"))
+      : series.filter((_, i) => (series.length - 1 - i) % 7 === 0);
   return (
     <div ref={box}>
       <svg
@@ -106,6 +110,9 @@ function DailyBars({ p }: { p: Picture }) {
             y={H + 18}
             fontSize={13}
             fill="var(--mut)"
+            textAnchor={
+              t.date === series[series.length - 1].date ? "end" : "start"
+            }
           >
             {fmtDay(t.date)}
           </text>
