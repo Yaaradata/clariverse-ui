@@ -46,6 +46,7 @@ font-family:var(--font-outfit),system-ui,sans-serif;color-scheme:dark}
 .v3 .maker{display:inline-flex;align-items:center;gap:6px;padding-left:10px;margin-left:2px;border-left:1px solid var(--border2);font-weight:400;font-size:13px;color:var(--mut)}
 .v3 .maker-line{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .v3 .yaara-mark{display:block;flex-shrink:0}
+.v3 svg.chart{display:block;max-width:100%}
 .v3 .hdr-l .dot{color:var(--mut);font-weight:400}
 .v3 .hdr-c{flex:1 0 auto;color:var(--sec);font-size:15px;white-space:nowrap}
 .v3 .hdr-r{display:flex;align-items:center;gap:10px}
@@ -116,7 +117,6 @@ font-family:var(--font-outfit),system-ui,sans-serif;color-scheme:dark}
 .v3 .pair .bar{grid-column:1/-1;height:6px}
 .v3 .ov3 .bar{height:9px}
 .v3 .ov3 .ovhead{font-size:16px}
-.v3 .ov3 svg{max-height:150px}
 .v3 .decbar .ia-row{gap:8px}
 .v3 .changed{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px;align-items:center}
 .v3 .changed .ownercard q{font-size:18px}

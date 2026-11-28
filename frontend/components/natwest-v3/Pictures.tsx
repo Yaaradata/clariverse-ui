@@ -6,14 +6,13 @@ import { COPY } from "@/lib/natwest-v3/copy";
 import type { Picture } from "@/lib/natwest-v3/types";
 
 import { useV3 } from "./state";
-import { BarRow, fmtDay, fmtWDay, QuoteCard } from "./ui";
-
-const W = 1000;
+import { BarRow, fmtDay, fmtWDay, QuoteCard, useBoxWidth } from "./ui";
 
 type Pt = { date: string; value: number };
 
 /** Daily bars with a faint 90-day-maximum line, onset and flag marks, and app-version marks (p01). */
 function DailyBars({ p }: { p: Picture }) {
+  const [box, W] = useBoxWidth();
   const series: { date: string; count: number }[] = p.series;
   const H = 230;
   const top = 34;
@@ -24,91 +23,95 @@ function DailyBars({ p }: { p: Picture }) {
     series.findIndex((s) => s.date === d) * bw + bw / 2;
   const ticks = series.filter((s) => s.date.endsWith("-01"));
   return (
-    <svg
-      viewBox={`0 0 ${W} ${H + 26}`}
-      width="100%"
-      role="img"
-      aria-label="Daily count of matching reviews"
-    >
-      {series.map((s, i) => (
-        <rect
-          key={s.date}
-          x={i * bw + 0.6}
-          width={Math.max(1, bw - 1.2)}
-          y={y(s.count)}
-          height={H - y(s.count)}
-          fill={
-            s.date >= (p.marks?.[1]?.date ?? "9999")
-              ? "url(#v3-bar-accent)"
-              : "url(#v3-bar-cyan)"
-          }
-        />
-      ))}
-      {p.maxLine != null ? (
-        <>
-          <line
-            x1={0}
-            x2={W}
-            y1={y(p.maxLine)}
-            y2={y(p.maxLine)}
-            stroke="var(--dim)"
-            strokeDasharray="3 4"
-            strokeWidth={1}
+    <div ref={box}>
+      <svg
+        viewBox={`0 0 ${W} ${H + 26}`}
+        width={W}
+        height={H + 26}
+        className="chart"
+        role="img"
+        aria-label="Daily count of matching reviews"
+      >
+        {series.map((s, i) => (
+          <rect
+            key={s.date}
+            x={i * bw + 0.6}
+            width={Math.max(1, bw - 1.2)}
+            y={y(s.count)}
+            height={H - y(s.count)}
+            fill={
+              s.date >= (p.marks?.[1]?.date ?? "9999")
+                ? "url(#v3-bar-accent)"
+                : "url(#v3-bar-cyan)"
+            }
           />
-          <text x={6} y={y(p.maxLine) - 6} fontSize={13} fill="var(--mut)">
-            {p.maxLabel}
-          </text>
-        </>
-      ) : null}
-      {(p.versionMarks ?? []).map((m: { date: string; label: string }) => (
-        <g key={m.date}>
-          <line
-            x1={xOf(m.date)}
-            x2={xOf(m.date)}
-            y1={top}
-            y2={H}
-            stroke="var(--border2)"
-            strokeWidth={1}
-          />
-          <text
-            x={xOf(m.date) - 4}
-            y={top + 14}
-            fontSize={12}
-            fill="var(--mut)"
-            textAnchor="end"
-          >
-            {m.label}
-          </text>
-        </g>
-      ))}
-      {(p.marks ?? []).map(
-        (m: { date: string; label: string; accent?: boolean }, i: number) => (
+        ))}
+        {p.maxLine != null ? (
+          <>
+            <line
+              x1={0}
+              x2={W}
+              y1={y(p.maxLine)}
+              y2={y(p.maxLine)}
+              stroke="var(--dim)"
+              strokeDasharray="3 4"
+              strokeWidth={1}
+            />
+            <text x={6} y={y(p.maxLine) - 6} fontSize={13} fill="var(--mut)">
+              {p.maxLabel}
+            </text>
+          </>
+        ) : null}
+        {(p.versionMarks ?? []).map((m: { date: string; label: string }) => (
           <g key={m.date}>
+            <line
+              x1={xOf(m.date)}
+              x2={xOf(m.date)}
+              y1={top}
+              y2={H}
+              stroke="var(--border2)"
+              strokeWidth={1}
+            />
             <text
-              x={xOf(m.date) - 6}
-              y={14 + i * 16}
-              fontSize={14}
-              fontWeight={m.accent ? 700 : 400}
-              fill={m.accent ? "var(--accent-ink)" : "var(--sec)"}
+              x={xOf(m.date) - 4}
+              y={top + 14}
+              fontSize={12}
+              fill="var(--mut)"
               textAnchor="end"
             >
               {m.label}
             </text>
           </g>
-        ),
-      )}
-      {ticks.map((t) => (
-        <text
-          key={t.date}
-          x={xOf(t.date)}
-          y={H + 18}
-          fontSize={13}
-          fill="var(--mut)"
-        >
-          {fmtDay(t.date)}
-        </text>
-      ))}
-    </svg>
+        ))}
+        {(p.marks ?? []).map(
+          (m: { date: string; label: string; accent?: boolean }, i: number) => (
+            <g key={m.date}>
+              <text
+                x={xOf(m.date) - 6}
+                y={14 + i * 16}
+                fontSize={14}
+                fontWeight={m.accent ? 700 : 400}
+                fill={m.accent ? "var(--accent-ink)" : "var(--sec)"}
+                textAnchor="end"
+              >
+                {m.label}
+              </text>
+            </g>
+          ),
+        )}
+        {ticks.map((t) => (
+          <text
+            key={t.date}
+            x={xOf(t.date)}
+            y={H + 18}
+            fontSize={13}
+            fill="var(--mut)"
+          >
+            {fmtDay(t.date)}
+          </text>
+        ))}
+      </svg>
+    </div>
   );
 }
 
@@ -128,6 +131,7 @@ function LineChart({
   ownerDates?: { date: string; label: string; tooltip?: string }[];
   showOwner?: boolean;
 }) {
+  const [box, W] = useBoxWidth();
   const H = 240;
   const top = 40;
   const all = series.flatMap((s) => s.points);
@@ -145,10 +149,12 @@ function LineChart({
       ? ["var(--accent)", "var(--cyan)", "var(--amber)"]
       : ["var(--cyan)"];
   return (
-    <div style={{ position: "relative" }}>
+    <div ref={box} style={{ position: "relative" }}>
       <svg
         viewBox={`0 0 ${W} ${H + 26}`}
-        width="100%"
+        width={W}
+        height={H + 26}
+        className="chart"
         role="img"
         aria-label="Daily series with normal range"
       >
@@ -162,13 +168,7 @@ function LineChart({
           />
         ) : null}
         {range ? (
-          <text
-            x={W - 22}
-            y={y(range[1]) - 5}
-            fontSize={12}
-            fill="var(--mut)"
-            textAnchor="end"
-          >
+          <text x={24} y={y(range[1]) - 5} fontSize={12} fill="var(--mut)">
             Normal range {range[0]}–{range[1]}
           </text>
         ) : null}
@@ -182,7 +182,13 @@ function LineChart({
               stroke="var(--mut)"
               strokeWidth={1.2}
             />
-            <text x={x(k.date) + 5} y={H - 8} fontSize={13} fill="var(--sec)">
+            <text
+              x={x(k.date) > W * 0.6 ? x(k.date) - 5 : x(k.date) + 5}
+              y={H - 8}
+              fontSize={13}
+              fill="var(--sec)"
+              textAnchor={x(k.date) > W * 0.6 ? "end" : "start"}
+            >
               {k.label}
             </text>
           </g>
@@ -265,7 +271,8 @@ function LineChart({
               strokeWidth={m.accent ? 2 : 1}
             />
             <text
-              x={x(m.date) + 5}
+              x={x(m.date) > W * 0.6 ? x(m.date) - 5 : x(m.date) + 5}
+              textAnchor={x(m.date) > W * 0.6 ? "end" : "start"}
               y={12 + (i % 2) * 16}
               fontSize={14}
               fontWeight={m.accent ? 700 : 400}

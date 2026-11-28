@@ -17,6 +17,7 @@ import {
   QuoteCard,
   Ring,
   Share,
+  useBoxWidth,
 } from "./ui";
 
 /** A widget whose two sub-panels are different layers: one chip per sub-panel, never one for both. */
@@ -76,44 +77,49 @@ function Trend({
   data: { week: string; count: number }[];
   range: [number, number];
 }) {
+  const [box, W] = useBoxWidth();
   const H = 150;
   const max = Math.max(range[1], ...data.map((d) => d.count)) * 1.1;
-  const x = (i: number) => (i / Math.max(1, data.length - 1)) * 980 + 10;
+  const x = (i: number) => (i / Math.max(1, data.length - 1)) * (W - 20) + 10;
   const y = (v: number) => H - (v / max) * (H - 10);
   return (
-    <svg
-      viewBox={`0 0 1000 ${H + 20}`}
-      width="100%"
-      role="img"
-      aria-label="Weekly public card items with the usual range"
-    >
-      <rect
-        x={10}
-        width={980}
-        y={y(range[1])}
-        height={y(range[0]) - y(range[1])}
-        fill="var(--grey-soft)"
-      />
-      <polygon
-        fill="url(#v3-area-cyan)"
-        points={`${x(0)},${H} ${data.map((d, i) => `${x(i)},${y(d.count)}`).join(" ")} ${x(data.length - 1)},${H}`}
-      />
-      <polyline
-        fill="none"
-        stroke="var(--cyan)"
-        strokeWidth={2.4}
-        points={data.map((d, i) => `${x(i)},${y(d.count)}`).join(" ")}
-      />
-      <text
-        x={990}
-        y={y(range[1]) - 4}
-        fontSize={13}
-        textAnchor="end"
-        fill="var(--mut)"
+    <div ref={box}>
+      <svg
+        viewBox={`0 0 ${W} ${H + 20}`}
+        width={W}
+        height={H + 20}
+        className="chart"
+        role="img"
+        aria-label="Weekly public card items with the usual range"
       >
-        Usual range {range[0]}–{range[1]} a week
-      </text>
-    </svg>
+        <rect
+          x={10}
+          width={W - 20}
+          y={y(range[1])}
+          height={y(range[0]) - y(range[1])}
+          fill="var(--grey-soft)"
+        />
+        <polygon
+          fill="url(#v3-area-cyan)"
+          points={`${x(0)},${H} ${data.map((d, i) => `${x(i)},${y(d.count)}`).join(" ")} ${x(data.length - 1)},${H}`}
+        />
+        <polyline
+          fill="none"
+          stroke="var(--cyan)"
+          strokeWidth={2.4}
+          points={data.map((d, i) => `${x(i)},${y(d.count)}`).join(" ")}
+        />
+        <text
+          x={W - 10}
+          y={y(range[1]) - 4}
+          fontSize={13}
+          textAnchor="end"
+          fill="var(--mut)"
+        >
+          Usual range {range[0]}–{range[1]} a week
+        </text>
+      </svg>
+    </div>
   );
 }
 

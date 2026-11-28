@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 
 import { COPY, STATE_LABEL } from "@/lib/natwest-v3/copy";
 import { fmtDay, fmtWDay } from "@/lib/natwest-v3/format";
@@ -465,4 +465,23 @@ export function YaaraMark({ size }: { size: number }) {
       height={size}
     />
   );
+}
+
+/**
+ * Width of a chart's box in CSS pixels, so a chart is drawn at its real size and its text stays at its real size
+ * (a fixed 1000-wide viewBox shrinks labels to ~6px in a one-third-width card).
+ */
+export function useBoxWidth(initial = 640) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [w, setW] = useState(initial);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const set = () => setW(Math.max(240, Math.round(el.clientWidth)));
+    set();
+    const ro = new ResizeObserver(set);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  return [ref, w] as const;
 }
