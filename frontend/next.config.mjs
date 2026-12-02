@@ -10,6 +10,12 @@ const repoRoot = path.resolve(__dirname, '..');
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   outputFileTracingRoot: repoRoot,
+  // The pages read only the aggregated JSON under data/out and data/seed. The record-level files (*.jsonl) and the
+  // pipeline work folders are inputs to scripts/, never read at runtime: keep them out of every function, which would
+  // otherwise pass Vercel's 250 MB limit (the loaders read data/ by computed paths, so tracing takes the whole folder).
+  outputFileTracingExcludes: {
+    '*': ['../data/**/*.jsonl', '../data/out/*/work/**', '../data/raw/**'],
+  },
   turbopack: {
     root: repoRoot,
   },
