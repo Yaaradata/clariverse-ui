@@ -1333,3 +1333,26 @@ Numbered from NW-D45: NW-D40 to NW-D44 were already used by Pass 2 (§8–11 and
   (sentiment on X and Reddit is not checked). Total signals keep the review-based shares and the public Responded figure.
 - **NW-D102 · Back to roles (Usha, 17 Nov).** The sidebar's foot button is now "Back to roles" (to the NatWest role
   list, as on IndusInd) instead of "Ask LisN"; Ask LisN stays as the fixed bar on top (NW-D99).
+- **IV-70 · IndusInd pulse V3: the HDFC V4 changes applied (user request, 2 Dec).** Source: the "LisN HDFC Bank demo
+  review" session.
+  - Karthik's 7 Oct review: Ask LisN pinned in the header with a white input; one "Public · live" tag per block.
+  - The B11 V4 spec (Vidya's 13 Oct review, 12 Nov build):
+    - Cards view: priority slice, interaction hierarchy with denominators, open too long by segment, today's 15 to
+      close, top 15 complaints and social oversight. The "how to read" strip and the long category note are removed.
+    - MD view: open too long for the bank and each business.
+    - Action layer: assign, notify preview, CSV export and status trail.
+    - Role switcher (MD's office, Head of CX, Business head (Cards), Service-delivery head), with service-delivery and
+      glossary pages.
+    - Presenter mode; fonts bundled for offline use; the sidebar opens over the page.
+    - P1: service metrics, team CSV upload, Ombudsman watch per business.
+  - Built as a new version, so every version stays (as HDFC did): V2 at `/role-based/indusind_bank/pulse-v2` is
+    unchanged; V3 at `pulse-v3` is a copy of V2 with the HDFC diff (3023db0..main) three-way merged in. The IndusInd
+    wording and data are kept. The LisN card on the role page carries version tabs V3 · V2, as the HDFC card does.
+  - Data: no existing figure changes. `periods_v3.py` adds a `v4` block computed from the same IndusInd records
+    (`scripts/indusind_v2/v4_blocks.py`). The rest of `periods.json` is identical to the committed file. Reconcile,
+    with the V4 checks: 0 failures.
+  - IndusInd wording:
+    - The cohort is "Pioneer (Ultra HNI)".
+    - The Internal Ombudsman is removed from the Assign owner list (IND-B2 §4.5: informed, never an owner).
+    - Back to roles stays at the foot of the sidebar instead of Ask LisN.
+    - No HDFC, PayZapp or reviewer names on screen.

@@ -10,9 +10,8 @@ import {
   INDUSIND_EARLIER_CARDS_HREF,
   INDUSIND_PULSE_ROLE_HREF,
   INDUSIND_PULSE_V2_COPY,
-  INDUSIND_PULSE_V2_HREF,
-  INDUSIND_PULSE_V2_VERSION,
   INDUSIND_PULSE_VERSION,
+  INDUSIND_PULSE_VERSIONS,
   INDUSIND_ROLE_COPY,
 } from "@/lib/role-based-dashboard/indusindBankIndustry";
 
@@ -112,9 +111,11 @@ export default function IndusIndRolePage() {
             })),
             {
               ...INDUSIND_PULSE_V2_COPY,
-              href: INDUSIND_PULSE_V2_HREF,
+              // The card opens the newest pulse; every version stays reachable through the tabs below it.
+              href: INDUSIND_PULSE_VERSIONS[0].href as string,
               Icon: Landmark,
-              version: INDUSIND_PULSE_V2_VERSION as string | null,
+              version: null as string | null,
+              versions: INDUSIND_PULSE_VERSIONS,
             },
             {
               ...INDUSIND_EARLIER_CARDS_COPY,
@@ -123,6 +124,103 @@ export default function IndusIndRolePage() {
               version: null,
             },
           ].map(({ Icon, ...role }) => {
+            const versions = "versions" in role ? role.versions : null;
+            const body = (
+              <>
+                <div
+                  style={{
+                    width: 42,
+                    height: 42,
+                    borderRadius: 10,
+                    background: `${accent}14`,
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    flexShrink: 0,
+                  }}
+                >
+                  <Icon size={20} color={accent} />
+                </div>
+                <div style={{ flex: 1 }}>
+                  <div
+                    style={{ fontSize: 18, fontWeight: 700, marginBottom: 4 }}
+                  >
+                    {role.name}
+                  </div>
+                  <div
+                    style={{ fontSize: 15, color: "#e8e9e9", lineHeight: 1.55 }}
+                  >
+                    {role.sub}
+                  </div>
+                </div>
+              </>
+            );
+            if (versions) {
+              // As on the HDFC LisN card: the card opens the newest version; the tabs open each version.
+              return (
+                <div
+                  key={role.id}
+                  style={{
+                    background: "#1a1a1a",
+                    border: "1px solid #2a2a2a",
+                    borderRadius: 14,
+                    padding: "14px 14px 16px",
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: 10,
+                  }}
+                >
+                  <Link
+                    href={role.href}
+                    style={{
+                      padding: "6px 8px",
+                      display: "flex",
+                      gap: 16,
+                      alignItems: "center",
+                      textDecoration: "none",
+                      color: "inherit",
+                    }}
+                  >
+                    {body}
+                  </Link>
+                  <nav
+                    data-testid="lisn-versions"
+                    aria-label="LisN version"
+                    style={{
+                      display: "flex",
+                      gap: 2,
+                      alignSelf: "flex-end",
+                      background: "#010101",
+                      border: "1px solid #2a2a2a",
+                      borderRadius: 8,
+                      padding: 3,
+                    }}
+                  >
+                    {versions.map((v, i) => (
+                      <Link
+                        key={v.href}
+                        href={v.href}
+                        title={v.title}
+                        style={{
+                          fontSize: 11,
+                          fontWeight: 800,
+                          letterSpacing: "0.04em",
+                          textTransform: "uppercase",
+                          padding: "4px 10px",
+                          borderRadius: 6,
+                          textDecoration: "none",
+                          lineHeight: 1,
+                          background: i === 0 ? accent : "transparent",
+                          color: i === 0 ? "#ffffff" : "#b9b9ba",
+                        }}
+                      >
+                        {v.label}
+                      </Link>
+                    ))}
+                  </nav>
+                </div>
+              );
+            }
             return (
               <Link
                 key={role.id}

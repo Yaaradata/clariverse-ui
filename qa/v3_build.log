@@ -1,0 +1,351 @@
+
+> frontend@0.1.0 build
+> next build
+
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+   ▲ Next.js 16.0.10 (Turbopack)
+
+   Creating an optimized production build ...
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ ✓ Compiled successfully in 31.8s
+   Running TypeScript ...
+   Collecting page data using 19 workers ...
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+   Generating static pages using 19 workers (0/612) ...
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+   Generating static pages using 19 workers (153/612) 
+ImperfectOrderDistribution: Processed bubbles {
+  count: 22,
+  firstBubble: {
+    x: 4.85,
+    y: 0.395,
+    r: 14,
+    label: 'Order auto-cancelled but payment captured'
+  }
+}
+   Generating static pages using 19 workers (306/612) 
+   Generating static pages using 19 workers (459/612) 
+ ✓ Generating static pages using 19 workers (612/612) in 11.0s
+   Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ○ /bot
+├ ○ /flipkart
+├ ○ /flipkart/chat
+├ ○ /flipkart/comp
+├ ○ /flipkart/comp/fraudulent
+├ ○ /flipkart/email
+├ ○ /flipkart/email/executive
+├ ○ /flipkart/email/finance
+├ ○ /flipkart/email/manager
+├ ○ /flipkart/email/ops
+├ ○ /flipkart/main-page
+├ ○ /flipkart/main-page/Channel Analysis
+├ ○ /flipkart/main-page/Intent Analysis
+├ ○ /flipkart/main-page/Operational Indicators & Actions
+├ ○ /flipkart/main-page/operational-indicators-actions
+├ ○ /flipkart/paingradation
+├ ○ /flipkart/paingradation/imperfectness
+├ ○ /flipkart/social
+├ ○ /flipkart/social/appstore
+├ ○ /flipkart/social/playstore
+├ ○ /flipkart/social/reddit
+├ ○ /flipkart/social/trustpilot
+├ ○ /flipkart/social/x
+├ ○ /flipkart/ticket
+├ ○ /flipkart/voice
+├ ○ /hdfc
+├ ○ /hdfc-pulse
+├ ○ /hdfc-pulse/oct13
+├ ○ /hdfc-pulse/oct13/action-queue
+├ ● /hdfc-pulse/oct13/business/[product]
+│ ├ /hdfc-pulse/oct13/business/cards
+│ ├ /hdfc-pulse/oct13/business/payzapp
+│ ├ /hdfc-pulse/oct13/business/accounts
+│ └ [+5 more paths]
+├ ● /hdfc-pulse/oct13/business/cards/[section]
+│ ├ /hdfc-pulse/oct13/business/cards/happy
+│ ├ /hdfc-pulse/oct13/business/cards/market
+│ └ /hdfc-pulse/oct13/business/cards/service
+├ ● /hdfc-pulse/oct13/customer/[id]
+│ ├ /hdfc-pulse/oct13/customer/XXXX4821
+│ ├ /hdfc-pulse/oct13/customer/XXXX2317
+│ ├ /hdfc-pulse/oct13/customer/XXXX3390
+│ └ [+9 more paths]
+├ ○ /hdfc-pulse/oct13/deliverables
+├ ○ /hdfc-pulse/oct13/head-cx
+├ ○ /hdfc-pulse/oct13/market
+├ ○ /hdfc-pulse/oct13/mds-office
+├ ● /hdfc-pulse/oct13/module/[id]
+│ ├ /hdfc-pulse/oct13/module/cards
+│ └ /hdfc-pulse/oct13/module/digital
+├ ○ /hdfc-pulse/oct13/my-view
+├ ○ /hdfc-pulse/oct13/priority
+├ ○ /hdfc-pulse/oct13/satisfaction
+├ ○ /hdfc-pulse/oct13/service-promise
+├ ● /hdfc-pulse/oct13/signal/[id]
+│ ├ /hdfc-pulse/oct13/signal/app_praise
+│ ├ /hdfc-pulse/oct13/signal/general_dissatisfaction
+│ ├ /hdfc-pulse/oct13/signal/app_speed_crash
+│ └ [+50 more paths]
+├ ○ /hdfc-pulse/v1
+├ ○ /hdfc-pulse/v1/head-cx
+├ ○ /hdfc-pulse/v1/market
+├ ○ /hdfc-pulse/v1/mds-office
+├ ○ /hdfc-pulse/v1/satisfaction
+├ ○ /hdfc-pulse/v1/service-promise
+├ ● /hdfc-pulse/v1/signal/[id]
+│ ├ /hdfc-pulse/v1/signal/app_praise
+│ ├ /hdfc-pulse/v1/signal/app_speed_crash
+│ ├ /hdfc-pulse/v1/signal/general_dissatisfaction
+│ └ [+50 more paths]
+├ ○ /hdfc-pulse/v2
+├ ○ /hdfc-pulse/v2/action-queue
+├ ● /hdfc-pulse/v2/business/[product]
+│ ├ /hdfc-pulse/v2/business/cards
+│ ├ /hdfc-pulse/v2/business/payzapp
+│ ├ /hdfc-pulse/v2/business/accounts
+│ └ [+5 more paths]
+├ ● /hdfc-pulse/v2/business/cards/[section]
+│ ├ /hdfc-pulse/v2/business/cards/happy
+│ ├ /hdfc-pulse/v2/business/cards/market
+│ └ /hdfc-pulse/v2/business/cards/service
+├ ● /hdfc-pulse/v2/customer/[id]
+│ ├ /hdfc-pulse/v2/customer/XXXX4821
+│ ├ /hdfc-pulse/v2/customer/XXXX2317
+│ ├ /hdfc-pulse/v2/customer/XXXX3390
+│ └ [+9 more paths]
+├ ○ /hdfc-pulse/v2/deliverables
+├ ○ /hdfc-pulse/v2/glossary
+├ ○ /hdfc-pulse/v2/head-cx
+├ ○ /hdfc-pulse/v2/market
+├ ○ /hdfc-pulse/v2/mds-office
+├ ● /hdfc-pulse/v2/module/[id]
+│ ├ /hdfc-pulse/v2/module/cards
+│ └ /hdfc-pulse/v2/module/digital
+├ ○ /hdfc-pulse/v2/my-view
+├ ○ /hdfc-pulse/v2/priority
+├ ○ /hdfc-pulse/v2/satisfaction
+├ ○ /hdfc-pulse/v2/service-delivery
+├ ○ /hdfc-pulse/v2/service-promise
+├ ● /hdfc-pulse/v2/signal/[id]
+│ ├ /hdfc-pulse/v2/signal/app_praise
+│ ├ /hdfc-pulse/v2/signal/general_dissatisfaction
+│ ├ /hdfc-pulse/v2/signal/app_speed_crash
+│ └ [+50 more paths]
+├ ○ /hdfc/chat
+├ ○ /hdfc/compliance-fci
+├ ○ /hdfc/compliance-fci/compliance
+├ ○ /hdfc/compliance-fci/compliance-signals
+├ ○ /hdfc/compliance-fci/fci
+├ ○ /hdfc/email
+├ ○ /hdfc/email/executive
+├ ○ /hdfc/email/finance
+├ ○ /hdfc/email/manager
+├ ○ /hdfc/email/ops
+├ ○ /hdfc/main-page
+├ ○ /hdfc/main-page/Channel Analysis
+├ ○ /hdfc/main-page/Intent Analysis
+├ ○ /hdfc/main-page/Operational Indicators & Actions
+├ ○ /hdfc/social
+├ ○ /hdfc/social/appstore
+├ ○ /hdfc/social/playstore
+├ ○ /hdfc/social/reddit
+├ ○ /hdfc/social/trustpilot
+├ ○ /hdfc/social/x
+├ ○ /hdfc/ticket
+├ ○ /hdfc/voice
+├ ○ /natwest-pulse
+├ ○ /natwest-pulse/v1
+├ ○ /natwest-pulse/v1/action-queue
+├ ● /natwest-pulse/v1/business/[product]
+│ ├ /natwest-pulse/v1/business/cards
+│ ├ /natwest-pulse/v1/business/current_accounts
+│ ├ /natwest-pulse/v1/business/payments_fraud
+│ └ [+3 more paths]
+├ ● /natwest-pulse/v1/business/cards/[section]
+│ ├ /natwest-pulse/v1/business/cards/happy
+│ ├ /natwest-pulse/v1/business/cards/market
+│ └ /natwest-pulse/v1/business/cards/service
+├ ● /natwest-pulse/v1/customer/[id]
+│ ├ /natwest-pulse/v1/customer/XXXX4821
+│ ├ /natwest-pulse/v1/customer/XXXX2317
+│ ├ /natwest-pulse/v1/customer/XXXX3390
+│ └ [+9 more paths]
+├ ○ /natwest-pulse/v1/deliverables
+├ ○ /natwest-pulse/v1/head-cx
+├ ○ /natwest-pulse/v1/market
+├ ○ /natwest-pulse/v1/mds-office
+├ ● /natwest-pulse/v1/module/[id]
+│ ├ /natwest-pulse/v1/module/cards
+│ └ /natwest-pulse/v1/module/cora_digital
+├ ○ /natwest-pulse/v1/my-view
+├ ○ /natwest-pulse/v1/priority
+├ ○ /natwest-pulse/v1/satisfaction
+├ ○ /natwest-pulse/v1/service-promise
+├ ● /natwest-pulse/v1/signal/[id]
+│ ├ /natwest-pulse/v1/signal/app_praise
+│ ├ /natwest-pulse/v1/signal/other
+│ ├ /natwest-pulse/v1/signal/app_usability
+│ └ [+57 more paths]
+├ ○ /robots.txt
+├ ƒ /role-based
+├ ƒ /role-based/[industryId]
+├ ƒ /role-based/[industryId]/[roleId]
+├ ƒ /role-based/indusind_bank
+├ ƒ /role-based/indusind_bank/customer-pulse
+├ ƒ /role-based/indusind_bank/customer-pulse/approvals
+├ ƒ /role-based/indusind_bank/customer-pulse/cards
+├ ƒ /role-based/indusind_bank/customer-pulse/deposits
+├ ƒ /role-based/indusind_bank/customer-pulse/peers
+├ ƒ /role-based/indusind_bank/customer-pulse/risk
+├ ƒ /role-based/indusind_bank/pulse-v2
+├ ƒ /role-based/indusind_bank/pulse-v2/action-queue
+├ ƒ /role-based/indusind_bank/pulse-v2/business/[product]
+├ ƒ /role-based/indusind_bank/pulse-v2/business/cards/[section]
+├ ƒ /role-based/indusind_bank/pulse-v2/customer/[id]
+├ ƒ /role-based/indusind_bank/pulse-v2/deliverables
+├ ƒ /role-based/indusind_bank/pulse-v2/head-cx
+├ ƒ /role-based/indusind_bank/pulse-v2/market
+├ ƒ /role-based/indusind_bank/pulse-v2/mds-office
+├ ƒ /role-based/indusind_bank/pulse-v2/module/[id]
+├ ƒ /role-based/indusind_bank/pulse-v2/my-view
+├ ƒ /role-based/indusind_bank/pulse-v2/priority
+├ ƒ /role-based/indusind_bank/pulse-v2/satisfaction
+├ ƒ /role-based/indusind_bank/pulse-v2/service-promise
+├ ƒ /role-based/indusind_bank/pulse-v2/signal/[id]
+├ ○ /signal-brief
+├ ○ /signal-brief/actions
+├ ○ /signal-brief/business/retail
+├ ○ /signal-brief/more
+├ ○ /signal-brief/note
+├ ● /signal-brief/pattern/[id]
+│ ├ /signal-brief/pattern/p01
+│ ├ /signal-brief/pattern/p02
+│ ├ /signal-brief/pattern/p03
+│ └ /signal-brief/pattern/p04
+├ ○ /signal-brief/product/cards
+├ ○ /standard-chartered
+├ ○ /standard-chartered/chat
+├ ○ /standard-chartered/compliance-fci
+├ ○ /standard-chartered/compliance-fci/compliance
+├ ○ /standard-chartered/compliance-fci/compliance-signals
+├ ○ /standard-chartered/compliance-fci/fci
+├ ○ /standard-chartered/email
+├ ○ /standard-chartered/email/executive
+├ ○ /standard-chartered/email/finance
+├ ○ /standard-chartered/email/manager
+├ ○ /standard-chartered/email/ops
+├ ○ /standard-chartered/main-page
+├ ○ /standard-chartered/main-page/Channel Analysis
+├ ○ /standard-chartered/main-page/Intent Analysis
+├ ○ /standard-chartered/main-page/Operational Indicators & Actions
+├ ○ /standard-chartered/social
+├ ○ /standard-chartered/social/appstore
+├ ○ /standard-chartered/social/playstore
+├ ○ /standard-chartered/social/reddit
+├ ○ /standard-chartered/social/trustpilot
+├ ○ /standard-chartered/social/x
+├ ○ /standard-chartered/ticket
+├ ○ /standard-chartered/voice
+├ ○ /swedbank
+├ ○ /swedbank-pulse
+├ ○ /swedbank-pulse/v1
+├ ○ /swedbank-pulse/v1/action-queue
+├ ● /swedbank-pulse/v1/business/[product]
+│ ├ /swedbank-pulse/v1/business/everyday_accounts_app
+│ ├ /swedbank-pulse/v1/business/payments_swish
+│ ├ /swedbank-pulse/v1/business/cards
+│ └ [+3 more paths]
+├ ● /swedbank-pulse/v1/business/everyday_accounts_app/[section]
+│ ├ /swedbank-pulse/v1/business/everyday_accounts_app/happy
+│ ├ /swedbank-pulse/v1/business/everyday_accounts_app/market
+│ └ /swedbank-pulse/v1/business/everyday_accounts_app/service
+├ ● /swedbank-pulse/v1/customer/[id]
+│ ├ /swedbank-pulse/v1/customer/XXXX4821
+│ ├ /swedbank-pulse/v1/customer/XXXX2317
+│ ├ /swedbank-pulse/v1/customer/XXXX3390
+│ └ [+9 more paths]
+├ ○ /swedbank-pulse/v1/deliverables
+├ ○ /swedbank-pulse/v1/head-cx
+├ ○ /swedbank-pulse/v1/head-of-cx
+├ ○ /swedbank-pulse/v1/market
+├ ○ /swedbank-pulse/v1/mds-office
+├ ● /swedbank-pulse/v1/module/[id]
+│ ├ /swedbank-pulse/v1/module/everyday_accounts_app
+│ └ /swedbank-pulse/v1/module/nina_digital
+├ ○ /swedbank-pulse/v1/my-view
+├ ○ /swedbank-pulse/v1/priority
+├ ○ /swedbank-pulse/v1/satisfaction
+├ ○ /swedbank-pulse/v1/service-promise
+├ ● /swedbank-pulse/v1/signal/[id]
+│ ├ /swedbank-pulse/v1/signal/mortgage_rate
+│ ├ /swedbank-pulse/v1/signal/investments_wealth
+│ ├ /swedbank-pulse/v1/signal/app_praise
+│ └ [+57 more paths]
+├ ○ /swedbank/chat
+├ ○ /swedbank/compliance-fci
+├ ○ /swedbank/compliance-fci/compliance
+├ ○ /swedbank/compliance-fci/compliance-signals
+├ ○ /swedbank/compliance-fci/unit-performance
+├ ○ /swedbank/email
+├ ○ /swedbank/email/executive
+├ ○ /swedbank/email/finance
+├ ○ /swedbank/email/manager
+├ ○ /swedbank/email/ops
+├ ○ /swedbank/main-page
+├ ○ /swedbank/main-page/Channel Analysis
+├ ○ /swedbank/main-page/Intent Analysis
+├ ○ /swedbank/main-page/Operational Indicators & Actions
+├ ○ /swedbank/social
+├ ○ /swedbank/social/appstore
+├ ○ /swedbank/social/playstore
+├ ○ /swedbank/social/reddit
+├ ○ /swedbank/social/trustpilot
+├ ○ /swedbank/social/x
+├ ○ /swedbank/ticket
+└ ○ /swedbank/voice
+
+
+○  (Static)   prerendered as static content
+●  (SSG)      prerendered as static HTML (uses generateStaticParams)
+ƒ  (Dynamic)  server-rendered on demand
+

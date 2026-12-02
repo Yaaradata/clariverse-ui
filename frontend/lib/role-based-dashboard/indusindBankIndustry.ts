@@ -13,18 +13,34 @@ export const INDUSIND_PULSE_ROLE_HREF: Record<string, string> = {
   [INDUSIND_CEO_OFFICE_ROLE_ID]: INDUSIND_PULSE_BASE,
   [INDUSIND_HEAD_CX_ROLE_ID]: `${INDUSIND_PULSE_BASE}?v=cx`,
   [INDUSIND_HEAD_CARDS_ROLE_ID]: `${INDUSIND_PULSE_BASE}/cards?r=cards`,
-  indusind_mds_office_v2: "/role-based/indusind_bank/pulse-v2/mds-office",
+  indusind_mds_office_v2: "/role-based/indusind_bank/pulse-v3/mds-office",
 };
 
 /** Pulse V2: the clone of the HDFC pulse V2 screens (MD's office / Head of CX), under /role-based/indusind_bank/pulse-v2. */
 export const INDUSIND_PULSE_V2_ROLE_ID = "indusind_mds_office_v2" as const;
 export const INDUSIND_PULSE_V2_VERSION = "V2" as const;
 export const INDUSIND_PULSE_V2_HREF = `/role-based/${INDUSIND_BANK_INDUSTRY_ID}/pulse-v2/mds-office`;
+/** Pulse V3: the IndusInd V2 screens with the HDFC V4 changes (actions, roles, presenter mode), under pulse-v3. */
+export const INDUSIND_PULSE_V3_HREF = `/role-based/${INDUSIND_BANK_INDUSTRY_ID}/pulse-v3/mds-office`;
 export const INDUSIND_PULSE_V2_COPY = {
   id: INDUSIND_PULSE_V2_ROLE_ID,
-  name: "MD's office / Head of CX",
+  name: "MD's office & Head of CX · LisN",
   sub: "The pulse first, then today's morning brief, business by business",
 } as const;
+
+/** Every pulse version stays reachable, as tabs on the one LisN card (newest first, as on the HDFC card). */
+export const INDUSIND_PULSE_VERSIONS = [
+  {
+    label: "V3",
+    href: INDUSIND_PULSE_V3_HREF,
+    title: "Current: with actions, roles and presenter mode",
+  },
+  {
+    label: "V2",
+    href: INDUSIND_PULSE_V2_HREF,
+    title: "Customer pulse as built on 6 Oct, before the actions and roles",
+  },
+] as const;
 
 /** The earlier Head of Cards demo (transactions and offers, blockers, drilldowns). Rendered by the shared role page. */
 export const INDUSIND_EARLIER_CARDS_ROLE_ID = "head_cards" as const;

@@ -1,0 +1,10 @@
+[ok] 1. Breaking 2 + Hot 3 + Stable 6 = 11 patterns
+[ok] 2. 286 − 11 = 275 quiet themes; quoted as [275]
+[ok] 3. strip steps derived: needYou 2 · ownerActing 5 · moving 11 · contacts 2390100
+[ok] 4. daysEarlier = report date − flagged date
+[ok] 5. every pattern on Actions, in the table and in Ask LisN
+[ok] 6. no figure, % or month typed into a component or copy.ts
+[ok] 7. every widget has a layer chip
+[ok] B3. each repeated figure reads the same everywhere
+
+check_consistency: 8 of 8 passed
