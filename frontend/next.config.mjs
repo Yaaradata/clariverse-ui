@@ -35,10 +35,10 @@ const nextConfig = {
       // The earlier Head of Cards demo (head_cards) is listed again and served as it was (not redirected).
       { source: '/role-based/indusind_bank/indusind_head_cards', destination: '/role-based/indusind_bank/customer-pulse/cards?r=cards', permanent: false },
       { source: '/role-based/indusind_bank/indusind_ceo_office', destination: '/role-based/indusind_bank/customer-pulse', permanent: false },
-      { source: '/role-based/indusind_bank/indusind_mds_office_v2', destination: '/role-based/indusind_bank/pulse-v3/mds-office', permanent: false },
+      { source: '/role-based/indusind_bank/indusind_mds_office_v2', destination: '/role-based/indusind_bank/pulse-v4/mds-office', permanent: false },
       { source: '/role-based/indusind_bank/indusind_head_cx', destination: '/role-based/indusind_bank/customer-pulse?v=cx', permanent: false },
       // Any other single segment under the IndusInd role page goes back to it (the earlier cards demo and pulse V2 excepted).
-      { source: '/role-based/indusind_bank/:slug((?!customer-pulse|pulse-v2|pulse-v3|head_cards$)[^/]+)', destination: '/role-based/indusind_bank', permanent: false },
+      { source: '/role-based/indusind_bank/:slug((?!customer-pulse|pulse-v2|pulse-v3|pulse-v4|head_cards$)[^/]+)', destination: '/role-based/indusind_bank', permanent: false },
     ];
   },
   // IndusInd and NatWest demos: never indexed, on top of Deployment Protection and the page-level robots meta.

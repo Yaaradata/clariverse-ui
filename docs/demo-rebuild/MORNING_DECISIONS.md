@@ -1369,3 +1369,22 @@ Numbered from NW-D45: NW-D40 to NW-D44 were already used by Pass 2 (§8–11 and
     - Same daily rate over the longer window: targets × 153/91, 54,000 sample rows.
     - Personas and escalation emails move nine weeks on (29 Sep → 1 Dec, same weekday).
   - Checks: `check_reconcile_v3` 0 failures; volume validation 0 to fix; `check_pii` and `lint_terms` 0 hits.
+- **IV-72 · IndusInd pulse V4: the 2 Dec readability pass (user request, 2 Dec).** V4 is a copy of V3 with the reviewer's
+  and the `lisn-ux-readability` agent's fixes (FB-021 to FB-026). V3 is left as committed.
+  - Folders: `components/indusind-v4`, `lib/indusind-v4`, `app/role-based/indusind_bank/pulse-v4`, `scripts/indusind_v4`.
+  - Data:
+    - V4 reads all of V3's data.
+    - It has one file of its own: `data/out/indusind_v4/periods.json`, the same figures with the new wording, built by
+      `scripts/indusind_v4/run_all.sh`.
+  - The LisN card on the role page shows the tabs V4 · V3 · V2 and opens V4.
+- **IV-73 · IndusInd pulse V4: UX review of every screen (user request, 2–3 Dec).** The `lisn-ux-readability` agent
+  reviewed all V4 screens at 1920, 1707 and 1280 (1920 at 150% zoom).
+  - Applied: its fix lists (figure-first shares, plain words, bigger rings and text) and the morning-brief card rebuild.
+  - Dropped, with the user's approval:
+    - always-full rings;
+    - tiles and tables that repeat a figure on the same screen;
+    - small clutter;
+    - Ask LisN trims: the empty Issue column, and 5 suggestions instead of 17.
+  - Action lists show "Case N"; the real ID stays in the CSV and the tooltip.
+  - Fixed a glossary bug: `DEFS` now lives in `lib/indusind-v4/defs.ts`.
+  - V3 unchanged.

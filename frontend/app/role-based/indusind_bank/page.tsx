@@ -202,11 +202,18 @@ export default function IndusIndRolePage() {
                         href={v.href}
                         title={v.title}
                         style={{
-                          fontSize: 11,
+                          fontSize: 12.5,
                           fontWeight: 800,
                           letterSpacing: "0.04em",
                           textTransform: "uppercase",
-                          padding: "4px 10px",
+                          // About 44 x 28 px: big enough to read and to hit.
+                          minWidth: 44,
+                          minHeight: 28,
+                          padding: "7px 12px",
+                          boxSizing: "border-box",
+                          display: "inline-flex",
+                          alignItems: "center",
+                          justifyContent: "center",
                           borderRadius: 6,
                           textDecoration: "none",
                           lineHeight: 1,
@@ -302,7 +309,12 @@ export default function IndusIndRolePage() {
             lineHeight: 1.6,
           }}
         >
-          {common.footer}
+          {/* The footer text is V1's (shared with the V1 screens); its freeze date is V1's, so say so here, where the
+              V2–V4 tabs show data to 30 Nov. */}
+          {common.footer.replace(
+            "Data frozen",
+            "Customer pulse V1 data frozen",
+          )}
         </footer>
       </div>
     </div>
