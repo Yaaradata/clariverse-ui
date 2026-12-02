@@ -1,0 +1,1292 @@
+{
+ "needs_you": [
+  "release-pulse",
+  "complaint_handling",
+  "deposits_rates"
+ ],
+ "this_week": [
+  "loan_servicing",
+  "closure_requests",
+  "account_freeze",
+  "unsolicited_calls",
+  "card_variant_migration",
+  "fraud_scam"
+ ],
+ "improving": [
+  "app_praise",
+  "service_praise"
+ ],
+ "since_830": [
+  {
+   "theme": "complaint_handling",
+   "label": "Complaints closed without resolution",
+   "count": 8,
+   "owner": "cx",
+   "owner_label": "CX",
+   "exemplars": [
+    "x:2127379036292944366",
+    "x:2127356300346671200"
+   ]
+  },
+  {
+   "theme": "login_mpin",
+   "label": "Login, MPIN and registration",
+   "count": 7,
+   "owner": "digital",
+   "owner_label": "Digital",
+   "exemplars": [
+    "x:2127386079246598609",
+    "x:2127368182629597505"
+   ]
+  },
+  {
+   "theme": "app_speed_crash",
+   "label": "App speed, loading and crashes",
+   "count": 7,
+   "owner": "digital",
+   "owner_label": "Digital",
+   "exemplars": [
+    "x:2127397272023650376",
+    "x:2127354981913436628"
+   ]
+  }
+ ],
+ "since_830_total": 179,
+ "since_830_from": "2026-11-30T08:30:00+05:30",
+ "top_riser": "complaint_handling",
+ "routing": [
+  {
+   "owner": "digital",
+   "owner_label": "Digital",
+   "themes": [
+    {
+     "id": "app_speed_crash",
+     "label": "App speed, loading and crashes",
+     "count": 2092,
+     "status": "watching"
+    },
+    {
+     "id": "login_mpin",
+     "label": "Login, MPIN and registration",
+     "count": 1146,
+     "status": "watching"
+    },
+    {
+     "id": "device_security_block",
+     "label": "Device security blocks and false alerts",
+     "count": 890,
+     "status": "watching"
+    }
+   ],
+   "total": 4487
+  },
+  {
+   "owner": "cards",
+   "owner_label": "Cards",
+   "themes": [
+    {
+     "id": "card_eligibility_upgrade",
+     "label": "Card eligibility, upgrade and LTF requests",
+     "count": 707,
+     "status": "watching"
+    },
+    {
+     "id": "rewards_value",
+     "label": "Rewards value, devaluation and caps",
+     "count": 540,
+     "status": "watching"
+    },
+    {
+     "id": "reward_redemption",
+     "label": "Reward redemption and vouchers",
+     "count": 292,
+     "status": "watching"
+    }
+   ],
+   "total": 2058
+  },
+  {
+   "owner": "cx",
+   "owner_label": "CX",
+   "themes": [
+    {
+     "id": "care_unreachable",
+     "label": "Customer care unreachable or unhelpful",
+     "count": 440,
+     "status": "watching"
+    },
+    {
+     "id": "complaint_handling",
+     "label": "Complaints closed without resolution",
+     "count": 363,
+     "status": "needs_you"
+    }
+   ],
+   "total": 803
+  },
+  {
+   "owner": "operations",
+   "owner_label": "Operations",
+   "themes": [
+    {
+     "id": "closure_requests",
+     "label": "Account and card closure requests",
+     "count": 300,
+     "status": "this_week"
+    },
+    {
+     "id": "statements_documents",
+     "label": "Statements, certificates and documents",
+     "count": 174,
+     "status": "watching"
+    },
+    {
+     "id": "atm_debit_card",
+     "label": "Debit card and ATM",
+     "count": 161,
+     "status": "watching"
+    }
+   ],
+   "total": 879
+  },
+  {
+   "owner": "payments",
+   "owner_label": "Payments",
+   "themes": [
+    {
+     "id": "merchant_pos",
+     "label": "Merchant QR, POS and sound box",
+     "count": 87,
+     "status": "watching"
+    },
+    {
+     "id": "upi_failures",
+     "label": "UPI payments failing or pending",
+     "count": 77,
+     "status": "watching"
+    },
+    {
+     "id": "failed_txn_reversal",
+     "label": "Failed transaction reversal",
+     "count": 31,
+     "status": "watching"
+    }
+   ],
+   "total": 195
+  },
+  {
+   "owner": "loans",
+   "owner_label": "Loans",
+   "themes": [
+    {
+     "id": "loan_servicing",
+     "label": "EMI and loan account servicing",
+     "count": 91,
+     "status": "this_week"
+    },
+    {
+     "id": "loan_processing",
+     "label": "Loan processing and disbursal",
+     "count": 35,
+     "status": "watching"
+    },
+    {
+     "id": "loan_closure_documents",
+     "label": "Loan closure, foreclosure and documents",
+     "count": 21,
+     "status": "watching"
+    }
+   ],
+   "total": 147
+  },
+  {
+   "owner": "retail",
+   "owner_label": "Retail",
+   "themes": [
+    {
+     "id": "branch_service",
+     "label": "Branch service and staff behaviour",
+     "count": 365,
+     "status": "watching"
+    },
+    {
+     "id": "deposits_rates",
+     "label": "Deposits and interest rates",
+     "count": 125,
+     "status": "needs_you"
+    },
+    {
+     "id": "account_opening",
+     "label": "Account opening and product conversion",
+     "count": 113,
+     "status": "watching"
+    }
+   ],
+   "total": 715
+  },
+  {
+   "owner": "compliance",
+   "owner_label": "Compliance",
+   "themes": [
+    {
+     "id": "recovery_conduct",
+     "label": "Recovery and collection conduct",
+     "count": 105,
+     "status": "watching"
+    },
+    {
+     "id": "unsolicited_calls",
+     "label": "Unsolicited sales calls and use of data",
+     "count": 46,
+     "status": "this_week"
+    },
+    {
+     "id": "credit_report",
+     "label": "CIBIL and credit-report correction",
+     "count": 36,
+     "status": "watching"
+    }
+   ],
+   "total": 219
+  },
+  {
+   "owner": "fraud_cyber",
+   "owner_label": "Fraud and Cyber",
+   "themes": [
+    {
+     "id": "fraud_scam",
+     "label": "Fraud and scam calls",
+     "count": 55,
+     "status": "this_week"
+    },
+    {
+     "id": "unauthorised_txn",
+     "label": "Unauthorised transactions",
+     "count": 43,
+     "status": "watching"
+    },
+    {
+     "id": "phishing",
+     "label": "Phishing messages and fake links",
+     "count": 22,
+     "status": "watching"
+    }
+   ],
+   "total": 120
+  },
+  {
+   "owner": "rm",
+   "owner_label": "RM",
+   "themes": [
+    {
+     "id": "rm_service",
+     "label": "Relationship manager service",
+     "count": 63,
+     "status": "watching"
+    }
+   ],
+   "total": 63
+  },
+  {
+   "owner": "product",
+   "owner_label": "Product",
+   "themes": [
+    {
+     "id": "investments_wealth",
+     "label": "Investments and mutual funds",
+     "count": 158,
+     "status": "watching"
+    }
+   ],
+   "total": 158
+  }
+ ],
+ "release_pulse": {
+  "id": "release-pulse",
+  "label": "Release pulse: the fix list customers have written",
+  "app": "INDIE app",
+  "owner": "digital",
+  "owner_label": "Digital",
+  "pillar": "availability",
+  "rung": "Voice",
+  "action": "Route with evidence",
+  "status": "needs_you",
+  "count": 4211,
+  "n_reviews": 9476,
+  "ranks_top": true,
+  "largest_other_theme": 2092,
+  "new_app_n": 6106,
+  "new_app_negative": 2947,
+  "by_store": {
+   "playstore": {
+    "store": "playstore",
+    "store_label": "Play Store",
+    "n_reviews": 9073,
+    "share_positive": 53.3,
+    "avg_rating": 3.17,
+    "new_app_n": 5991,
+    "new_app_avg": 3.0,
+    "new_app_share_positive": 48.9,
+    "new_app_negative": 2872,
+    "old_app_n": 3082,
+    "old_app_avg": 3.51,
+    "old_app_share_positive": 61.8
+   },
+   "appstore": {
+    "store": "appstore",
+    "store_label": "App Store",
+    "n_reviews": 403,
+    "share_positive": 27.3,
+    "avg_rating": 2.21,
+    "new_app_n": 115,
+    "new_app_avg": 2.37,
+    "new_app_share_positive": 31.3,
+    "new_app_negative": 75,
+    "old_app_n": 288,
+    "old_app_avg": 2.15,
+    "old_app_share_positive": 25.7
+   }
+  },
+  "fix_list": [
+   {
+    "issue": "App speed, loading and crashes",
+    "theme": "app_speed_crash",
+    "count": 934,
+    "owner": "digital",
+    "first_seen_version": "1.1.26",
+    "latest_version_seen": "2.8.0",
+    "example_ids": [
+     "playstore:11ef738f-0ba0-4858-9379-7908dc577591",
+     "playstore:2ae55a60-3f11-47c9-b8b1-7eb9bed0fb67",
+     "appstore:14379854421"
+    ],
+    "feature_asks": [
+     "the untrusted screen reader detected on",
+     "the untrusted screen reader",
+     "on line banking in indusind",
+     "the error or update"
+    ]
+   },
+   {
+    "issue": "Device security blocks and false alerts",
+    "theme": "device_security_block",
+    "count": 844,
+    "owner": "digital",
+    "first_seen_version": "1.1.66",
+    "latest_version_seen": "2.8.0",
+    "example_ids": [
+     "playstore:b5c82dff-9454-48c7-ad32-96b51df72690",
+     "playstore:05865f03-6700-4cbc-89a9-3e4646446102",
+     "appstore:14380497398"
+    ],
+    "feature_asks": [
+     "the untrusted screen reader detected on",
+     "the untrusted screen reader",
+     "untrusted screen reader",
+     "a solution"
+    ]
+   },
+   {
+    "issue": "Login, MPIN and registration",
+    "theme": "login_mpin",
+    "count": 622,
+    "owner": "digital",
+    "first_seen_version": "1.1.36",
+    "latest_version_seen": "2.8.0",
+    "example_ids": [
+     "playstore:0674bc69-048c-4ca4-b7e2-c1832fff5fdf",
+     "playstore:800c2002-bc11-4ef6-8eed-eac1cc55aaec",
+     "appstore:14379913297"
+    ],
+    "feature_asks": [
+     "the untrusted screen reader detected on",
+     "the untrusted screen reader",
+     "a solution",
+     "the untrusted screen recorder"
+    ]
+   },
+   {
+    "issue": "New app and update experience",
+    "theme": "new_app_release",
+    "count": 163,
+    "owner": "digital",
+    "first_seen_version": "1.1.72",
+    "latest_version_seen": "2.8.0",
+    "example_ids": [
+     "playstore:e3d9034c-850c-481e-a2bb-c7edd5e2558c",
+     "playstore:a373eac4-c159-4fd7-9066-a28de86bd2ef",
+     "appstore:14796237531"
+    ],
+    "feature_asks": [
+     "the untrusted screen reader detected on",
+     "the untrusted screen reader in your",
+     "this feature or provide a proper",
+     "a solution at the earliest as"
+    ]
+   },
+   {
+    "issue": "Customer care unreachable or unhelpful",
+    "theme": "care_unreachable",
+    "count": 90,
+    "owner": "cx",
+    "first_seen_version": "2.0.4",
+    "latest_version_seen": "2.8.0",
+    "example_ids": [
+     "playstore:687cd655-ec63-4834-ab25-5e778977e0f1",
+     "playstore:3d0aaebb-bd96-4e80-937f-65298e06aa1f",
+     "appstore:14784879432"
+    ],
+    "feature_asks": [
+     "this feature for better convenience",
+     "this feature or provide a proper",
+     "me with the genuine reason why"
+    ]
+   },
+   {
+    "issue": "Statements, certificates and documents",
+    "theme": "statements_documents",
+    "count": 30,
+    "owner": "operations",
+    "first_seen_version": "1.1.64",
+    "latest_version_seen": "2.8.0",
+    "example_ids": [
+     "playstore:f856082f-9f02-430c-ab38-9305305b877b",
+     "appstore:14796382256",
+     "playstore:57cc7205-0b2d-474b-9ad9-128f5d5d1aab"
+    ],
+    "feature_asks": [
+     "untrusted screen reader"
+    ]
+   },
+   {
+    "issue": "Account and card closure requests",
+    "theme": "closure_requests",
+    "count": 28,
+    "owner": "operations",
+    "first_seen_version": "2.0.4",
+    "latest_version_seen": "2.8.0",
+    "example_ids": [
+     "playstore:bc5b736c-264c-4674-8ab8-77deafdc4851",
+     "playstore:d46cdf8c-bfb2-4fcd-9e24-ffc17a668985"
+    ],
+    "feature_asks": [
+     "the untrusted screen reader from ur",
+     "the untrusted screen reader deducted you",
+     "the untrusted screen reader detected on"
+    ]
+   },
+   {
+    "issue": "Account opening and product conversion",
+    "theme": "account_opening",
+    "count": 20,
+    "owner": "retail",
+    "first_seen_version": "2.3.1",
+    "latest_version_seen": "2.8.0",
+    "example_ids": [
+     "playstore:d78069a0-bd54-49f9-bb35-a2df350423ba",
+     "playstore:19edb9b9-d6b7-4e64-81a7-135a2d527fc5"
+    ],
+    "feature_asks": []
+   }
+  ],
+  "versions_by_store": {
+   "playstore": [
+    {
+     "version": "2.8.0",
+     "n": 503,
+     "ratings": {
+      "1": 258,
+      "2": 15,
+      "3": 16,
+      "4": 22,
+      "5": 192
+     },
+     "avg_rating": 2.75,
+     "share_positive": 42.5,
+     "share_negative": 54.3
+    },
+    {
+     "version": "2.7.0",
+     "n": 877,
+     "ratings": {
+      "1": 172,
+      "2": 18,
+      "3": 27,
+      "4": 58,
+      "5": 602
+     },
+     "avg_rating": 4.03,
+     "share_positive": 75.3,
+     "share_negative": 21.7
+    },
+    {
+     "version": "2.6.0",
+     "n": 3323,
+     "ratings": {
+      "1": 1346,
+      "2": 101,
+      "3": 95,
+      "4": 201,
+      "5": 1580
+     },
+     "avg_rating": 3.17,
+     "share_positive": 53.6,
+     "share_negative": 43.5
+    },
+    {
+     "version": "2.5.0",
+     "n": 2668,
+     "ratings": {
+      "1": 1339,
+      "2": 86,
+      "3": 97,
+      "4": 114,
+      "5": 1032
+     },
+     "avg_rating": 2.78,
+     "share_positive": 43.0,
+     "share_negative": 53.4
+    },
+    {
+     "version": "2.3.1",
+     "n": 1487,
+     "ratings": {
+      "1": 384,
+      "2": 41,
+      "3": 65,
+      "4": 120,
+      "5": 877
+     },
+     "avg_rating": 3.72,
+     "share_positive": 67.0,
+     "share_negative": 28.6
+    },
+    {
+     "version": "2.0.9",
+     "n": 59,
+     "ratings": {
+      "1": 46,
+      "2": 0,
+      "3": 1,
+      "4": 2,
+      "5": 10
+     },
+     "avg_rating": 1.81,
+     "share_positive": 20.3,
+     "share_negative": 78.0
+    },
+    {
+     "version": "2.0.7",
+     "n": 14,
+     "ratings": {
+      "1": 10,
+      "2": 2,
+      "3": 0,
+      "4": 0,
+      "5": 2
+     },
+     "avg_rating": 1.71,
+     "share_positive": 14.3,
+     "share_negative": 85.7
+    },
+    {
+     "version": "2.0.4",
+     "n": 39,
+     "ratings": {
+      "1": 27,
+      "2": 2,
+      "3": 2,
+      "4": 3,
+      "5": 5
+     },
+     "avg_rating": 1.9,
+     "share_positive": 20.5,
+     "share_negative": 74.4
+    },
+    {
+     "version": "2.0.3",
+     "n": 15,
+     "ratings": {
+      "1": 11,
+      "2": 2,
+      "3": 0,
+      "4": 0,
+      "5": 2
+     },
+     "avg_rating": 1.67,
+     "share_positive": 13.3,
+     "share_negative": 86.7
+    },
+    {
+     "version": "2.0.2",
+     "n": 20,
+     "ratings": {
+      "1": 19,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 1
+     },
+     "avg_rating": 1.2,
+     "share_positive": 5.0,
+     "share_negative": 95.0
+    }
+   ],
+   "appstore": [
+    {
+     "version": "2.7.0",
+     "n": 45,
+     "ratings": {
+      "1": 21,
+      "2": 3,
+      "3": 2,
+      "4": 1,
+      "5": 18
+     },
+     "avg_rating": 2.82,
+     "share_positive": 42.2,
+     "share_negative": 53.3
+    },
+    {
+     "version": "2.6.0",
+     "n": 69,
+     "ratings": {
+      "1": 37,
+      "2": 4,
+      "3": 3,
+      "4": 1,
+      "5": 24
+     },
+     "avg_rating": 2.58,
+     "share_positive": 36.2,
+     "share_negative": 59.4
+    },
+    {
+     "version": "2.5.0",
+     "n": 46,
+     "ratings": {
+      "1": 31,
+      "2": 3,
+      "3": 1,
+      "4": 1,
+      "5": 10
+     },
+     "avg_rating": 2.04,
+     "share_positive": 23.9,
+     "share_negative": 73.9
+    },
+    {
+     "version": "2.4.1",
+     "n": 106,
+     "ratings": {
+      "1": 74,
+      "2": 3,
+      "3": 5,
+      "4": 2,
+      "5": 22
+     },
+     "avg_rating": 2.01,
+     "share_positive": 22.6,
+     "share_negative": 72.6
+    },
+    {
+     "version": "2.3.1",
+     "n": 105,
+     "ratings": {
+      "1": 78,
+      "2": 6,
+      "3": 4,
+      "4": 3,
+      "5": 14
+     },
+     "avg_rating": 1.75,
+     "share_positive": 16.2,
+     "share_negative": 80.0
+    },
+    {
+     "version": "2.3.0",
+     "n": 10,
+     "ratings": {
+      "1": 6,
+      "2": 1,
+      "3": 0,
+      "4": 0,
+      "5": 3
+     },
+     "avg_rating": 2.3,
+     "share_positive": 30.0,
+     "share_negative": 70.0
+    },
+    {
+     "version": "2.1.0",
+     "n": 13,
+     "ratings": {
+      "1": 4,
+      "2": 4,
+      "3": 1,
+      "4": 0,
+      "5": 4
+     },
+     "avg_rating": 2.69,
+     "share_positive": 30.8,
+     "share_negative": 61.5
+    }
+   ]
+  },
+  "exemplars": [
+   "playstore:11ef738f-0ba0-4858-9379-7908dc577591",
+   "playstore:0674bc69-048c-4ca4-b7e2-c1832fff5fdf",
+   "appstore:14380497398",
+   "appstore:14379840433"
+  ],
+  "praise_exemplars": [
+   "playstore:f82a4b2e-2474-4388-a2f4-e41414120d72",
+   "playstore:14f2046c-5cca-493a-8c7c-eb31182a443a",
+   "appstore:14852809161"
+  ],
+  "daily_negative": [
+   {
+    "date": "2026-07-01",
+    "count": 2
+   },
+   {
+    "date": "2026-07-02",
+    "count": 2
+   },
+   {
+    "date": "2026-07-03",
+    "count": 4
+   },
+   {
+    "date": "2026-07-05",
+    "count": 3
+   },
+   {
+    "date": "2026-07-06",
+    "count": 3
+   },
+   {
+    "date": "2026-07-17",
+    "count": 1
+   },
+   {
+    "date": "2026-07-26",
+    "count": 1
+   },
+   {
+    "date": "2026-07-27",
+    "count": 2
+   },
+   {
+    "date": "2026-07-28",
+    "count": 4
+   },
+   {
+    "date": "2026-07-29",
+    "count": 6
+   },
+   {
+    "date": "2026-07-30",
+    "count": 4
+   },
+   {
+    "date": "2026-07-31",
+    "count": 5
+   },
+   {
+    "date": "2026-08-01",
+    "count": 2
+   },
+   {
+    "date": "2026-08-02",
+    "count": 1
+   },
+   {
+    "date": "2026-08-03",
+    "count": 58
+   },
+   {
+    "date": "2026-08-04",
+    "count": 4
+   },
+   {
+    "date": "2026-08-05",
+    "count": 22
+   },
+   {
+    "date": "2026-08-06",
+    "count": 10
+   },
+   {
+    "date": "2026-08-07",
+    "count": 9
+   },
+   {
+    "date": "2026-08-08",
+    "count": 4
+   },
+   {
+    "date": "2026-08-09",
+    "count": 4
+   },
+   {
+    "date": "2026-08-10",
+    "count": 16
+   },
+   {
+    "date": "2026-08-11",
+    "count": 39
+   },
+   {
+    "date": "2026-08-12",
+    "count": 31
+   },
+   {
+    "date": "2026-08-13",
+    "count": 33
+   },
+   {
+    "date": "2026-08-14",
+    "count": 37
+   },
+   {
+    "date": "2026-08-15",
+    "count": 17
+   },
+   {
+    "date": "2026-08-16",
+    "count": 28
+   },
+   {
+    "date": "2026-08-17",
+    "count": 29
+   },
+   {
+    "date": "2026-08-18",
+    "count": 33
+   },
+   {
+    "date": "2026-08-19",
+    "count": 38
+   },
+   {
+    "date": "2026-08-20",
+    "count": 27
+   },
+   {
+    "date": "2026-08-21",
+    "count": 37
+   },
+   {
+    "date": "2026-08-22",
+    "count": 34
+   },
+   {
+    "date": "2026-08-23",
+    "count": 47
+   },
+   {
+    "date": "2026-08-24",
+    "count": 53
+   },
+   {
+    "date": "2026-08-25",
+    "count": 61
+   },
+   {
+    "date": "2026-08-26",
+    "count": 67
+   },
+   {
+    "date": "2026-08-27",
+    "count": 60
+   },
+   {
+    "date": "2026-08-28",
+    "count": 63
+   },
+   {
+    "date": "2026-08-29",
+    "count": 61
+   },
+   {
+    "date": "2026-08-30",
+    "count": 68
+   },
+   {
+    "date": "2026-08-31",
+    "count": 90
+   },
+   {
+    "date": "2026-09-01",
+    "count": 82
+   },
+   {
+    "date": "2026-09-02",
+    "count": 92
+   },
+   {
+    "date": "2026-09-03",
+    "count": 85
+   },
+   {
+    "date": "2026-09-04",
+    "count": 78
+   },
+   {
+    "date": "2026-09-05",
+    "count": 85
+   },
+   {
+    "date": "2026-09-06",
+    "count": 75
+   },
+   {
+    "date": "2026-09-07",
+    "count": 79
+   },
+   {
+    "date": "2026-09-08",
+    "count": 74
+   },
+   {
+    "date": "2026-09-09",
+    "count": 77
+   },
+   {
+    "date": "2026-09-10",
+    "count": 66
+   },
+   {
+    "date": "2026-09-11",
+    "count": 52
+   },
+   {
+    "date": "2026-09-12",
+    "count": 59
+   },
+   {
+    "date": "2026-09-13",
+    "count": 57
+   },
+   {
+    "date": "2026-09-14",
+    "count": 35
+   },
+   {
+    "date": "2026-09-15",
+    "count": 58
+   },
+   {
+    "date": "2026-09-16",
+    "count": 54
+   },
+   {
+    "date": "2026-09-17",
+    "count": 51
+   },
+   {
+    "date": "2026-09-18",
+    "count": 36
+   },
+   {
+    "date": "2026-09-19",
+    "count": 43
+   },
+   {
+    "date": "2026-09-20",
+    "count": 42
+   },
+   {
+    "date": "2026-09-21",
+    "count": 30
+   },
+   {
+    "date": "2026-09-22",
+    "count": 30
+   },
+   {
+    "date": "2026-09-23",
+    "count": 31
+   },
+   {
+    "date": "2026-09-24",
+    "count": 17
+   },
+   {
+    "date": "2026-09-25",
+    "count": 33
+   },
+   {
+    "date": "2026-09-26",
+    "count": 35
+   },
+   {
+    "date": "2026-09-27",
+    "count": 22
+   },
+   {
+    "date": "2026-09-28",
+    "count": 23
+   },
+   {
+    "date": "2026-09-29",
+    "count": 40
+   },
+   {
+    "date": "2026-09-30",
+    "count": 24
+   },
+   {
+    "date": "2026-10-01",
+    "count": 93
+   },
+   {
+    "date": "2026-10-02",
+    "count": 32
+   },
+   {
+    "date": "2026-10-03",
+    "count": 42
+   },
+   {
+    "date": "2026-10-04",
+    "count": 46
+   },
+   {
+    "date": "2026-10-05",
+    "count": 50
+   },
+   {
+    "date": "2026-10-06",
+    "count": 32
+   },
+   {
+    "date": "2026-10-07",
+    "count": 25
+   },
+   {
+    "date": "2026-10-08",
+    "count": 36
+   },
+   {
+    "date": "2026-10-09",
+    "count": 35
+   },
+   {
+    "date": "2026-10-10",
+    "count": 18
+   },
+   {
+    "date": "2026-10-11",
+    "count": 27
+   },
+   {
+    "date": "2026-10-12",
+    "count": 21
+   },
+   {
+    "date": "2026-10-13",
+    "count": 20
+   },
+   {
+    "date": "2026-10-14",
+    "count": 33
+   },
+   {
+    "date": "2026-10-15",
+    "count": 23
+   },
+   {
+    "date": "2026-10-16",
+    "count": 37
+   },
+   {
+    "date": "2026-10-17",
+    "count": 26
+   },
+   {
+    "date": "2026-10-18",
+    "count": 17
+   },
+   {
+    "date": "2026-10-19",
+    "count": 20
+   },
+   {
+    "date": "2026-10-20",
+    "count": 23
+   },
+   {
+    "date": "2026-10-21",
+    "count": 22
+   },
+   {
+    "date": "2026-10-22",
+    "count": 36
+   },
+   {
+    "date": "2026-10-23",
+    "count": 28
+   },
+   {
+    "date": "2026-10-24",
+    "count": 25
+   },
+   {
+    "date": "2026-10-25",
+    "count": 25
+   },
+   {
+    "date": "2026-10-26",
+    "count": 25
+   },
+   {
+    "date": "2026-10-27",
+    "count": 32
+   },
+   {
+    "date": "2026-10-28",
+    "count": 35
+   },
+   {
+    "date": "2026-10-29",
+    "count": 37
+   },
+   {
+    "date": "2026-10-30",
+    "count": 28
+   },
+   {
+    "date": "2026-10-31",
+    "count": 23
+   },
+   {
+    "date": "2026-11-01",
+    "count": 27
+   },
+   {
+    "date": "2026-11-02",
+    "count": 32
+   },
+   {
+    "date": "2026-11-03",
+    "count": 31
+   },
+   {
+    "date": "2026-11-04",
+    "count": 41
+   },
+   {
+    "date": "2026-11-05",
+    "count": 33
+   },
+   {
+    "date": "2026-11-06",
+    "count": 24
+   },
+   {
+    "date": "2026-11-07",
+    "count": 19
+   },
+   {
+    "date": "2026-11-08",
+    "count": 20
+   },
+   {
+    "date": "2026-11-09",
+    "count": 14
+   },
+   {
+    "date": "2026-11-10",
+    "count": 18
+   },
+   {
+    "date": "2026-11-11",
+    "count": 22
+   },
+   {
+    "date": "2026-11-12",
+    "count": 21
+   },
+   {
+    "date": "2026-11-13",
+    "count": 17
+   },
+   {
+    "date": "2026-11-14",
+    "count": 14
+   },
+   {
+    "date": "2026-11-15",
+    "count": 14
+   },
+   {
+    "date": "2026-11-16",
+    "count": 39
+   },
+   {
+    "date": "2026-11-17",
+    "count": 19
+   },
+   {
+    "date": "2026-11-18",
+    "count": 14
+   },
+   {
+    "date": "2026-11-19",
+    "count": 13
+   },
+   {
+    "date": "2026-11-20",
+    "count": 8
+   },
+   {
+    "date": "2026-11-21",
+    "count": 9
+   },
+   {
+    "date": "2026-11-22",
+    "count": 9
+   },
+   {
+    "date": "2026-11-23",
+    "count": 8
+   },
+   {
+    "date": "2026-11-24",
+    "count": 6
+   },
+   {
+    "date": "2026-11-25",
+    "count": 7
+   },
+   {
+    "date": "2026-11-26",
+    "count": 13
+   },
+   {
+    "date": "2026-11-27",
+    "count": 18
+   },
+   {
+    "date": "2026-11-28",
+    "count": 8
+   },
+   {
+    "date": "2026-11-29",
+    "count": 14
+   },
+   {
+    "date": "2026-11-30",
+    "count": 22
+   }
+  ],
+  "coverage": [
+   "App Store 2026-07-01 to 2026-11-30",
+   "Play Store 2026-08-10 to 2026-12-01"
+  ],
+  "trend_label": "trend within window (Play Store export starts 10 August)"
+ },
+ "ranking_rule": "score = rise in share (second half vs first half) × volume × (1 + escalation share); issue themes with at least 8 items and at least 40% negative."
+}

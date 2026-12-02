@@ -8,8 +8,8 @@ import type { Bundle, Evidence } from "./types";
  * build time, so every figure on screen comes from one seeded dataset.
  */
 const ROOT = path.resolve(process.cwd(), "..", "data");
-/** IndusInd pulse V2: a copy of the HDFC V2 data (data/out/indusind_v2, data/seed/indusind_v2), to be replaced. */
-const PUBLIC = "indusind_v2";
+/** IndusInd pulse V3: the Jul–Nov data (data/out/indusind_v3, data/seed/indusind_v3, from scripts/indusind_v3). V2 keeps Jul–Sep. */
+const PUBLIC = "indusind_v3";
 
 function read<T>(...parts: string[]): T {
   return JSON.parse(fs.readFileSync(path.join(ROOT, ...parts), "utf-8")) as T;
@@ -48,7 +48,7 @@ export function loadBundle(): Bundle {
     products: read("out", PUBLIC, "products.json"),
     storeSeries: read("out", PUBLIC, "store_series.json"),
     responses: read("out", PUBLIC, "responses.json"),
-    v3: read("seed", "indusind_v2", "aggregates.json"),
+    v3: read("seed", "indusind_v3", "aggregates.json"),
     periods: read("out", PUBLIC, "periods.json"),
   };
   return cache;

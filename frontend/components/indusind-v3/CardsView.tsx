@@ -1576,8 +1576,87 @@ export function Market({ p }: { p: Period }) {
         </div>
       </Tile>
 
+      <CardComparisons p={p} />
+
       <StoresPanel p={p} />
     </>
+  );
+}
+
+const SENT_COLOR: Record<string, string> = {
+  positive: C.green,
+  negative: C.red,
+  neutral: C.textMut,
+};
+
+/** Card-advice threads that name an IndusInd card: what customers weigh it against and why they keep or close it. */
+function CardComparisons({ p }: { p: Period }) {
+  const c = p.cards.market_full.comparisons;
+  if (!c) return null;
+  return (
+    <Tile
+      id="market-comparisons"
+      title={titled("How customers weigh our cards", p)}
+      sub="Card-advice threads that name an IndusInd card: choosing between cards, keeping or closing one, or listing it in their mix. The quote is the part about IndusInd."
+      prov="public"
+    >
+      {c.volume ? (
+        <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
+              gap: 8,
+            }}
+          >
+            <Kpi
+              label="Threads"
+              value={fmt(c.volume)}
+              sub={c.cards
+                .slice(0, 3)
+                .map((x) => `${x.label} ${fmt(x.count)}`)
+                .join(" · ")}
+              tone="amber"
+            />
+            {c.kinds.map((k) => (
+              <Kpi key={k.id} label={k.label} value={fmt(k.count)} />
+            ))}
+          </div>
+          {c.posts.map((post) => (
+            <div
+              key={`${post.date}-${post.text.slice(0, 24)}`}
+              data-testid="comparison-post"
+              style={{
+                borderLeft: `3px solid ${SENT_COLOR[post.sentiment] ?? C.textMut}`,
+                paddingLeft: 10,
+                display: "flex",
+                flexDirection: "column",
+                gap: 3,
+              }}
+            >
+              <span style={{ fontSize: 14, lineHeight: 1.45 }}>
+                &ldquo;{post.text}&rdquo;
+              </span>
+              <span style={{ fontSize: 12.5, color: C.textSec }}>
+                <strong>
+                  {post.platform} · {fmtDate(post.date)}
+                </strong>{" "}
+                <span style={{ color: C.textMut }}>
+                  {Object.entries(post.engagement)
+                    .filter(([, v]) => v)
+                    .map(([k, v]) => `${fmt(v ?? 0)} ${k}`)
+                    .join(" · ")}
+                </span>
+              </span>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <MutedNote>
+          No card-advice threads name an IndusInd card in this period.
+        </MutedNote>
+      )}
+    </Tile>
   );
 }
 

@@ -33,12 +33,12 @@ export const INDUSIND_PULSE_VERSIONS = [
   {
     label: "V3",
     href: INDUSIND_PULSE_V3_HREF,
-    title: "Current: with actions, roles and presenter mode",
+    title: "Current: actions and roles, data 1 Jul to 30 Nov",
   },
   {
     label: "V2",
     href: INDUSIND_PULSE_V2_HREF,
-    title: "Customer pulse as built on 6 Oct, before the actions and roles",
+    title: "Customer pulse as built on 6 Oct, data 1 Jul to 28 Sep",
   },
 ] as const;
 

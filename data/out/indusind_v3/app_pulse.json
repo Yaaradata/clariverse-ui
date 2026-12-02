@@ -1,0 +1,2054 @@
+{
+ "apps": [
+  {
+   "app": "BHIM IndusPay",
+   "entity": "indusind_bank",
+   "group_company": false,
+   "business": "payments",
+   "streams": [
+    {
+     "stream": "playstore:BHIM IndusPay",
+     "records": 194,
+     "earliest": "2026-07-04",
+     "latest": "2026-11-30",
+     "window_first": "2026-07-04",
+     "full_window": false,
+     "partial_reason": null,
+     "mode": "trend_within_window",
+     "baseline_items": 0,
+     "baseline_weeks": 0.0
+    }
+   ],
+   "mode": "trend_within_window",
+   "window": {
+    "n": 194
+   },
+   "by_store": {
+    "playstore": {
+     "n": 194,
+     "ratings": {
+      "1": 124,
+      "2": 3,
+      "3": 5,
+      "4": 11,
+      "5": 51
+     },
+     "avg_rating": 2.29,
+     "share_positive": 32.0,
+     "share_negative": 65.5
+    }
+   },
+   "baseline": null,
+   "trend": {
+    "mode": "trend_within_window",
+    "method": "source_weighted",
+    "first_half": 0,
+    "second_half": 0,
+    "first_share": 0.0,
+    "second_share": 0.0,
+    "change_pct": null,
+    "first_half_dates": "2026-07-01 to 2026-09-14",
+    "second_half_dates": "2026-09-15 to 2026-11-30"
+   },
+   "top_issues": [
+    {
+     "id": "login_mpin",
+     "label": "Login, MPIN and registration",
+     "count": 47,
+     "exemplars": [
+      "playstore:25c51c35-a721-49e7-a25d-522a8a0d345a",
+      "playstore:82b24d3d-43b5-4244-863a-9b6ecd36ae27"
+     ]
+    },
+    {
+     "id": "app_speed_crash",
+     "label": "App speed, loading and crashes",
+     "count": 28,
+     "exemplars": [
+      "playstore:9b91b4f5-4712-43fa-aa04-b83c0f3e5b71",
+      "playstore:96f3f6d4-af5a-4935-bc65-bc8e5d8c8672"
+     ]
+    },
+    {
+     "id": "complaint_handling",
+     "label": "Complaints closed without resolution",
+     "count": 2,
+     "exemplars": [
+      "playstore:e460409c-0b2c-4ee7-ad51-18b24b9230d7",
+      "playstore:bfd99525-1efa-44ad-817a-82da6a536b77"
+     ]
+    },
+    {
+     "id": "card_application",
+     "label": "Card application, rejection and verification",
+     "count": 2,
+     "exemplars": [
+      "playstore:3260778d-80c9-4fd6-b1d0-f42e792b1ab6",
+      "playstore:d06cc132-d215-4e06-b94c-930fe6a75232"
+     ]
+    },
+    {
+     "id": "new_app_release",
+     "label": "New app and update experience",
+     "count": 1,
+     "exemplars": [
+      "playstore:3443eba2-7e32-4832-a670-b98785979a1a"
+     ]
+    }
+   ],
+   "versions_by_store": {
+    "playstore": [
+     {
+      "version": "3.3.49",
+      "n": 118,
+      "ratings": {
+       "1": 86,
+       "2": 2,
+       "3": 4,
+       "4": 6,
+       "5": 20
+      },
+      "avg_rating": 1.92,
+      "share_positive": 22.0,
+      "share_negative": 74.6
+     },
+     {
+      "version": "3.3.48",
+      "n": 35,
+      "ratings": {
+       "1": 17,
+       "2": 1,
+       "3": 0,
+       "4": 0,
+       "5": 17
+      },
+      "avg_rating": 2.97,
+      "share_positive": 48.6,
+      "share_negative": 51.4
+     },
+     {
+      "version": "3.3.47",
+      "n": 35,
+      "ratings": {
+       "1": 18,
+       "2": 0,
+       "3": 0,
+       "4": 4,
+       "5": 13
+      },
+      "avg_rating": 2.83,
+      "share_positive": 48.6,
+      "share_negative": 51.4
+     }
+    ]
+   },
+   "praise_exemplars": [
+    "playstore:72380f89-e586-4eb0-a08b-3ece52117853",
+    "playstore:63c14bf9-8d34-4ba6-b23e-3cec5594d9f3",
+    "playstore:65dafc5f-aca4-48c0-a7c6-77ecc6849a3e"
+   ],
+   "fix_list": [
+    {
+     "issue": "Login, MPIN and registration",
+     "theme": "login_mpin",
+     "count": 47,
+     "owner": "digital",
+     "first_seen_version": "3.3.47",
+     "latest_version_seen": "3.3.49",
+     "example_ids": [
+      "playstore:25c51c35-a721-49e7-a25d-522a8a0d345a",
+      "playstore:82b24d3d-43b5-4244-863a-9b6ecd36ae27"
+     ],
+     "feature_asks": [
+      "biometric login without mpin"
+     ]
+    },
+    {
+     "issue": "App speed, loading and crashes",
+     "theme": "app_speed_crash",
+     "count": 28,
+     "owner": "digital",
+     "first_seen_version": "3.3.47",
+     "latest_version_seen": "3.3.49",
+     "example_ids": [
+      "playstore:9b91b4f5-4712-43fa-aa04-b83c0f3e5b71",
+      "playstore:96f3f6d4-af5a-4935-bc65-bc8e5d8c8672"
+     ],
+     "feature_asks": []
+    },
+    {
+     "issue": "Complaints closed without resolution",
+     "theme": "complaint_handling",
+     "count": 2,
+     "owner": "cx",
+     "first_seen_version": "3.3.48",
+     "latest_version_seen": "3.3.49",
+     "example_ids": [
+      "playstore:e460409c-0b2c-4ee7-ad51-18b24b9230d7",
+      "playstore:bfd99525-1efa-44ad-817a-82da6a536b77"
+     ],
+     "feature_asks": []
+    },
+    {
+     "issue": "Card application, rejection and verification",
+     "theme": "card_application",
+     "count": 2,
+     "owner": "cards",
+     "first_seen_version": "3.3.49",
+     "latest_version_seen": "3.3.49",
+     "example_ids": [
+      "playstore:3260778d-80c9-4fd6-b1d0-f42e792b1ab6",
+      "playstore:d06cc132-d215-4e06-b94c-930fe6a75232"
+     ],
+     "feature_asks": []
+    },
+    {
+     "issue": "New app and update experience",
+     "theme": "new_app_release",
+     "count": 1,
+     "owner": "digital",
+     "first_seen_version": "3.3.47",
+     "latest_version_seen": "3.3.47",
+     "example_ids": [
+      "playstore:3443eba2-7e32-4832-a670-b98785979a1a"
+     ],
+     "feature_asks": []
+    },
+    {
+     "issue": "Customer care unreachable or unhelpful",
+     "theme": "care_unreachable",
+     "count": 1,
+     "owner": "cx",
+     "first_seen_version": "3.3.47",
+     "latest_version_seen": "3.3.47",
+     "example_ids": [
+      "playstore:ad85f700-9da2-4c66-bdb8-1a5dc4802956"
+     ],
+     "feature_asks": []
+    },
+    {
+     "issue": "Device security blocks and false alerts",
+     "theme": "device_security_block",
+     "count": 1,
+     "owner": "digital",
+     "first_seen_version": "3.3.46",
+     "latest_version_seen": "3.3.46",
+     "example_ids": [
+      "playstore:204dac54-3fea-494f-8ce0-f4b7bee5d045"
+     ],
+     "feature_asks": []
+    },
+    {
+     "issue": "Card eligibility, upgrade and LTF requests",
+     "theme": "card_eligibility_upgrade",
+     "count": 1,
+     "owner": "cards",
+     "first_seen_version": "3.3.46",
+     "latest_version_seen": "3.3.46",
+     "example_ids": [
+      "playstore:da98c3fd-a4a5-4b16-90e1-c1b02742f77e"
+     ],
+     "feature_asks": []
+    }
+   ]
+  },
+  {
+   "app": "INDIE app",
+   "entity": "indusind_bank",
+   "group_company": false,
+   "business": "retail_banking",
+   "streams": [
+    {
+     "stream": "appstore:INDIE app",
+     "records": 403,
+     "earliest": "2026-07-01",
+     "latest": "2026-11-30",
+     "window_first": "2026-07-01",
+     "full_window": true,
+     "partial_reason": null,
+     "mode": "trend_within_window",
+     "baseline_items": 0,
+     "baseline_weeks": 0.0
+    },
+    {
+     "stream": "playstore:INDIE app",
+     "records": 9077,
+     "earliest": "2026-08-10",
+     "latest": "2026-12-01",
+     "window_first": "2026-08-10",
+     "full_window": false,
+     "partial_reason": null,
+     "mode": "trend_within_window",
+     "baseline_items": 0,
+     "baseline_weeks": 0.0
+    }
+   ],
+   "mode": "trend_within_window",
+   "window": {
+    "n": 9476
+   },
+   "by_store": {
+    "playstore": {
+     "n": 9073,
+     "ratings": {
+      "1": 3666,
+      "2": 268,
+      "3": 306,
+      "4": 521,
+      "5": 4312
+     },
+     "avg_rating": 3.17,
+     "share_positive": 53.3,
+     "share_negative": 43.4
+    },
+    "appstore": {
+     "n": 403,
+     "ratings": {
+      "1": 253,
+      "2": 24,
+      "3": 16,
+      "4": 9,
+      "5": 101
+     },
+     "avg_rating": 2.21,
+     "share_positive": 27.3,
+     "share_negative": 68.7
+    }
+   },
+   "baseline": null,
+   "trend": {
+    "mode": "trend_within_window",
+    "method": "source_weighted",
+    "first_half": 280,
+    "second_half": 123,
+    "first_share": 19.2,
+    "second_share": 19.2,
+    "change_pct": 0.0,
+    "first_half_dates": "2026-07-01 to 2026-09-14",
+    "second_half_dates": "2026-09-15 to 2026-11-30"
+   },
+   "top_issues": [
+    {
+     "id": "app_speed_crash",
+     "label": "App speed, loading and crashes",
+     "count": 934,
+     "exemplars": [
+      "playstore:11ef738f-0ba0-4858-9379-7908dc577591",
+      "playstore:2ae55a60-3f11-47c9-b8b1-7eb9bed0fb67",
+      "appstore:14379854421"
+     ]
+    },
+    {
+     "id": "device_security_block",
+     "label": "Device security blocks and false alerts",
+     "count": 844,
+     "exemplars": [
+      "playstore:b5c82dff-9454-48c7-ad32-96b51df72690",
+      "playstore:05865f03-6700-4cbc-89a9-3e4646446102",
+      "appstore:14380497398"
+     ]
+    },
+    {
+     "id": "login_mpin",
+     "label": "Login, MPIN and registration",
+     "count": 622,
+     "exemplars": [
+      "playstore:0674bc69-048c-4ca4-b7e2-c1832fff5fdf",
+      "playstore:800c2002-bc11-4ef6-8eed-eac1cc55aaec",
+      "appstore:14379913297"
+     ]
+    },
+    {
+     "id": "new_app_release",
+     "label": "New app and update experience",
+     "count": 163,
+     "exemplars": [
+      "playstore:e3d9034c-850c-481e-a2bb-c7edd5e2558c",
+      "playstore:a373eac4-c159-4fd7-9066-a28de86bd2ef",
+      "appstore:14796237531"
+     ]
+    },
+    {
+     "id": "care_unreachable",
+     "label": "Customer care unreachable or unhelpful",
+     "count": 90,
+     "exemplars": [
+      "playstore:687cd655-ec63-4834-ab25-5e778977e0f1",
+      "playstore:3d0aaebb-bd96-4e80-937f-65298e06aa1f",
+      "appstore:14784879432"
+     ]
+    }
+   ],
+   "versions_by_store": {
+    "playstore": [
+     {
+      "version": "2.8.0",
+      "n": 503,
+      "ratings": {
+       "1": 258,
+       "2": 15,
+       "3": 16,
+       "4": 22,
+       "5": 192
+      },
+      "avg_rating": 2.75,
+      "share_positive": 42.5,
+      "share_negative": 54.3
+     },
+     {
+      "version": "2.7.0",
+      "n": 877,
+      "ratings": {
+       "1": 172,
+       "2": 18,
+       "3": 27,
+       "4": 58,
+       "5": 602
+      },
+      "avg_rating": 4.03,
+      "share_positive": 75.3,
+      "share_negative": 21.7
+     },
+     {
+      "version": "2.6.0",
+      "n": 3323,
+      "ratings": {
+       "1": 1346,
+       "2": 101,
+       "3": 95,
+       "4": 201,
+       "5": 1580
+      },
+      "avg_rating": 3.17,
+      "share_positive": 53.6,
+      "share_negative": 43.5
+     },
+     {
+      "version": "2.5.0",
+      "n": 2668,
+      "ratings": {
+       "1": 1339,
+       "2": 86,
+       "3": 97,
+       "4": 114,
+       "5": 1032
+      },
+      "avg_rating": 2.78,
+      "share_positive": 43.0,
+      "share_negative": 53.4
+     },
+     {
+      "version": "2.3.1",
+      "n": 1487,
+      "ratings": {
+       "1": 384,
+       "2": 41,
+       "3": 65,
+       "4": 120,
+       "5": 877
+      },
+      "avg_rating": 3.72,
+      "share_positive": 67.0,
+      "share_negative": 28.6
+     },
+     {
+      "version": "2.0.9",
+      "n": 59,
+      "ratings": {
+       "1": 46,
+       "2": 0,
+       "3": 1,
+       "4": 2,
+       "5": 10
+      },
+      "avg_rating": 1.81,
+      "share_positive": 20.3,
+      "share_negative": 78.0
+     },
+     {
+      "version": "2.0.7",
+      "n": 14,
+      "ratings": {
+       "1": 10,
+       "2": 2,
+       "3": 0,
+       "4": 0,
+       "5": 2
+      },
+      "avg_rating": 1.71,
+      "share_positive": 14.3,
+      "share_negative": 85.7
+     },
+     {
+      "version": "2.0.4",
+      "n": 39,
+      "ratings": {
+       "1": 27,
+       "2": 2,
+       "3": 2,
+       "4": 3,
+       "5": 5
+      },
+      "avg_rating": 1.9,
+      "share_positive": 20.5,
+      "share_negative": 74.4
+     },
+     {
+      "version": "2.0.3",
+      "n": 15,
+      "ratings": {
+       "1": 11,
+       "2": 2,
+       "3": 0,
+       "4": 0,
+       "5": 2
+      },
+      "avg_rating": 1.67,
+      "share_positive": 13.3,
+      "share_negative": 86.7
+     },
+     {
+      "version": "2.0.2",
+      "n": 20,
+      "ratings": {
+       "1": 19,
+       "2": 0,
+       "3": 0,
+       "4": 0,
+       "5": 1
+      },
+      "avg_rating": 1.2,
+      "share_positive": 5.0,
+      "share_negative": 95.0
+     }
+    ],
+    "appstore": [
+     {
+      "version": "2.7.0",
+      "n": 45,
+      "ratings": {
+       "1": 21,
+       "2": 3,
+       "3": 2,
+       "4": 1,
+       "5": 18
+      },
+      "avg_rating": 2.82,
+      "share_positive": 42.2,
+      "share_negative": 53.3
+     },
+     {
+      "version": "2.6.0",
+      "n": 69,
+      "ratings": {
+       "1": 37,
+       "2": 4,
+       "3": 3,
+       "4": 1,
+       "5": 24
+      },
+      "avg_rating": 2.58,
+      "share_positive": 36.2,
+      "share_negative": 59.4
+     },
+     {
+      "version": "2.5.0",
+      "n": 46,
+      "ratings": {
+       "1": 31,
+       "2": 3,
+       "3": 1,
+       "4": 1,
+       "5": 10
+      },
+      "avg_rating": 2.04,
+      "share_positive": 23.9,
+      "share_negative": 73.9
+     },
+     {
+      "version": "2.4.1",
+      "n": 106,
+      "ratings": {
+       "1": 74,
+       "2": 3,
+       "3": 5,
+       "4": 2,
+       "5": 22
+      },
+      "avg_rating": 2.01,
+      "share_positive": 22.6,
+      "share_negative": 72.6
+     },
+     {
+      "version": "2.3.1",
+      "n": 105,
+      "ratings": {
+       "1": 78,
+       "2": 6,
+       "3": 4,
+       "4": 3,
+       "5": 14
+      },
+      "avg_rating": 1.75,
+      "share_positive": 16.2,
+      "share_negative": 80.0
+     },
+     {
+      "version": "2.3.0",
+      "n": 10,
+      "ratings": {
+       "1": 6,
+       "2": 1,
+       "3": 0,
+       "4": 0,
+       "5": 3
+      },
+      "avg_rating": 2.3,
+      "share_positive": 30.0,
+      "share_negative": 70.0
+     },
+     {
+      "version": "2.1.0",
+      "n": 13,
+      "ratings": {
+       "1": 4,
+       "2": 4,
+       "3": 1,
+       "4": 0,
+       "5": 4
+      },
+      "avg_rating": 2.69,
+      "share_positive": 30.8,
+      "share_negative": 61.5
+     }
+    ]
+   },
+   "praise_exemplars": [
+    "playstore:f82a4b2e-2474-4388-a2f4-e41414120d72",
+    "playstore:14f2046c-5cca-493a-8c7c-eb31182a443a",
+    "appstore:14852809161"
+   ],
+   "fix_list": [
+    {
+     "issue": "App speed, loading and crashes",
+     "theme": "app_speed_crash",
+     "count": 934,
+     "owner": "digital",
+     "first_seen_version": "1.1.26",
+     "latest_version_seen": "2.8.0",
+     "example_ids": [
+      "playstore:11ef738f-0ba0-4858-9379-7908dc577591",
+      "playstore:2ae55a60-3f11-47c9-b8b1-7eb9bed0fb67",
+      "appstore:14379854421"
+     ],
+     "feature_asks": [
+      "the untrusted screen reader detected on",
+      "the untrusted screen reader",
+      "on line banking in indusind",
+      "the error or update"
+     ]
+    },
+    {
+     "issue": "Device security blocks and false alerts",
+     "theme": "device_security_block",
+     "count": 844,
+     "owner": "digital",
+     "first_seen_version": "1.1.66",
+     "latest_version_seen": "2.8.0",
+     "example_ids": [
+      "playstore:b5c82dff-9454-48c7-ad32-96b51df72690",
+      "playstore:05865f03-6700-4cbc-89a9-3e4646446102",
+      "appstore:14380497398"
+     ],
+     "feature_asks": [
+      "the untrusted screen reader detected on",
+      "the untrusted screen reader",
+      "untrusted screen reader",
+      "a solution"
+     ]
+    },
+    {
+     "issue": "Login, MPIN and registration",
+     "theme": "login_mpin",
+     "count": 622,
+     "owner": "digital",
+     "first_seen_version": "1.1.36",
+     "latest_version_seen": "2.8.0",
+     "example_ids": [
+      "playstore:0674bc69-048c-4ca4-b7e2-c1832fff5fdf",
+      "playstore:800c2002-bc11-4ef6-8eed-eac1cc55aaec",
+      "appstore:14379913297"
+     ],
+     "feature_asks": [
+      "the untrusted screen reader detected on",
+      "the untrusted screen reader",
+      "a solution",
+      "the untrusted screen recorder"
+     ]
+    },
+    {
+     "issue": "New app and update experience",
+     "theme": "new_app_release",
+     "count": 163,
+     "owner": "digital",
+     "first_seen_version": "1.1.72",
+     "latest_version_seen": "2.8.0",
+     "example_ids": [
+      "playstore:e3d9034c-850c-481e-a2bb-c7edd5e2558c",
+      "playstore:a373eac4-c159-4fd7-9066-a28de86bd2ef",
+      "appstore:14796237531"
+     ],
+     "feature_asks": [
+      "the untrusted screen reader detected on",
+      "the untrusted screen reader in your",
+      "this feature or provide a proper",
+      "a solution at the earliest as"
+     ]
+    },
+    {
+     "issue": "Customer care unreachable or unhelpful",
+     "theme": "care_unreachable",
+     "count": 90,
+     "owner": "cx",
+     "first_seen_version": "2.0.4",
+     "latest_version_seen": "2.8.0",
+     "example_ids": [
+      "playstore:687cd655-ec63-4834-ab25-5e778977e0f1",
+      "playstore:3d0aaebb-bd96-4e80-937f-65298e06aa1f",
+      "appstore:14784879432"
+     ],
+     "feature_asks": [
+      "this feature for better convenience",
+      "this feature or provide a proper",
+      "me with the genuine reason why"
+     ]
+    },
+    {
+     "issue": "Statements, certificates and documents",
+     "theme": "statements_documents",
+     "count": 30,
+     "owner": "operations",
+     "first_seen_version": "1.1.64",
+     "latest_version_seen": "2.8.0",
+     "example_ids": [
+      "playstore:f856082f-9f02-430c-ab38-9305305b877b",
+      "appstore:14796382256",
+      "playstore:57cc7205-0b2d-474b-9ad9-128f5d5d1aab"
+     ],
+     "feature_asks": [
+      "untrusted screen reader"
+     ]
+    },
+    {
+     "issue": "Account and card closure requests",
+     "theme": "closure_requests",
+     "count": 28,
+     "owner": "operations",
+     "first_seen_version": "2.0.4",
+     "latest_version_seen": "2.8.0",
+     "example_ids": [
+      "playstore:bc5b736c-264c-4674-8ab8-77deafdc4851",
+      "playstore:d46cdf8c-bfb2-4fcd-9e24-ffc17a668985"
+     ],
+     "feature_asks": [
+      "the untrusted screen reader from ur",
+      "the untrusted screen reader deducted you",
+      "the untrusted screen reader detected on"
+     ]
+    },
+    {
+     "issue": "Account opening and product conversion",
+     "theme": "account_opening",
+     "count": 20,
+     "owner": "retail",
+     "first_seen_version": "2.3.1",
+     "latest_version_seen": "2.8.0",
+     "example_ids": [
+      "playstore:d78069a0-bd54-49f9-bb35-a2df350423ba",
+      "playstore:19edb9b9-d6b7-4e64-81a7-135a2d527fc5"
+     ],
+     "feature_asks": []
+    }
+   ]
+  },
+  {
+   "app": "INDIE for Business",
+   "entity": "indusind_bank",
+   "group_company": false,
+   "business": "sme_merchant",
+   "streams": [
+    {
+     "stream": "appstore:INDIE for Business",
+     "records": 13,
+     "earliest": "2026-10-07",
+     "latest": "2026-11-30",
+     "window_first": "2026-10-07",
+     "full_window": false,
+     "partial_reason": null,
+     "mode": "trend_within_window",
+     "baseline_items": 0,
+     "baseline_weeks": 0.0
+    },
+    {
+     "stream": "playstore:INDIE for Business",
+     "records": 1096,
+     "earliest": "2026-07-01",
+     "latest": "2026-11-30",
+     "window_first": "2026-07-01",
+     "full_window": true,
+     "partial_reason": null,
+     "mode": "trend_within_window",
+     "baseline_items": 0,
+     "baseline_weeks": 0.0
+    }
+   ],
+   "mode": "trend_within_window",
+   "window": {
+    "n": 1109
+   },
+   "by_store": {
+    "playstore": {
+     "n": 1096,
+     "ratings": {
+      "1": 464,
+      "2": 35,
+      "3": 36,
+      "4": 70,
+      "5": 491
+     },
+     "avg_rating": 3.08,
+     "share_positive": 51.2,
+     "share_negative": 45.5
+    },
+    "appstore": {
+     "n": 13,
+     "ratings": {
+      "1": 9,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 4
+     },
+     "avg_rating": 2.23,
+     "share_positive": 30.8,
+     "share_negative": 69.2
+    }
+   },
+   "baseline": null,
+   "trend": {
+    "mode": "trend_within_window",
+    "method": "source_weighted",
+    "first_half": 569,
+    "second_half": 527,
+    "first_share": 52.22,
+    "second_share": 52.22,
+    "change_pct": 0.0,
+    "first_half_dates": "2026-07-01 to 2026-09-14",
+    "second_half_dates": "2026-09-15 to 2026-11-30"
+   },
+   "top_issues": [
+    {
+     "id": "app_speed_crash",
+     "label": "App speed, loading and crashes",
+     "count": 143,
+     "exemplars": [
+      "playstore:0447ded1-2c9b-4dd0-81bd-107f325c91f1",
+      "playstore:fe104ca6-896f-4be8-9467-36ceae1d5803"
+     ]
+    },
+    {
+     "id": "login_mpin",
+     "label": "Login, MPIN and registration",
+     "count": 46,
+     "exemplars": [
+      "playstore:3ed14b2f-9460-445f-b648-b45534390726",
+      "playstore:a7dba4b0-1a83-46ca-b10f-b34e44dea8d2",
+      "appstore:14723693892"
+     ]
+    },
+    {
+     "id": "branch_service",
+     "label": "Branch service and staff behaviour",
+     "count": 16,
+     "exemplars": [
+      "playstore:9f8b22e3-d1ae-4fbc-a11c-291f420f64a9",
+      "playstore:9ed853f5-1649-4ff7-b59c-18a20d9d2327"
+     ]
+    },
+    {
+     "id": "new_app_release",
+     "label": "New app and update experience",
+     "count": 14,
+     "exemplars": [
+      "playstore:5f04b9f3-a39c-4c59-b4cb-7cda58e45221",
+      "playstore:4a0e5759-8dec-4783-a064-8b9b00a08c5a"
+     ]
+    },
+    {
+     "id": "care_unreachable",
+     "label": "Customer care unreachable or unhelpful",
+     "count": 10,
+     "exemplars": [
+      "playstore:705bfcee-e932-4262-8816-12ea02a16d97",
+      "playstore:54d9cec0-1ac3-4f73-bba3-6c5ff6b17a27",
+      "appstore:14819227208"
+     ]
+    }
+   ],
+   "versions_by_store": {
+    "playstore": [
+     {
+      "version": "1.1.10",
+      "n": 169,
+      "ratings": {
+       "1": 93,
+       "2": 8,
+       "3": 6,
+       "4": 4,
+       "5": 58
+      },
+      "avg_rating": 2.56,
+      "share_positive": 36.7,
+      "share_negative": 59.8
+     },
+     {
+      "version": "1.1.9",
+      "n": 280,
+      "ratings": {
+       "1": 125,
+       "2": 9,
+       "3": 10,
+       "4": 22,
+       "5": 114
+      },
+      "avg_rating": 2.97,
+      "share_positive": 48.6,
+      "share_negative": 47.9
+     },
+     {
+      "version": "1.1.8",
+      "n": 235,
+      "ratings": {
+       "1": 104,
+       "2": 7,
+       "3": 7,
+       "4": 12,
+       "5": 105
+      },
+      "avg_rating": 3.03,
+      "share_positive": 49.8,
+      "share_negative": 47.2
+     },
+     {
+      "version": "1.1.7",
+      "n": 145,
+      "ratings": {
+       "1": 38,
+       "2": 3,
+       "3": 6,
+       "4": 13,
+       "5": 85
+      },
+      "avg_rating": 3.72,
+      "share_positive": 67.6,
+      "share_negative": 28.3
+     },
+     {
+      "version": "1.1.6",
+      "n": 254,
+      "ratings": {
+       "1": 100,
+       "2": 8,
+       "3": 6,
+       "4": 19,
+       "5": 121
+      },
+      "avg_rating": 3.21,
+      "share_positive": 55.1,
+      "share_negative": 42.5
+     },
+     {
+      "version": "1.1.5",
+      "n": 10,
+      "ratings": {
+       "1": 2,
+       "2": 0,
+       "3": 0,
+       "4": 0,
+       "5": 8
+      },
+      "avg_rating": 4.2,
+      "share_positive": 80.0,
+      "share_negative": 20.0
+     }
+    ],
+    "appstore": []
+   },
+   "praise_exemplars": [
+    "playstore:83cd5cef-c068-4828-a7af-0b62f5fe9727",
+    "playstore:0504cfa9-427c-4ff1-be80-c06b1ed92610",
+    "appstore:14833152950"
+   ],
+   "fix_list": [
+    {
+     "issue": "App speed, loading and crashes",
+     "theme": "app_speed_crash",
+     "count": 143,
+     "owner": "digital",
+     "first_seen_version": "1.1.6",
+     "latest_version_seen": "1.1.10",
+     "example_ids": [
+      "playstore:0447ded1-2c9b-4dd0-81bd-107f325c91f1",
+      "playstore:fe104ca6-896f-4be8-9467-36ceae1d5803"
+     ],
+     "feature_asks": []
+    },
+    {
+     "issue": "Login, MPIN and registration",
+     "theme": "login_mpin",
+     "count": 46,
+     "owner": "digital",
+     "first_seen_version": "1.1.5",
+     "latest_version_seen": "1.1.10",
+     "example_ids": [
+      "playstore:3ed14b2f-9460-445f-b648-b45534390726",
+      "playstore:a7dba4b0-1a83-46ca-b10f-b34e44dea8d2",
+      "appstore:14723693892"
+     ],
+     "feature_asks": []
+    },
+    {
+     "issue": "Branch service and staff behaviour",
+     "theme": "branch_service",
+     "count": 16,
+     "owner": "retail",
+     "first_seen_version": "1.1.6",
+     "latest_version_seen": "1.1.10",
+     "example_ids": [
+      "playstore:9f8b22e3-d1ae-4fbc-a11c-291f420f64a9",
+      "playstore:9ed853f5-1649-4ff7-b59c-18a20d9d2327"
+     ],
+     "feature_asks": []
+    },
+    {
+     "issue": "New app and update experience",
+     "theme": "new_app_release",
+     "count": 14,
+     "owner": "digital",
+     "first_seen_version": "1.1.6",
+     "latest_version_seen": "1.1.9",
+     "example_ids": [
+      "playstore:5f04b9f3-a39c-4c59-b4cb-7cda58e45221",
+      "playstore:4a0e5759-8dec-4783-a064-8b9b00a08c5a"
+     ],
+     "feature_asks": []
+    },
+    {
+     "issue": "Customer care unreachable or unhelpful",
+     "theme": "care_unreachable",
+     "count": 10,
+     "owner": "cx",
+     "first_seen_version": "1.1.6",
+     "latest_version_seen": "1.1.10",
+     "example_ids": [
+      "playstore:705bfcee-e932-4262-8816-12ea02a16d97",
+      "playstore:54d9cec0-1ac3-4f73-bba3-6c5ff6b17a27",
+      "appstore:14819227208"
+     ],
+     "feature_asks": []
+    },
+    {
+     "issue": "Statements, certificates and documents",
+     "theme": "statements_documents",
+     "count": 6,
+     "owner": "operations",
+     "first_seen_version": "1.1.6",
+     "latest_version_seen": "1.1.10",
+     "example_ids": [
+      "playstore:371b2613-358d-41e6-904f-0ff43d0d455c",
+      "playstore:a198b0d0-5115-407b-b602-ae0c000d67af",
+      "playstore:26926db8-7564-494f-a858-7719c02292a8"
+     ],
+     "feature_asks": []
+    },
+    {
+     "issue": "Net banking",
+     "theme": "netbanking",
+     "count": 5,
+     "owner": "digital",
+     "first_seen_version": "1.1.6",
+     "latest_version_seen": "1.1.8",
+     "example_ids": [
+      "playstore:279cc58d-ad2f-4810-8d6d-d7705fcc150f",
+      "playstore:fc663638-3be3-4a6d-ab67-a1948a4c9c82",
+      "playstore:3c680c68-3c8e-45db-baa7-c1185e32aadd"
+     ],
+     "feature_asks": []
+    },
+    {
+     "issue": "Card eligibility, upgrade and LTF requests",
+     "theme": "card_eligibility_upgrade",
+     "count": 4,
+     "owner": "cards",
+     "first_seen_version": "1.1.6",
+     "latest_version_seen": "1.1.9",
+     "example_ids": [
+      "playstore:d4f0944d-177f-48c4-952d-5cd222b4adcf",
+      "playstore:a953d099-9b16-4293-8083-51c760aa2cf3",
+      "playstore:1f9c3358-3ddc-4134-be8e-cd60a2393a12"
+     ],
+     "feature_asks": []
+    }
+   ]
+  },
+  {
+   "app": "Indus PayWear",
+   "entity": "indusind_bank",
+   "group_company": false,
+   "business": "payments",
+   "streams": [
+    {
+     "stream": "playstore:Indus PayWear",
+     "records": 1,
+     "earliest": "2026-08-19",
+     "latest": "2026-08-19",
+     "window_first": "2026-08-19",
+     "full_window": false,
+     "partial_reason": null,
+     "mode": "trend_within_window",
+     "baseline_items": 0,
+     "baseline_weeks": 0.0
+    }
+   ],
+   "mode": "trend_within_window",
+   "window": {
+    "n": 1
+   },
+   "by_store": {
+    "playstore": {
+     "n": 1,
+     "ratings": {
+      "1": 1,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0
+     },
+     "avg_rating": 1.0,
+     "share_positive": 0.0,
+     "share_negative": 100.0
+    }
+   },
+   "baseline": null,
+   "trend": {
+    "mode": "trend_within_window",
+    "method": "source_weighted",
+    "first_half": 0,
+    "second_half": 0,
+    "first_share": 0.0,
+    "second_share": 0.0,
+    "change_pct": null,
+    "first_half_dates": "2026-07-01 to 2026-09-14",
+    "second_half_dates": "2026-09-15 to 2026-11-30"
+   },
+   "top_issues": [
+    {
+     "id": "app_speed_crash",
+     "label": "App speed, loading and crashes",
+     "count": 1,
+     "exemplars": [
+      "playstore:e8ec55e4-b9ff-4d95-9b70-df71b9211ed4"
+     ]
+    }
+   ],
+   "versions_by_store": {
+    "playstore": []
+   },
+   "praise_exemplars": [],
+   "fix_list": [
+    {
+     "issue": "App speed, loading and crashes",
+     "theme": "app_speed_crash",
+     "count": 1,
+     "owner": "digital",
+     "first_seen_version": "3.6.8",
+     "latest_version_seen": "3.6.8",
+     "example_ids": [
+      "playstore:e8ec55e4-b9ff-4d95-9b70-df71b9211ed4"
+     ],
+     "feature_asks": []
+    }
+   ]
+  },
+  {
+   "app": "IndusDIRECT Corporate",
+   "entity": "indusind_bank",
+   "group_company": false,
+   "business": "corporate",
+   "streams": [
+    {
+     "stream": "appstore:IndusDIRECT Corporate",
+     "records": 3,
+     "earliest": "2026-10-12",
+     "latest": "2026-11-30",
+     "window_first": "2026-10-12",
+     "full_window": false,
+     "partial_reason": null,
+     "mode": "trend_within_window",
+     "baseline_items": 0,
+     "baseline_weeks": 0.0
+    },
+    {
+     "stream": "playstore:IndusDIRECT Corporate",
+     "records": 72,
+     "earliest": "2026-07-02",
+     "latest": "2026-11-29",
+     "window_first": "2026-07-02",
+     "full_window": true,
+     "partial_reason": null,
+     "mode": "trend_within_window",
+     "baseline_items": 0,
+     "baseline_weeks": 0.0
+    }
+   ],
+   "mode": "trend_within_window",
+   "window": {
+    "n": 75
+   },
+   "by_store": {
+    "playstore": {
+     "n": 72,
+     "ratings": {
+      "1": 15,
+      "2": 4,
+      "3": 1,
+      "4": 3,
+      "5": 49
+     },
+     "avg_rating": 3.93,
+     "share_positive": 72.2,
+     "share_negative": 26.4
+    },
+    "appstore": {
+     "n": 3,
+     "ratings": {
+      "1": 1,
+      "2": 0,
+      "3": 0,
+      "4": 1,
+      "5": 1
+     },
+     "avg_rating": 3.33,
+     "share_positive": 66.7,
+     "share_negative": 33.3
+    }
+   },
+   "baseline": null,
+   "trend": {
+    "mode": "trend_within_window",
+    "method": "source_weighted",
+    "first_half": 44,
+    "second_half": 28,
+    "first_share": 3.43,
+    "second_share": 3.43,
+    "change_pct": 0.0,
+    "first_half_dates": "2026-07-01 to 2026-09-14",
+    "second_half_dates": "2026-09-15 to 2026-11-30"
+   },
+   "top_issues": [
+    {
+     "id": "login_mpin",
+     "label": "Login, MPIN and registration",
+     "count": 5,
+     "exemplars": [
+      "playstore:6dba8baa-4644-4d00-8f86-28752c9315df",
+      "playstore:81c63243-9785-4c23-b7fc-c629ead76da9",
+      "playstore:2e5a20cd-d90b-41d1-999a-ed824c2b2938"
+     ]
+    },
+    {
+     "id": "app_speed_crash",
+     "label": "App speed, loading and crashes",
+     "count": 4,
+     "exemplars": [
+      "playstore:2e74ef5e-59ce-48e2-bcc4-86acf915a6f2",
+      "playstore:f3829d36-f6cb-45ca-8f57-ce8316fb3ae4",
+      "playstore:a99b11d4-9431-4c2b-b042-29a41b6147e9"
+     ]
+    },
+    {
+     "id": "new_app_release",
+     "label": "New app and update experience",
+     "count": 3,
+     "exemplars": [
+      "playstore:706ade63-9b4b-4395-af7d-3c49c6ee746e",
+      "playstore:d69d02d1-56b4-457e-b5a8-48cb653fe9bf",
+      "appstore:14851829731"
+     ]
+    },
+    {
+     "id": "branch_service",
+     "label": "Branch service and staff behaviour",
+     "count": 1,
+     "exemplars": [
+      "playstore:5eb4ae7c-ff7a-4bb7-b0a7-7a3ab9c2029b"
+     ]
+    },
+    {
+     "id": "closure_requests",
+     "label": "Account and card closure requests",
+     "count": 1,
+     "exemplars": [
+      "playstore:b688c1b4-efe8-4354-a7c4-39618c4e23a1"
+     ]
+    }
+   ],
+   "versions_by_store": {
+    "playstore": [
+     {
+      "version": "1.0.4",
+      "n": 15,
+      "ratings": {
+       "1": 2,
+       "2": 0,
+       "3": 0,
+       "4": 1,
+       "5": 12
+      },
+      "avg_rating": 4.4,
+      "share_positive": 86.7,
+      "share_negative": 13.3
+     },
+     {
+      "version": "1.0.3",
+      "n": 33,
+      "ratings": {
+       "1": 7,
+       "2": 2,
+       "3": 1,
+       "4": 1,
+       "5": 22
+      },
+      "avg_rating": 3.88,
+      "share_positive": 69.7,
+      "share_negative": 27.3
+     },
+     {
+      "version": "1.0.2",
+      "n": 19,
+      "ratings": {
+       "1": 2,
+       "2": 1,
+       "3": 0,
+       "4": 1,
+       "5": 15
+      },
+      "avg_rating": 4.37,
+      "share_positive": 84.2,
+      "share_negative": 15.8
+     }
+    ],
+    "appstore": []
+   },
+   "praise_exemplars": [
+    "playstore:913a9373-b32f-4d6a-8dba-52ca53b20b74",
+    "playstore:9402c796-0cc4-4641-b29e-0171652216ad",
+    "appstore:14783507609"
+   ],
+   "fix_list": [
+    {
+     "issue": "Login, MPIN and registration",
+     "theme": "login_mpin",
+     "count": 5,
+     "owner": "digital",
+     "first_seen_version": "1.0.3",
+     "latest_version_seen": "1.0.5",
+     "example_ids": [
+      "playstore:6dba8baa-4644-4d00-8f86-28752c9315df",
+      "playstore:81c63243-9785-4c23-b7fc-c629ead76da9",
+      "playstore:2e5a20cd-d90b-41d1-999a-ed824c2b2938"
+     ],
+     "feature_asks": []
+    },
+    {
+     "issue": "App speed, loading and crashes",
+     "theme": "app_speed_crash",
+     "count": 4,
+     "owner": "digital",
+     "first_seen_version": "1.0.1",
+     "latest_version_seen": "1.0.5",
+     "example_ids": [
+      "playstore:2e74ef5e-59ce-48e2-bcc4-86acf915a6f2",
+      "playstore:f3829d36-f6cb-45ca-8f57-ce8316fb3ae4",
+      "playstore:a99b11d4-9431-4c2b-b042-29a41b6147e9"
+     ],
+     "feature_asks": []
+    },
+    {
+     "issue": "New app and update experience",
+     "theme": "new_app_release",
+     "count": 3,
+     "owner": "digital",
+     "first_seen_version": "1.0.2",
+     "latest_version_seen": "1.0.5",
+     "example_ids": [
+      "playstore:706ade63-9b4b-4395-af7d-3c49c6ee746e",
+      "playstore:d69d02d1-56b4-457e-b5a8-48cb653fe9bf",
+      "appstore:14851829731"
+     ],
+     "feature_asks": []
+    },
+    {
+     "issue": "Branch service and staff behaviour",
+     "theme": "branch_service",
+     "count": 1,
+     "owner": "retail",
+     "first_seen_version": "1.0.3",
+     "latest_version_seen": "1.0.3",
+     "example_ids": [
+      "playstore:5eb4ae7c-ff7a-4bb7-b0a7-7a3ab9c2029b"
+     ],
+     "feature_asks": []
+    },
+    {
+     "issue": "Account and card closure requests",
+     "theme": "closure_requests",
+     "count": 1,
+     "owner": "operations",
+     "first_seen_version": "1.0.5",
+     "latest_version_seen": "1.0.5",
+     "example_ids": [
+      "playstore:b688c1b4-efe8-4354-a7c4-39618c4e23a1"
+     ],
+     "feature_asks": []
+    }
+   ]
+  },
+  {
+   "app": "IndusFX Card",
+   "entity": "indusind_bank",
+   "group_company": false,
+   "business": "payments",
+   "streams": [
+    {
+     "stream": "playstore:IndusFX Card",
+     "records": 1,
+     "earliest": "2026-09-20",
+     "latest": "2026-09-20",
+     "window_first": "2026-09-20",
+     "full_window": false,
+     "partial_reason": null,
+     "mode": "trend_within_window",
+     "baseline_items": 0,
+     "baseline_weeks": 0.0
+    }
+   ],
+   "mode": "trend_within_window",
+   "window": {
+    "n": 1
+   },
+   "by_store": {
+    "playstore": {
+     "n": 1,
+     "ratings": {
+      "1": 1,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0
+     },
+     "avg_rating": 1.0,
+     "share_positive": 0.0,
+     "share_negative": 100.0
+    }
+   },
+   "baseline": null,
+   "trend": {
+    "mode": "trend_within_window",
+    "method": "source_weighted",
+    "first_half": 0,
+    "second_half": 0,
+    "first_share": 0.0,
+    "second_share": 0.0,
+    "change_pct": null,
+    "first_half_dates": "2026-07-01 to 2026-09-14",
+    "second_half_dates": "2026-09-15 to 2026-11-30"
+   },
+   "top_issues": [],
+   "versions_by_store": {
+    "playstore": []
+   },
+   "praise_exemplars": [],
+   "fix_list": []
+  },
+  {
+   "app": "IndusInd GIFT City",
+   "entity": "indusind_bank",
+   "group_company": false,
+   "business": "retail_banking",
+   "streams": [
+    {
+     "stream": "playstore:IndusInd GIFT City",
+     "records": 3,
+     "earliest": "2026-07-09",
+     "latest": "2026-09-14",
+     "window_first": "2026-07-09",
+     "full_window": false,
+     "partial_reason": null,
+     "mode": "trend_within_window",
+     "baseline_items": 0,
+     "baseline_weeks": 0.0
+    }
+   ],
+   "mode": "trend_within_window",
+   "window": {
+    "n": 3
+   },
+   "by_store": {
+    "playstore": {
+     "n": 3,
+     "ratings": {
+      "1": 3,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0
+     },
+     "avg_rating": 1.0,
+     "share_positive": 0.0,
+     "share_negative": 100.0
+    }
+   },
+   "baseline": null,
+   "trend": {
+    "mode": "trend_within_window",
+    "method": "source_weighted",
+    "first_half": 0,
+    "second_half": 0,
+    "first_share": 0.0,
+    "second_share": 0.0,
+    "change_pct": null,
+    "first_half_dates": "2026-07-01 to 2026-09-14",
+    "second_half_dates": "2026-09-15 to 2026-11-30"
+   },
+   "top_issues": [
+    {
+     "id": "app_speed_crash",
+     "label": "App speed, loading and crashes",
+     "count": 1,
+     "exemplars": [
+      "playstore:ab92fd39-4886-4d91-b519-1ddadf9c6ac7"
+     ]
+    }
+   ],
+   "versions_by_store": {
+    "playstore": []
+   },
+   "praise_exemplars": [],
+   "fix_list": [
+    {
+     "issue": "App speed, loading and crashes",
+     "theme": "app_speed_crash",
+     "count": 1,
+     "owner": "digital",
+     "first_seen_version": "1.0.9",
+     "latest_version_seen": "1.0.9",
+     "example_ids": [
+      "playstore:ab92fd39-4886-4d91-b519-1ddadf9c6ac7"
+     ],
+     "feature_asks": []
+    }
+   ]
+  },
+  {
+   "app": "IndusInd Insurance",
+   "entity": "indusind_general",
+   "group_company": true,
+   "business": "group_company",
+   "streams": [
+    {
+     "stream": "appstore:IndusInd Insurance",
+     "records": 26,
+     "earliest": "2026-07-01",
+     "latest": "2026-11-30",
+     "window_first": "2026-07-01",
+     "full_window": true,
+     "partial_reason": null,
+     "mode": "trend_within_window",
+     "baseline_items": 0,
+     "baseline_weeks": 0.0
+    },
+    {
+     "stream": "playstore:IndusInd Insurance",
+     "records": 502,
+     "earliest": "2026-07-01",
+     "latest": "2026-11-30",
+     "window_first": "2026-07-01",
+     "full_window": true,
+     "partial_reason": null,
+     "mode": "trend_within_window",
+     "baseline_items": 0,
+     "baseline_weeks": 0.0
+    }
+   ],
+   "mode": "trend_within_window",
+   "window": {
+    "n": 528
+   },
+   "by_store": {
+    "playstore": {
+     "n": 502,
+     "ratings": {
+      "1": 292,
+      "2": 16,
+      "3": 9,
+      "4": 29,
+      "5": 156
+     },
+     "avg_rating": 2.48,
+     "share_positive": 36.9,
+     "share_negative": 61.4
+    },
+    "appstore": {
+     "n": 26,
+     "ratings": {
+      "1": 18,
+      "2": 0,
+      "3": 0,
+      "4": 1,
+      "5": 7
+     },
+     "avg_rating": 2.19,
+     "share_positive": 30.8,
+     "share_negative": 69.2
+    }
+   },
+   "baseline": null,
+   "trend": {
+    "mode": "trend_within_window",
+    "method": "source_weighted",
+    "first_half": 285,
+    "second_half": 243,
+    "first_share": 25.15,
+    "second_share": 25.15,
+    "change_pct": 0.0,
+    "first_half_dates": "2026-07-01 to 2026-09-14",
+    "second_half_dates": "2026-09-15 to 2026-11-30"
+   },
+   "top_issues": [],
+   "versions_by_store": {
+    "playstore": [
+     {
+      "version": "1.2.0",
+      "n": 100,
+      "ratings": {
+       "1": 58,
+       "2": 4,
+       "3": 2,
+       "4": 3,
+       "5": 33
+      },
+      "avg_rating": 2.49,
+      "share_positive": 36.0,
+      "share_negative": 62.0
+     },
+     {
+      "version": "1.1.99",
+      "n": 164,
+      "ratings": {
+       "1": 101,
+       "2": 4,
+       "3": 1,
+       "4": 11,
+       "5": 47
+      },
+      "avg_rating": 2.38,
+      "share_positive": 35.4,
+      "share_negative": 64.0
+     },
+     {
+      "version": "1.1.98",
+      "n": 21,
+      "ratings": {
+       "1": 14,
+       "2": 1,
+       "3": 0,
+       "4": 0,
+       "5": 6
+      },
+      "avg_rating": 2.19,
+      "share_positive": 28.6,
+      "share_negative": 71.4
+     },
+     {
+      "version": "1.1.97",
+      "n": 20,
+      "ratings": {
+       "1": 11,
+       "2": 0,
+       "3": 2,
+       "4": 1,
+       "5": 6
+      },
+      "avg_rating": 2.55,
+      "share_positive": 35.0,
+      "share_negative": 55.0
+     },
+     {
+      "version": "1.1.96",
+      "n": 44,
+      "ratings": {
+       "1": 18,
+       "2": 1,
+       "3": 1,
+       "4": 3,
+       "5": 21
+      },
+      "avg_rating": 3.18,
+      "share_positive": 54.5,
+      "share_negative": 43.2
+     },
+     {
+      "version": "1.1.95",
+      "n": 118,
+      "ratings": {
+       "1": 64,
+       "2": 5,
+       "3": 3,
+       "4": 11,
+       "5": 35
+      },
+      "avg_rating": 2.56,
+      "share_positive": 39.0,
+      "share_negative": 58.5
+     },
+     {
+      "version": "1.1.93",
+      "n": 32,
+      "ratings": {
+       "1": 23,
+       "2": 1,
+       "3": 0,
+       "4": 0,
+       "5": 8
+      },
+      "avg_rating": 2.03,
+      "share_positive": 25.0,
+      "share_negative": 75.0
+     }
+    ],
+    "appstore": []
+   },
+   "praise_exemplars": [
+    "playstore:5652b53e-6367-45da-b5fc-ed752ce05d68",
+    "playstore:994d727c-66ca-4f65-bfe3-51171c598ad4",
+    "appstore:14701613024"
+   ],
+   "fix_list": []
+  },
+  {
+   "app": "IndusInd Nippon Life",
+   "entity": "indusind_life",
+   "group_company": true,
+   "business": "group_company",
+   "streams": [
+    {
+     "stream": "appstore:IndusInd Nippon Life",
+     "records": 2,
+     "earliest": "2026-07-24",
+     "latest": "2026-11-18",
+     "window_first": "2026-07-24",
+     "full_window": false,
+     "partial_reason": null,
+     "mode": "trend_within_window",
+     "baseline_items": 0,
+     "baseline_weeks": 0.0
+    },
+    {
+     "stream": "playstore:IndusInd Nippon Life",
+     "records": 23,
+     "earliest": "2026-07-02",
+     "latest": "2026-11-25",
+     "window_first": "2026-07-02",
+     "full_window": false,
+     "partial_reason": null,
+     "mode": "trend_within_window",
+     "baseline_items": 0,
+     "baseline_weeks": 0.0
+    }
+   ],
+   "mode": "trend_within_window",
+   "window": {
+    "n": 25
+   },
+   "by_store": {
+    "playstore": {
+     "n": 23,
+     "ratings": {
+      "1": 7,
+      "2": 1,
+      "3": 2,
+      "4": 4,
+      "5": 9
+     },
+     "avg_rating": 3.3,
+     "share_positive": 56.5,
+     "share_negative": 34.8
+    },
+    "appstore": {
+     "n": 2,
+     "ratings": {
+      "1": 2,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0
+     },
+     "avg_rating": 1.0,
+     "share_positive": 0.0,
+     "share_negative": 100.0
+    }
+   },
+   "baseline": null,
+   "trend": {
+    "mode": "trend_within_window",
+    "method": "source_weighted",
+    "first_half": 0,
+    "second_half": 0,
+    "first_share": 0.0,
+    "second_share": 0.0,
+    "change_pct": null,
+    "first_half_dates": "2026-07-01 to 2026-09-14",
+    "second_half_dates": "2026-09-15 to 2026-11-30"
+   },
+   "top_issues": [],
+   "versions_by_store": {
+    "playstore": [
+     {
+      "version": "1.2.6",
+      "n": 20,
+      "ratings": {
+       "1": 5,
+       "2": 1,
+       "3": 2,
+       "4": 3,
+       "5": 9
+      },
+      "avg_rating": 3.5,
+      "share_positive": 60.0,
+      "share_negative": 30.0
+     }
+    ],
+    "appstore": []
+   },
+   "praise_exemplars": [],
+   "fix_list": []
+  },
+  {
+   "app": "Video Branch",
+   "entity": "indusind_bank",
+   "group_company": false,
+   "business": "retail_banking",
+   "streams": [
+    {
+     "stream": "appstore:Video Branch",
+     "records": 2,
+     "earliest": "2026-10-06",
+     "latest": "2026-10-16",
+     "window_first": "2026-10-06",
+     "full_window": false,
+     "partial_reason": null,
+     "mode": "trend_within_window",
+     "baseline_items": 0,
+     "baseline_weeks": 0.0
+    },
+    {
+     "stream": "playstore:Video Branch",
+     "records": 22,
+     "earliest": "2026-07-06",
+     "latest": "2026-11-28",
+     "window_first": "2026-07-06",
+     "full_window": false,
+     "partial_reason": null,
+     "mode": "trend_within_window",
+     "baseline_items": 0,
+     "baseline_weeks": 0.0
+    }
+   ],
+   "mode": "trend_within_window",
+   "window": {
+    "n": 24
+   },
+   "by_store": {
+    "playstore": {
+     "n": 22,
+     "ratings": {
+      "1": 19,
+      "2": 1,
+      "3": 0,
+      "4": 0,
+      "5": 2
+     },
+     "avg_rating": 1.41,
+     "share_positive": 9.1,
+     "share_negative": 90.9
+    },
+    "appstore": {
+     "n": 2,
+     "ratings": {
+      "1": 2,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0
+     },
+     "avg_rating": 1.0,
+     "share_positive": 0.0,
+     "share_negative": 100.0
+    }
+   },
+   "baseline": null,
+   "trend": {
+    "mode": "trend_within_window",
+    "method": "source_weighted",
+    "first_half": 0,
+    "second_half": 0,
+    "first_share": 0.0,
+    "second_share": 0.0,
+    "change_pct": null,
+    "first_half_dates": "2026-07-01 to 2026-09-14",
+    "second_half_dates": "2026-09-15 to 2026-11-30"
+   },
+   "top_issues": [
+    {
+     "id": "app_speed_crash",
+     "label": "App speed, loading and crashes",
+     "count": 2,
+     "exemplars": [
+      "playstore:70eda960-f454-4a2b-9cc1-83c082645c90",
+      "playstore:4e525327-bf3d-482c-b86e-85e8c3773fe6"
+     ]
+    },
+    {
+     "id": "care_unreachable",
+     "label": "Customer care unreachable or unhelpful",
+     "count": 1,
+     "exemplars": [
+      "playstore:e8fac5b6-d959-41c0-9d2d-c2c94a0f2297"
+     ]
+    },
+    {
+     "id": "account_opening",
+     "label": "Account opening and product conversion",
+     "count": 1,
+     "exemplars": [
+      "playstore:fe6646bc-4232-49cf-ae4a-a0f03cebefe7"
+     ]
+    },
+    {
+     "id": "branch_service",
+     "label": "Branch service and staff behaviour",
+     "count": 1,
+     "exemplars": [
+      "playstore:6dde40a9-3ff1-4696-9c82-95f6f4971cff"
+     ]
+    },
+    {
+     "id": "login_mpin",
+     "label": "Login, MPIN and registration",
+     "count": 1,
+     "exemplars": [
+      "playstore:a9757731-0a71-4ce0-998f-d440a13665ae"
+     ]
+    }
+   ],
+   "versions_by_store": {
+    "playstore": [
+     {
+      "version": "5.3",
+      "n": 13,
+      "ratings": {
+       "1": 12,
+       "2": 0,
+       "3": 0,
+       "4": 0,
+       "5": 1
+      },
+      "avg_rating": 1.31,
+      "share_positive": 7.7,
+      "share_negative": 92.3
+     }
+    ],
+    "appstore": []
+   },
+   "praise_exemplars": [
+    "playstore:44759ea5-c35c-4c9a-a0f7-492b547792b4",
+    "playstore:fa0e02d8-936b-4a2c-8b59-229951a76b15"
+   ],
+   "fix_list": [
+    {
+     "issue": "App speed, loading and crashes",
+     "theme": "app_speed_crash",
+     "count": 2,
+     "owner": "digital",
+     "first_seen_version": "5.2",
+     "latest_version_seen": "5.3",
+     "example_ids": [
+      "playstore:70eda960-f454-4a2b-9cc1-83c082645c90",
+      "playstore:4e525327-bf3d-482c-b86e-85e8c3773fe6"
+     ],
+     "feature_asks": []
+    },
+    {
+     "issue": "Customer care unreachable or unhelpful",
+     "theme": "care_unreachable",
+     "count": 1,
+     "owner": "cx",
+     "first_seen_version": "5.3",
+     "latest_version_seen": "5.3",
+     "example_ids": [
+      "playstore:e8fac5b6-d959-41c0-9d2d-c2c94a0f2297"
+     ],
+     "feature_asks": []
+    },
+    {
+     "issue": "Account opening and product conversion",
+     "theme": "account_opening",
+     "count": 1,
+     "owner": "retail",
+     "first_seen_version": "5.3",
+     "latest_version_seen": "5.3",
+     "example_ids": [
+      "playstore:fe6646bc-4232-49cf-ae4a-a0f03cebefe7"
+     ],
+     "feature_asks": []
+    },
+    {
+     "issue": "Branch service and staff behaviour",
+     "theme": "branch_service",
+     "count": 1,
+     "owner": "retail",
+     "first_seen_version": "5.3",
+     "latest_version_seen": "5.3",
+     "example_ids": [
+      "playstore:6dde40a9-3ff1-4696-9c82-95f6f4971cff"
+     ],
+     "feature_asks": []
+    },
+    {
+     "issue": "Login, MPIN and registration",
+     "theme": "login_mpin",
+     "count": 1,
+     "owner": "digital",
+     "first_seen_version": "5.3",
+     "latest_version_seen": "5.3",
+     "example_ids": [
+      "playstore:a9757731-0a71-4ce0-998f-d440a13665ae"
+     ],
+     "feature_asks": []
+    }
+   ]
+  }
+ ],
+ "note": "Ratings are counted in the window (1 July – 30 November). No baseline: the exports hold no history before July."
+}

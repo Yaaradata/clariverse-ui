@@ -15,7 +15,6 @@ import {
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { type ReactNode, Suspense, useEffect, useState } from "react";
-import { rangeLabel } from "@/lib/indusind-v3/format";
 import type { PeriodsFile } from "@/lib/indusind-v3/periods";
 import { THEME_KEY, type ThemeName } from "@/lib/indusind-v3/theme";
 import type { AskFile, Evidence, Meta, View } from "@/lib/indusind-v3/types";
@@ -546,21 +545,6 @@ function ShellInner({
               </div>
             </div>
             {children}
-            <footer
-              style={{
-                fontSize: 12.5,
-                color: C.textDim,
-                borderTop: `1px solid ${C.border}`,
-                paddingTop: 12,
-                lineHeight: 1.6,
-              }}
-            >
-              {meta.scope_note} Window{" "}
-              {rangeLabel(meta.window.start, meta.window.end)}. Every action is
-              a recommendation routed to its owner; LisN does not execute,
-              authorise or decide. Runs inside the bank, on the bank&apos;s
-              approved models.
-            </footer>
           </main>
         </div>
       </div>

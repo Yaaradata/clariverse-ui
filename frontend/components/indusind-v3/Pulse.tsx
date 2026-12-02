@@ -1508,7 +1508,7 @@ function ExternalBlock({ p }: { p: Period }) {
                 />
               </div>
             </div>
-            {peak ? (
+            {peak?.posts.length ? (
               <button
                 type="button"
                 data-testid="peak"
@@ -1549,6 +1549,24 @@ function ExternalBlock({ p }: { p: Period }) {
                 </span>
                 <ChevronRight size={15} color={C.brandInk} />
               </button>
+            ) : peak ? (
+              // No customer post about the bank that day can be listed: the peak is shown, without a link.
+              <div
+                data-testid="peak"
+                style={{
+                  background: C.cardAlt,
+                  border: `1px solid ${C.borderLight}`,
+                  borderRadius: 8,
+                  padding: "6px 10px",
+                  fontSize: 13,
+                }}
+              >
+                <span style={{ color: C.textMut }}>Peak: </span>
+                <strong>
+                  {fmtDate(peak.date)} · {fmt(peak.count)}{" "}
+                  {peak.count === 1 ? "post" : "posts"}
+                </strong>
+              </div>
             ) : null}
           </ExternalCard>
 

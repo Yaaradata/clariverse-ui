@@ -1356,3 +1356,16 @@ Numbered from NW-D45: NW-D40 to NW-D44 were already used by Pass 2 (§8–11 and
     - The Internal Ombudsman is removed from the Assign owner list (IND-B2 §4.5: informed, never an owner).
     - Back to roles stays at the foot of the sidebar instead of Ask LisN.
     - No HDFC, PayZapp or reviewer names on screen.
+- **IV-71 · IndusInd pulse V3: Oct–Nov public data added (user request, 2 Dec).** V3 now reads its own data
+  (`data/out/indusind_v3`, `data/seed/indusind_v3`), built by `scripts/indusind_v3/run_all.sh`. That pipeline is a copy
+  of `scripts/indusind_v2`. V2 and its data are unchanged (1 Jul to 28 Sep).
+  - Public data:
+    - Two raw pulls are read: Jul–Sep and Oct–Nov, both outside the repo under `../indusind_inputs/social_raw/`.
+    - The Oct–Nov pull uses the same record schema as Jul–Sep.
+    - Where an id is in both pulls, the first copy is kept (45 ids).
+    - The window is now 1 Jul to 30 Nov, and the brief is Tuesday 1 Dec, 07:45.
+    - Halves for trends: 1 Jul to 14 Sep, then 15 Sep to 30 Nov.
+  - Internal (synthetic) layer:
+    - Same daily rate over the longer window: targets × 153/91, 54,000 sample rows.
+    - Personas and escalation emails move nine weeks on (29 Sep → 1 Dec, same weekday).
+  - Checks: `check_reconcile_v3` 0 failures; volume validation 0 to fix; `check_pii` and `lint_terms` 0 hits.

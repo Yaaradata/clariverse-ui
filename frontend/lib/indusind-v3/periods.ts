@@ -268,6 +268,19 @@ export type CardsMarket = {
     internal_high_impact: number;
     top: TopTheme[];
   };
+  /** Card-advice threads that name an IndusInd card: weighing it up, keep or close, or one card in a mix. */
+  comparisons: {
+    volume: number;
+    kinds: { id: string; label: string; count: number }[];
+    cards: { label: string; count: number }[];
+    posts: {
+      text: string;
+      platform: string;
+      date: string;
+      engagement: Record<string, number | null>;
+      sentiment: string;
+    }[];
+  };
 };
 export type CardsService = {
   ladder: { rung: string; count: number }[];
