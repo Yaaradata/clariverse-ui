@@ -74,7 +74,7 @@ export function ExposureFunnel({
               <span style={{ fontSize: 12, color: C.textMut }}>{since}</span>
             </span>
             <div
-              title={`${s.label}: ${fmtN(s.count)} complaints\n${STEP_HELP[s.id] ?? ""}\n£ exposure ${s.gbp_label}: the count × the average redress for this step${s.id === "awaiting_io" ? ", plus the Financial Ombudsman case fee" : ""}.`}
+              title={`${s.label}: ${fmtN(s.count)} complaints\n${STEP_HELP[s.id] ?? ""}\n${s.gbp ? `£ exposure ${s.gbp_label}: the count × the average redress for this step${s.id === "awaiting_io" ? ", plus the Financial Ombudsman case fee" : ""}.` : "No redress is expected at this step yet."}`}
               style={{
                 height: Math.max(18, (s.count / max) * 120),
                 background: STEP_FILL[s.id] ?? FILL.track,
