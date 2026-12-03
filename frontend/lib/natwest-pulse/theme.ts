@@ -9,7 +9,7 @@
 export const THEME_KEY = "lisn-v2-theme";
 export type ThemeName = "dark" | "light";
 
-const DARK: Record<string, string> = {
+export const DARK: Record<string, string> = {
   bg: "#0d0d0d",
   surface: "#111112",
   card: "#0f0f10",
@@ -42,7 +42,7 @@ const DARK: Record<string, string> = {
   "series-6": "#6d28d9",
 };
 
-const LIGHT: Record<string, string> = {
+export const LIGHT: Record<string, string> = {
   bg: "#f4f5f8",
   surface: "#ffffff",
   card: "#ffffff",
