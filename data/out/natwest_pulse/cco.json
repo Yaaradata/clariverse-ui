@@ -4,7 +4,7 @@
   "tiles": [
    {
     "id": "fos_uphold",
-    "title": "Ombudsman uphold rate",
+    "title": "Financial Ombudsman uphold rate",
     "measure": "% of Financial Ombudsman cases upheld · Apr–Sep 2026",
     "lower_better": true,
     "rungs": [
@@ -282,49 +282,33 @@
    "id": "brief",
    "compare": "vs 12 Nov",
    "decisions": {
-    "days": [
-     {
-      "label": "FRI 13",
-      "today": true
-     },
-     {
-      "label": "MON 16",
-      "today": false
-     },
-     {
-      "label": "TUE 17",
-      "today": false
-     },
-     {
-      "label": "WED 18",
-      "today": false
-     },
-     {
-      "label": "THU 19",
-      "today": false
-     }
-    ],
     "rows": [
      {
-      "n": 1,
       "id": "p01",
       "title": "App update: customers on older phones say they can no longer bank",
       "short": "App update on older phones",
-      "size": "About 310,000 customers · 11% phoned or visited a branch this week, against 3%",
+      "size": "About 310,000 customers · 11% phoned or visited a branch this week vs 3%",
       "question": "Write to affected customers today with their other ways to bank?",
       "owner": "Digital lead",
       "due": "Fri 13 Nov",
-      "flagged": "flagged 4 days before the complaints report",
+      "flagged": "4 days before the complaints report",
+      "working_days": 0,
+      "chip": "Due today",
+      "chip_tone": "red",
       "evidence": "public",
       "outcome": "Products and services",
-      "col": 0,
       "per_day": 23029,
       "per_day_label": "£23,000/day",
-      "href": "/signal-brief/pattern/p01"
+      "by_friday": 161200,
+      "by_friday_label": "£161k",
+      "if_nothing": "If nothing is done: 11% keep phoning or visiting a branch, against 3%, and the pattern appears in the weekly complaints report on Mon 16 Nov.",
+      "href": "/signal-brief/pattern/p01",
+      "n": 1
      }
     ],
-    "later": 0,
-    "later_from": "Thu 19 Nov"
+    "summary": "1 decision · £161k at risk if it waits until Fri 20 Nov · 1 due within 2 working days.",
+    "friday": "Fri 20 Nov",
+    "later": []
    },
    "heatmap": {
     "groups": [
@@ -695,7 +679,7 @@
      },
      {
       "id": "referred_rate",
-      "label": "Referred to the Ombudsman per 1,000",
+      "label": "Referred to the Financial Ombudsman per 1,000",
       "all": 25.5,
       "vulnerable": 0.0,
       "gap": -25.5,
@@ -801,7 +785,7 @@
      },
      {
       "id": "awaiting_io",
-      "label": "Referred to the Ombudsman",
+      "label": "Referred to the Financial Ombudsman",
       "count": 1210,
       "delta": 3,
       "gbp": 1875500,
@@ -1182,7 +1166,7 @@
     {
      "id": "cco_1",
      "q": "What should I decide this week, and what does each day of waiting cost?",
-     "answer": "1 decision on your runway: App update on older phones (due Fri 13 Nov, £23,000/day). Waiting keeps each cost running. (What I must decide this week)",
+     "answer": "1 decision this week: App update on older phones (due Fri 13 Nov, £161k by Fri 20 Nov). Waiting keeps each cost running. (What I must decide this week)",
      "link": {
       "label": "Go to the section",
       "href": "/natwest-pulse/v1/cco?period=brief#decide"
@@ -1199,8 +1183,8 @@
     },
     {
      "id": "cco_3",
-     "q": "What is our Ombudsman exposure today, and how many complaints reach the 8-week deadline this week?",
-     "answer": "Redress exposure about £4.2m across the register; 1,210 referred to the Ombudsman, 713 past 8 weeks. 333 reach the 8-week deadline by Fri 20 Nov, most in Payments and fraud. (Ombudsman exposure)",
+     "q": "What is our Financial Ombudsman exposure today, and how many complaints reach the 8-week deadline this week?",
+     "answer": "Redress exposure about £4.2m across the register; 1,210 referred to the Financial Ombudsman, 713 past 8 weeks. 333 reach the 8-week deadline by Fri 20 Nov, most in Payments and fraud. (Financial Ombudsman exposure)",
      "link": {
       "label": "Go to the section",
       "href": "/natwest-pulse/v1/cco?period=brief#exposure"
@@ -1230,83 +1214,77 @@
    "id": "7d",
    "compare": "vs previous 7 days",
    "decisions": {
-    "days": [
-     {
-      "label": "FRI 13",
-      "today": true
-     },
-     {
-      "label": "MON 16",
-      "today": false
-     },
-     {
-      "label": "TUE 17",
-      "today": false
-     },
-     {
-      "label": "WED 18",
-      "today": false
-     },
-     {
-      "label": "THU 19",
-      "today": false
-     }
-    ],
     "rows": [
      {
-      "n": 1,
-      "id": "p01",
-      "title": "App update: customers on older phones say they can no longer bank",
-      "short": "App update on older phones",
-      "size": "About 310,000 customers · 11% phoned or visited a branch this week, against 3%",
-      "question": "Write to affected customers today with their other ways to bank?",
-      "owner": "Digital lead",
-      "due": "Fri 13 Nov",
-      "flagged": "flagged 4 days before the complaints report",
-      "evidence": "public",
-      "outcome": "Products and services",
-      "col": 0,
-      "per_day": 23029,
-      "per_day_label": "£23,000/day",
-      "href": "/signal-brief/pattern/p01"
-     },
-     {
-      "n": 2,
       "id": "p02",
       "title": "Savers reading a maturity letter as a rate cut",
       "short": "Maturity letter read as a rate cut",
-      "size": "61,400 savers · 26% moved money out, against 18% · About £26m",
+      "size": "61,400 savers · 26% moved money out vs 18% · about £26m",
       "question": "Next letter batch goes Tuesday 17 November. Hold it until the corrected letter is approved?",
       "owner": "Savings Communications lead",
       "due": "Tue 17 Nov",
-      "flagged": "flagged 14 days before the complaints report",
+      "flagged": "14 days before the complaints report",
+      "working_days": 2,
+      "chip": "Due Tue 17 Nov · 2 working days",
+      "chip_tone": "red",
       "evidence": "internal",
       "outcome": "Consumer understanding",
-      "col": 2,
       "per_day": 1181818,
       "per_day_label": "£1.2m/day",
-      "href": "/signal-brief/pattern/p02"
+      "by_friday": 8272727,
+      "by_friday_label": "£8.3m",
+      "if_nothing": "If nothing is done: the next letter batch goes out Tue 17 Nov to three brands and the pattern appears in the complaints report on Mon 23 Nov.",
+      "href": "/signal-brief/pattern/p02",
+      "n": 1
      },
      {
-      "n": 3,
+      "id": "p01",
+      "title": "App update: customers on older phones say they can no longer bank",
+      "short": "App update on older phones",
+      "size": "About 310,000 customers · 11% phoned or visited a branch this week vs 3%",
+      "question": "Write to affected customers today with their other ways to bank?",
+      "owner": "Digital lead",
+      "due": "Fri 13 Nov",
+      "flagged": "4 days before the complaints report",
+      "working_days": 0,
+      "chip": "Due today",
+      "chip_tone": "red",
+      "evidence": "public",
+      "outcome": "Products and services",
+      "per_day": 23029,
+      "per_day_label": "£23,000/day",
+      "by_friday": 161200,
+      "by_friday_label": "£161k",
+      "if_nothing": "If nothing is done: 11% keep phoning or visiting a branch, against 3%, and the pattern appears in the weekly complaints report on Mon 16 Nov.",
+      "href": "/signal-brief/pattern/p01",
+      "n": 2
+     },
+     {
       "id": "p03",
       "title": "Customers with a support need going quiet after a missed card payment",
       "short": "Support-need customers going quiet",
-      "size": "9,800 customers with a support need · 15% got in touch after a missed payment, against 27% before",
+      "size": "9,800 customers with a support need · 15% got in touch after a missed payment vs 27% before",
       "question": "With a colleague for review; reports Fri 20 Nov. Let the review run before you decide?",
       "owner": "Financial Health and Support lead",
       "due": "Fri 20 Nov",
-      "flagged": "flagged Mon 19 Oct",
+      "flagged": "Mon 19 Oct",
+      "working_days": 5,
+      "chip": "Due Fri 20 Nov · 5 working days",
+      "chip_tone": "orange",
       "evidence": "internal",
       "outcome": "Consumer support",
-      "col": null,
       "per_day": 1809,
       "per_day_label": "£1,809/day",
-      "href": "/signal-brief/pattern/p03"
+      "by_friday": 12665,
+      "by_friday_label": "£12,700",
+      "if_nothing": "If nothing is done: the colleague review reports Fri 20 Nov while 30% miss a second payment, against 24% before.",
+      "href": "/signal-brief/pattern/p03",
+      "n": 3
      }
     ],
-    "later": 1,
-    "later_from": "Thu 19 Nov"
+    "summary": "3 decisions · £8.4m at risk if all three wait until Fri 20 Nov · 2 due within 2 working days.",
+    "friday": "Fri 20 Nov",
+    "later": []
    },
    "heatmap": {
     "groups": [
@@ -1677,7 +1655,7 @@
      },
      {
       "id": "referred_rate",
-      "label": "Referred to the Ombudsman per 1,000",
+      "label": "Referred to the Financial Ombudsman per 1,000",
       "all": 35.0,
       "vulnerable": 29.5,
       "gap": -5.5,
@@ -1783,7 +1761,7 @@
      },
      {
       "id": "awaiting_io",
-      "label": "Referred to the Ombudsman",
+      "label": "Referred to the Financial Ombudsman",
       "count": 1210,
       "delta": -72,
       "gbp": 1875500,
@@ -2163,7 +2141,7 @@
     {
      "id": "cco_1",
      "q": "What should I decide this week, and what does each day of waiting cost?",
-     "answer": "3 decisions on your runway: App update on older phones (due Fri 13 Nov, £23,000/day); Maturity letter read as a rate cut (due Tue 17 Nov, £1.2m/day); Support-need customers going quiet (due Fri 20 Nov, £1,809/day). Waiting keeps each cost running. (What I must decide this week)",
+     "answer": "3 decisions this week: Maturity letter read as a rate cut (due Tue 17 Nov, £8.3m by Fri 20 Nov); App update on older phones (due Fri 13 Nov, £161k by Fri 20 Nov); Support-need customers going quiet (due Fri 20 Nov, £12,700 by Fri 20 Nov). Waiting keeps each cost running. (What I must decide this week)",
      "link": {
       "label": "Go to the section",
       "href": "/natwest-pulse/v1/cco?period=7d#decide"
@@ -2180,8 +2158,8 @@
     },
     {
      "id": "cco_3",
-     "q": "What is our Ombudsman exposure today, and how many complaints reach the 8-week deadline this week?",
-     "answer": "Redress exposure about £4.2m across the register; 1,210 referred to the Ombudsman, 713 past 8 weeks. 333 reach the 8-week deadline by Fri 20 Nov, most in Payments and fraud. (Ombudsman exposure)",
+     "q": "What is our Financial Ombudsman exposure today, and how many complaints reach the 8-week deadline this week?",
+     "answer": "Redress exposure about £4.2m across the register; 1,210 referred to the Financial Ombudsman, 713 past 8 weeks. 333 reach the 8-week deadline by Fri 20 Nov, most in Payments and fraud. (Financial Ombudsman exposure)",
      "link": {
       "label": "Go to the section",
       "href": "/natwest-pulse/v1/cco?period=7d#exposure"
@@ -2211,83 +2189,77 @@
    "id": "30d",
    "compare": "vs previous 30 days",
    "decisions": {
-    "days": [
-     {
-      "label": "FRI 13",
-      "today": true
-     },
-     {
-      "label": "MON 16",
-      "today": false
-     },
-     {
-      "label": "TUE 17",
-      "today": false
-     },
-     {
-      "label": "WED 18",
-      "today": false
-     },
-     {
-      "label": "THU 19",
-      "today": false
-     }
-    ],
     "rows": [
      {
-      "n": 1,
-      "id": "p01",
-      "title": "App update: customers on older phones say they can no longer bank",
-      "short": "App update on older phones",
-      "size": "About 310,000 customers · 11% phoned or visited a branch this week, against 3%",
-      "question": "Write to affected customers today with their other ways to bank?",
-      "owner": "Digital lead",
-      "due": "Fri 13 Nov",
-      "flagged": "flagged 4 days before the complaints report",
-      "evidence": "public",
-      "outcome": "Products and services",
-      "col": 0,
-      "per_day": 23029,
-      "per_day_label": "£23,000/day",
-      "href": "/signal-brief/pattern/p01"
-     },
-     {
-      "n": 2,
       "id": "p02",
       "title": "Savers reading a maturity letter as a rate cut",
       "short": "Maturity letter read as a rate cut",
-      "size": "61,400 savers · 26% moved money out, against 18% · About £26m",
+      "size": "61,400 savers · 26% moved money out vs 18% · about £26m",
       "question": "Next letter batch goes Tuesday 17 November. Hold it until the corrected letter is approved?",
       "owner": "Savings Communications lead",
       "due": "Tue 17 Nov",
-      "flagged": "flagged 14 days before the complaints report",
+      "flagged": "14 days before the complaints report",
+      "working_days": 2,
+      "chip": "Due Tue 17 Nov · 2 working days",
+      "chip_tone": "red",
       "evidence": "internal",
       "outcome": "Consumer understanding",
-      "col": 2,
       "per_day": 1181818,
       "per_day_label": "£1.2m/day",
-      "href": "/signal-brief/pattern/p02"
+      "by_friday": 8272727,
+      "by_friday_label": "£8.3m",
+      "if_nothing": "If nothing is done: the next letter batch goes out Tue 17 Nov to three brands and the pattern appears in the complaints report on Mon 23 Nov.",
+      "href": "/signal-brief/pattern/p02",
+      "n": 1
      },
      {
-      "n": 3,
+      "id": "p01",
+      "title": "App update: customers on older phones say they can no longer bank",
+      "short": "App update on older phones",
+      "size": "About 310,000 customers · 11% phoned or visited a branch this week vs 3%",
+      "question": "Write to affected customers today with their other ways to bank?",
+      "owner": "Digital lead",
+      "due": "Fri 13 Nov",
+      "flagged": "4 days before the complaints report",
+      "working_days": 0,
+      "chip": "Due today",
+      "chip_tone": "red",
+      "evidence": "public",
+      "outcome": "Products and services",
+      "per_day": 23029,
+      "per_day_label": "£23,000/day",
+      "by_friday": 161200,
+      "by_friday_label": "£161k",
+      "if_nothing": "If nothing is done: 11% keep phoning or visiting a branch, against 3%, and the pattern appears in the weekly complaints report on Mon 16 Nov.",
+      "href": "/signal-brief/pattern/p01",
+      "n": 2
+     },
+     {
       "id": "p03",
       "title": "Customers with a support need going quiet after a missed card payment",
       "short": "Support-need customers going quiet",
-      "size": "9,800 customers with a support need · 15% got in touch after a missed payment, against 27% before",
+      "size": "9,800 customers with a support need · 15% got in touch after a missed payment vs 27% before",
       "question": "With a colleague for review; reports Fri 20 Nov. Let the review run before you decide?",
       "owner": "Financial Health and Support lead",
       "due": "Fri 20 Nov",
-      "flagged": "flagged Mon 19 Oct",
+      "flagged": "Mon 19 Oct",
+      "working_days": 5,
+      "chip": "Due Fri 20 Nov · 5 working days",
+      "chip_tone": "orange",
       "evidence": "internal",
       "outcome": "Consumer support",
-      "col": null,
       "per_day": 1809,
       "per_day_label": "£1,809/day",
-      "href": "/signal-brief/pattern/p03"
+      "by_friday": 12665,
+      "by_friday_label": "£12,700",
+      "if_nothing": "If nothing is done: the colleague review reports Fri 20 Nov while 30% miss a second payment, against 24% before.",
+      "href": "/signal-brief/pattern/p03",
+      "n": 3
      }
     ],
-    "later": 1,
-    "later_from": "Thu 19 Nov"
+    "summary": "3 decisions · £8.4m at risk if all three wait until Fri 20 Nov · 2 due within 2 working days.",
+    "friday": "Fri 20 Nov",
+    "later": []
    },
    "heatmap": {
     "groups": [
@@ -2658,7 +2630,7 @@
      },
      {
       "id": "referred_rate",
-      "label": "Referred to the Ombudsman per 1,000",
+      "label": "Referred to the Financial Ombudsman per 1,000",
       "all": 44.1,
       "vulnerable": 29.5,
       "gap": -14.6,
@@ -2764,7 +2736,7 @@
      },
      {
       "id": "awaiting_io",
-      "label": "Referred to the Ombudsman",
+      "label": "Referred to the Financial Ombudsman",
       "count": 1210,
       "delta": 30,
       "gbp": 1875500,
@@ -3109,7 +3081,7 @@
     {
      "id": "cco_1",
      "q": "What should I decide this week, and what does each day of waiting cost?",
-     "answer": "3 decisions on your runway: App update on older phones (due Fri 13 Nov, £23,000/day); Maturity letter read as a rate cut (due Tue 17 Nov, £1.2m/day); Support-need customers going quiet (due Fri 20 Nov, £1,809/day). Waiting keeps each cost running. (What I must decide this week)",
+     "answer": "3 decisions this week: Maturity letter read as a rate cut (due Tue 17 Nov, £8.3m by Fri 20 Nov); App update on older phones (due Fri 13 Nov, £161k by Fri 20 Nov); Support-need customers going quiet (due Fri 20 Nov, £12,700 by Fri 20 Nov). Waiting keeps each cost running. (What I must decide this week)",
      "link": {
       "label": "Go to the section",
       "href": "/natwest-pulse/v1/cco?period=30d#decide"
@@ -3126,8 +3098,8 @@
     },
     {
      "id": "cco_3",
-     "q": "What is our Ombudsman exposure today, and how many complaints reach the 8-week deadline this week?",
-     "answer": "Redress exposure about £4.2m across the register; 1,210 referred to the Ombudsman, 713 past 8 weeks. 333 reach the 8-week deadline by Fri 20 Nov, most in Payments and fraud. (Ombudsman exposure)",
+     "q": "What is our Financial Ombudsman exposure today, and how many complaints reach the 8-week deadline this week?",
+     "answer": "Redress exposure about £4.2m across the register; 1,210 referred to the Financial Ombudsman, 713 past 8 weeks. 333 reach the 8-week deadline by Fri 20 Nov, most in Payments and fraud. (Financial Ombudsman exposure)",
      "link": {
       "label": "Go to the section",
       "href": "/natwest-pulse/v1/cco?period=30d#exposure"
@@ -3157,83 +3129,77 @@
    "id": "all",
    "compare": "vs first half",
    "decisions": {
-    "days": [
-     {
-      "label": "FRI 13",
-      "today": true
-     },
-     {
-      "label": "MON 16",
-      "today": false
-     },
-     {
-      "label": "TUE 17",
-      "today": false
-     },
-     {
-      "label": "WED 18",
-      "today": false
-     },
-     {
-      "label": "THU 19",
-      "today": false
-     }
-    ],
     "rows": [
      {
-      "n": 1,
-      "id": "p01",
-      "title": "App update: customers on older phones say they can no longer bank",
-      "short": "App update on older phones",
-      "size": "About 310,000 customers · 11% phoned or visited a branch this week, against 3%",
-      "question": "Write to affected customers today with their other ways to bank?",
-      "owner": "Digital lead",
-      "due": "Fri 13 Nov",
-      "flagged": "flagged 4 days before the complaints report",
-      "evidence": "public",
-      "outcome": "Products and services",
-      "col": 0,
-      "per_day": 23029,
-      "per_day_label": "£23,000/day",
-      "href": "/signal-brief/pattern/p01"
-     },
-     {
-      "n": 2,
       "id": "p02",
       "title": "Savers reading a maturity letter as a rate cut",
       "short": "Maturity letter read as a rate cut",
-      "size": "61,400 savers · 26% moved money out, against 18% · About £26m",
+      "size": "61,400 savers · 26% moved money out vs 18% · about £26m",
       "question": "Next letter batch goes Tuesday 17 November. Hold it until the corrected letter is approved?",
       "owner": "Savings Communications lead",
       "due": "Tue 17 Nov",
-      "flagged": "flagged 14 days before the complaints report",
+      "flagged": "14 days before the complaints report",
+      "working_days": 2,
+      "chip": "Due Tue 17 Nov · 2 working days",
+      "chip_tone": "red",
       "evidence": "internal",
       "outcome": "Consumer understanding",
-      "col": 2,
       "per_day": 1181818,
       "per_day_label": "£1.2m/day",
-      "href": "/signal-brief/pattern/p02"
+      "by_friday": 8272727,
+      "by_friday_label": "£8.3m",
+      "if_nothing": "If nothing is done: the next letter batch goes out Tue 17 Nov to three brands and the pattern appears in the complaints report on Mon 23 Nov.",
+      "href": "/signal-brief/pattern/p02",
+      "n": 1
      },
      {
-      "n": 3,
+      "id": "p01",
+      "title": "App update: customers on older phones say they can no longer bank",
+      "short": "App update on older phones",
+      "size": "About 310,000 customers · 11% phoned or visited a branch this week vs 3%",
+      "question": "Write to affected customers today with their other ways to bank?",
+      "owner": "Digital lead",
+      "due": "Fri 13 Nov",
+      "flagged": "4 days before the complaints report",
+      "working_days": 0,
+      "chip": "Due today",
+      "chip_tone": "red",
+      "evidence": "public",
+      "outcome": "Products and services",
+      "per_day": 23029,
+      "per_day_label": "£23,000/day",
+      "by_friday": 161200,
+      "by_friday_label": "£161k",
+      "if_nothing": "If nothing is done: 11% keep phoning or visiting a branch, against 3%, and the pattern appears in the weekly complaints report on Mon 16 Nov.",
+      "href": "/signal-brief/pattern/p01",
+      "n": 2
+     },
+     {
       "id": "p03",
       "title": "Customers with a support need going quiet after a missed card payment",
       "short": "Support-need customers going quiet",
-      "size": "9,800 customers with a support need · 15% got in touch after a missed payment, against 27% before",
+      "size": "9,800 customers with a support need · 15% got in touch after a missed payment vs 27% before",
       "question": "With a colleague for review; reports Fri 20 Nov. Let the review run before you decide?",
       "owner": "Financial Health and Support lead",
       "due": "Fri 20 Nov",
-      "flagged": "flagged Mon 19 Oct",
+      "flagged": "Mon 19 Oct",
+      "working_days": 5,
+      "chip": "Due Fri 20 Nov · 5 working days",
+      "chip_tone": "orange",
       "evidence": "internal",
       "outcome": "Consumer support",
-      "col": null,
       "per_day": 1809,
       "per_day_label": "£1,809/day",
-      "href": "/signal-brief/pattern/p03"
+      "by_friday": 12665,
+      "by_friday_label": "£12,700",
+      "if_nothing": "If nothing is done: the colleague review reports Fri 20 Nov while 30% miss a second payment, against 24% before.",
+      "href": "/signal-brief/pattern/p03",
+      "n": 3
      }
     ],
-    "later": 1,
-    "later_from": "Thu 19 Nov"
+    "summary": "3 decisions · £8.4m at risk if all three wait until Fri 20 Nov · 2 due within 2 working days.",
+    "friday": "Fri 20 Nov",
+    "later": []
    },
    "heatmap": {
     "groups": [
@@ -3604,7 +3570,7 @@
      },
      {
       "id": "referred_rate",
-      "label": "Referred to the Ombudsman per 1,000",
+      "label": "Referred to the Financial Ombudsman per 1,000",
       "all": 45.8,
       "vulnerable": 45.8,
       "gap": 0.0,
@@ -3710,7 +3676,7 @@
      },
      {
       "id": "awaiting_io",
-      "label": "Referred to the Ombudsman",
+      "label": "Referred to the Financial Ombudsman",
       "count": 1210,
       "delta": 154,
       "gbp": 1875500,
@@ -4132,7 +4098,7 @@
     {
      "id": "cco_1",
      "q": "What should I decide this week, and what does each day of waiting cost?",
-     "answer": "3 decisions on your runway: App update on older phones (due Fri 13 Nov, £23,000/day); Maturity letter read as a rate cut (due Tue 17 Nov, £1.2m/day); Support-need customers going quiet (due Fri 20 Nov, £1,809/day). Waiting keeps each cost running. (What I must decide this week)",
+     "answer": "3 decisions this week: Maturity letter read as a rate cut (due Tue 17 Nov, £8.3m by Fri 20 Nov); App update on older phones (due Fri 13 Nov, £161k by Fri 20 Nov); Support-need customers going quiet (due Fri 20 Nov, £12,700 by Fri 20 Nov). Waiting keeps each cost running. (What I must decide this week)",
      "link": {
       "label": "Go to the section",
       "href": "/natwest-pulse/v1/cco?period=all#decide"
@@ -4149,8 +4115,8 @@
     },
     {
      "id": "cco_3",
-     "q": "What is our Ombudsman exposure today, and how many complaints reach the 8-week deadline this week?",
-     "answer": "Redress exposure about £4.2m across the register; 1,210 referred to the Ombudsman, 713 past 8 weeks. 333 reach the 8-week deadline by Fri 20 Nov, most in Payments and fraud. (Ombudsman exposure)",
+     "q": "What is our Financial Ombudsman exposure today, and how many complaints reach the 8-week deadline this week?",
+     "answer": "Redress exposure about £4.2m across the register; 1,210 referred to the Financial Ombudsman, 713 past 8 weeks. 333 reach the 8-week deadline by Fri 20 Nov, most in Payments and fraud. (Financial Ombudsman exposure)",
      "link": {
       "label": "Go to the section",
       "href": "/natwest-pulse/v1/cco?period=all#exposure"

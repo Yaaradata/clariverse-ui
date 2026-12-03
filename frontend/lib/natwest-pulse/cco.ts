@@ -17,10 +17,17 @@ export type CcoDecisionRow = {
   flagged: string | null;
   evidence: "public" | "internal";
   outcome: string;
-  /** Runway column (0-4) of the due day, or null when it falls after the runway. */
-  col: number | null;
+  /** Working days from today to the due day (0 = due today). */
+  working_days: number | null;
+  /** "Due today" or "Due Tue 17 Nov · 2 working days"; red at <= 2 working days, orange <= 5, grey otherwise. */
+  chip: string;
+  chip_tone: "red" | "orange" | "grey";
   per_day: number | null;
   per_day_label: string | null;
+  /** £ at risk if this waits until the coming Friday (ASSUMPTION, NW-D116). */
+  by_friday: number | null;
+  by_friday_label: string | null;
+  if_nothing: string | null;
   href: string | null;
 };
 
@@ -148,8 +155,9 @@ export type CcoPeriod = {
   decisions: {
     days: { label: string; today: boolean }[];
     rows: CcoDecisionRow[];
-    later: number;
-    later_from: string;
+    summary: string | null;
+    friday: string;
+    later: { title: string; due: string }[];
   };
   heatmap: {
     groups: { id: string; label: string }[];

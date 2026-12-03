@@ -1344,7 +1344,7 @@ Numbered from NW-D45: NW-D40 to NW-D44 were already used by Pass 2 (§8–11 and
   Page: `/natwest-pulse/v1/cco`, `components/natwest-pulse/CcoView.tsx`, instruments in `components/natwest-pulse/cco/`.
 - **NW-D103 · Same skin, different instruments (brief D101).** Chrome reused as is: `Shell` (header, four windows, Ask
   bar, rail, footer), `Tile`, `Table`, `ProvenanceTag` and the `C`/`MONO`/`tint` tokens. Eight new instruments in
-  `components/natwest-pulse/cco/`: DecisionRunway, OutcomeHeatmap, LeagueLadder, GapDumbbell, ExposureFunnel,
+  `components/natwest-pulse/cco/`: DecisionBoard (DecisionRunway until NW-D116), OutcomeHeatmap, LeagueLadder, GapDumbbell, ExposureFunnel,
   LeakageSlope, CostWaterfall, BeforeAfterPair. They draw only with existing tokens, named as roles in `cco/kit.tsx`
   (fill purple/blue/red/orange/green/track, label caps, numeral, card, primary/secondary/text buttons, native-title
   tooltip with the Info mark). None of the banned cards (gauge ring, cohort card, product card, channel table, at-risk
@@ -1357,14 +1357,13 @@ Numbered from NW-D45: NW-D40 to NW-D44 were already used by Pass 2 (§8–11 and
   GMT." Evidence badges only "Public · real, to 13 Nov" and "Internal" (`ProvenanceTag` takes an optional label); P / I
   letters only in the 4.2 heatmap. Comparisons as SW-D18: Morning brief vs 12 Nov; 7 and 30 days vs the previous 7 and
   30; Full window vs its first half.
-- **NW-D105 · What I must decide this week (brief D103, §4.1).** DecisionRunway over the five working days from today:
-  FRI 13 · MON 16 · TUE 17 · WED 18 · THU 19. The brief's labels (MON 10–FRI 14, THU 13) do not match the real calendar
-  (13 Nov 2026 is a Friday); the real calendar is used. Markers: p01 app update due today, p02 maturity letter due Tue
-  17 Nov (next batch). p03 support need is due Fri 20 Nov, after the runway; it is named under the runway ("After Thu
-  19 Nov: 3 · …, due Fri 20 Nov"). Cost of waiting per day (ASSUMPTION, `volume_validation.md`): p01 extra contacts ×
-  £6.50 ÷ 7 ≈ £23,000/day; p02 £26m at risk ÷ days to the batch ≈ £1.2m/day; p03 × £120 ÷ days. Three decision cards
-  with Accept / Assign to someone else / Not now; a choice appends a row to 4.8 (13 Nov · Chief Customer Officer · Open).
-  Morning brief shows only the decision due today.
+- **NW-D105 · What I must decide this week (brief D103, §4.1).** Built first as a DecisionRunway over the five working
+  days from today plus three decision cards; replaced by the DecisionBoard (NW-D116). What stays from this entry: three
+  decisions from the Group Executive bundle (p01 app update, due today; p02 maturity letter, due Tue 17 Nov with the next
+  batch; p03 support need, due Fri 20 Nov with the colleague review). Cost of waiting per day (ASSUMPTION,
+  `volume_validation.md`): p01 extra contacts × £6.50 ÷ 7; p02 £26m moved out ÷ days since onset; p03 customers missing
+  a second payment × £120 ÷ days. Accept / Assign to someone else / Not now append a row to 4.8 (13 Nov · Chief
+  Customer Officer · Open). The Morning brief shows only the decision due today.
 - **NW-D106 · Customer outcomes — Consumer Duty (brief D104, §4.2).** OutcomeHeatmap: five outcomes × All customers,
   Vulnerable, Recent complainants, Premier, 65 and over. The cell figure is the driver: repeat contact (products and
   services), fees and value themes (price and value), letters and terms themes (understanding), no reply in 48h+
@@ -1387,7 +1386,9 @@ Numbered from NW-D45: NW-D40 to NW-D44 were already used by Pass 2 (§8–11 and
   for per-1,000), so small gaps read small. Side panel: widest gap, vulnerable customers with an open issue (owners
   alerted), and cues heard but not on the register (4% of the Financially vulnerable cohort in contact, ASSUMPTION; four FCA
   drivers).
-- **NW-D109 · Ombudsman exposure (brief D107, §4.5).** ExposureFunnel from the one register (`ombudsman_v3.block`):
+- **NW-D109 · Ombudsman exposure (brief D107, §4.5).** The section reads "Financial Ombudsman exposure", not the
+  brief's "Ombudsman exposure": bare "Ombudsman" is banned on screen (review round 3, NW-P2); the same applies to the
+  uphold-rate ladder, the gap row and the funnel's last step. ExposureFunnel from the one register (`ombudsman_v3.block`):
   open within 8 weeks · within 10 days of the deadline · past 8 weeks with no final response · unhappy with the final
   response · referred. Counts equal `periods.json` ombudsman for every non-all window (asserted); referred ≤ unhappy +
   eligible (asserted). £ exposure = count × average redress for the step (£0 / £120 / £350 / £650 / £900, plus the £650
@@ -1427,6 +1428,24 @@ Numbered from NW-D45: NW-D40 to NW-D44 were already used by Pass 2 (§8–11 and
   as instrument novelty. Sources the brief names but the repo lacks: `docs/natwest/malted_comparison.md`, SW-D19 (category
   order; `periods_v3.py` says SW-D18 supersedes it, so `PRODUCT_ORDER` is used) and a channel-cost benchmark. SW-D18's
   comparison and n-rule content is in `docs/swedbank/SW-D18_REPORT.md`.
+- **NW-D116 · DecisionBoard replaces §4.1 (CCO brief NW-D113, 3 Dec).** The brief numbers this NW-D113; that number
+  maps to NW-D115 under the +2 shift and NW-D115 is the lint scope, so it is logged as NW-D116. DecisionRunway and the
+  separate decision rows are removed (`cco/DecisionRunway.tsx` deleted); one component `cco/DecisionBoard.tsx` takes
+  their place, with no calendar strip. A one-sentence summary ("3 decisions · £8.4m at risk if all three wait until Fri
+  20 Nov · 2 due within 2 working days."), then one row per decision sorted by £ at risk, three columns 22 / 48 / 30 with
+  hairlines: when (due chip, red at ≤ 2 working days, orange ≤ 5, grey otherwise; Owner; Flagged), what and why (title
+  on one line, size line, "If this waits until Friday" bar relative to the largest row in the window with £ and £/day,
+  an "If nothing is done: …" sentence), decide (evidence chip, the question in the quote style clamped to two lines,
+  Accept / Assign to someone else / Not now, See the pattern ›). A choice turns the chip green ("Decided · Accept",
+  "Decided · Assign", "Decided · Not now") and appends a row to 4.8. Calendar: the brief's "Fri 14 Nov" is a Saturday in
+  2026; the freeze day, 13 Nov, is itself a Friday, so "until Friday" is the coming Friday, Fri 20 Nov (7 days). £ by
+  Friday = £/day × 7, never more than the pattern's £ impact (ASSUMPTION, derived from the pattern's £ impact): p02
+  £8.3m, p01 £161k, p03 £12,700. Two decisions are due within 2 working days (p01 today, p02 Tue 17 Nov), not one as the
+  brief's sentence says. "If nothing is done" comes from the pattern's own facts: p02 the batch date, its three brands
+  (one letter, three brands, in the bundle) and the next Monday complaints report after the batch (Mon 23 Nov); p01 the
+  11% vs 3% contact rates and the weekly complaints report on Mon 16 Nov; p03 the review date and the second-payment
+  rates (30% vs 24%). The "Due after Fri 20 Nov" line lists routed patterns past the third row with a due date after
+  Friday; in every window there are none, so the line is not shown. Window behaviour unchanged.
 - **IV-70 · IndusInd pulse V3: the HDFC V4 changes applied (user request, 2 Dec).** Source: the "LisN HDFC Bank demo
   review" session.
   - Karthik's 7 Oct review: Ask LisN pinned in the header with a white input; one "Public · live" tag per block.

@@ -207,13 +207,13 @@ def ui_strings(text: str):
             yield s
 
 
-def _ui_hits(text: str, rel: str) -> list[str]:
+def _ui_hits(text: str, rel: str, allow_peer_names: bool = False) -> list[str]:
     hits = []
     for s in ui_strings(text):
         if s.startswith(("@/", "./", "../", "/", "http", "node:")):
             continue
         s = re.sub(r"\$\{[^}]*\}", "", s)
-        hits += text_rules(IDENTIFIER.sub("", s), rel)
+        hits += text_rules(IDENTIFIER.sub("", s), rel, allow_peer_names=allow_peer_names)
         hits += p3_rules(s, rel)
     return hits
 
@@ -372,7 +372,8 @@ def run() -> tuple[list[str], int]:
                     if not u.startswith(("@/", "./", "../", "/", "http", "node:")):
                         hits += cco_rules(IDENTIFIER.sub("", u), rel)
                 hits += cco_import_rules(text, rel)
-            hits += _ui_hits(text, str(f.relative_to(ROOT)))
+            # NW-D107: the CCO page's peer ladders name Starling, as the register's peer list does (NW-D10).
+            hits += _ui_hits(text, str(f.relative_to(ROOT)), allow_peer_names=f in CCO_SOURCES)
             scanned += 1
     for f in data_files():
         strings: list[tuple[str, str, bool]] = []
@@ -380,6 +381,7 @@ def run() -> tuple[list[str], int]:
         for path, s, peer in strings:
             if f == CCO_DATA:
                 hits += cco_rules(s, path)
+            peer = peer or (f == CCO_DATA and ".ladders." in path)  # NW-D107: the CCO peer ladders
             hits += text_rules(IDENTIFIER.sub("", s), path, allow_peer_names=peer)
             if PUBLIC not in f.parents:
                 hits += p3_rules(s, path)

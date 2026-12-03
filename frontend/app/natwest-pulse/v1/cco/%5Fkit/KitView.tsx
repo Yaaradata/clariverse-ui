@@ -4,7 +4,7 @@ import type { CSSProperties, ReactNode } from "react";
 
 import { BeforeAfterPair } from "@/components/natwest-pulse/cco/BeforeAfterPair";
 import { CostWaterfall } from "@/components/natwest-pulse/cco/CostWaterfall";
-import { DecisionRunway } from "@/components/natwest-pulse/cco/DecisionRunway";
+import { DecisionBoard } from "@/components/natwest-pulse/cco/DecisionBoard";
 import { ExposureFunnel } from "@/components/natwest-pulse/cco/ExposureFunnel";
 import { GapDumbbell } from "@/components/natwest-pulse/cco/GapDumbbell";
 import { LeagueLadder } from "@/components/natwest-pulse/cco/LeagueLadder";
@@ -77,12 +77,14 @@ export function KitView({ cco }: { cco: CcoFile }) {
   const log = cco.log.rows.find((r) => r.after !== null) ?? cco.log.rows[0];
   const kit = (
     <>
-      <Item name="DecisionRunway">
-        <DecisionRunway
-          days={p.decisions.days}
-          items={p.decisions.rows}
+      <Item name="DecisionBoard">
+        <DecisionBoard
+          rows={p.decisions.rows}
+          summary={p.decisions.summary}
           later={p.decisions.later}
-          laterFrom={p.decisions.later_from}
+          friday={p.decisions.friday}
+          choices={{}}
+          onChoose={() => {}}
         />
       </Item>
       <Item name="OutcomeHeatmap">

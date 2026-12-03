@@ -9,7 +9,6 @@
  * session only.
  */
 
-import Link from "next/link";
 import { type CSSProperties, type ReactNode, useState } from "react";
 
 import type {
@@ -21,7 +20,7 @@ import type {
 import type { Bundle } from "@/lib/natwest-pulse/types";
 import { BeforeAfterPair } from "./cco/BeforeAfterPair";
 import { CostWaterfall } from "./cco/CostWaterfall";
-import { DecisionRunway } from "./cco/DecisionRunway";
+import { DecisionBoard } from "./cco/DecisionBoard";
 import { ExposureFunnel } from "./cco/ExposureFunnel";
 import { GapDumbbell } from "./cco/GapDumbbell";
 import {
@@ -33,9 +32,7 @@ import {
   LABEL_CAPS,
   NUMERAL,
   OutlineChip,
-  PRIMARY,
   SECONDARY,
-  TEXT_BUTTON,
   TrackBar,
 } from "./cco/kit";
 import { LeagueLadder } from "./cco/LeagueLadder";
@@ -54,7 +51,7 @@ type SessionRow = { decision: string };
 
 const ROW_SPLIT: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 16 };
 
-function Evidence({ kind }: { kind: "public" | "internal" }) {
+function _Evidence({ kind }: { kind: "public" | "internal" }) {
   return kind === "public" ? (
     <ProvenanceTag kind="public" label="Public · real, to 13 Nov" />
   ) : (
@@ -100,130 +97,16 @@ function Decide({
       prov="internal"
       tone="violet"
       title="What I must decide this week"
-      sub="Three decisions LisN has routed to you, and what each day of waiting costs."
+      sub="The decisions LisN has routed to you, largest £ at risk first, and what waiting until Friday costs."
     >
-      <div style={CARD}>
-        <DecisionRunway
-          days={d.days}
-          items={d.rows.map((r) => ({ ...r, done: Boolean(choices[r.id]) }))}
-          later={d.later}
-          laterFrom={d.later_from}
-        />
-      </div>
-      {d.rows.map((r) => {
-        const chosen = choices[r.id];
-        return (
-          <div
-            key={r.id}
-            data-testid="decision-row"
-            style={{ ...CARD, ...ROW_SPLIT }}
-          >
-            <div
-              style={{
-                flex: "3 1 340px",
-                minWidth: 0,
-                display: "flex",
-                flexDirection: "column",
-                gap: 6,
-              }}
-            >
-              <div style={{ display: "flex", gap: 8, alignItems: "baseline" }}>
-                <span
-                  style={{
-                    ...NUMERAL,
-                    fontSize: 18,
-                    color: chosen ? C.green : C.text,
-                  }}
-                >
-                  {r.n}.
-                </span>
-                <strong
-                  style={{ fontSize: 15, color: C.text, lineHeight: 1.35 }}
-                >
-                  {r.title}
-                </strong>
-              </div>
-              <span style={BODY_GREY}>{r.size}</span>
-              {r.question ? (
-                <div
-                  style={{
-                    borderLeft: `3px solid ${C.borderLight}`,
-                    paddingLeft: 10,
-                    fontSize: 13.5,
-                    color: C.text,
-                    lineHeight: 1.45,
-                  }}
-                >
-                  {r.question}
-                </div>
-              ) : null}
-              <span style={{ fontSize: 12.5, color: C.textMut }}>
-                Owner: {r.owner}
-                {r.due ? ` · due ${r.due}` : ""}
-                {r.flagged ? ` · ${r.flagged}` : ""}
-              </span>
-            </div>
-            <div
-              style={{
-                flex: "2 1 240px",
-                minWidth: 0,
-                display: "flex",
-                flexDirection: "column",
-                gap: 10,
-                alignItems: "flex-end",
-              }}
-            >
-              <Evidence kind={r.evidence} />
-              {chosen ? (
-                <OutlineChip label={CHOICE_LABEL[chosen]} color={C.green} />
-              ) : (
-                <div
-                  style={{
-                    display: "flex",
-                    gap: 8,
-                    flexWrap: "wrap",
-                    justifyContent: "flex-end",
-                  }}
-                >
-                  <button
-                    type="button"
-                    style={PRIMARY}
-                    onClick={() => onChoose(r, "accept")}
-                  >
-                    Accept
-                  </button>
-                  <button
-                    type="button"
-                    style={SECONDARY}
-                    onClick={() => onChoose(r, "assign")}
-                  >
-                    Assign to someone else
-                  </button>
-                  <button
-                    type="button"
-                    style={TEXT_BUTTON}
-                    onClick={() => onChoose(r, "later")}
-                  >
-                    Not now
-                  </button>
-                </div>
-              )}
-              {r.href ? (
-                <Link
-                  href={r.href}
-                  style={{
-                    fontSize: 13,
-                    color: C.brandInk,
-                    textDecoration: "none",
-                  }}
-                >
-                  See the pattern ›
-                </Link>
-              ) : null}
-            </div>
-          </div>
-        );
-      })}
+      <DecisionBoard
+        rows={d.rows}
+        summary={d.summary}
+        later={d.later}
+        friday={d.friday}
+        choices={choices}
+        onChoose={onChoose}
+      />
     </Tile>
   );
 }
@@ -358,7 +241,7 @@ function Exposure({ cp, cco }: { cp: CcoPeriod; cco: CcoFile }) {
       id="exposure"
       prov="internal"
       tone="red"
-      title="Ombudsman exposure"
+      title="Financial Ombudsman exposure"
       sub="Every complaint on one register, from open to referred, and what each step is worth."
     >
       <div style={CARD}>

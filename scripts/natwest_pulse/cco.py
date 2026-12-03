@@ -262,9 +262,10 @@ def decisions(v3: dict, w: dict, pid: str) -> dict:
     today = FREEZE.date()
     if pid == "brief":  # Morning brief: decided or due today
         order = [p for p in order if due_of(p, v3) == today.isoformat()]
-    days = working_days(today, 5)
+    friday = next_friday(today)
+    wait_days = (friday - today).days
     rows = []
-    for i, p in enumerate(order[:3]):
+    for p in order[:3]:
         f = p.get("facts2") or {}
         due = due_of(p, v3)
         due_d = dt.date.fromisoformat(due) if due else None
@@ -272,28 +273,75 @@ def decisions(v3: dict, w: dict, pid: str) -> dict:
         if not size and f.get("groupSize"):
             size = (f"{f['groupSize']:,} customers with a support need · {f['contactNow']}% got in touch after a missed "
                     f"payment, against {f['contactBefore']}% before")
+        size = size.replace(", against ", " vs ").replace("About £", "about £")
         question = p.get("decision") or (
             f"{p['phrase'].replace(' · ', '; ')}. Let the review run before you decide?" if p.get("phrase") else None)
         owner = (p.get("ownerLine") or p.get("ownerRole") or "").partition(" · ")[0] or p.get("ownerRole")
-        flagged = (f"flagged {p['daysEarlier']} days before the complaints report" if p.get("daysEarlier")
-                   else f"flagged {day_label(dt.date.fromisoformat(p['flaggedDate']))}" if p.get("flaggedDate") else None)
+        flagged = (f"{p['daysEarlier']} days before the complaints report" if p.get("daysEarlier")
+                   else day_label(dt.date.fromisoformat(p["flaggedDate"])) if p.get("flaggedDate") else None)
         wc = wait_cost(p)
-        col = next((j for j, d in enumerate(days) if d == due_d), None)
+        by_friday = None
+        if wc:
+            by_friday = wc[0] * wait_days
+            if f.get("moneyLeft"):
+                by_friday = min(by_friday, f["moneyLeft"] * 1_000_000)  # never more than the pattern's £ impact
+        left = business_days_between(dt.datetime.combine(today, dt.time()), dt.datetime.combine(due_d, dt.time())) if due_d else None
         rows.append({
-            "n": i + 1, "id": p["id"], "title": p["title"], "short": p.get("shortTitle") or SHORT.get(p["id"], p["title"]),
+            "id": p["id"], "title": p["title"], "short": p.get("shortTitle") or SHORT.get(p["id"], p["title"]),
             "size": size, "question": question, "owner": owner,
             "due": day_label(due_d) if due_d else None, "flagged": flagged,
+            "working_days": left,
+            "chip": ("Due today" if left == 0 else f"Due {day_label(due_d)} · {left} working day{'s' if left != 1 else ''}")
+            if left is not None else "No due date",
+            "chip_tone": "red" if left is not None and left <= 2 else "orange" if left is not None and left <= 5 else "grey",
             "evidence": "public" if p["anchor"] == "public" else "internal",
             "outcome": next(o for k, o, _ in OUTCOMES if k == p["promiseId"]),
-            "col": col, "per_day": rnd(wc[0]) if wc else None, "per_day_label": f"{money(wc[0])}/day" if wc else None,
+            "per_day": rnd(wc[0]) if wc else None, "per_day_label": f"{money(wc[0])}/day" if wc else None,
+            "by_friday": rnd(by_friday) if by_friday is not None else None,
+            "by_friday_label": money(by_friday) if by_friday is not None else None,
+            "if_nothing": if_nothing(p, f),
             "href": f"/signal-brief/pattern/{p['id']}" if p["id"] in v3["stories"] else None,
         })
-    return {
-        "days": [{"label": f"{d.strftime('%a').upper()} {d.day}", "today": d == today} for d in days],
-        "rows": rows,
-        "later": sum(1 for r in rows if r["col"] is None),  # decisions past the runway, each named on screen
-        "later_from": day_label(days[-1]),
-    }
+    rows.sort(key=lambda r: -(r["by_friday"] or 0))
+    for k, r in enumerate(rows):
+        r["n"] = k + 1
+    total = sum(r["by_friday"] or 0 for r in rows)
+    soon = sum(1 for r in rows if r["working_days"] is not None and r["working_days"] <= 2)
+    n = len(rows)
+    who = "all three" if n == 3 else "both" if n == 2 else "it"
+    summary = (f"{n} decision{'s' if n != 1 else ''} · {money(total)} at risk if {who} wait{'s' if n == 1 else ''} until "
+               f"{day_label(friday)} · {soon} due within 2 working days.") if n else None
+    later = []
+    for p in order[3:]:
+        due = due_of(p, v3)
+        if due and dt.date.fromisoformat(due) > friday:
+            later.append({"title": p["title"], "due": day_label(dt.date.fromisoformat(due))})
+    return {"rows": rows, "summary": summary, "friday": day_label(friday), "later": later}
+
+
+def next_friday(d: dt.date) -> dt.date:
+    """NW-D116: "until Friday" is the coming Friday; the freeze day is itself a Friday, so that is a week on (20 Nov)."""
+    return d + dt.timedelta(days=(4 - d.weekday()) % 7 or 7)
+
+
+def if_nothing(p: dict, f: dict) -> str | None:
+    """NW-D116: what happens if nothing is done, from the pattern's own facts (batch, review or report date)."""
+    if f.get("batchDate"):
+        batch = dt.date.fromisoformat(f["batchDate"])
+        report = batch + dt.timedelta(days=(0 - batch.weekday()) % 7 or 7)  # the weekly complaints report is on Mondays
+        brands = len(p.get("brandIds") or [])
+        to = f" to {['', 'one', 'two', 'three', 'four'][brands]} brands" if brands > 1 else ""
+        return (f"If nothing is done: the next letter batch goes out {day_label(batch)}{to} and the pattern appears "
+                f"in the complaints report on {day_label(report)}.")
+    if f.get("reportsOn") and f.get("secondNow") is not None:
+        return (f"If nothing is done: the colleague review reports {day_label(dt.date.fromisoformat(f['reportsOn']))} "
+                f"while {f['secondNow']}% miss a second payment, against {f['secondBefore']}% before.")
+    seen = (p.get("nextSeen") or "").partition("in: ")[2]
+    if seen and f.get("didNextGroup") is not None:
+        where, _, when = seen.rpartition(", ")
+        return (f"If nothing is done: {f['didNextGroup']}% keep phoning or visiting a branch, against "
+                f"{f['didNextOthers']}%, and the pattern appears in the {where} on {when}.")
+    return None
 
 
 # ---------------------------------------------------------------- 4.2 outcomes heatmap
@@ -356,7 +404,7 @@ def heatmap(v3: dict, inter, customers, groups, w, complaints) -> dict:
 
 LADDERS = [
     # key, title, measure line, lower is better, value format, gap unit
-    ("fos_uphold", "Ombudsman uphold rate", "% of Financial Ombudsman cases upheld · Apr–Sep 2026", True,
+    ("fos_uphold", "Financial Ombudsman uphold rate", "% of Financial Ombudsman cases upheld · Apr–Sep 2026", True,
      lambda x: f"{x:.1f}%", "pts"),
     ("cma_service", "Service quality", "% would recommend, GB personal current accounts · Aug 2026", False,
      lambda x: f"{x:.0f}%", "pts"),
@@ -427,7 +475,7 @@ GAP_ROWS = [
     ("noreply", "No reply within 48h", False, "pts"),
     ("open10", "Open over 10 days", False, "pts"),
     ("complaint_rate", "Complaint rate per 1,000", False, ""),
-    ("referred_rate", "Referred to the Ombudsman per 1,000", False, ""),
+    ("referred_rate", "Referred to the Financial Ombudsman per 1,000", False, ""),
     ("repeat", "Repeat contact rate", False, "pts"),
     ("unreachable", "Could not get through", False, "pts"),
 ]
@@ -494,7 +542,7 @@ FUNNEL = [
     ("brink", "Within 10 days of the deadline"),
     ("eligible", "Past 8 weeks, no final response"),
     ("unhappy", "Unhappy with the final response"),
-    ("awaiting_io", "Referred to the Ombudsman"),
+    ("awaiting_io", "Referred to the Financial Ombudsman"),
 ]
 
 
@@ -790,8 +838,8 @@ def board(v3, exp, dl, dec) -> dict:
 
 def ask(pid, dec, hm, gp, exp, dl, fail30, lad, label) -> list[dict]:
     rows = dec["rows"]
-    q1 = (f"{len(rows)} decision{'s' if len(rows) != 1 else ''} on your runway: "
-          + "; ".join(f"{r['short'].rstrip('.')} (due {r['due']}, {r['per_day_label'] or 'cost not priced'})" for r in rows[:3])
+    q1 = (f"{len(rows)} decision{'s' if len(rows) != 1 else ''} this week: "
+          + "; ".join(f"{r['short'].rstrip('.')} (due {r['due']}, {r['by_friday_label']} by {dec['friday']})" for r in rows[:3])
           + ". Waiting keeps each cost running. (What I must decide this week)")
     wide = gp["widest"]
     worse = [r["label"].lower() for r in gp["rows"] if r["worse"]][:3]
@@ -801,8 +849,8 @@ def ask(pid, dec, hm, gp, exp, dl, fail30, lad, label) -> list[dict]:
           + f"Heatmap: {hm['kpi']['worse_line']}. (The vulnerable-customer gap)")
     steps = {s["id"]: s for s in exp["steps"]}
     q3 = (f"Redress exposure about {exp['total_label']} across the register; {steps['awaiting_io']['count']:,} referred to the "
-          f"Ombudsman, {steps['eligible']['count']:,} past 8 weeks. {dl['count']:,} reach the 8-week deadline by {dl['until']}, "
-          f"most in {dl['by_product'][0]['label'] if dl['by_product'] else 'no product'}. (Ombudsman exposure)")
+          f"Financial Ombudsman, {steps['eligible']['count']:,} past 8 weeks. {dl['count']:,} reach the 8-week deadline by {dl['until']}, "
+          f"most in {dl['by_product'][0]['label'] if dl['by_product'] else 'no product'}. (Financial Ombudsman exposure)")
     top = sorted(fail30["rows"], key=lambda r: -r["cost"])
     q4 = (f"Last 30 days: {fail30['total']['contacts']:,} avoidable contacts, £{fail30['total']['cost']:,} at channel cost. "
           f"Biggest reason: {top[0]['label']}, £{top[0]['cost']:,}; then {top[1]['label']}, £{top[1]['cost']:,}. "
@@ -817,7 +865,7 @@ def ask(pid, dec, hm, gp, exp, dl, fail30, lad, label) -> list[dict]:
     for i, (q, a, href) in enumerate([
         ("What should I decide this week, and what does each day of waiting cost?", q1, "#decide"),
         ("Where are vulnerable customers getting a worse outcome than everyone else?", q2, "#gap"),
-        ("What is our Ombudsman exposure today, and how many complaints reach the 8-week deadline this week?", q3, "#exposure"),
+        ("What is our Financial Ombudsman exposure today, and how many complaints reach the 8-week deadline this week?", q3, "#exposure"),
         ("What is failure demand costing us, and which reason is the biggest?", q4, "#failure-demand"),
         ("How do we stand against Monzo and Lloyds on service quality right now?", q5, "#peers"),
     ]):
@@ -889,9 +937,11 @@ def check(out: dict) -> None:
 def write_validation(out: dict, status_share: float) -> None:
     v = out["periods"]["7d"]
     for r in v["decisions"]["rows"]:
-        prov(f"Cost of waiting, {r['short']}", r["per_day_label"] or "not priced", "ASSUMPTION",
+        prov(f"Cost of waiting, {r['short']}", f"{r['per_day_label']} · {r['by_friday_label']} by {v['decisions']['friday']}",
+             "ASSUMPTION",
              "Pattern's £ impact ÷ its days (cco.wait_cost): p01 extra contacts × £6.50 a call; p02 £ moved out ÷ days; "
-             f"p03 customers missing a second payment × £{HARM_COST}")
+             f"p03 customers missing a second payment × £{HARM_COST}; by Friday = £/day × days from 13 Nov to "
+             f"{v['decisions']['friday']}, never more than the pattern's £ impact")
     prov("Heatmap: All customers status", "worst state of the Group Executive product grid", "DERIVED",
          "data/out/natwest_v3/bundle.json grids.product; Fixed reads Settling")
     prov("Heatmap: driving figures", "repeat contact · fees and value · letters and terms · no reply 48h+ · fraud and scams",
