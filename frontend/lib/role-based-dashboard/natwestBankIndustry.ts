@@ -7,8 +7,12 @@ export const NATWEST_HEAD_CX_ROLE_ID = "natwest_head_cx" as const;
 /** v3 (docs/spec, 27 Nov): the Group Executive brief, opening /signal-brief. */
 export const NATWEST_GROUP_EXEC_ROLE_ID = "natwest_group_exec" as const;
 
+/** NW-D104: the Chief Customer Officer, opening /natwest-pulse/v1/cco (Head of CX components only). */
+export const NATWEST_CCO_ROLE_ID = "natwest_cco" as const;
+
 export const NATWEST_ROLE_HREF: Record<string, string> = {
   [NATWEST_HEAD_CX_ROLE_ID]: "/natwest-pulse/v1/mds-office",
+  [NATWEST_CCO_ROLE_ID]: "/natwest-pulse/v1/cco",
   [NATWEST_GROUP_EXEC_ROLE_ID]: "/signal-brief",
 };
 
@@ -20,6 +24,11 @@ export const NATWEST_ROLE_COPY = [
     id: NATWEST_HEAD_CX_ROLE_ID,
     name: "Head of Customer Experience",
     sub: "Customer pulse across channels · Cora leakage · Ombudsman watch · Consumer Duty outcomes",
+  },
+  {
+    id: NATWEST_CCO_ROLE_ID,
+    name: "Chief Customer Officer",
+    sub: "Decisions this week · Consumer Duty outcomes · standing against peers · Ombudsman exposure · cost of failure demand · Ask LisN.",
   },
   {
     id: NATWEST_GROUP_EXEC_ROLE_ID,
