@@ -22,7 +22,7 @@ export function CoverageLine({
   return (
     <p
       data-testid="coverage-line"
-      title="Every contact and public post in the selected window that LisN read and classified. The 1% figure is what a manual quality sample of the same contacts would cover, for comparison."
+      title="Every contact and public post in the selected window that LisN read and classified. The 1% figure is what a manual QA check reading 1 contact in 100 would cover, for comparison."
       style={{
         margin: "-6px 0 0",
         fontSize: 14,
