@@ -62,6 +62,23 @@ function collect() {
       }
     }
   }
+  // The theme sets its --v2-* variables inline (style attribute), not only in stylesheets.
+  for (const el of [document.documentElement, ...document.querySelectorAll('[style*="--v2-"]')]) {
+    for (const name of [...el.style]) {
+      if (!name.startsWith("--v2-")) continue;
+      probe.style.color = `var(${name})`;
+      document.body.appendChild(probe);
+      palette.push(getComputedStyle(probe).color);
+      probe.remove();
+    }
+  }
+  const cs = getComputedStyle(document.querySelector(".lisn-v2") ?? document.documentElement);
+  for (const name of [...cs].filter((n) => n.startsWith("--v2-"))) {
+    probe.style.color = cs.getPropertyValue(name).trim();
+    document.body.appendChild(probe);
+    palette.push(getComputedStyle(probe).color);
+    probe.remove();
+  }
   probe.remove();
   return {
     palette: [...new Set(palette)],
@@ -105,8 +122,11 @@ for (const theme of ["dark", "light"]) {
       const diffs = [];
       for (const k of Object.keys(m.chrome)) if (m.chrome[k] !== c.chrome[k]) diffs.push(`chrome ${k} differs`);
       const novelty = [];
+      // Colours are judged by the colour rule below; a style differs only if its shape (sizes, radii, borders) does.
+      const shape = (x) => x.replace(/rgba?\([^)]*\)|color\([^)]*\)/g, "COLOUR");
       for (const k of ["tiles", "tables", "headings", "chips"]) {
-        const extra = c[k].filter((x) => !m[k].includes(x));
+        const known = new Set(m[k].map(shape));
+        const extra = c[k].filter((x) => !known.has(shape(x)));
         if (!extra.length) continue;
         (k === "chips" ? novelty : diffs).push(`${extra.length} ${k} style(s) not on mds-office: ${extra.slice(0, 2).join(" | ")}`);
       }
