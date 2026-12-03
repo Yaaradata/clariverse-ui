@@ -429,6 +429,33 @@ def natwest_lint_fixtures(fails: list[str]) -> int:
     n += 1
     if h:
         fails.append(f"NatWest lint flagged the register peer list: {h}")
+    # NW-D115: the Chief Customer Officer page. One must-fail fixture per banned string; the exemptions pass.
+    for term, text in [
+        ("illustrative", "Internal figures illustrative"), ("synthetic", "Synthetic contacts"),
+        ("seed", "From the seed"), ("mock", "Mock figures"), ("dummy", "Dummy rows"), ("sample", "A sample of 40"),
+        ("placeholder", "Placeholder text"), ("assumption / assumed", "Rate is an assumption"),
+        ("assumption / assumed", "Assumed 4%"), ("estimate / estimated", "Estimated cost"),
+        ("estimate / estimated", "Our estimate"), ("TODO", "TODO wire up"), ("lorem", "Lorem ipsum"),
+        ("no earlier period", "— no earlier period"), ("no reply data", "No reply data"), ("no data", "No data yet"),
+        ("not available", "Not available"), ("n/a", "Uphold rate n/a"), ("unavailable", "Peers unavailable"),
+        ("not fetched", "Not fetched"), ("no replies found", "No replies found"), ("0 of 0", "Handled 0 of 0"),
+        ("not in this demo", "Not in this demo"),
+    ]:
+        h = ln.cco_page_text(text, "fixture")
+        n += 1
+        ok = any(x.startswith("NW-CCO") and f"'{term}'" in x for x in h)
+        print(("PASS " if ok else "FAIL ") + f"NatWest lint NW-CCO flags {text!r}")
+        if not ok:
+            fails.append(f"NatWest lint NW-CCO missed {term!r} in {text!r} ({h})")
+    for text in ("By business\nPrivate Banking & Wealth\nNot in this demo", "Handled 10 of 20", "Uphold rate 34.6%",
+                 "Data frozen 13 Nov 2026, 07:45 GMT"):
+        n += 1
+        if ln.cco_page_text(text, "fixture"):
+            fails.append(f"NatWest lint NW-CCO flagged clean or exempt copy {text!r}")
+    n += 1
+    if ln.text_rules(ln.cco_exempt("By business · Private Banking & Wealth"), "fixture") or ln.screen_rules(
+            ln.cco_exempt("By business · Private Banking & Wealth"), "fixture"):
+        fails.append("NatWest lint: the CCO By business names were not exempt")
     # Code is not copy: an import path or identifier holding a banned word does not fire; JSX text does.
     h = ln._ui_hits('import { x } from "@/lib/natwest-pulse/load";\nconst a = indiaTerms;\n<p>Ask the RBI</p>', "f.tsx")
     n += 1

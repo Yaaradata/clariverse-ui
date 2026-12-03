@@ -10,6 +10,9 @@ pages. Every hit starts with its rule id so a fixture can tell which rule fired:
 - NW-NAME   a person's name (our team, the bank's people named in the docs).
 - NW-BANK   another demo bank's name (HDFC, IndusInd, Sterling, Starling, Openbank).
 - NW-P3     "NatWest Group" as the subject, or another brand (Royal Bank of Scotland, RBS, Ulster) on screen.
+- NW-CCO    on the Chief Customer Officer page (source, cco.json, built page, crawl): an internal label or a
+            missing-data phrase (illustrative, synthetic, seed, mock, ..., "no data", "n/a", "0 of 0"). "Not in this demo"
+            is allowed only on the By business cards of the Morning brief section (NW-D115).
 - NW-P2     a word the Pass 2 fit review bans (business head, deliverable, timeline, backend, Private as a tier, bare
             "Cards" as a product name, ...).
 
@@ -266,6 +269,58 @@ def without_quotes(text: str, quotes: list[str]) -> str:
     return text
 
 
+# NW-D115: the Chief Customer Officer page shows no internal label and no missing-data wording (task rule, SW-D17/18).
+CCO_TERMS: list[tuple[str, str]] = [
+    ("illustrative", r"(?i)\billustrative\b"),
+    ("synthetic", r"(?i)\bsynthetic\b"),
+    ("seed", r"(?i)\bseed(?:s|ed)?\b"),
+    ("mock", r"(?i)\bmock(?:s|ed|-?up)?\b"),
+    ("dummy", r"(?i)\bdummy\b"),
+    ("sample", r"(?i)\bsamples?\b"),
+    ("placeholder", r"(?i)\bplaceholders?\b"),
+    ("assumption / assumed", r"(?i)\bassum(?:ption|ptions|ed)\b"),
+    ("estimate / estimated", r"(?i)\bestimat(?:e|es|ed)\b"),
+    ("TODO", r"\bTODO\b"),
+    ("lorem", r"(?i)\blorem\b"),
+    ("no earlier period", r"(?i)\bno earlier period\b"),
+    ("no reply data", r"(?i)\bno reply data\b"),
+    ("no data", r"(?i)\bno data\b"),
+    ("not available", r"(?i)\bnot available\b"),
+    ("n/a", r"(?i)(?<![\w/])n/a(?![\w/])"),
+    ("unavailable", r"(?i)\bunavailable\b"),
+    ("not fetched", r"(?i)\bnot fetched\b"),
+    ("no replies found", r"(?i)\bno replies found\b"),
+    ("0 of 0", r"(?<![\d,.])0 of 0(?![\d,.])"),
+    ("not in this demo", r"(?i)\bnot in this demo\b"),
+]
+CCO_RX = [(t, re.compile(p)) for t, p in CCO_TERMS]
+# The brief's own names on the CCO page's By business cards: exempt from the bare "Private" and "business" rules there.
+CCO_EXEMPT = ["Private Banking & Wealth", "By business"]
+CCO_ROUTE = "/natwest-pulse/v1/cco"
+CCO_SOURCES = [FE / "components" / "natwest-pulse" / "CcoView.tsx", FE / "app" / "natwest-pulse" / "v1" / "cco" / "page.tsx"]
+CCO_DATA = OUT / "cco.json"
+CCO_BUILD = [BUILD / "v1" / "cco.html"]
+
+
+def cco_rules(s: str, where: str, allow_demo: bool = False) -> list[str]:
+    """NW-CCO. allow_demo: the text is the By business cards, where "Not in this demo" is the brief's wording."""
+    return [f"NW-CCO {where}: banned on the CCO page '{t}' in: {s.strip()[:90]}" for t, rx in CCO_RX
+            if rx.search(s) and not (allow_demo and t == "not in this demo")]
+
+
+def cco_page_text(text: str, where: str) -> list[str]:
+    """A whole CCO page's text: "Not in this demo" is allowed only after the By business heading (section 9)."""
+    i = text.find("By business")
+    head, tail = (text, "") if i < 0 else (text[:i], text[i:])
+    return cco_rules(head, where) + cco_rules(tail, where, allow_demo=True)
+
+
+def cco_exempt(s: str) -> str:
+    for e in CCO_EXEMPT:
+        s = s.replace(e, " ")
+    return s
+
+
 def run() -> tuple[list[str], int]:
     hits: list[str] = []
     scanned = 0
@@ -273,12 +328,21 @@ def run() -> tuple[list[str], int]:
         if not d.exists():
             continue
         for f in sorted(d.rglob("*.ts*")):
-            hits += _ui_hits(f.read_text(encoding="utf-8"), str(f.relative_to(ROOT)))
+            text = f.read_text(encoding="utf-8")
+            if f in CCO_SOURCES:
+                rel = str(f.relative_to(ROOT))
+                for u in ui_strings(text):
+                    if not u.startswith(("@/", "./", "../", "/", "http", "node:")):
+                        hits += cco_rules(IDENTIFIER.sub("", u), rel, allow_demo=u.strip() == "Not in this demo")
+                text = cco_exempt(text)
+            hits += _ui_hits(text, str(f.relative_to(ROOT)))
             scanned += 1
     for f in data_files():
         strings: list[tuple[str, str, bool]] = []
         walk(json.loads(f.read_text(encoding="utf-8")), str(f.relative_to(ROOT)), strings)
         for path, s, peer in strings:
+            if f == CCO_DATA:
+                hits += cco_rules(s, path)
             hits += text_rules(IDENTIFIER.sub("", s), path, allow_peer_names=peer)
             if PUBLIC not in f.parents:
                 hits += p3_rules(s, path)
@@ -289,7 +353,11 @@ def run() -> tuple[list[str], int]:
             text = f.read_text(encoding="utf-8", errors="replace")
             visible = html.unescape(re.sub(r"<script[\s\S]*?</script>|<style[\s\S]*?</style>|<[^>]+>", " ", text))
             visible = without_quotes(visible, quotes)
-            hits += text_rules(visible, str(f.relative_to(ROOT)))
+            cco = f in CCO_BUILD
+            if cco:
+                hits += cco_page_text(visible, str(f.relative_to(ROOT)))
+                visible = cco_exempt(visible)
+            hits += text_rules(visible, str(f.relative_to(ROOT)), allow_peer_names=cco)
             hits += p3_rules(visible, str(f.relative_to(ROOT)))
             hits += screen_rules(visible, str(f.relative_to(ROOT)))
             scanned += 1
@@ -300,14 +368,19 @@ def run() -> tuple[list[str], int]:
         CRAWLED_ROUTES = len(pages)
         quote_text = "\n".join(quotes)
         for page in pages:
+            cco = page["route"].split("?")[0] == CCO_ROUTE
+            if cco:
+                hits += cco_page_text(page["text"], f"route {page['route']}")
             for line in page["text"].splitlines():
                 line = " ".join(line.split())
                 # A quote arrives in pieces when the page wraps it; a piece of a customer quote is exempt too.
                 if len(line) >= 30 and line in quote_text:
                     continue
                 line = without_quotes(line, quotes)
+                if cco:
+                    line = cco_exempt(line)
                 if line.strip():
-                    hits += text_rules(line, f"route {page['route']}", allow_peer_names=page["route"].split("?")[0].endswith("/market"))
+                    hits += text_rules(line, f"route {page['route']}", allow_peer_names=cco or page["route"].split("?")[0].endswith("/market"))
                     hits += p3_rules(line, f"route {page['route']}")
                     hits += screen_rules(line, f"route {page['route']}")
             scanned += 1

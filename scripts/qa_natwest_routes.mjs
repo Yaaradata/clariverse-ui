@@ -43,8 +43,11 @@ while (queue.length && pages.length < 300) {
   const problems = [];
   if (res.status() !== 200) problems.push(`status ${res.status()}`);
   if (!robots.includes("noindex")) problems.push("no X-Robots-Tag noindex");
+  // NW-D115: the Chief Customer Officer page has its own footer (no internal-label wording) and its own role links.
+  const cco = u.pathname === `${ROOT}/v1/cco`;
   // NW-D95: the watermark bar was removed at Usha's request; the footer still states the data is illustrative.
-  if (!/internal figures illustrative/.test(text)) problems.push("no illustrative-data note in the footer");
+  if (!cco && !/internal figures illustrative/.test(text)) problems.push("no illustrative-data note in the footer");
+  if (cco && /\b(?:undefined|NaN|null)\b|(?<![\d,.])0 of 0(?![\d,.])/.test(text)) problems.push("empty figure on the CCO page");
   if (!/Data frozen [^.]*\d{1,2} \w+ 2026/.test(text)) problems.push("no freeze date in the footer");
   // Customer quotes are the customer's own words ("pound sterling", another bank they left): the demo-bank check reads
   // the page without them (NW-D85).
@@ -59,6 +62,8 @@ while (queue.length && pages.length < 300) {
   for (const href of links) {
     if (!href) continue;
     const l = new URL(href, base + final);
+    const ccoOut = cco && l.origin === new URL(base).origin && /^\/(?:role-based\/natwest_bank|signal-brief)\b/.test(l.pathname);
+    if (ccoOut) continue;
     if (l.origin !== new URL(base).origin || !l.pathname.startsWith(ROOT)) {
       problems.push(`link leaves the NatWest pages: ${href}`);
       continue;

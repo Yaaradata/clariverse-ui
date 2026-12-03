@@ -25,6 +25,8 @@ def main() -> None:
     routes += [f"{P}/signal/{t}" for t in themes]
     routes += [f"{P}/customer/{personas[0]['masked_id']}"] if personas else []
     routes += [f"{P}/mds-office?period={p}" for p in ("brief", "30d", "all")]
+    # NW-D115: the Chief Customer Officer page, every window.
+    routes += [f"{P}/cco"] + [f"{P}/cco?period={p}" for p in ("brief", "30d", "all")]
     dest = ROOT / "scripts" / "routes_natwest.json"
     dest.write_text(json.dumps(routes, indent=1) + "\n", encoding="utf-8", newline="\n")
     print(f"natwest_routes: {len(routes)} routes -> {dest.relative_to(ROOT)}")

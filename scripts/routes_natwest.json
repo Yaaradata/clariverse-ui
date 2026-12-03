@@ -83,5 +83,9 @@
  "/natwest-pulse/v1/customer/XXXX4821",
  "/natwest-pulse/v1/mds-office?period=brief",
  "/natwest-pulse/v1/mds-office?period=30d",
- "/natwest-pulse/v1/mds-office?period=all"
+ "/natwest-pulse/v1/mds-office?period=all",
+ "/natwest-pulse/v1/cco",
+ "/natwest-pulse/v1/cco?period=brief",
+ "/natwest-pulse/v1/cco?period=30d",
+ "/natwest-pulse/v1/cco?period=all"
 ]
