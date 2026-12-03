@@ -1,55 +1,105 @@
 import type { AskQA } from "./askAnswers";
-import type { OmbudsmanBlock, PeriodId, PulseList } from "./periods";
+import type { PeriodId } from "./periods";
 
-/** Shape of data/out/natwest_pulse/cco.json (scripts/natwest_pulse/cco.py): the Chief Customer Officer page, NW-D103. */
+/** Shape of data/out/natwest_pulse/cco.json (scripts/natwest_pulse/cco.py): the Chief Customer Officer page, brief v2. */
 
 export type DutyState = "strain" | "building" | "settling" | "quiet";
 
-export type CcoDecisionCard = {
+export type CcoDecisionRow = {
+  n: number;
   id: string;
-  status: "needs_decision" | "owner_acting";
-  product: string;
-  evidence: "public" | "internal";
   title: string;
+  short: string;
   size: string;
-  facts: string[];
   question: string | null;
   owner: string;
-  confirmed: string | null;
+  due: string | null;
+  flagged: string | null;
+  evidence: "public" | "internal";
   outcome: string;
+  /** Runway column (0-4) of the due day, or null when it falls after the runway. */
+  col: number | null;
+  per_day: number | null;
+  per_day_label: string | null;
   href: string | null;
 };
 
-export type CcoPeerTile = {
-  id: string;
-  title: string;
-  numeral: string;
-  caption: string;
-  bars: { bank: string; value: number; label: string }[];
-  lower_better: boolean;
-  source: string;
-  period: string;
+export type CcoHeatCell = {
+  group: string;
+  state: DutyState;
+  label: string;
+  figure: number | null;
+  n: number;
+  indicative: boolean;
 };
 
-export type CcoUnlogged = {
-  now: { open: number; count: number; escalation: number; older: number };
-  prev: { open: number; count: number; escalation: number; older: number };
+export type CcoHeatRow = {
+  id: string;
+  label: string;
+  plain: string;
+  driver: string;
+  cells: CcoHeatCell[];
+  evidence: string[];
+  patterns: string[];
+  changed: string;
+};
+
+export type CcoLadder = {
+  id: string;
+  title: string;
+  measure: string;
+  lower_better: boolean;
+  rungs: { rank: number; bank: string; value: number; label: string }[];
+  rank: number;
+  of: number;
+  distance: string;
+  distance_share: number;
+  movement: string | null;
+  move: "up" | "down" | "same" | null;
+  source: string;
+};
+
+export type CcoGapRow = {
+  id: string;
+  label: string;
+  all: number;
+  vulnerable: number;
+  gap: number;
+  worse: boolean;
+  unit: string;
+  gap_label: string;
+  prev_gap: number | null;
+  n_all: number;
+  n_vulnerable: number;
+};
+
+export type CcoFunnelStep = {
+  id: string;
+  label: string;
+  count: number;
   delta: number;
-  delta_escalation: number;
-  delta_older: number;
-  share: number | null;
-  escalation_share: number | null;
-  older_share: number | null;
-  rows: {
-    id: string;
-    ref: string;
-    customer: string;
-    product: string;
-    category: string;
-    text: string;
-    owner: string;
-    tags: string[];
-  }[];
+  gbp: number;
+  gbp_label: string;
+};
+
+export type CcoLeakRow = {
+  id: string;
+  label: string;
+  expressed: number;
+  logged: number;
+  leak: number;
+  drop: number;
+};
+
+export type CcoRanked = {
+  id: string;
+  ref: string;
+  customer: string;
+  product: string;
+  category: string;
+  text: string;
+  owner: string;
+  tags: string[];
 };
 
 export type CcoFailure = {
@@ -60,117 +110,99 @@ export type CcoFailure = {
     by_channel: Record<string, number>;
     contacts: number;
     cost: number;
-    series: number[];
   }[];
-  total: {
-    by_channel: Record<string, number>;
-    contacts: number;
-    cost: number;
-    series: number[];
-  };
+  total: { by_channel: Record<string, number>; contacts: number; cost: number };
   volume: number;
   share: number | null;
   delta: number;
   prev: number;
   cost_delta: number;
-  top: { label: string; contacts: number; cost: number };
 };
 
-export type CcoBriefItem = {
-  outcome: string;
-  status: string;
-  title: string;
+export type CcoLogRow = {
+  date: string;
+  iso: string;
+  who: string;
+  decision: string;
+  next: string;
+  metric: string;
+  before: number | null;
+  after: number | null;
+  improved: boolean | null;
+  before_dates: string;
+  after_dates: string | null;
+  status: "closed" | "open" | "watching";
+};
+
+export type CcoBoardCard = {
+  tone: "red" | "amber" | "green";
+  heading: string;
   text: string;
   owner: string;
+  outcome: string;
 };
 
 export type CcoPeriod = {
   id: PeriodId;
   compare: string;
-  overlay: {
-    compare_detail: string;
-    lists: (PulseList & {
-      contacts?: number;
-      owner?: string;
-      drivers?: { label: string; contacts: number }[];
-    })[];
-    bank_response: {
-      n: number;
-      m: number;
-      pct: number | null;
-      indicative: boolean;
-      rows: {
-        source: string;
-        label: string;
-        n: number;
-        m: number;
-        pct: number | null;
-        indicative: boolean;
-      }[];
-    };
-    high_impact_change_pct: number | null;
-    high_impact_delta: number;
-    ombudsman?: OmbudsmanBlock;
-    external_change_pct?: number | null;
-  };
   decisions: {
-    need_you: number;
-    owner_acting: number;
-    moving: number;
-    themes: number;
-    since: { new: number; updates: number; unchanged: number };
-    cards: CcoDecisionCard[];
-    stable: {
-      fixed: number;
-      good_news: number;
-      set_aside: number;
-      settling: number;
-      within_range: number;
-      rows: { id: string; title: string; status: string }[];
+    days: { label: string; today: boolean }[];
+    rows: CcoDecisionRow[];
+    later: number;
+    later_from: string;
+  };
+  heatmap: {
+    groups: { id: string; label: string }[];
+    rows: CcoHeatRow[];
+    kpi: {
+      strain: number;
+      strain_labels: string[];
+      worse: number;
+      worse_line: string;
+      covered: number;
+      covered_labels: string[];
     };
-    pattern_outcomes: Record<string, string | null>;
   };
-  unlogged: CcoUnlogged;
+  gap: {
+    rows: CcoGapRow[];
+    widest: { label: string; gap: string } | null;
+    open_issue: { open: number; alerted: number; of: number };
+    cues: {
+      n: number;
+      drivers: { label: string; n: number }[];
+      owner: string;
+    };
+  };
+  exposure: {
+    steps: CcoFunnelStep[];
+    total: number;
+    total_label: string;
+    since: string;
+    causes: { label: string; count: number }[];
+  };
+  leak: {
+    rows: CcoLeakRow[];
+    steepest: string | null;
+    expressed: number;
+    leak: number;
+    share: number | null;
+    open: number;
+    share_of_open: number | null;
+    ranked: CcoRanked[];
+  };
   failure: CcoFailure;
-  brief: {
-    needs_you: CcoBriefItem[];
-    building: CcoBriefItem[];
-    improving: CcoBriefItem[];
-    retail: { breaking: number; hot: number };
-  };
+  board: { cards: CcoBoardCard[] };
   ask: AskQA[];
 };
 
 export type CcoFile = {
   freeze: string;
-  peers: { tiles: CcoPeerTile[] };
+  ladders: { tiles: CcoLadder[] };
   deadline: {
     count: number;
     until: string;
     by_product: { id: string; label: string; count: number }[];
   };
-  outcomes: {
-    rows: {
-      id: string;
-      label: string;
-      plain: string;
-      all: DutyState;
-      vulnerable: DutyState;
-      evidence: string[];
-      patterns: number;
-      pattern_ids: string[];
-      changed: string | null;
-    }[];
-  };
-  log: {
-    rows: {
-      date: string;
-      iso: string;
-      who: string;
-      decision: string;
-      next: string;
-    }[];
-    track: string;
-  };
+  log: { rows: CcoLogRow[]; track: string };
   periods: Record<PeriodId, CcoPeriod>;
 };

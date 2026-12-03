@@ -4,9 +4,9 @@ import { loadBundle, loadCco } from "@/lib/natwest-pulse/load";
 import { shellProps } from "@/lib/natwest-pulse/shellProps";
 import { sliceBundle } from "@/lib/natwest-pulse/slice";
 
-/** NW-D104: the Chief Customer Officer, built from the Head of Customer Experience page's components only. */
+/** NW-D104 (brief v2): the Chief Customer Officer. Same skin as the Head of CX page, its own instruments. Footer as the brief gives it. */
 const FOOTER =
-  "Retail figures: NatWest (England and Wales), personal customers, on-topic items in the window. Royal Bank of Scotland, Ulster Bank and group companies are excluded. Public figures are from the crawl dated in the research pack; regulatory rules as published by the FCA, the PSR and the Financial Ombudsman Service. Every action is a recommendation routed to its owner; LisN does not execute, authorise or decide.";
+  "Retail figures: NatWest (England and Wales), personal customers, on-topic items in the window. Royal Bank of Scotland, Ulster Bank and group companies are excluded. Public figures from the crawl dated in the research pack and from the regulators and surveys named on each tile. Every action is a recommendation routed to its owner; LisN does not execute, authorise or decide.";
 
 export default function CcoPage() {
   const b = loadBundle();
@@ -22,22 +22,19 @@ export default function CcoPage() {
       ask={{
         prompts: [],
         fallback:
-          "I'd need your data for that. Here is what I'd look at: decisions that need you, the Consumer Duty outcomes and the Financial Ombudsman watch.",
+          "I'd need your data for that. Here is what I'd look at: what to decide this week, the Consumer Duty outcomes and the Ombudsman exposure.",
       }}
       askEvidence={{}}
       askQuestions={askQuestions}
       title="Chief Customer Officer"
-      subtitle="Decisions first, then the outcomes evidence, then where it is coming from."
+      subtitle="What to decide, where we stand, what it is costing."
       view="cco"
       railActive={0}
       periods={s.periods}
       footer={
         <>
           {FOOTER} Data frozen{" "}
-          <span data-testid="freeze">
-            {b.meta.brief_label}, {b.meta.brief_time}
-          </span>
-          .
+          <span data-testid="freeze">Friday 13 November 2026, 07:45 GMT</span>.
         </>
       }
     >

@@ -26,14 +26,13 @@ const BRIEF_ORDER = [
 
 /* ---------------------------------------------------------------- morning brief */
 
-/** NW-D111: the CCO page tags items by Consumer Duty outcome and names each item's owner. */
-export function BriefColumn({
+function BriefColumn({
   title,
   items,
   color,
 }: {
   title: string;
-  items: (BriefItem & { owner?: string })[];
+  items: BriefItem[];
   color: string;
 }) {
   return (
@@ -79,11 +78,6 @@ export function BriefColumn({
               >
                 {it.text}
               </span>
-              {it.owner ? (
-                <span style={{ fontSize: 12.5, color: C.textMut }}>
-                  Owner: {it.owner}
-                </span>
-              ) : null}
             </>
           );
           return (

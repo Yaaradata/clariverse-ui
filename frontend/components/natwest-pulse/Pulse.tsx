@@ -7,13 +7,7 @@
 
 import { ChevronDown, ChevronRight, ChevronUp, Info } from "lucide-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import {
-  createContext,
-  type PointerEvent,
-  type ReactNode,
-  useContext,
-  useState,
-} from "react";
+import { type PointerEvent, type ReactNode, useState } from "react";
 
 import {
   fmt,
@@ -45,44 +39,6 @@ import {
   Tile,
   tint,
 } from "./primitives";
-
-/* ---------------------------------------------------------------- CCO variant */
-
-/**
- * NW-D103: the Chief Customer Officer page renders these same sections. Its extras arrive through this context, so the
- * Head of CX page (no provider) renders exactly as before. Under the variant: a missing comparison reads "—", the Bank
- * response card reads the internal social inbox for every source (SW-D17), and no ring shows a share from fewer than 3.
- */
-export type CcoVariant = {
-  bankResponse: {
-    n: number;
-    m: number;
-    pct: number | null;
-    indicative: boolean;
-    rows: {
-      source: string;
-      label: string;
-      n: number;
-      m: number;
-      pct: number | null;
-      indicative: boolean;
-    }[];
-  };
-  highImpactDelta: number;
-  cue?: {
-    contacts: number;
-    owner: string;
-    drivers: { label: string; contacts: number }[];
-  };
-};
-
-export const CcoVariantContext = createContext<CcoVariant | null>(null);
-
-/** n-rule (SW-D18): a ring shows a share only from 3 or more. */
-function ringShare(a: number | null, b: number, cco: boolean): number | null {
-  if (cco && b < 3) return null;
-  return share(a, b);
-}
 
 /* ---------------------------------------------------------------- period */
 
@@ -381,12 +337,9 @@ export function TrendChip({
   label: string;
   compact?: boolean;
 }) {
-  const cco = useContext(CcoVariantContext);
   if (pct === null)
     return (
-      <span style={{ fontSize: 12, color: C.textMut }}>
-        {cco ? "—" : "no earlier period"}
-      </span>
+      <span style={{ fontSize: 12, color: C.textMut }}>no earlier period</span>
     );
   const up = pct > 0;
   return (
@@ -505,13 +458,6 @@ export function Delta({
   /** Show n as a per-cent change (one decimal dropped) instead of a count. */
   pct?: boolean;
 }) {
-  const cco = useContext(CcoVariantContext);
-  if ((n === null || n === undefined) && cco)
-    return (
-      <span style={{ color: C.textMut }} title={label}>
-        —
-      </span>
-    );
   if (n === null || n === undefined)
     return compact ? (
       // Inside a gauge the full sentence overflows (round 3 layout run); it stays as the tooltip.
@@ -941,12 +887,8 @@ const STAT_LABEL = {
  * trend that matters, no reply in 48h+, coloured by the rule. Gauges for open and no reply; Owners alerted underneath.
  */
 function ListCard({ l, p }: { l: PulseList; p: Period }) {
-  const cco = useContext(CcoVariantContext);
-  const cue = l.id === "cues" ? cco?.cue : undefined;
   const late = l.not_responded_48h;
   const lateColor = deltaColor(l.not_responded_delta);
-  // NW-D108: the cue card's big figure is customers; its rings are shares of its contacts.
-  const base = cue ? cue.contacts : l.volume;
   return (
     <div
       data-testid="pulse-list"
@@ -1008,39 +950,11 @@ function ListCard({ l, p }: { l: PulseList; p: Period }) {
             </span>
             <TrendChip pct={l.change_pct} label={p.compare_detail} compact />
           </span>
-          {cue ? (
-            <span
-              style={{
-                fontSize: 12,
-                color: C.textMut,
-                whiteSpace: "nowrap",
-                display: "inline-flex",
-                alignItems: "center",
-                gap: 4,
-              }}
-            >
-              {fmt(cue.contacts)} contacts · {cue.drivers.length} FCA drivers
-              <span
-                data-testid="cue-drivers"
-                role="img"
-                aria-label={cue.drivers
-                  .map((d) => `${d.label} ${fmt(d.contacts)}`)
-                  .join(" · ")}
-                title={cue.drivers
-                  .map((d) => `${d.label} ${fmt(d.contacts)}`)
-                  .join(" · ")}
-                style={{ display: "inline-flex", cursor: "help" }}
-              >
-                <Info size={13} />
-              </span>
-            </span>
-          ) : (
-            <span
-              style={{ fontSize: 12, color: C.textMut, whiteSpace: "nowrap" }}
-            >
-              {fmt(l.members)} customers
-            </span>
-          )}
+          <span
+            style={{ fontSize: 12, color: C.textMut, whiteSpace: "nowrap" }}
+          >
+            {fmt(l.members)} customers
+          </span>
           <span style={{ ...STAT_LABEL, marginTop: 4 }}>
             No reply 48h+ · trend
           </span>
@@ -1083,7 +997,7 @@ function ListCard({ l, p }: { l: PulseList; p: Period }) {
             }}
           >
             <ArcGauge
-              value={ringShare(l.open, base, !!cco)}
+              value={share(l.open, l.volume)}
               color={deltaColor(l.open_change_pct ?? 0)}
               centre={fmtCompact(l.open)}
               label="Open"
@@ -1097,7 +1011,7 @@ function ListCard({ l, p }: { l: PulseList; p: Period }) {
               />
             </ArcGauge>
             <ArcGauge
-              value={ringShare(late, base, !!cco)}
+              value={share(late, l.volume)}
               color={late === null ? C.textMut : lateColor}
               centre={late === null ? "—" : fmt(late)}
               label="No reply 48h+"
@@ -1116,11 +1030,7 @@ function ListCard({ l, p }: { l: PulseList; p: Period }) {
           </div>
           <div
             data-testid="rm-line"
-            title={
-              cue
-                ? `Owners alerted: ${cue.owner}`
-                : "Owners alerted this morning, of the customers on this list due an alert"
-            }
+            title="Owners alerted this morning, of the customers on this list due an alert"
             style={{
               display: "flex",
               justifyContent: "space-between",
@@ -1172,7 +1082,6 @@ export function CustomerPulse({ p }: { p: Period }) {
         <ProvenanceTag kind="internal" />
       </div>
       <div
-        className={cp.lists.length > 4 ? "lisn-cohorts-5" : undefined}
         style={{
           display: "grid",
           gridTemplateColumns:
@@ -1180,14 +1089,6 @@ export function CustomerPulse({ p }: { p: Period }) {
           gap: 10,
         }}
       >
-        {cp.lists.length > 4 ? (
-          // NW-D108: five cohort cards in one row at 1440px and wider; below, four and the fifth wraps left.
-          <style>
-            {
-              "@media (min-width: 1440px) { .lisn-cohorts-5 { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; } } @media (max-width: 1439px) { .lisn-cohorts-5 { grid-template-columns: repeat(auto-fill, minmax(min(100%, max(280px, calc((100% - 30px) / 4))), 1fr)) !important; } }"
-            }
-          </style>
-        ) : null}
         {cp.lists.map((l) => (
           <ListCard key={l.id} l={l} p={p} />
         ))}
@@ -1289,32 +1190,6 @@ function SocialPostRow({ post, rank }: { post: SocialPost; rank: number }) {
 /** The frame of one external card: a title, then its parts stacked, the last one on the floor of the card. */
 /** NW-D100: "Handled n of m" from the internal social inbox, tagged Internal inside the public block. */
 function HandledLine({ h, tip }: { h: Handled; tip: string }) {
-  const cco = useContext(CcoVariantContext);
-  // n-rule (SW-D18): below 3 the figure reads "—" with the count; "0 of 0" and "0 of 1" never render here.
-  if (cco && h.total < 3)
-    return (
-      <div
-        data-testid="handled"
-        title={tip}
-        style={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          gap: 8,
-          flexWrap: "wrap",
-          fontSize: 13,
-          color: C.textSec,
-        }}
-      >
-        <span>
-          Handled <strong style={{ color: C.text }}>—</strong>{" "}
-          <span style={{ color: C.textMut }}>
-            ({fmt(h.total)} {h.total === 1 ? "post" : "posts"} in the period)
-          </span>
-        </span>
-        <ProvenanceTag kind="internal" short />
-      </div>
-    );
   return (
     <div
       data-testid="handled"
@@ -1462,129 +1337,7 @@ export function PublicNotLoaded() {
   );
 }
 
-/**
- * SW-D17 on the CCO page: the bank's response to public posts from the internal social inbox, every source, each row a
- * bar, a share and n of m (m = the source's on-topic items in the window). Below 3 the share reads "—" with the count;
- * 3 to 19 is marked indicative.
- */
-function BankResponseCard({ r }: { r: CcoVariant["bankResponse"] }) {
-  return (
-    <div
-      data-testid="external-card"
-      title="Response here means acknowledged and routed to an official channel, from the bank's social inbox. Shown for information, not as a target."
-      style={{
-        background: C.card,
-        border: `1px solid ${C.border}`,
-        borderRadius: 14,
-        padding: "14px 14px 12px",
-        display: "flex",
-        flexDirection: "column",
-        gap: 10,
-        minWidth: 0,
-      }}
-    >
-      <div
-        style={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          gap: 8,
-          flexWrap: "wrap",
-        }}
-      >
-        <strong
-          style={{
-            fontSize: "clamp(13.5px, 1.02vw, 15.5px)",
-            lineHeight: 1.25,
-          }}
-        >
-          Bank response · informational
-        </strong>
-        <ProvenanceTag kind="internal" short />
-      </div>
-      <Headline
-        big={r.pct === null ? "—" : `${r.pct}%`}
-        chip={
-          <span style={{ fontSize: 12.5, color: C.textSec }}>
-            {fmt(r.n)} of {fmt(r.m)} mentions
-            {r.indicative ? " · indicative" : ""}
-          </span>
-        }
-      />
-      <div
-        data-testid="response-by-source"
-        style={{
-          flex: 1,
-          display: "flex",
-          flexDirection: "column",
-          justifyContent: "space-evenly",
-          gap: 4,
-        }}
-      >
-        {r.rows.map((x, i) => (
-          <div
-            key={x.source}
-            title={`${x.label}: ${fmt(x.n)} of ${fmt(x.m)}${x.indicative ? ", indicative" : ""}`}
-            style={{
-              display: "grid",
-              gridTemplateColumns: "66px minmax(0, 1fr) 36px auto",
-              alignItems: "center",
-              gap: 8,
-              fontSize: 12,
-              lineHeight: "14px",
-              color: C.textSec,
-            }}
-          >
-            <span style={{ whiteSpace: "nowrap" }}>{x.label}</span>
-            <span
-              aria-hidden
-              style={{
-                height: 6,
-                borderRadius: 999,
-                background: C.inner,
-                overflow: "hidden",
-              }}
-            >
-              <span
-                style={{
-                  display: "block",
-                  height: "100%",
-                  width: `${x.pct ?? 0}%`,
-                  background: SERIES[i % SERIES.length],
-                  borderRadius: 999,
-                }}
-              />
-            </span>
-            <strong
-              style={{ fontFamily: MONO, color: C.text, textAlign: "right" }}
-            >
-              {x.pct === null ? "—" : `${x.pct}%`}
-            </strong>
-            <span
-              style={{
-                fontFamily: MONO,
-                color: C.textMut,
-                fontSize: 11.5,
-                whiteSpace: "nowrap",
-              }}
-            >
-              {fmt(x.n)} of {fmt(x.m)}
-              {x.indicative ? "*" : ""}
-            </span>
-          </div>
-        ))}
-      </div>
-      {r.rows.some((x) => x.indicative) ? (
-        <span style={{ fontSize: 11.5, color: C.textMut }}>
-          * indicative: fewer than 20 items
-        </span>
-      ) : null}
-    </div>
-  );
-}
-
 function ExternalBlock({ p }: { p: Period }) {
-  const cco = useContext(CcoVariantContext);
   const [open, setOpen] = useState(false);
   // The trending list can be narrowed to one day: the high-impact peak.
   const [day, setDay] = useState<string | null>(null);
@@ -1625,10 +1378,7 @@ function ExternalBlock({ p }: { p: Period }) {
           }}
         >
           <strong style={{ fontSize: 15 }}>External channels</strong>
-          <ProvenanceTag
-            kind="public"
-            label={cco ? "Public · real, to 13 Nov" : undefined}
-          />
+          <ProvenanceTag kind="public" />
         </div>
         <PublicNotLoaded />
       </div>
@@ -1664,10 +1414,7 @@ function ExternalBlock({ p }: { p: Period }) {
           }}
         >
           <strong style={{ fontSize: 15 }}>External channels</strong>
-          <ProvenanceTag
-            kind="public"
-            label={cco ? "Public · real, to 13 Nov" : undefined}
-          />
+          <ProvenanceTag kind="public" />
           <span
             data-testid="external-info"
             role="img"
@@ -1759,21 +1506,11 @@ function ExternalBlock({ p }: { p: Period }) {
               <Headline
                 big={fmt(sp.high_impact)}
                 chip={
-                  cco && sp.high_impact_change_pct === null ? (
-                    <span style={{ fontSize: 12 }}>
-                      <Delta
-                        n={cco.highImpactDelta}
-                        label={`posts, ${p.compare_detail}`}
-                        compact
-                      />
-                    </span>
-                  ) : (
-                    <TrendChip
-                      pct={sp.high_impact_change_pct}
-                      label={p.compare_detail}
-                      compact
-                    />
-                  )
+                  <TrendChip
+                    pct={sp.high_impact_change_pct}
+                    label={p.compare_detail}
+                    compact
+                  />
                 }
                 caption={
                   <>
@@ -1787,23 +1524,15 @@ function ExternalBlock({ p }: { p: Period }) {
               />
               <div style={GAUGE_PAIR}>
                 <ArcGauge
-                  value={ringShare(hh.handled, hh.total, !!cco)}
+                  value={share(hh.handled, hh.total)}
                   color={C.green}
-                  centre={cco && hh.total < 3 ? "—" : fmt(hh.handled)}
+                  centre={fmt(hh.handled)}
                   label="Handled"
                 />
                 <ArcGauge
-                  value={ringShare(
-                    ext.high_impact.negative,
-                    sp.high_impact,
-                    !!cco,
-                  )}
+                  value={share(ext.high_impact.negative, sp.high_impact)}
                   color={C.red}
-                  centre={
-                    cco && sp.high_impact < 3
-                      ? "—"
-                      : fmt(ext.high_impact.negative)
-                  }
+                  centre={fmt(ext.high_impact.negative)}
                   label="Negative"
                 />
               </div>
@@ -1856,89 +1585,85 @@ function ExternalBlock({ p }: { p: Period }) {
             ) : null}
           </ExternalCard>
 
-          {cco ? (
-            <BankResponseCard r={cco.bankResponse} />
-          ) : (
-            <ExternalCard
-              title="Bank response · informational"
-              tip="Response here means acknowledged and routed to an official channel. Shown for information, not as a target."
+          <ExternalCard
+            title="Bank response · informational"
+            tip="Response here means acknowledged and routed to an official channel. Shown for information, not as a target."
+          >
+            <Headline
+              big={sp.response_pct === null ? "—" : `${sp.response_pct}%`}
+              chip={
+                <span style={{ fontSize: 12.5, color: C.textSec }}>
+                  {fmt(sp.responded)} of {fmt(sp.mentions)} mentions
+                </span>
+              }
+            />
+            <div
+              data-testid="response-by-source"
+              style={{
+                flex: 1,
+                display: "flex",
+                flexDirection: "column",
+                justifyContent: "space-evenly",
+                gap: 4,
+              }}
             >
-              <Headline
-                big={sp.response_pct === null ? "—" : `${sp.response_pct}%`}
-                chip={
-                  <span style={{ fontSize: 12.5, color: C.textSec }}>
-                    {fmt(sp.responded)} of {fmt(sp.mentions)} mentions
-                  </span>
-                }
-              />
-              <div
-                data-testid="response-by-source"
-                style={{
-                  flex: 1,
-                  display: "flex",
-                  flexDirection: "column",
-                  justifyContent: "space-evenly",
-                  gap: 4,
-                }}
-              >
-                {sp.by_source.map((x, i) => (
-                  <div
-                    key={x.source}
-                    title={
-                      x.pct === null
-                        ? `${x.label}: no reply data in this pull`
-                        : `${fmt(x.responded)} of ${fmt(x.mentions)}`
-                    }
-                    style={{
-                      display: "grid",
-                      gridTemplateColumns: "66px minmax(0, 1fr) 36px",
-                      alignItems: "center",
-                      gap: 8,
-                      fontSize: 12,
-                      lineHeight: "14px",
-                      color: C.textSec,
-                    }}
-                  >
-                    <span style={{ whiteSpace: "nowrap" }}>{x.label}</span>
-                    {x.pct === null ? (
-                      <span style={{ color: C.textMut, fontSize: 11.5 }}>
-                        no reply data
-                      </span>
-                    ) : (
-                      <span
-                        aria-hidden
-                        style={{
-                          height: 6,
-                          borderRadius: 999,
-                          background: C.inner,
-                          overflow: "hidden",
-                        }}
-                      >
-                        <span
-                          style={{
-                            display: "block",
-                            height: "100%",
-                            width: `${x.pct}%`,
-                            background: SERIES[i % SERIES.length],
-                            borderRadius: 999,
-                          }}
-                        />
-                      </span>
-                    )}
-                    <strong
+              {sp.by_source.map((x, i) => (
+                <div
+                  key={x.source}
+                  title={
+                    x.pct === null
+                      ? `${x.label}: no reply data in this pull`
+                      : `${fmt(x.responded)} of ${fmt(x.mentions)}`
+                  }
+                  style={{
+                    display: "grid",
+                    gridTemplateColumns: "66px minmax(0, 1fr) 36px",
+                    alignItems: "center",
+                    gap: 8,
+                    fontSize: 12,
+                    lineHeight: "14px",
+                    color: C.textSec,
+                  }}
+                >
+                  <span style={{ whiteSpace: "nowrap" }}>{x.label}</span>
+                  {x.pct === null ? (
+                    <span style={{ color: C.textMut, fontSize: 11.5 }}>
+                      no reply data
+                    </span>
+                  ) : (
+                    <span
+                      aria-hidden
                       style={{
-                        fontFamily: MONO,
-                        color: C.text,
-                        textAlign: "right",
+                        height: 6,
+                        borderRadius: 999,
+                        background: C.inner,
+                        overflow: "hidden",
                       }}
                     >
-                      {x.pct === null ? "—" : `${x.pct}%`}
-                    </strong>
-                  </div>
-                ))}
-              </div>
-            </ExternalCard>
-          )}
+                      <span
+                        style={{
+                          display: "block",
+                          height: "100%",
+                          width: `${x.pct}%`,
+                          background: SERIES[i % SERIES.length],
+                          borderRadius: 999,
+                        }}
+                      />
+                    </span>
+                  )}
+                  <strong
+                    style={{
+                      fontFamily: MONO,
+                      color: C.text,
+                      textAlign: "right",
+                    }}
+                  >
+                    {x.pct === null ? "—" : `${x.pct}%`}
+                  </strong>
+                </div>
+              ))}
+            </div>
+          </ExternalCard>
 
           <ExternalCard title="High-priority mentions" tip={m.rule}>
             <div style={{ ...SPLIT_ROW, alignItems: "stretch", flex: 1 }}>
@@ -1983,13 +1708,13 @@ function ExternalBlock({ p }: { p: Period }) {
               >
                 <div style={GAUGE_PAIR}>
                   <ArcGauge
-                    value={ringShare(m.responded, m.total, !!cco)}
+                    value={share(m.responded, m.total)}
                     color={C.green}
                     centre={fmt(m.responded)}
                     label="Responded"
                   />
                   <ArcGauge
-                    value={ringShare(m.not_responded, m.total, !!cco)}
+                    value={share(m.not_responded, m.total)}
                     color={C.red}
                     centre={fmt(m.not_responded)}
                     label="Unanswered"

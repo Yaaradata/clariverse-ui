@@ -138,7 +138,7 @@ export function ProvenanceTag({
 }: {
   kind: Prov;
   style?: CSSProperties;
-  /** NW-D103: the CCO page's evidence badge wording ("Public · real, to 13 Nov"). */
+  /** NW-D104: the CCO page's evidence badge wording ("Public · real, to 13 Nov"). */
   label?: string;
   /** NW-D100: "Internal" on an internal figure that sits inside a public block, so it does not read as public. */
   short?: boolean;
@@ -966,16 +966,10 @@ export function Table({
   head,
   rows,
   align,
-  widths,
-  bold,
 }: {
   head: ReactNode[];
   rows: ReactNode[][];
   align?: ("left" | "right")[];
-  /** Column widths (CSS), when the table sets them (CCO outcomes table). */
-  widths?: string[];
-  /** Row indexes drawn bold (a Total row). */
-  bold?: number[];
 }) {
   return (
     <div
@@ -988,14 +982,6 @@ export function Table({
       <table
         style={{ width: "100%", borderCollapse: "collapse", fontSize: 13.5 }}
       >
-        {widths ? (
-          <colgroup>
-            {widths.map((w, i) => (
-              // biome-ignore lint/suspicious/noArrayIndexKey: static column order
-              <col key={i} style={{ width: w }} />
-            ))}
-          </colgroup>
-        ) : null}
         <thead>
           <tr style={{ background: C.cardAlt }}>
             {head.map((h, i) => (
@@ -1028,8 +1014,7 @@ export function Table({
                   key={ci}
                   style={{
                     padding: "8px 10px",
-                    color: bold?.includes(ri) ? C.text : C.textSec,
-                    fontWeight: bold?.includes(ri) ? 700 : undefined,
+                    color: C.textSec,
                     textAlign: align?.[ci] ?? "left",
                     verticalAlign: "top",
                   }}
