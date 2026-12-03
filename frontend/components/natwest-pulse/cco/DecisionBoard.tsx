@@ -103,6 +103,18 @@ function Row({
   return (
     <div
       data-testid="decision-row"
+      title={[
+        r.title,
+        `${r.chip}. Owner: ${r.owner}.${r.flagged ? ` Flagged ${r.flagged}.` : ""}`,
+        r.size,
+        r.by_friday_label
+          ? `If this waits until ${friday}: ${r.by_friday_label} (${r.per_day_label}). That is the pattern's £ per day × the days to ${friday}, never more than its total £ impact.`
+          : null,
+        r.if_nothing,
+        'Accept, Assign to someone else or Not now records your choice in "Decisions, and what they did". LisN routes the decision; the owner acts.',
+      ]
+        .filter(Boolean)
+        .join("\n")}
       style={{
         display: "flex",
         flexWrap: "wrap",
@@ -133,7 +145,6 @@ function Row({
           </>
         ) : null}
       </div>
-      {/* What and why */}
       <div style={col(48, 280)}>
         <strong
           title={r.title}
@@ -178,7 +189,6 @@ function Row({
         ) : null}
         {r.if_nothing ? <span style={BODY}>{r.if_nothing}</span> : null}
       </div>
-      {/* Decide */}
       <div style={col(30, 230)}>
         <span style={{ alignSelf: "flex-end" }}>
           {r.evidence === "public" ? (

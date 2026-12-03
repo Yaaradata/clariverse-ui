@@ -188,11 +188,14 @@ export function DeltaText({
   higherIsWorse = true,
   suffix = "",
   prefix = "",
+  format,
 }: {
   value: number;
   higherIsWorse?: boolean;
   suffix?: string;
   prefix?: string;
+  /** Formats the absolute value (e.g. fmtGBP); defaults to grouped digits after the prefix. */
+  format?: (n: number) => string;
 }) {
   if (value === 0)
     return (
@@ -211,11 +214,19 @@ export function DeltaText({
       }}
     >
       {value > 0 ? "▲ +" : "▼ −"}
-      {prefix}
-      {Math.abs(value).toLocaleString("en-GB")}
+      {format ? format(Math.abs(value)) : prefix}
+      {format ? "" : Math.abs(value).toLocaleString("en-GB")}
       {suffix}
     </span>
   );
 }
 
 export const fmtN = (n: number) => n.toLocaleString("en-GB");
+
+/** £ in one style everywhere, the same rule as cco.money(): £6.5m, £881k, £23k, £1,809. */
+export const fmtGBP = (n: number) =>
+  n >= 1_000_000
+    ? `£${(n / 1_000_000).toFixed(1)}m`
+    : n >= 10_000
+      ? `£${Math.round(n / 1000).toLocaleString("en-GB")}k`
+      : `£${Math.round(n).toLocaleString("en-GB")}`;

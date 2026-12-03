@@ -348,8 +348,14 @@ def cco_import_rules(text: str, where: str) -> list[str]:
     return hits
 
 
+# NW-D118: the coverage line's stated comparison ("A manual QA sample at 1% would have read ...") is the brief's wording.
+CCO_ALLOWED = [re.compile(r"(?i)\bA manual QA sample at \d+%")]
+
+
 def cco_rules(s: str, where: str) -> list[str]:
     """NW-CCO."""
+    for rx in CCO_ALLOWED:
+        s = rx.sub(" ", s)
     return [f"NW-CCO {where}: banned on the CCO page '{t}' in: {s.strip()[:90]}" for t, rx in CCO_RX if rx.search(s)]
 
 

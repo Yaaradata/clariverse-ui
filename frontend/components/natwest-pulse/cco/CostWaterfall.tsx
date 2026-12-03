@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 
 import type { CcoFailure } from "@/lib/natwest-pulse/cco";
 import { C, MONO } from "../primitives";
-import { DeltaText, FILL, fmtN } from "./kit";
+import { DeltaText, FILL, fmtGBP, fmtN } from "./kit";
 
 /**
  * CostWaterfall (brief v2 §3, §4.7): all contacts, the avoidable share, then one step per reason, each starting where
@@ -22,7 +22,8 @@ export function CostWaterfall({ f }: { f: CcoFailure }) {
       style={{ display: "flex", flexDirection: "column", gap: 8 }}
     >
       <Row
-        label="All contacts"
+        label="Contacts on priced channels"
+        help="Every contact on a channel with a unit cost: calls, Cora, secure message, email and branch. Public posts are not priced, so this is a little below the coverage line's total."
         right={fmtN(f.volume)}
         bar={
           <Track>
@@ -37,6 +38,7 @@ export function CostWaterfall({ f }: { f: CcoFailure }) {
       />
       <Row
         label={`Avoidable · ${f.share ?? "—"}%`}
+        help="Contacts we should not have needed: repeat contact, status-chasing, could not get through, app or login failure, letter or statement queries and card reissue. Share = avoidable ÷ priced contacts."
         right={fmtN(f.total.contacts)}
         bar={
           <Track>
@@ -48,7 +50,8 @@ export function CostWaterfall({ f }: { f: CcoFailure }) {
         <Row
           key={r.id}
           label={`${r.label} · ${fmtN(r.contacts)}`}
-          right={`£${fmtN(r.cost)}`}
+          help={`${r.label}: ${fmtN(r.contacts)} avoidable contacts in this window, each priced at its channel's unit cost (the table below), ${fmtGBP(r.cost)} in all.`}
+          right={fmtGBP(r.cost)}
           muted
           bar={
             <Track>
@@ -59,11 +62,12 @@ export function CostWaterfall({ f }: { f: CcoFailure }) {
       ))}
       <Row
         label="Cost this window"
+        help="The sum of the reason rows above: what avoidable contacts cost in this window. The change is against the previous window of the same length."
         strong
         right={
           <span style={{ display: "flex", flexDirection: "column" }}>
-            £{fmtN(f.total.cost)}
-            <DeltaText value={f.cost_delta} suffix="" prefix="£" />
+            {fmtGBP(f.total.cost)}
+            <DeltaText value={f.cost_delta} format={fmtGBP} />
           </span>
         }
         bar={
@@ -82,7 +86,9 @@ function Row({
   bar,
   muted,
   strong,
+  help,
 }: {
+  help?: string;
   label: string;
   right: React.ReactNode;
   bar: React.ReactNode;
@@ -91,7 +97,9 @@ function Row({
 }) {
   return (
     <div
+      title={help}
       style={{
+        cursor: help ? "help" : undefined,
         display: "grid",
         gridTemplateColumns: "minmax(110px, 1.1fr) minmax(60px, 2fr) 104px",
         gap: 10,

@@ -9,6 +9,7 @@
  * session only.
  */
 
+import Link from "next/link";
 import { type CSSProperties, type ReactNode, useState } from "react";
 
 import type {
@@ -22,11 +23,18 @@ import { BeforeAfterPair } from "./cco/BeforeAfterPair";
 import { CostWaterfall } from "./cco/CostWaterfall";
 import { DecisionBoard } from "./cco/DecisionBoard";
 import { ExposureFunnel } from "./cco/ExposureFunnel";
+import {
+  CorrectionsProvider,
+  FlagForm,
+  FlagWrong,
+  useCorrections,
+} from "./cco/FlagWrong";
 import { GapTable } from "./cco/GapTable";
 import {
   BODY_GREY,
   CARD,
   FILL,
+  fmtGBP,
   fmtN,
   InfoTip,
   LABEL_CAPS,
@@ -47,7 +55,7 @@ const CHOICE_LABEL: Record<Choice, string> = {
   assign: "Assigned to someone else",
   later: "Not now",
 };
-type SessionRow = { decision: string };
+type SessionRow = { decision: string; customer?: string };
 
 const ROW_SPLIT: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 16 };
 
@@ -63,14 +71,24 @@ function Figure({
   label,
   value,
   sub,
+  help,
 }: {
   label: string;
   value: ReactNode;
   sub?: ReactNode;
+  /** Hover note for the presenter: what the figure is and where it comes from. */
+  help?: string;
 }) {
   return (
     <div
-      style={{ display: "flex", flexDirection: "column", gap: 4, minWidth: 0 }}
+      title={help}
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        gap: 4,
+        minWidth: 0,
+        cursor: help ? "help" : undefined,
+      }}
     >
       <span style={LABEL_CAPS}>{label}</span>
       <span style={{ ...NUMERAL, fontSize: 26 }}>{value}</span>
@@ -114,6 +132,7 @@ function Decide({
 /* ---------------------------------------------------------------- 4.2 */
 
 function Outcomes({ cp }: { cp: CcoPeriod }) {
+  const [flag, setFlag] = useState<string | null>(null);
   const h = cp.heatmap;
   return (
     <Tile
@@ -121,15 +140,27 @@ function Outcomes({ cp }: { cp: CcoPeriod }) {
       prov="internal"
       tone="violet"
       title="Customer outcomes — Consumer Duty"
-      sub="The four outcomes and the cross-cutting rule, by customer group. One number per cell says why."
+      sub="Colour is the outcome's status from the patterns LisN routed, a step worse or better where a group's rate differs from all customers. The number is that rate."
     >
       <div style={CARD}>
-        <OutcomeHeatmap groups={h.groups} rows={h.rows} />
+        <OutcomeHeatmap
+          groups={h.groups}
+          rows={h.rows}
+          onFlag={(t) => setFlag(t)}
+        />
+        {flag ? (
+          <div style={{ marginTop: 10 }}>
+            <FlagForm target={flag} onDone={() => setFlag(null)} />
+          </div>
+        ) : null}
       </div>
       <div style={cols(3, 220, 12)}>
         <div style={CARD}>
           <Figure
             label="Outcomes under strain"
+            help={
+              "Outcomes under strain\nHow many of the five Consumer Duty outcomes read Under strain for all customers in this window.\nThe status comes from the patterns LisN routed to that outcome."
+            }
             value={`${h.kpi.strain} of 5`}
             sub={h.kpi.strain_labels.join(", ")}
           />
@@ -137,6 +168,9 @@ function Outcomes({ cp }: { cp: CcoPeriod }) {
         <div style={CARD}>
           <Figure
             label="Groups worse than all customers"
+            help={
+              "Groups worse than all customers\nCustomer groups with at least one outcome a step worse than all customers.\nA cell moves a step worse when the group's rate is at least 20% worse than all customers'."
+            }
             value={h.kpi.worse}
             sub={h.kpi.worse_line}
           />
@@ -144,6 +178,9 @@ function Outcomes({ cp }: { cp: CcoPeriod }) {
         <div style={CARD}>
           <Figure
             label="Evidence coverage"
+            help={
+              "Evidence coverage\nOutcomes where LisN has both kinds of evidence this window: public posts and the bank's own contacts.\nThe Evidence column in the grid shows which kind each outcome has."
+            }
             value={`${h.kpi.covered} of 5 outcomes`}
             sub="have both public and internal evidence this window"
           />
@@ -200,7 +237,17 @@ function Gap({ cp }: { cp: CcoPeriod }) {
             gap: 16,
           }}
         >
-          <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
+          <div
+            title={
+              "Widest gap\nThe measure where vulnerable customers are furthest behind all customers: the top row of the table.\nGap = vulnerable minus all customers, in that measure's own unit."
+            }
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              gap: 4,
+              cursor: "help",
+            }}
+          >
             <span style={LABEL_CAPS}>Widest gap</span>
             <span style={{ fontSize: 15, color: C.text, lineHeight: 1.45 }}>
               {g.widest?.line ??
@@ -209,11 +256,17 @@ function Gap({ cp }: { cp: CcoPeriod }) {
           </div>
           <Figure
             label="Vulnerable customers with an open issue"
+            help={
+              "Vulnerable customers with an open issue\nCustomers on the bank's own vulnerability list with at least one unresolved contact at the freeze.\nOwners alerted: how many of the customers due an alert have had their relationship owner told by LisN."
+            }
             value={fmtN(g.open_issue.open)}
             sub={`Owners alerted ${fmtN(g.open_issue.alerted)} of ${fmtN(g.open_issue.of)}`}
           />
           <Figure
             label="Cues heard, not on the register"
+            help={
+              "Cues heard, not on the register\nCustomers whose own words carry vulnerability language (health, life events, resilience, capability) but who are not on the bank's vulnerability list.\nThe owner decides whether to check and add them. Flag as wrong if a cue is mistaken."
+            }
             value={fmtN(g.cues.n)}
             sub={
               <>
@@ -224,6 +277,8 @@ function Gap({ cp }: { cp: CcoPeriod }) {
                   .join(" · ")}
                 <br />
                 Owner: {g.cues.owner}
+                <br />
+                <FlagWrong target="Cues heard, not on the register" />
               </>
             }
           />
@@ -257,6 +312,9 @@ function Exposure({ cp, cco }: { cp: CcoPeriod; cco: CcoFile }) {
         <div style={CARD}>
           <Figure
             label="Reach the 8-week deadline in the next 5 working days"
+            help={
+              "Reach the 8-week deadline in the next 5 working days\nOpen complaints that pass 8 weeks without a final response by the date shown.\nAfter 8 weeks the customer can take the complaint to the Financial Ombudsman, so these are the ones to close first."
+            }
             value={fmtN(cco.deadline.count)}
             sub={`to ${cco.deadline.until} · by product: ${cco.deadline.by_product
               .slice(0, 3)
@@ -328,21 +386,34 @@ function Unlogged({
             flex: "45 1 320px",
             display: "flex",
             flexDirection: "column",
-            gap: 8,
+            justifyContent: "space-between",
+            gap: 12,
           }}
         >
-          <LeakageSlope rows={l.rows} steepest={l.steepest} />
-          <span style={BODY_GREY}>
-            Leak this window:{" "}
-            <strong style={{ fontFamily: MONO, color: C.text }}>
+          <div
+            title={
+              "Leak this window\nContacts in which the customer expressed dissatisfaction but no complaint is on the register.\nThe FCA treats any expression of dissatisfaction as a complaint, so each one is a complaint we have not logged.\nThe chart shows each product: expressed on the left, logged on the right; the red line is the steepest drop."
+            }
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              gap: 2,
+              cursor: "help",
+            }}
+          >
+            <span style={LABEL_CAPS}>Leak this window</span>
+            <span style={{ ...NUMERAL, fontSize: 28, color: C.red }}>
               {fmtN(l.leak)}
-            </strong>{" "}
-            contacts ·{" "}
-            <strong style={{ fontFamily: MONO, color: C.text }}>
-              {l.share ?? "—"}%
-            </strong>{" "}
-            of expressed dissatisfaction is not on the register
-          </span>
+            </span>
+            <span style={BODY_GREY}>
+              contacts ·{" "}
+              <strong style={{ fontFamily: MONO, color: C.text }}>
+                {l.share ?? "—"}%
+              </strong>{" "}
+              of expressed dissatisfaction is not on the register
+            </span>
+          </div>
+          <LeakageSlope rows={l.rows} steepest={l.steepest} />
         </div>
         <div
           style={{
@@ -359,6 +430,7 @@ function Unlogged({
               <div
                 key={r.id}
                 data-testid="unlogged-row"
+                title={`${r.customer} · ${r.product}, ${r.category}\n${r.text}\nRanked by the save-list signals: repeat contacts, status-chasing and escalation language. A ranking, not a probability.\nLog as complaint puts it on the register; Not a complaint sets it aside. Both are recorded in "Decisions, and what they did".\nClick the masked ref to open the customer's signal trail.`}
                 style={{ ...CARD, display: "flex", gap: 10, flexWrap: "wrap" }}
               >
                 <span style={{ ...NUMERAL, fontSize: 16 }}>{i + 1}</span>
@@ -368,58 +440,67 @@ function Unlogged({
                     minWidth: 0,
                     display: "flex",
                     flexDirection: "column",
-                    gap: 3,
+                    gap: 4,
                   }}
                 >
-                  <span
-                    style={{
-                      fontFamily: MONO,
-                      fontSize: 12.5,
-                      color: C.textMut,
-                    }}
-                  >
-                    {r.ref} · {r.customer}
-                  </span>
                   <span style={{ fontSize: 13.5 }}>
+                    <Link
+                      href={trailHref(r.customer)}
+                      title="Customer signal trail"
+                      style={{
+                        fontFamily: MONO,
+                        fontSize: 12.5,
+                        color: C.brandInk,
+                        textDecoration: "none",
+                      }}
+                    >
+                      {r.customer}
+                    </Link>
+                    <span style={{ color: C.textMut }}> · </span>
                     <strong style={{ color: C.text }}>{r.product}</strong>{" "}
                     <span style={{ color: C.textMut }}>{r.category}</span>
                   </span>
                   <span style={BODY_GREY}>{r.text}</span>
-                  <span style={{ fontSize: 12.5, color: C.textMut }}>
-                    Owner: {r.owner}
-                  </span>
-                </div>
-                <div
-                  style={{
-                    display: "flex",
-                    gap: 6,
-                    alignItems: "flex-start",
-                    marginLeft: "auto",
-                  }}
-                >
-                  {m ? (
-                    <OutlineChip
-                      label={m === "logged" ? "Logged" : "Set aside"}
-                      color={m === "logged" ? C.green : C.textMut}
-                    />
-                  ) : (
-                    <>
-                      <button
-                        type="button"
-                        style={SECONDARY}
-                        onClick={() => onMark(r, "logged")}
-                      >
-                        Log as complaint
-                      </button>
-                      <button
-                        type="button"
-                        style={SECONDARY}
-                        onClick={() => onMark(r, "aside")}
-                      >
-                        Not a complaint
-                      </button>
-                    </>
-                  )}
+                  <div
+                    style={{
+                      display: "flex",
+                      flexWrap: "wrap",
+                      alignItems: "center",
+                      gap: "6px 14px",
+                    }}
+                  >
+                    <span style={{ fontSize: 12.5, color: C.textMut }}>
+                      Owner: {r.owner}
+                    </span>
+                    <FlagWrong target={r.customer} />
+                    <div
+                      style={{ display: "flex", gap: 6, marginLeft: "auto" }}
+                    >
+                      {m ? (
+                        <OutlineChip
+                          label={m === "logged" ? "Logged" : "Set aside"}
+                          color={m === "logged" ? C.green : C.textMut}
+                        />
+                      ) : (
+                        <>
+                          <button
+                            type="button"
+                            style={SECONDARY}
+                            onClick={() => onMark(r, "logged")}
+                          >
+                            Log as complaint
+                          </button>
+                          <button
+                            type="button"
+                            style={SECONDARY}
+                            onClick={() => onMark(r, "aside")}
+                          >
+                            Not a complaint
+                          </button>
+                        </>
+                      )}
+                    </div>
+                  </div>
                 </div>
               </div>
             );
@@ -485,7 +566,7 @@ function FailureDemand({ cp }: { cp: CcoPeriod }) {
             )),
             n(r.contacts),
             <span key="c" style={{ fontFamily: MONO }}>
-              £{fmtN(r.cost)}
+              {fmtGBP(r.cost)}
             </span>,
           ]),
           [
@@ -496,7 +577,7 @@ function FailureDemand({ cp }: { cp: CcoPeriod }) {
               total(c.id, fmtN(f.total.by_channel[c.id] ?? 0)),
             ),
             total("n", fmtN(f.total.contacts)),
-            total("c", `£${fmtN(f.total.cost)}`),
+            total("c", fmtGBP(f.total.cost)),
           ],
         ]}
       />
@@ -524,7 +605,19 @@ function DecisionLog({
       13 Nov
     </span>,
     "Chief Customer Officer",
-    s.decision,
+    s.customer ? (
+      <span key="x">
+        {s.decision} ·{" "}
+        <Link
+          href={trailHref(s.customer)}
+          style={{ color: C.brandInk, textDecoration: "none" }}
+        >
+          {s.customer}
+        </Link>
+      </span>
+    ) : (
+      s.decision
+    ),
     "—",
     <span key="b" style={{ color: C.textMut }}>
       — (recorded today)
@@ -575,6 +668,7 @@ function DecisionLog({
         rows={[...today, ...past]}
       />
       <span style={{ fontSize: 12.5, color: C.textMut }}>{cco.log.track}</span>
+      <CorrectionsCount />
     </Tile>
   );
 }
@@ -610,8 +704,10 @@ function Board({ cp }: { cp: CcoPeriod }) {
         {cp.board.cards.map((c) => (
           <div
             key={c.heading}
+            title={`${c.heading}\n${c.text}\nOne sentence to say to the board. Its number comes from the sections above; the owner is the role who acts.\nOwner: ${c.owner} · Consumer Duty outcome: ${c.outcome}`}
             style={{
               ...CARD,
+              cursor: "help",
               borderTop: `3px solid ${BOARD_TONE[c.tone]}`,
               display: "flex",
               flexDirection: "column",
@@ -657,37 +753,60 @@ export function CcoView({ b, cco }: { b: Bundle; cco: CcoFile }) {
   const [choices, setChoices] = useState<Record<string, Choice>>({});
   const [marks, setMarks] = useState<Record<string, "logged" | "aside">>({});
   const [session, setSession] = useState<SessionRow[]>([]);
-  const record = (decision: string) => setSession((s) => [...s, { decision }]);
+  const record = (decision: string, customer?: string) =>
+    setSession((s) => [...s, { decision, customer }]);
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-      <Decide
-        cp={cp}
-        choices={choices}
-        onChoose={(r, x) => {
-          setChoices((m) => ({ ...m, [r.id]: x }));
-          record(`${CHOICE_LABEL[x]}: ${r.title}`);
-        }}
-      />
-      <Outcomes cp={cp} />
-      <Peers cco={cco} />
-      <Gap cp={cp} />
-      <Exposure cp={cp} cco={cco} />
-      <Unlogged
-        cp={cp}
-        marks={marks}
-        onMark={(r, x) => {
-          setMarks((m) => ({ ...m, [r.id]: x }));
-          record(
-            x === "logged"
-              ? `Logged as a complaint: ${r.ref}`
-              : `Not a complaint: ${r.ref}, set aside`,
-          );
-        }}
-      />
-      <FailureDemand cp={cp} />
-      <DecisionLog cco={cco} session={session} />
-      <Board cp={cp} />
-    </div>
+    <CorrectionsProvider>
+      <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+        <Decide
+          cp={cp}
+          choices={choices}
+          onChoose={(r, x) => {
+            setChoices((m) => ({ ...m, [r.id]: x }));
+            record(`${CHOICE_LABEL[x]}: ${r.title}`);
+          }}
+        />
+        <Outcomes cp={cp} />
+        <Peers cco={cco} />
+        <Gap cp={cp} />
+        <Exposure cp={cp} cco={cco} />
+        <Unlogged
+          cp={cp}
+          marks={marks}
+          onMark={(r, x) => {
+            setMarks((m) => ({ ...m, [r.id]: x }));
+            record(
+              x === "logged"
+                ? "Logged as a complaint"
+                : "Not a complaint, set aside",
+              r.customer,
+            );
+          }}
+        />
+        <FailureDemand cp={cp} />
+        <DecisionLog cco={cco} session={session} />
+        <Board cp={cp} />
+      </div>
+    </CorrectionsProvider>
+  );
+}
+
+/** NW-D119: a masked ref opens the Customer signal trail page for it. */
+function trailHref(masked: string): string {
+  return `/natwest-pulse/v1/customer/${masked}?from=cco`;
+}
+
+/** NW-D120: the session's corrections, counted under §4.8. */
+function CorrectionsCount() {
+  const { items } = useCorrections();
+  const n = items.length;
+  return (
+    <span
+      data-testid="corrections-count"
+      style={{ fontSize: 12.5, color: C.textMut }}
+    >
+      {n} correction{n === 1 ? "" : "s"} this week, reviewed Fridays.
+    </span>
   );
 }

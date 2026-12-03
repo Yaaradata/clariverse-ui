@@ -1,5 +1,6 @@
 import type { AskQA } from "./askAnswers";
 import type { PeriodId } from "./periods";
+import type { Persona } from "./types";
 
 /** Shape of data/out/natwest_pulse/cco.json (scripts/natwest_pulse/cco.py): the Chief Customer Officer page, brief v2. */
 
@@ -160,6 +161,8 @@ export type CcoBoardCard = {
 };
 
 export type CcoPeriod = {
+  /** NW-D118: what LisN read this window, against a manual QA sample at 1%. */
+  coverage: { contacts: number; posts: number; sample: number; line: string };
   id: PeriodId;
   compare: string;
   decisions: {
@@ -215,6 +218,8 @@ export type CcoPeriod = {
 
 export type CcoFile = {
   freeze: string;
+  /** NW-D119: Customer signal trail input for each masked ref the page lists. */
+  trails: Persona[];
   ladders: { tiles: CcoLadder[] };
   deadline: {
     count: number;

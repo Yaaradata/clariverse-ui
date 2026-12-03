@@ -57,6 +57,7 @@ CALL_COST = 6.50  # 4.1 p01: an extra contact is priced as a call
 HARM_COST = 120  # 4.1 p03: harm per customer missing a second payment, priced at the second redress step
 REDRESS = [0, 120, 350, 650, 900]  # 4.5: average redress per complaint at each funnel step
 FOS_FEE = 650  # 4.5: Financial Ombudsman case fee, on the referred step
+QA_SAMPLE = 0.01  # NW-D118: a stated comparison (a manual QA sample at 1%), not the bank's figure
 UNLOGGED_RATE = 0.035  # 4.6 ranked list helper (its counts are not shown; the leak is computed in leak())
 LEAK_SIGNALS = 2  # 4.6: a contact expresses dissatisfaction when it carries at least two save-list signals
 CHANNEL_COST = [("calls", "Calls", 6.50), ("whatsapp", "Cora", 0.30), ("chat", "Secure message", 2.20),
@@ -145,11 +146,11 @@ def short_date(iso: str) -> str:
 
 
 def money(x: float) -> str:
-    """£ on screen: £1.2m, £23,000, £1,800."""
+    """£ on screen, one style everywhere: £1.2m, £161k, £23k, £1,800."""
     if x >= 1_000_000:
         return f"£{x / 1_000_000:.1f}m"
     if x >= 10_000:
-        return f"£{rnd(x / 1000):,}k" if x >= 100_000 else f"£{rnd(x / 100) * 100:,}"
+        return f"£{rnd(x / 1000):,}k"
     return f"£{rnd(x):,}"
 
 
@@ -273,12 +274,14 @@ def decisions(v3: dict, w: dict, pid: str) -> dict:
         if not size and f.get("groupSize"):
             size = (f"{f['groupSize']:,} customers with a support need · {f['contactNow']}% got in touch after a missed "
                     f"payment, against {f['contactBefore']}% before")
-        size = size.replace(", against ", " vs ").replace("About £", "about £")
+        size = re.sub(r"(?i)\babout £([\d.]+m)$", r"about £\1 in balances", size.replace(", against ", " vs "))
         question = p.get("decision") or (
             f"{p['phrase'].replace(' · ', '; ')}. Let the review run before you decide?" if p.get("phrase") else None)
         owner = (p.get("ownerLine") or p.get("ownerRole") or "").partition(" · ")[0] or p.get("ownerRole")
-        flagged = (f"{p['daysEarlier']} days before the complaints report" if p.get("daysEarlier")
-                   else day_label(dt.date.fromisoformat(p["flaggedDate"])) if p.get("flaggedDate") else None)
+        # One style: the date, then how early, when the bundle has both.
+        fdate = day_label(dt.date.fromisoformat(p["flaggedDate"])) if p.get("flaggedDate") else None
+        early = f"{p['daysEarlier']} days before the complaints report" if p.get("daysEarlier") else None
+        flagged = " · ".join(x for x in (fdate, early) if x) or None
         wc = wait_cost(p)
         by_friday = None
         if wc:
@@ -457,7 +460,7 @@ def ladders() -> dict:
                         else f"— unchanged since {PREV_SHORT[key]}")
             move_dir = "up" if d > 0 else "down" if d < 0 else "same"
         elif key == "app_rating":
-            movement, move_dir = "First fetched 3 Dec 2026", "same"
+            movement, move_dir = None, None  # one fetch so far: no movement line (the source line carries the date)
         tiles.append({
             "id": key, "title": title, "measure": measure, "lower_better": lower,
             "rungs": [{"rank": i + 1, "bank": bk, "value": v, "label": fmtv(v)} for i, (bk, v) in enumerate(order)],
@@ -599,7 +602,7 @@ def exposure(complaints, w, products, per_omb, pid) -> dict:
     for (k, label), red in zip(FUNNEL, REDRESS):
         gbp = s_now[k] * red + (s_now[k] * FOS_FEE if k == "awaiting_io" else 0)
         out.append({"id": k, "label": label, "count": s_now[k], "delta": s_now[k] - s_prev[k], "gbp": gbp,
-                    "gbp_label": money(gbp)})
+                    "gbp_label": money(gbp) if gbp else "No redress yet"})
     total = sum(x["gbp"] for x in out)
     # Root causes behind the referred: theme category of complaints on the referred step now.
     T = w["end"]
@@ -638,6 +641,90 @@ def leak(inter, complaints, w) -> dict:
     open_t = P.wn([r for r in inter if P.in_win(r, a, b) and P.is_open(r, b)])
     return {"rows": rows, "steepest": steep, "expressed": exp_t, "leak": leak_t, "share": pct(leak_t, exp_t, 0),
             "open": open_t, "share_of_open": pct(leak_t, open_t, 1)}
+
+
+# ---------------------------------------------------------------- NW-D119 customer trails
+
+CHANNEL_LABEL = {"inbound_voice": "Inbound calls", "outbound_voice": "Outbound calls", "chat": "Secure message",
+                 "email": "Email", "social_inbox": "Social inbox", "ivr_bot": "Phone menu", "branch": "Branch",
+                 "whatsapp": "Cora"}  # as seed_internal_v3.CHANNEL_LABEL
+HI_LABEL = {"regulator_named": "FCA or Financial Ombudsman named", "legal_language": "Legal language or a solicitor named",
+            "public_reach": "Public post with reach", "official_domain": "Sent from an official or regulator domain",
+            "third_contact": "Third contact on the same issue"}  # as seed_internal_v3.HI_LABEL
+TRAIL_MAX = 12  # the latest contacts shown per customer
+
+
+def complaint_state(c: dict) -> str:
+    """The complaint clock in plain words, at the freeze."""
+    if c.get("_referred_at") and c["_referred_at"] <= FREEZE:
+        return f"referred to the Financial Ombudsman on {short_date(c['_referred_at'].isoformat())}"
+    if c.get("_final_reply_at") and c["_final_reply_at"] <= FREEZE:
+        return f"final response sent {short_date(c['_final_reply_at'].isoformat())}"
+    weeks = (FREEZE - c["_received_at"]).days // 7
+    return f"open, week {weeks + 1} of 8 on the complaint clock"
+
+
+COMPLAINT_MAX = 4
+
+
+def cco_trails(inter, customers, complaints, ids: list[str]) -> list[dict]:
+    """A Persona-shaped trail (the Customer signal trail page's input) for every masked ref the CCO page lists: the
+    customer's latest contacts by channel, with date, topic and sentiment, public posts matched to them (social inbox),
+    and each complaint's clock as a bank-system step. Masked ref only; no name."""
+    labels = P.theme_labels()
+    by_c = collections.defaultdict(list)
+    for r in inter:
+        if r["masked_id"] in ids and r["_c"] <= FREEZE:
+            by_c[r["masked_id"]].append(r)
+    comp = collections.defaultdict(list)
+    for c in complaints:
+        if c["masked_id"] in ids and c["_received_at"] <= FREEZE and not c.get("prior"):
+            comp[c["masked_id"]].append(c)
+    out = []
+    for mid in ids:
+        cu = customers[mid]
+        rs = sorted(by_c[mid], key=lambda r: r["_c"])[-TRAIL_MAX:]
+        steps = []
+        for r in rs:
+            prod = r["product"]
+            steps.append({
+                "at": r["created_at"], "product": prod, "product_label": PRODUCT_LABEL[prod],
+                "team": "Social care (CX)" if r["channel"] == "social_inbox" else PRODUCT_LABEL[prod],
+                "theme": r["theme"], "theme_label": labels.get(r["theme"], r["theme"]),
+                "summary": labels.get(r["theme"], r["theme"]) + (" (public post)" if r["channel"] == "social_inbox" else ""),
+                "flag_set": False, "flag_follows": False, "outcome": None, "event": False, "id": r["id"],
+                "channel": r["channel"], "channel_label": CHANNEL_LABEL.get(r["channel"], r["channel"]),
+                "sender": r["sender"], "contact_id": r.get("contact_id"), "sentiment": r["sentiment"],
+                "status": r["status"], "first_response_at": r.get("first_response_at"),
+                "deliverable_due": r.get("deliverable_due"), "breached": bool(r.get("breached")),
+                "high_impact": [HI_LABEL[h] for h in (r.get("high_impact") or []) if h in HI_LABEL],
+            })
+        # The open complaints, then the latest closed ones, at most COMPLAINT_MAX, so the contacts stay in view.
+        cs = sorted(comp[mid], key=lambda c: (complaint_state(c).startswith("open"), c["_received_at"]))[-COMPLAINT_MAX:]
+        for c in cs:
+            prod = c["product"]
+            steps.append({
+                "at": c["received_at"], "product": prod, "product_label": PRODUCT_LABEL[prod], "team": PRODUCT_LABEL[prod],
+                "theme": c["theme"], "theme_label": labels.get(c["theme"], c["theme"]),
+                "summary": f"Complaint logged: {complaint_state(c)}", "flag_set": False, "flag_follows": False,
+                "outcome": None, "event": True, "id": None, "channel": "system", "channel_label": "Bank system",
+                "sender": None, "sentiment": None, "status": None, "high_impact": [],
+            })
+        steps.sort(key=lambda x: x["at"])
+        open_rs = [r for r in rs if r["status"] == "open"]
+        oldest = min(open_rs, key=lambda r: r["_c"]) if open_rs else None
+        last = rs[-1] if rs else None
+        out.append({
+            "masked_id": mid, "persona": mid, "descriptor": f"{cu['segment']} customer", "segment": cu["segment"],
+            "cohorts": cu["cohorts"], "products": cu["products"], "rm_id": cu["rm_id"],
+            "proxy_contacts": cu.get("proxy_contacts", 0), "rm_alert_due": False, "rm_notified": False,
+            "latest": ({"at": last["created_at"], "channel": last["channel"], "product": last["product"],
+                        "summary": labels.get(last["theme"], last["theme"])} if last else None),
+            "open": len(open_rs),
+            "oldest_open_hours": round((FREEZE - oldest["_c"]).total_seconds() / 3600, 1) if oldest else None,
+            "trail": steps,
+        })
+    return out
 
 
 # ---------------------------------------------------------------- 4.6 ranked list
@@ -917,14 +1004,22 @@ def main() -> int:
         exp = exposure(complaints, w, products, per["ombudsman"], pid)
         lk = leak(inter, complaints, w)
         unl = unlogged(inter, customers, w, complaint_custs)
+        contacts = per["v4"]["bank"]["hierarchy"]["inside"]["volume"]
+        posts = per["cx_pulse"]["external"]["volume"]
+        assert contacts == gp["rows"][0]["n_all"] or gp["rows"][0]["n_noun"] != "contacts", "coverage: contacts differ"
+        coverage = {"contacts": contacts, "posts": posts, "sample": rnd(contacts * QA_SAMPLE),
+                    "line": (f"LisN read {contacts:,} contacts and {posts:,} public posts this window — every one. "
+                             f"A manual QA sample at {QA_SAMPLE:.0%} would have read {rnd(contacts * QA_SAMPLE):,}.")}
         out["periods"][pid] = {
-            "id": pid, "compare": COMPARE[pid], "decisions": dec, "heatmap": hm, "gap": gp, "exposure": exp,
+            "id": pid, "compare": COMPARE[pid], "coverage": coverage, "decisions": dec, "heatmap": hm, "gap": gp, "exposure": exp,
             "leak": {**lk, "ranked": unl["rows"]}, "failure": fail[pid], "board": board(v3, exp, dl, dec),
             "ask": ask(pid, dec, hm, gp, exp, dl, fail["30d"], lad, per["label"]),
         }
         print(pid, "decisions", len(dec["rows"]), "| strain", hm["kpi"]["strain"], "| widest", gp["widest"],
               "| exposure", exp["total_label"], "| leak", lk["leak"], f"{lk['share']}%", f"({lk['share_of_open']}% of open)",
               "| failure", fail[pid]["total"]["contacts"], fail[pid]["total"]["cost"])
+    refs = sorted({r["customer"] for x in out["periods"].values() for r in x["leak"]["ranked"]})
+    out["trails"] = cco_trails(inter, customers, complaints, refs)
     check(out)
     out = relabel(out)
     dump(out, OUT_APP / "cco.json")

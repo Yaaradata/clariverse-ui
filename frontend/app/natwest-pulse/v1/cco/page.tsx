@@ -1,5 +1,7 @@
 import { CcoView } from "@/components/natwest-pulse/CcoView";
+import { CoverageLine } from "@/components/natwest-pulse/cco/CoverageLine";
 import { Shell } from "@/components/natwest-pulse/Shell";
+import type { CcoFile } from "@/lib/natwest-pulse/cco";
 import { loadBundle, loadCco } from "@/lib/natwest-pulse/load";
 import { shellProps } from "@/lib/natwest-pulse/shellProps";
 import { sliceBundle } from "@/lib/natwest-pulse/slice";
@@ -38,7 +40,15 @@ export default function CcoPage() {
         </>
       }
     >
+      <CoverageLine lines={coverage(cco)} fallback={s.periods.default} />
       <CcoView b={s} cco={cco} />
     </Shell>
+  );
+}
+
+/** NW-D118: the coverage line per window. */
+function coverage(cco: CcoFile): Record<string, string> {
+  return Object.fromEntries(
+    Object.entries(cco.periods).map(([id, x]) => [id, x.coverage.line]),
   );
 }

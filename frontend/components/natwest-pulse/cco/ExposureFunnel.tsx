@@ -2,6 +2,19 @@ import type { CcoFunnelStep } from "@/lib/natwest-pulse/cco";
 import { C, MONO, tint } from "../primitives";
 import { DeltaText, FILL, fmtN, LABEL_CAPS } from "./kit";
 
+/** Presenter notes: what each step of the register means. */
+const STEP_HELP: Record<string, string> = {
+  open: "Open complaints still inside the 8-week window, not yet near the deadline.",
+  brink:
+    "Open complaints within 10 days of the 8-week deadline: close these first.",
+  eligible:
+    "Past 8 weeks with no final response: the customer can already go to the Financial Ombudsman.",
+  unhappy:
+    "A final response was sent and the customer said they are not satisfied with it.",
+  awaiting_io:
+    "Complaints the customer has referred to the Financial Ombudsman, awaiting its decision.",
+};
+
 const STEP_FILL: Record<string, string> = {
   open: FILL.blue,
   brink: FILL.orange,
@@ -61,7 +74,7 @@ export function ExposureFunnel({
               <span style={{ fontSize: 12, color: C.textMut }}>{since}</span>
             </span>
             <div
-              title={`${s.label}: ${fmtN(s.count)}`}
+              title={`${s.label}: ${fmtN(s.count)} complaints\n${STEP_HELP[s.id] ?? ""}\n£ exposure ${s.gbp_label}: the count × the average redress for this step${s.id === "awaiting_io" ? ", plus the Financial Ombudsman case fee" : ""}.`}
               style={{
                 height: Math.max(18, (s.count / max) * 120),
                 background: STEP_FILL[s.id] ?? FILL.track,

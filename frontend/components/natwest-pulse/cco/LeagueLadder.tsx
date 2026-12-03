@@ -12,6 +12,7 @@ export function LeagueLadder({ t }: { t: CcoLadder }) {
   return (
     <div
       data-testid="league-ladder"
+      title={`${t.title}: ${t.measure}\nNatWest is ${t.rank} of ${t.of} against Lloyds, Barclays, HSBC UK, Monzo and Starling.\nDistance to best: ${t.distance}.${t.movement ? `\nMovement: ${t.movement}.` : ""}\nSource: ${t.source}. Published figures, not the bank's own data.`}
       style={{ ...CARD, display: "flex", flexDirection: "column", gap: 10 }}
     >
       <div>

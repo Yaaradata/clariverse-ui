@@ -674,8 +674,10 @@ export function CustomerTrail({ b, id }: { b: Bundle; id: string }) {
             )
           }
         >
-          {p.persona} ({p.masked_id}): {openSteps.length} open{" "}
-          {openSteps.length === 1 ? "item" : "items"}
+          {p.persona === p.masked_id
+            ? p.masked_id
+            : `${p.persona} (${p.masked_id})`}
+          : {openSteps.length} open {openSteps.length === 1 ? "item" : "items"}
           {oldest
             ? `, the oldest open for ${hoursLabel(ageHours(oldest.at, now))}`
             : ""}
