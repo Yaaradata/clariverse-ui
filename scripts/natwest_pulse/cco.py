@@ -470,15 +470,16 @@ def ladders() -> dict:
 # ---------------------------------------------------------------- 4.4 the vulnerable-customer gap
 
 GAP_ROWS = [
-    # id, label, higher is better, unit
-    ("ftr", "Resolved first time", True, "pts"),
-    ("noreply", "No reply within 48h", False, "pts"),
-    ("open10", "Open over 10 days", False, "pts"),
-    ("complaint_rate", "Complaint rate per 1,000", False, ""),
-    ("referred_rate", "Referred to the Financial Ombudsman per 1,000", False, ""),
-    ("repeat", "Repeat contact rate", False, "pts"),
-    ("unreachable", "Could not get through", False, "pts"),
+    # id, label, higher is better (fixed direction, NW-D117), unit, unit line, n key
+    ("ftr", "Resolved first time", True, "pts", "% of contacts", "n"),
+    ("noreply", "No reply within 48h", False, "pts", "% of contacts", "n"),
+    ("open10", "Open over 10 days", False, "pts", "% of open issues", "n_open"),
+    ("complaint_rate", "Complaint rate", False, "", "per 1,000 contacts", "n"),
+    ("referred_rate", "Referred to the Financial Ombudsman", False, "", "per 1,000 complaints", "n_recv"),
+    ("repeat", "Repeat contact rate", False, "pts", "% of contacts", "n"),
+    ("unreachable", "Could not get through", False, "pts", "% of contacts", "n"),
 ]
+N_NOUN = {"n": "contacts", "n_open": "open issues", "n_recv": "complaints"}
 
 
 def gap_measures(inter, complaints, members: set[str] | None, w: dict) -> dict:
@@ -492,6 +493,8 @@ def gap_measures(inter, complaints, members: set[str] | None, w: dict) -> dict:
     n_recv = sum(c["w"] for c in recv)
     return {
         "n": n,
+        "n_open": rnd(P.wn(open_all)),
+        "n_recv": rnd(n_recv),
         "ftr": pct(sum(r["w"] for r in vol if not P.open_at(r, b) and not r["repeat"] and not r.get("_chase")), n, 1),
         "noreply": pct(sum(r["w"] for r in vol if P.no_resp_48(r, b)), n, 1),
         "open10": pct(sum(r["w"] for r in open_all if b - r["_c"] > dt.timedelta(days=10)), P.wn(open_all), 1),
@@ -509,17 +512,29 @@ def gap(inter, complaints, customers, per, w) -> dict:
     pw = {**w, "start": pa, "end": pb}
     al_p, vu_p = gap_measures(inter, complaints, None, pw), gap_measures(inter, complaints, vul, pw)
     rows = []
-    for k, label, higher, unit in GAP_ROWS:
+    for k, label, higher, unit, unit_line, nk in GAP_ROWS:
         x, y = al[k], vu[k]
         if x is None or y is None:
             continue
         d = round(y - x, 1)
-        worse = (d < 0) if higher else (d > 0)
+        worse = ((d < 0) if higher else (d > 0)) and d != 0
+        better = d != 0 and not worse
+        mag = f"{abs(d):.1f}{' pts' if unit == 'pts' else ''}"
         prev_d = (round(vu_p[k] - al_p[k], 1) if vu_p[k] is not None and al_p[k] is not None else None)
-        rows.append({"id": k, "label": label, "all": x, "vulnerable": y, "gap": d, "worse": worse and d != 0,
-                     "unit": unit, "gap_label": f"{'+' if d > 0 else '−' if d < 0 else ''}{abs(d):.1f}{' ' + unit if unit else ''}",
-                     "prev_gap": prev_d, "n_all": al["n"], "n_vulnerable": vu["n"]})
-    widest = max((r for r in rows if r["worse"] and r["unit"] == "pts"), key=lambda r: abs(r["gap"]), default=None)
+        fmt = (lambda v: f"{v:.1f}%") if unit == "pts" else (lambda v: f"{v:.1f}")
+        rows.append({"id": k, "label": label, "unit_line": unit_line, "all": x, "vulnerable": y,
+                     "all_label": fmt(x), "vulnerable_label": fmt(y), "gap": d, "worse": worse, "better": better,
+                     "higher_is_better": higher, "unit": unit,
+                     "chip": f"Worse by {mag}" if worse else f"Better by {mag}" if better else "Same",
+                     "gap_label": f"{'+' if d > 0 else '−' if d < 0 else ''}{abs(d):.1f}{' ' + unit if unit else ''}",
+                     "prev_gap": prev_d, "n_all": rnd(al[nk]), "n_vulnerable": rnd(vu[nk]), "n_noun": N_NOUN[nk]})
+    # Worst gap first: worse rows by size, then same, then better rows (largest improvement last). Sizes compare
+    # within the row's own unit (NW-D117).
+    rows.sort(key=lambda r: -abs(r["gap"]) if r["worse"] else (abs(r["gap"]) if r["better"] else 0) + (1000 if r["better"] else 0))
+    top = rows[0] if rows and rows[0]["worse"] else None
+    widest = ({"label": top["label"], "gap": top["gap_label"],
+               "line": f"{top['label']} · vulnerable {top['vulnerable_label']} vs all {top['all_label']} · {top['chip'].lower()}"}
+              if top else None)
     pa_list = next(x for x in per["customer_pulse"]["lists"] if x["id"] == "priority_a")
     cue_n = rnd((pa_list["in_contact"] or 0) * CUE_RATE)
     drivers, left = [], cue_n
@@ -529,7 +544,7 @@ def gap(inter, complaints, customers, per, w) -> dict:
         drivers.append({"label": label, "n": k})
     return {
         "rows": rows,
-        "widest": {"label": widest["label"], "gap": widest["gap_label"]} if widest else None,
+        "widest": widest,
         "open_issue": {"open": pa_list["open"], "alerted": pa_list["rm"]["alerted"], "of": pa_list["rm"]["of"]},
         "cues": {"n": cue_n, "drivers": drivers, "owner": "Financial Health and Support lead"},
     }

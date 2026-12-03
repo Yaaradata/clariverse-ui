@@ -69,15 +69,25 @@ export type CcoLadder = {
 export type CcoGapRow = {
   id: string;
   label: string;
+  /** "% of contacts", "per 1,000 contacts", "% of open issues", "per 1,000 complaints". */
+  unit_line: string;
   all: number;
   vulnerable: number;
+  all_label: string;
+  vulnerable_label: string;
   gap: number;
+  /** By the measure's fixed direction (NW-D117), not the sign of the gap. */
   worse: boolean;
+  better: boolean;
+  higher_is_better: boolean;
   unit: string;
+  /** "Worse by 7.3 pts", "Better by 5.5" or "Same". */
+  chip: string;
   gap_label: string;
   prev_gap: number | null;
   n_all: number;
   n_vulnerable: number;
+  n_noun: string;
 };
 
 export type CcoFunnelStep = {
@@ -173,7 +183,7 @@ export type CcoPeriod = {
   };
   gap: {
     rows: CcoGapRow[];
-    widest: { label: string; gap: string } | null;
+    widest: { label: string; gap: string; line: string } | null;
     open_issue: { open: number; alerted: number; of: number };
     cues: {
       n: number;

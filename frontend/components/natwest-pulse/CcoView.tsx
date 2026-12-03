@@ -22,7 +22,7 @@ import { BeforeAfterPair } from "./cco/BeforeAfterPair";
 import { CostWaterfall } from "./cco/CostWaterfall";
 import { DecisionBoard } from "./cco/DecisionBoard";
 import { ExposureFunnel } from "./cco/ExposureFunnel";
-import { GapDumbbell } from "./cco/GapDumbbell";
+import { GapTable } from "./cco/GapTable";
 import {
   BODY_GREY,
   CARD,
@@ -188,7 +188,7 @@ function Gap({ cp }: { cp: CcoPeriod }) {
     >
       <div style={ROW_SPLIT}>
         <div style={{ ...CARD, flex: "62 1 380px" }}>
-          <GapDumbbell rows={g.rows} />
+          <GapTable rows={g.rows} />
         </div>
         <div
           style={{
@@ -200,11 +200,13 @@ function Gap({ cp }: { cp: CcoPeriod }) {
             gap: 16,
           }}
         >
-          <Figure
-            label="Widest gap"
-            value={g.widest?.gap ?? "—"}
-            sub={g.widest?.label ?? "No measure worse this window"}
-          />
+          <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
+            <span style={LABEL_CAPS}>Widest gap</span>
+            <span style={{ fontSize: 15, color: C.text, lineHeight: 1.45 }}>
+              {g.widest?.line ??
+                "No measure is worse for vulnerable customers this window."}
+            </span>
+          </div>
           <Figure
             label="Vulnerable customers with an open issue"
             value={fmtN(g.open_issue.open)}

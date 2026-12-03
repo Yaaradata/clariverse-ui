@@ -6,7 +6,7 @@ import { BeforeAfterPair } from "@/components/natwest-pulse/cco/BeforeAfterPair"
 import { CostWaterfall } from "@/components/natwest-pulse/cco/CostWaterfall";
 import { DecisionBoard } from "@/components/natwest-pulse/cco/DecisionBoard";
 import { ExposureFunnel } from "@/components/natwest-pulse/cco/ExposureFunnel";
-import { GapDumbbell } from "@/components/natwest-pulse/cco/GapDumbbell";
+import { GapTable } from "@/components/natwest-pulse/cco/GapTable";
 import { LeagueLadder } from "@/components/natwest-pulse/cco/LeagueLadder";
 import { LeakageSlope } from "@/components/natwest-pulse/cco/LeakageSlope";
 import { OutcomeHeatmap } from "@/components/natwest-pulse/cco/OutcomeHeatmap";
@@ -93,8 +93,8 @@ export function KitView({ cco }: { cco: CcoFile }) {
       <Item name="LeagueLadder">
         <LeagueLadder t={cco.ladders.tiles[1]} />
       </Item>
-      <Item name="GapDumbbell">
-        <GapDumbbell rows={p.gap.rows} />
+      <Item name="GapTable">
+        <GapTable rows={p.gap.rows} />
       </Item>
       <Item name="ExposureFunnel">
         <ExposureFunnel

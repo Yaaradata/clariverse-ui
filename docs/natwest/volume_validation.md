@@ -21,12 +21,12 @@ anchor; ASSUMPTION = a seeded rate to confirm in discovery. None of these words 
 | Peers: Complaints per 1,000 accounts | Barclays 2.14, HSBC UK 2.26, Monzo 2.39, NatWest 2.74, Starling 3.09, Lloyds Bank 3.16 | ANCHOR | FCA firm-level complaints data, Jan–Jun 2026; Monzo and Starling Oct 2025–Mar 2026 (data/raw/natwest/peers/2026-12-03/manifest.json) |
 | Peers movement: Complaints per 1,000 accounts | ▲ up 1 since Jul–Dec 2025 | ANCHOR | data/raw/natwest/peers/2026-12-03/peers_previous.json; rank among banks found in both periods |
 | Gap: Resolved first time | all 76.6 · vulnerable 69.3 (7 days) | DERIVED | Internal seed and complaint register; vulnerable = Financially vulnerable cohort |
-| Gap: No reply within 48h | all 0.1 · vulnerable 0.3 (7 days) | DERIVED | Internal seed and complaint register; vulnerable = Financially vulnerable cohort |
-| Gap: Open over 10 days | all 24.4 · vulnerable 18.8 (7 days) | DERIVED | Internal seed and complaint register; vulnerable = Financially vulnerable cohort |
-| Gap: Complaint rate per 1,000 | all 4.8 · vulnerable 7.6 (7 days) | DERIVED | Internal seed and complaint register; vulnerable = Financially vulnerable cohort |
-| Gap: Referred to the Financial Ombudsman per 1,000 | all 35.0 · vulnerable 29.5 (7 days) | DERIVED | Internal seed and complaint register; vulnerable = Financially vulnerable cohort |
 | Gap: Repeat contact rate | all 3.8 · vulnerable 10.4 (7 days) | DERIVED | Internal seed and complaint register; vulnerable = Financially vulnerable cohort |
+| Gap: Complaint rate | all 4.8 · vulnerable 7.6 (7 days) | DERIVED | Internal seed and complaint register; vulnerable = Financially vulnerable cohort |
 | Gap: Could not get through | all 6.9 · vulnerable 8.7 (7 days) | DERIVED | Internal seed and complaint register; vulnerable = Financially vulnerable cohort |
+| Gap: No reply within 48h | all 0.1 · vulnerable 0.3 (7 days) | DERIVED | Internal seed and complaint register; vulnerable = Financially vulnerable cohort |
+| Gap: Referred to the Financial Ombudsman | all 35.0 · vulnerable 29.5 (7 days) | DERIVED | Internal seed and complaint register; vulnerable = Financially vulnerable cohort |
+| Gap: Open over 10 days | all 24.4 · vulnerable 18.8 (7 days) | DERIVED | Internal seed and complaint register; vulnerable = Financially vulnerable cohort |
 | Cues heard, not on the register | 3,802 customers (7 days) | ASSUMPTION | 4% of the Financially vulnerable cohort's customers in contact; drivers Health 36% · Life events 22% · Resilience 28% · Capability 14% |
 | Redress per complaint: Open, within 8 weeks | £0 | ASSUMPTION | Average redress per step; confirm with the bank |
 | Redress per complaint: Within 10 days of the deadline | £120 | ASSUMPTION | Average redress per step; confirm with the bank |

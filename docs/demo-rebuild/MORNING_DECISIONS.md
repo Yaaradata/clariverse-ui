@@ -1344,7 +1344,7 @@ Numbered from NW-D45: NW-D40 to NW-D44 were already used by Pass 2 (§8–11 and
   Page: `/natwest-pulse/v1/cco`, `components/natwest-pulse/CcoView.tsx`, instruments in `components/natwest-pulse/cco/`.
 - **NW-D103 · Same skin, different instruments (brief D101).** Chrome reused as is: `Shell` (header, four windows, Ask
   bar, rail, footer), `Tile`, `Table`, `ProvenanceTag` and the `C`/`MONO`/`tint` tokens. Eight new instruments in
-  `components/natwest-pulse/cco/`: DecisionBoard (DecisionRunway until NW-D116), OutcomeHeatmap, LeagueLadder, GapDumbbell, ExposureFunnel,
+  `components/natwest-pulse/cco/`: DecisionBoard (DecisionRunway until NW-D116), OutcomeHeatmap, LeagueLadder, GapTable (GapDumbbell until NW-D117), ExposureFunnel,
   LeakageSlope, CostWaterfall, BeforeAfterPair. They draw only with existing tokens, named as roles in `cco/kit.tsx`
   (fill purple/blue/red/orange/green/track, label caps, numeral, card, primary/secondary/text buttons, native-title
   tooltip with the Info mark). None of the banned cards (gauge ring, cohort card, product card, channel table, at-risk
@@ -1446,6 +1446,21 @@ Numbered from NW-D45: NW-D40 to NW-D44 were already used by Pass 2 (§8–11 and
   11% vs 3% contact rates and the weekly complaints report on Mon 16 Nov; p03 the review date and the second-payment
   rates (30% vs 24%). The "Due after Fri 20 Nov" line lists routed patterns past the third row with a due date after
   Friday; in every window there are none, so the line is not shown. Window behaviour unchanged.
+- **NW-D117 · GapTable replaces the GapDumbbell in §4.4 (CCO brief NW-D114, 3 Dec).** Logged as NW-D117 for the same
+  reason as NW-D116. `cco/GapDumbbell.tsx` is deleted; `cco/GapTable.tsx` sits in the left 62% column on the card
+  surface, in the Table style (same header and row styles, with column widths 30 / 14 / 14 / 18 / 24). Seven rows: Measure
+  (bold name, grey unit line), All customers, Vulnerable (purple), Gap chip, paired bars (grey all, purple vulnerable,
+  scaled per row to its larger value, no axis, hover with both figures and n). The chip is always a word and a number:
+  "Worse by 7.3 pts" (red), "Better by 5.5" (green), "Same" (grey). Fixed direction in `cco.GAP_ROWS`: higher is worse for
+  no reply within 48h, open over 10 days, complaint rate, referred to the Financial Ombudsman, repeat contact and could
+  not get through; higher is better for resolved first time. Order: worse rows by the size of the gap in their own unit,
+  then Same, then better rows (largest improvement last); units differ, so the order across units is by number, not by
+  a common scale. Unit lines follow what the pipeline measures, not the brief's examples: complaint rate is per 1,000
+  contacts (not customers) and the Ombudsman rate per 1,000 complaints received; open over 10 days is % of open issues;
+  the rest are % of contacts. The note under the table is the brief's line ("n = contacts in the window from each
+  group"); the hover names the right base per row (contacts, open issues or complaints). The right sub-panel's first
+  block reads "Widest gap · Resolved first time · vulnerable 69.3% vs all 76.6% · worse by 7.3 pts" (Last 7 days; the
+  top row of the table, whatever its unit). The labels lose "per 1,000" (it moved to the unit line).
 - **IV-70 · IndusInd pulse V3: the HDFC V4 changes applied (user request, 2 Dec).** Source: the "LisN HDFC Bank demo
   review" session.
   - Karthik's 7 Oct review: Ask LisN pinned in the header with a white input; one "Public · live" tag per block.
