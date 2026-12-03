@@ -16,11 +16,14 @@ import type {
   CcoDecisionRow,
   CcoFile,
   CcoPeriod,
+  CcoRanked,
 } from "@/lib/natwest-pulse/cco";
 import type { Bundle } from "@/lib/natwest-pulse/types";
 import { BeforeAfterPair } from "./cco/BeforeAfterPair";
+import { CostWaterfall } from "./cco/CostWaterfall";
 import { DecisionRunway } from "./cco/DecisionRunway";
 import { ExposureFunnel } from "./cco/ExposureFunnel";
+import { GapDumbbell } from "./cco/GapDumbbell";
 import {
   BODY_GREY,
   CARD,
@@ -35,6 +38,8 @@ import {
   TEXT_BUTTON,
   TrackBar,
 } from "./cco/kit";
+import { LeagueLadder } from "./cco/LeagueLadder";
+import { LeakageSlope } from "./cco/LeakageSlope";
 import { OutcomeHeatmap } from "./cco/OutcomeHeatmap";
 import { usePeriod } from "./Pulse";
 import { C, cols, MONO, ProvenanceTag, Table, Tile } from "./primitives";
@@ -267,7 +272,81 @@ function Outcomes({ cp }: { cp: CcoPeriod }) {
 
 /* ---------------------------------------------------------------- 4.3 */
 
+function Peers({ cco }: { cco: CcoFile }) {
+  return (
+    <Tile
+      id="peers"
+      prov="internal"
+      tone="cyan"
+      title="Where we stand"
+      sub="Published figures. NatWest against Lloyds, Barclays, HSBC UK, Monzo and Starling."
+      right={<ProvenanceTag kind="public" label="Public · real, to 13 Nov" />}
+    >
+      <div style={cols(4, 230, 12)}>
+        {cco.ladders.tiles.map((t) => (
+          <LeagueLadder key={t.id} t={t} />
+        ))}
+      </div>
+    </Tile>
+  );
+}
+
 /* ---------------------------------------------------------------- 4.4 */
+
+function Gap({ cp }: { cp: CcoPeriod }) {
+  const g = cp.gap;
+  return (
+    <Tile
+      id="gap"
+      prov="internal"
+      tone="violet"
+      title="The vulnerable-customer gap"
+      sub="Where customers in vulnerable circumstances get a worse outcome than everyone else."
+    >
+      <div style={ROW_SPLIT}>
+        <div style={{ ...CARD, flex: "62 1 380px" }}>
+          <GapDumbbell rows={g.rows} />
+        </div>
+        <div
+          style={{
+            ...CARD,
+            background: C.inner,
+            flex: "38 1 260px",
+            display: "flex",
+            flexDirection: "column",
+            gap: 16,
+          }}
+        >
+          <Figure
+            label="Widest gap"
+            value={g.widest?.gap ?? "—"}
+            sub={g.widest?.label ?? "No measure worse this window"}
+          />
+          <Figure
+            label="Vulnerable customers with an open issue"
+            value={fmtN(g.open_issue.open)}
+            sub={`Owners alerted ${fmtN(g.open_issue.alerted)} of ${fmtN(g.open_issue.of)}`}
+          />
+          <Figure
+            label="Cues heard, not on the register"
+            value={fmtN(g.cues.n)}
+            sub={
+              <>
+                Customers whose contacts carry vulnerability language and who
+                are not on the bank's list ·{" "}
+                {g.cues.drivers
+                  .map((d) => `${d.label} ${fmtN(d.n)}`)
+                  .join(" · ")}
+                <br />
+                Owner: {g.cues.owner}
+              </>
+            }
+          />
+        </div>
+      </div>
+    </Tile>
+  );
+}
 
 /* ---------------------------------------------------------------- 4.5 */
 
@@ -339,7 +418,206 @@ function Exposure({ cp, cco }: { cp: CcoPeriod; cco: CcoFile }) {
 
 /* ---------------------------------------------------------------- 4.6 */
 
+function Unlogged({
+  cp,
+  marks,
+  onMark,
+}: {
+  cp: CcoPeriod;
+  marks: Record<string, "logged" | "aside">;
+  onMark: (r: CcoRanked, x: "logged" | "aside") => void;
+}) {
+  const l = cp.leak;
+  return (
+    <Tile
+      id="unlogged"
+      prov="internal"
+      tone="red"
+      title="Complaints we have not logged"
+      sub="Contacts that express dissatisfaction but are not on the register. The FCA counts any expression of dissatisfaction as a complaint."
+    >
+      <div style={ROW_SPLIT}>
+        <div
+          style={{
+            ...CARD,
+            flex: "45 1 320px",
+            display: "flex",
+            flexDirection: "column",
+            gap: 8,
+          }}
+        >
+          <LeakageSlope rows={l.rows} steepest={l.steepest} />
+          <span style={BODY_GREY}>
+            Leak this window:{" "}
+            <strong style={{ fontFamily: MONO, color: C.text }}>
+              {fmtN(l.leak)}
+            </strong>{" "}
+            contacts ·{" "}
+            <strong style={{ fontFamily: MONO, color: C.text }}>
+              {l.share ?? "—"}%
+            </strong>{" "}
+            of expressed dissatisfaction is not on the register
+          </span>
+        </div>
+        <div
+          style={{
+            flex: "55 1 360px",
+            minWidth: 0,
+            display: "flex",
+            flexDirection: "column",
+            gap: 8,
+          }}
+        >
+          {l.ranked.map((r, i) => {
+            const m = marks[r.id];
+            return (
+              <div
+                key={r.id}
+                data-testid="unlogged-row"
+                style={{ ...CARD, display: "flex", gap: 10, flexWrap: "wrap" }}
+              >
+                <span style={{ ...NUMERAL, fontSize: 16 }}>{i + 1}</span>
+                <div
+                  style={{
+                    flex: "1 1 220px",
+                    minWidth: 0,
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: 3,
+                  }}
+                >
+                  <span
+                    style={{
+                      fontFamily: MONO,
+                      fontSize: 12.5,
+                      color: C.textMut,
+                    }}
+                  >
+                    {r.ref} · {r.customer}
+                  </span>
+                  <span style={{ fontSize: 13.5 }}>
+                    <strong style={{ color: C.text }}>{r.product}</strong>{" "}
+                    <span style={{ color: C.textMut }}>{r.category}</span>
+                  </span>
+                  <span style={BODY_GREY}>{r.text}</span>
+                  <span style={{ fontSize: 12.5, color: C.textMut }}>
+                    Owner: {r.owner}
+                  </span>
+                </div>
+                <div
+                  style={{
+                    display: "flex",
+                    gap: 6,
+                    alignItems: "flex-start",
+                    marginLeft: "auto",
+                  }}
+                >
+                  {m ? (
+                    <OutlineChip
+                      label={m === "logged" ? "Logged" : "Set aside"}
+                      color={m === "logged" ? C.green : C.textMut}
+                    />
+                  ) : (
+                    <>
+                      <button
+                        type="button"
+                        style={SECONDARY}
+                        onClick={() => onMark(r, "logged")}
+                      >
+                        Log as complaint
+                      </button>
+                      <button
+                        type="button"
+                        style={SECONDARY}
+                        onClick={() => onMark(r, "aside")}
+                      >
+                        Not a complaint
+                      </button>
+                    </>
+                  )}
+                </div>
+              </div>
+            );
+          })}
+          <span style={{ fontSize: 12.5, color: C.textMut }}>
+            Ranked by the save-list signals. A ranking, not a probability.
+          </span>
+        </div>
+      </div>
+    </Tile>
+  );
+}
+
 /* ---------------------------------------------------------------- 4.7 */
+
+function FailureDemand({ cp }: { cp: CcoPeriod }) {
+  const f = cp.failure;
+  const n = (v: number) => <span style={{ fontFamily: MONO }}>{fmtN(v)}</span>;
+  const total = (key: string, v: string) => (
+    <strong key={key} style={{ color: C.text, fontFamily: MONO }}>
+      {v}
+    </strong>
+  );
+  return (
+    <Tile
+      id="failure-demand"
+      prov="internal"
+      tone="cyan"
+      title="What failure demand is costing"
+      sub="Contacts we should not have needed to take, priced by channel."
+    >
+      <div style={CARD}>
+        <CostWaterfall f={f} />
+      </div>
+      <Table
+        head={[
+          "Reason",
+          ...f.channels.map((c) => (
+            <span
+              key={c.id}
+              style={{ display: "inline-flex", flexDirection: "column" }}
+            >
+              {c.label}
+              <span style={{ fontSize: 12, color: C.textMut, fontWeight: 400 }}>
+                £{c.cost.toFixed(2)}
+              </span>
+            </span>
+          )),
+          "Contacts",
+          "£",
+        ]}
+        align={[
+          "left",
+          ...f.channels.map(() => "right" as const),
+          "right",
+          "right",
+        ]}
+        rows={[
+          ...f.rows.map((r) => [
+            r.label,
+            ...f.channels.map((c) => (
+              <span key={c.id}>{n(r.by_channel[c.id] ?? 0)}</span>
+            )),
+            n(r.contacts),
+            <span key="c" style={{ fontFamily: MONO }}>
+              £{fmtN(r.cost)}
+            </span>,
+          ]),
+          [
+            <strong key="t" style={{ color: C.text }}>
+              Total
+            </strong>,
+            ...f.channels.map((c) =>
+              total(c.id, fmtN(f.total.by_channel[c.id] ?? 0)),
+            ),
+            total("n", fmtN(f.total.contacts)),
+            total("c", `£${fmtN(f.total.cost)}`),
+          ],
+        ]}
+      />
+    </Tile>
+  );
+}
 
 /* ---------------------------------------------------------------- 4.8 */
 
@@ -492,7 +770,7 @@ export function CcoView({ b, cco }: { b: Bundle; cco: CcoFile }) {
   const p = usePeriod(b.periods);
   const cp = cco.periods[p.id];
   const [choices, setChoices] = useState<Record<string, Choice>>({});
-  const [_marks, _setMarks] = useState<Record<string, "logged" | "aside">>({});
+  const [marks, setMarks] = useState<Record<string, "logged" | "aside">>({});
   const [session, setSession] = useState<SessionRow[]>([]);
   const record = (decision: string) => setSession((s) => [...s, { decision }]);
 
@@ -507,43 +785,22 @@ export function CcoView({ b, cco }: { b: Bundle; cco: CcoFile }) {
         }}
       />
       <Outcomes cp={cp} />
-      <Tile
-        id="peers"
-        prov="internal"
-        tone="cyan"
-        title="Where we stand"
-        sub="Published figures. NatWest against Lloyds, Barclays, HSBC UK, Monzo and Starling."
-      >
-        {null}
-      </Tile>
-      <Tile
-        id="gap"
-        prov="internal"
-        tone="violet"
-        title="The vulnerable-customer gap"
-        sub="Where customers in vulnerable circumstances get a worse outcome than everyone else."
-      >
-        {null}
-      </Tile>
+      <Peers cco={cco} />
+      <Gap cp={cp} />
       <Exposure cp={cp} cco={cco} />
-      <Tile
-        id="unlogged"
-        prov="internal"
-        tone="red"
-        title="Complaints we have not logged"
-        sub="Contacts that express dissatisfaction but are not on the register. The FCA counts any expression of dissatisfaction as a complaint."
-      >
-        {null}
-      </Tile>
-      <Tile
-        id="failure-demand"
-        prov="internal"
-        tone="cyan"
-        title="What failure demand is costing"
-        sub="Contacts we should not have needed to take, priced by channel."
-      >
-        {null}
-      </Tile>
+      <Unlogged
+        cp={cp}
+        marks={marks}
+        onMark={(r, x) => {
+          setMarks((m) => ({ ...m, [r.id]: x }));
+          record(
+            x === "logged"
+              ? `Logged as a complaint: ${r.ref}`
+              : `Not a complaint: ${r.ref}, set aside`,
+          );
+        }}
+      />
+      <FailureDemand cp={cp} />
       <DecisionLog cco={cco} session={session} />
       <Board cp={cp} />
     </div>
