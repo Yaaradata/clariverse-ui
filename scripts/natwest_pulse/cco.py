@@ -1,25 +1,24 @@
-"""Chief Customer Officer page (NW-D103 onward): data/out/natwest_pulse/cco.json and docs/natwest/volume_validation.md.
+"""Chief Customer Officer page, brief v2 (NW-D103 onward): data/out/natwest_pulse/cco.json and
+docs/natwest/volume_validation.md.
 
-Everything here reads the same register as the Head of Customer Experience page (periods.json, the internal seed, the
-complaint register, the social inbox) and the Group Executive bundle (data/out/natwest_v3/bundle.json); the peer figures
-are read from the build-time fetch in data/raw/natwest/peers/<date>/peers.json. Nothing in this file is typed per window:
-every figure is recomputed for each of the four windows.
+Same skin as the Head of Customer Experience page, different instruments. Everything here reads the same register as
+that page (periods.json, the internal seed, the complaint register) and the Group Executive bundle
+(data/out/natwest_v3/bundle.json); the peer figures are read from the build-time fetch in
+data/raw/natwest/peers/<date>/. Nothing is typed per window: every figure is recomputed for each of the four windows.
 
-Per window (brief · 7d · 30d · all), with the CCO comparison rule (brief SW-D18 point 2): Morning brief vs 12 Nov, 7d vs
-the previous 7 days, 30d vs the previous 30, Full window vs its first half.
+Comparisons (SW-D18): Morning brief vs 12 Nov, 7d vs the previous 7 days, 30d vs the previous 30, Full window vs its
+first half.
 
-  overlay      what the reused Head of CX sections need on this page: the Full window's first-half comparisons for the
-               cohort cards and the Financial Ombudsman watch, the fifth cohort card, and the Bank response card from the
-               internal social inbox (SW-D17).
-  decisions    section 1   patterns routed to an owner (Group Executive bundle), Retail personal customers.
-  outcomes     section 2   the four Consumer Duty outcomes plus foreseeable harm, all customers and vulnerable customers.
-  peers        section 3   published figures, NatWest against five peers (no deltas by design).
-  deadline     section 5   complaints reaching the 8-week deadline in the next five working days.
-  unlogged     section 6   dissatisfaction not logged as a complaint, and five ranked contacts.
-  failure      section 7   failure demand priced by channel.
-  log          section 8   the decision log.
-  brief        section 9   the morning brief by Consumer Duty outcome.
-  ask          section 10  five rehearsed answers.
+  runway       4.1  decisions routed to the CCO, the five-day runway and the cost of waiting.
+  heatmap      4.2  the five Consumer Duty outcomes by customer group, one driving figure per cell, and three KPIs.
+  ladders      4.3  published league positions, NatWest against five peers (fetched, never seeded).
+  gap          4.4  the vulnerable-customer gap on seven measures.
+  exposure     4.5  the complaint register as a funnel, with redress exposure per step.
+  leak         4.6  dissatisfaction expressed against complaints logged, by product, and five ranked contacts.
+  failure      4.7  failure demand priced by channel (waterfall and table).
+  log          4.8  decisions and the metric each was meant to move, before and after.
+  board        4.9  three sentences for the board.
+  ask          4.10 five rehearsed answers.
 
 Provenance (ANCHOR / DERIVED / ASSUMPTION) for every seeded figure goes to docs/natwest/volume_validation.md; none of those
 words reaches the payload's screen strings.
@@ -38,7 +37,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import ombudsman_v3 as omb  # noqa: E402
 import periods_v3 as P  # noqa: E402
-from common import OUT_APP, PERIODS, ROOT, SEED_V3, dump, load  # noqa: E402
+from common import OUT_APP, PERIODS, ROOT, dump, load  # noqa: E402
 from scale_v3 import is_complaint  # noqa: E402
 
 V3 = ROOT / "data" / "out" / "natwest_v3" / "bundle.json"
@@ -49,13 +48,20 @@ FREEZE = P.END
 COMPARE = {"brief": "vs 12 Nov", "7d": "vs previous 7 days", "30d": "vs previous 30 days", "all": "vs first half"}
 
 # ---------------------------------------------------------------- seeded rates (ASSUMPTION rows in the validation file)
-CUE_RATE = 0.04  # section 4 card 5: vulnerability cues heard, not on the register, as a share of the vulnerable cohort
+CUE_RATE = 0.04  # 4.4: vulnerability cues heard, not on the register, as a share of the vulnerable cohort in contact
 CUE_DRIVERS = [("Health", 0.36), ("Life events", 0.22), ("Resilience", 0.28), ("Capability", 0.14)]  # FCA FG21/1 order
-UNLOGGED_RATE = 0.035  # section 6: open contacts expressing dissatisfaction, not logged as complaints
-REPLY_SHARE = {"appstore": 55, "playstore": 50, "trustpilot": 40, "x": 25, "reddit": 22}  # SW-D17 target shares
+AGE65_SHARE = 24  # 4.2: per cent of customers aged 65 and over (drawn from the masked id)
+WORSE_BY = 1.2  # 4.2: a group's driving figure at least 20% worse than all customers' moves its cell one step worse
+BETTER_BY = 0.8  # ... at least 20% better moves it one step better
+CALL_COST = 6.50  # 4.1 p01: an extra contact is priced as a call
+HARM_COST = 120  # 4.1 p03: harm per customer missing a second payment, priced at the second redress step
+REDRESS = [0, 120, 350, 650, 900]  # 4.5: average redress per complaint at each funnel step
+FOS_FEE = 650  # 4.5: Financial Ombudsman case fee, on the referred step
+UNLOGGED_RATE = 0.035  # 4.6 ranked list helper (its counts are not shown; the leak is computed in leak())
+LEAK_SIGNALS = 2  # 4.6: a contact expresses dissatisfaction when it carries at least two save-list signals
 CHANNEL_COST = [("calls", "Calls", 6.50), ("whatsapp", "Cora", 0.30), ("chat", "Secure message", 2.20),
                 ("emails", "Email", 2.60), ("branch", "Branch", 9.00)]
-# Section 7 reasons, fixed order; each contact counts once, under its first matching reason.
+# 4.7 reasons, fixed order; each contact counts once, under its first matching reason.
 REASONS = [
     ("repeat", "Repeat contact"),
     ("status", "Status-chasing"),
@@ -77,7 +83,7 @@ COHORT_TAG = {"priority_a": "Financially vulnerable", "priority_b": "Recent comp
               "multi": "Multi-product"}
 UNLOGGED_MIX = [("current_accounts", 2), ("cards", 1), ("payments_fraud", 1), ("savings", 1)]
 
-# Section 2: the five promises as Consumer Duty outcomes (brief table), in the fixed row order.
+# 4.2: the five promises as Consumer Duty outcomes, fixed row order, with the figure that drives each row.
 OUTCOMES = [
     ("works", "Products and services", "Products and services do what customers expect"),
     ("value", "Price and value", "The price is fair for what customers get"),
@@ -85,20 +91,25 @@ OUTCOMES = [
     ("there", "Consumer support", "Customers get help when they need it"),
     ("safe", "Avoiding foreseeable harm", "Customers are protected from fraud and scams"),
 ]
+VALUE_THEMES = {"fees_charges_bank", "card_fees_charges", "consumer_duty_value", "rewards_value", "deposits_rates"}
+CLEAR_THEMES = {"statements_documents", "loan_closure_documents", "mis_selling", "credit_report"}
+SAFE_THEMES = {"unauthorised_txn", "app_reimbursement", "fraud_scam", "phishing", "account_freeze"}
+DRIVER = {  # outcome -> (short label on the cell, predicate over an internal contact at the window end)
+    "works": ("repeat contact", lambda r, b: bool(r["repeat"])),
+    "value": ("fees and value", lambda r, b: r["theme"] in VALUE_THEMES),
+    "clear": ("letters and terms", lambda r, b: r["theme"] in CLEAR_THEMES),
+    "there": ("no reply 48h+", lambda r, b: P.no_resp_48(r, b)),
+    "safe": ("fraud and scams", lambda r, b: r["theme"] in SAFE_THEMES),
+}
+GROUPS = [("all", "All customers"), ("vulnerable", "Vulnerable"), ("recent", "Recent complainants"),
+          ("premier", "Premier"), ("age65", "65 and over")]
 STATE_RANK = {"quiet": 0, "settling": 1, "fixed": 1, "building": 2, "strain": 3}
 RANK_STATE = {0: "quiet", 1: "settling", 2: "building", 3: "strain"}
 STATE_LABEL = {"quiet": "Quiet", "settling": "Settling", "building": "Building", "strain": "Under strain"}
 WORSE = {"quiet": "building", "settling": "building", "building": "strain", "strain": "strain"}  # one step worse, capped
-VULNERABLE_WORSE = {"works", "there"}  # seed rule: Products and services, Consumer support
+BETTER = {"quiet": "quiet", "settling": "quiet", "building": "settling", "strain": "building"}
+VULNERABLE_WORSE = {"works", "there"}  # brief rule: Products and services, Consumer support
 
-# What the tile's source line says (the full period wording stays in peers.json and the manifest).
-SCREEN_SOURCE = {
-    "fos_uphold": ("Financial Ombudsman Service, half-yearly business data", "Apr–Sep 2026"),
-    "cma_service": ("Ipsos service quality survey, personal current accounts, GB", "Aug 2026"),
-    "app_rating": ("App Store UK and Google Play UK", "fetched 3 Dec 2026"),
-    "complaints_per_1000": ("FCA firm-level complaints data, banking and credit cards",
-                            "H1 2026; Monzo and Starling Oct 2025–Mar 2026"),
-}
 BANKS = ["NatWest", "Lloyds Bank", "Barclays", "HSBC UK", "Monzo", "Starling"]
 
 validation: list[tuple[str, str, str, str]] = []
@@ -133,6 +144,21 @@ def short_date(iso: str) -> str:
     return f"{d.day} {d.strftime('%b')}"
 
 
+def money(x: float) -> str:
+    """£ on screen: £1.2m, £23,000, £1,800."""
+    if x >= 1_000_000:
+        return f"£{x / 1_000_000:.1f}m"
+    if x >= 10_000:
+        return f"£{rnd(x / 1000):,}k" if x >= 100_000 else f"£{rnd(x / 100) * 100:,}"
+    return f"£{rnd(x):,}"
+
+
+def nrule(n: float | None) -> dict:
+    """SW-D18: n >= 20 share; 3-19 share + indicative; < 3 no share (the screen shows "—" with the count)."""
+    n = n or 0
+    return {"n": n, "show": n >= 3, "indicative": 3 <= n < 20}
+
+
 # ---------------------------------------------------------------- windows
 
 def cco_window(p: dict) -> dict:
@@ -144,7 +170,6 @@ def cco_window(p: dict) -> dict:
 
 
 def prev_window(w: dict) -> tuple[dt.datetime, dt.datetime]:
-    """The comparison window as a whole window of its own: the previous period, or the first half of the full window."""
     return w["prev"]
 
 
@@ -157,82 +182,325 @@ def business_days_between(a: dt.datetime, b: dt.datetime) -> int:
     return n
 
 
-# ---------------------------------------------------------------- section 4 and 5 overlay
-
-def overlay(pid, per, w, inter, customers, notes, pub, W, complaints, products):
-    base = per["customer_pulse"]["lists"]
-    lists = [dict(x) for x in base]
-    if pid == "all":
-        fh = {x["id"]: x for x in P.customer_pulse(inter, customers, notes, w)["lists"]}
-        for x in lists:
-            f = fh[x["id"]]
-            x.update(change_pct=f["change_pct"], open_change_pct=f["open_change_pct"],
-                     not_responded_delta=f["not_responded_delta"], prev_volume=f["prev_volume"])
-    pa = next(x for x in lists if x["id"] == "priority_a")
-    s = lambda v: None if v is None else rnd(v * CUE_RATE)  # noqa: E731
-    contacts = s(pa["volume"])
-    drivers, left = [], contacts
-    for i, (label, share) in enumerate(CUE_DRIVERS):
-        n = left if i == len(CUE_DRIVERS) - 1 else rnd(contacts * share)
-        left -= n
-        drivers.append({"label": label, "contacts": n})
-    cue = {
-        "id": "cues",
-        "label": "Vulnerability cues heard, not on the register",
-        "members": s(pa["in_contact"]),
-        "in_contact": s(pa["in_contact"]),
-        "volume": s(pa["in_contact"]),  # the big figure on this card is customers (NW-D108)
-        "contacts": contacts,
-        "prev_volume": s(pa["prev_volume"]),
-        "change_pct": pa["change_pct"],
-        "open": s(pa["open"]),
-        "waiting_on_customer": s(pa["waiting_on_customer"]),
-        "not_responded_48h": s(pa["not_responded_48h"]),
-        "open_delta": None,
-        "open_change_pct": pa["open_change_pct"],
-        "not_responded_delta": s(pa["not_responded_delta"]) if pa["not_responded_delta"] is not None else None,
-        "rm": {"alerted": s(pa["rm"]["alerted"]), "of": s(pa["rm"]["of"])},
-        "owner": "Financial Health and Support lead",
-        "drivers": drivers,
-        "not_responded_series": [{"end": x["end"], "count": s(x["count"])} for x in pa["not_responded_series"]],
-        "volume_series": [{"end": x["end"], "count": s(x["count"])} for x in pa["volume_series"]],
-    }
-    # Bank response (SW-D17): every source from the internal social inbox; m = the source's on-topic items in the window.
-    sp = per["social_pulse"]
-    rows = []
-    for x in sp["by_source"]:
-        m = x["mentions"]
-        if not m:
-            continue
-        n = max(1, rnd(REPLY_SHARE[x["source"]] * m / 100))
-        rows.append({"source": x["source"], "label": x["label"], "n": n, "m": m,
-                     "pct": pct(n, m) if m >= 3 else None, "indicative": 3 <= m < 20})
-    tn, tm = sum(r["n"] for r in rows), sum(r["m"] for r in rows)
-    bank_response = {"n": tn, "m": tm, "pct": pct(tn, tm) if tm >= 3 else None, "indicative": 3 <= tm < 20, "rows": rows}
-    # High-impact change: the share change, or (nothing to compare a share with) the change in posts.
-    ser = sp["high_impact_series"]
-    hi_delta = (ser[-1]["count"] - ser[-2]["count"]) if len(ser) >= 2 else 0
-    if pid == "all":
-        fh_sp = P.social_pulse(pub, w, W)
-        hi_change = fh_sp["high_impact_change_pct"]
-    else:
-        hi_change = sp["high_impact_change_pct"]
-    out = {
-        "compare_detail": COMPARE[pid],
-        "lists": lists + [cue],
-        "bank_response": bank_response,
-        "high_impact_change_pct": hi_change,
-        "high_impact_delta": hi_delta,
-    }
-    if pid == "all":
-        out["ombudsman"] = omb.block(complaints, w, products)
-        out["external_change_pct"] = per["cx_pulse"]["external"]["change_pct"]
+def working_days(start: dt.date, n: int) -> list[dt.date]:
+    out, d = [], start
+    while len(out) < n:
+        if d.weekday() < 5:
+            out.append(d)
+        d += dt.timedelta(days=1)
     return out
 
 
+def group_of(customers: dict) -> dict[str, set[str]]:
+    """Customer ids per heatmap group. 65 and over is drawn from the masked id (the seed carries no age)."""
+    ids = set(customers)
+    return {
+        "all": ids,
+        "vulnerable": {m for m in ids if "priority_a" in customers[m]["cohorts"]},
+        "recent": {m for m in ids if "priority_b" in customers[m]["cohorts"]},
+        "premier": {m for m in ids if "uhni" in customers[m]["cohorts"]},
+        "age65": {m for m in ids if hashed(f"age:{m}", 100) < AGE65_SHARE},
+    }
+
+
+# ---------------------------------------------------------------- 4.1 decisions and the runway
+
+def active(pattern: dict, a: dt.datetime, b: dt.datetime) -> bool:
+    for x in pattern.get("daily") or []:
+        d = dt.datetime.fromisoformat(x["date"] + "T12:00:00+00:00")
+        if a <= d < b and x["count"]:
+            return True
+    for x in pattern.get("weekly") or []:
+        ws = dt.datetime.fromisoformat(x["week"] + "T00:00:00+00:00")
+        if ws < b and ws + dt.timedelta(days=7) > a and x["count"]:
+            return True
+    return False
+
+
+SHORT = {"p01": "App update on older phones", "p02": "Maturity letter read as a rate cut",
+         "p03": "Support-need customers going quiet", "p05": "Scam warnings stopping genuine payments"}
+
+
+def due_of(p: dict, v3: dict) -> str | None:
+    """The day the decision (or the owner's report) is due: today for "Decision today", else the batch or report date."""
+    if p.get("attentionTag") == "Decision today":
+        return FREEZE.date().isoformat()
+    f = p.get("facts2") or {}
+    due = f.get("batchDate") or f.get("reportsOn")
+    if not due and any(a["patternId"] == p["id"] and "20 Nov" in a["text"] for a in v3["actions"]):
+        due = "2026-11-20"
+    return due or f.get("reportDate")
+
+
+def wait_cost(p: dict) -> tuple[float, str] | None:
+    """£ at risk per day of waiting, and how it was derived (ASSUMPTION rows): the pattern's £ impact over its days."""
+    f = p.get("facts2") or {}
+    onset = dt.date.fromisoformat(p["onsetDate"])
+    days = max(1, (FREEZE.date() - onset).days)
+    if p["id"] == "p01" and f.get("groupSize"):
+        extra = f["groupSize"] * (f["didNextGroup"] - f["didNextOthers"]) / 100
+        return extra * CALL_COST / 7, (f"{f['groupSize']:,} customers × ({f['didNextGroup']}% − {f['didNextOthers']}%) extra "
+                                        f"contacts a week × £{CALL_COST:.2f} a call ÷ 7")
+    if p["id"] == "p02" and f.get("moneyLeft"):
+        return f["moneyLeft"] * 1_000_000 / days, f"£{f['moneyLeft']}m moved out ÷ {days} days since {short_date(p['onsetDate'])}"
+    if p["id"] == "p03" and f.get("groupSize"):
+        extra = f["groupSize"] * (f["secondNow"] - f["secondBefore"]) / 100
+        return extra * HARM_COST / days, (f"{f['groupSize']:,} customers × ({f['secondNow']}% − {f['secondBefore']}%) missing a "
+                                          f"second payment × £{HARM_COST} ÷ {days} days")
+    return None
+
+
+def decisions(v3: dict, w: dict, pid: str) -> dict:
+    a, b = w["start"], w["end"]
+    if w["period_id"] == "brief":
+        a = dt.datetime(2026, 11, 12, tzinfo=dt.timezone.utc)
+        b = a + dt.timedelta(days=1)
+    pats = [p for p in v3["patterns"] if p["businessId"] == "retail" and active(p, a, b)]
+    cols = v3["columns"]
+    order = (sorted([p for p in pats if p["id"] in cols["breaking"]], key=lambda p: due_of(p, v3) or "9999")
+             + sorted([p for p in pats if p["id"] in cols["hot"]], key=lambda p: due_of(p, v3) or "9999"))
+    today = FREEZE.date()
+    if pid == "brief":  # Morning brief: decided or due today
+        order = [p for p in order if due_of(p, v3) == today.isoformat()]
+    days = working_days(today, 5)
+    rows = []
+    for i, p in enumerate(order[:3]):
+        f = p.get("facts2") or {}
+        due = due_of(p, v3)
+        due_d = dt.date.fromisoformat(due) if due else None
+        size = (p.get("sizeLine") or "").rstrip(".").replace(". ", " · ")
+        if not size and f.get("groupSize"):
+            size = (f"{f['groupSize']:,} customers with a support need · {f['contactNow']}% got in touch after a missed "
+                    f"payment, against {f['contactBefore']}% before")
+        question = p.get("decision") or (
+            f"{p['phrase'].replace(' · ', '; ')}. Let the review run before you decide?" if p.get("phrase") else None)
+        owner = (p.get("ownerLine") or p.get("ownerRole") or "").partition(" · ")[0] or p.get("ownerRole")
+        flagged = (f"flagged {p['daysEarlier']} days before the complaints report" if p.get("daysEarlier")
+                   else f"flagged {day_label(dt.date.fromisoformat(p['flaggedDate']))}" if p.get("flaggedDate") else None)
+        wc = wait_cost(p)
+        col = next((j for j, d in enumerate(days) if d == due_d), None)
+        rows.append({
+            "n": i + 1, "id": p["id"], "title": p["title"], "short": p.get("shortTitle") or SHORT.get(p["id"], p["title"]),
+            "size": size, "question": question, "owner": owner,
+            "due": day_label(due_d) if due_d else None, "flagged": flagged,
+            "evidence": "public" if p["anchor"] == "public" else "internal",
+            "outcome": next(o for k, o, _ in OUTCOMES if k == p["promiseId"]),
+            "col": col, "per_day": rnd(wc[0]) if wc else None, "per_day_label": f"{money(wc[0])}/day" if wc else None,
+            "href": f"/signal-brief/pattern/{p['id']}" if p["id"] in v3["stories"] else None,
+        })
+    return {
+        "days": [{"label": f"{d.strftime('%a').upper()} {d.day}", "today": d == today} for d in days],
+        "rows": rows,
+        "later": sum(1 for r in rows if r["col"] is None),  # decisions past the runway, each named on screen
+        "later_from": day_label(days[-1]),
+    }
+
+
+# ---------------------------------------------------------------- 4.2 outcomes heatmap
+
+def heatmap(v3: dict, inter, customers, groups, w, complaints) -> dict:
+    grid = {row["promiseId"]: row for row in v3["grids"]["product"]}
+    pats = {p["id"]: p for p in v3["patterns"]}
+    new_today = set(v3["sinceYesterday"]["newNeedsYou"])
+    a, b = w["start"], w["end"]
+    vol = [r for r in inter if P.in_win(r, a, b)]
+    by_group = {g: [r for r in vol if r["masked_id"] in groups[g]] for g, _ in GROUPS}
+    rows, worse_count = [], collections.Counter()
+    for oid, label, plain in OUTCOMES:
+        cells = grid[oid]["cells"]
+        base = RANK_STATE[max((STATE_RANK[c["state"]] for c in cells), default=0)]
+        marks = sorted({c["mark"] for c in cells if c["mark"]})
+        ids = sorted({x for c in cells for x in c["patternIds"]})
+        name, pred = DRIVER[oid]
+        n_all = P.wn(by_group["all"])
+        f_all = pct(sum(r["w"] for r in by_group["all"] if pred(r, b)), n_all, 1)
+        out_cells = []
+        for g, _gl in GROUPS:
+            rs = by_group[g]
+            n = P.wn(rs)
+            fig = pct(sum(r["w"] for r in rs if pred(r, b)), n, 1)
+            state = base
+            if g != "all" and fig is not None and f_all:
+                if fig >= f_all * WORSE_BY:
+                    state = WORSE[base]
+                    worse_count[g] += 1
+                elif fig <= f_all * BETTER_BY:
+                    state = BETTER[base]
+            if g == "vulnerable" and oid in VULNERABLE_WORSE:
+                state = RANK_STATE[max(STATE_RANK[state], STATE_RANK[WORSE[base]])]
+            nr = nrule(n)
+            out_cells.append({"group": g, "state": state, "label": STATE_LABEL[state], "figure": fig if nr["show"] else None,
+                              "n": n, "indicative": nr["indicative"]})
+        rows.append({
+            "id": oid, "label": label, "plain": plain, "driver": name, "cells": out_cells, "evidence": marks,
+            "patterns": [pats[x]["shortTitle"] if pats[x].get("shortTitle") else pats[x]["title"] for x in ids if x in pats],
+            "changed": f"New since yesterday: {STATE_LABEL[base]}" if any(x in new_today for x in ids) else "No change since yesterday",
+        })
+    strain = [r["label"] for r in rows if r["cells"][0]["state"] == "strain"]
+    gl = dict(GROUPS)
+    worse = [(g, n) for g, n in sorted(worse_count.items(), key=lambda kv: -kv[1]) if n]
+    covered = [r["label"] for r in rows if {"P", "I"} <= set(r["evidence"])]
+    return {
+        "groups": [{"id": g, "label": gl[g]} for g, _ in GROUPS],
+        "rows": rows,
+        "kpi": {
+            "strain": len(strain), "strain_labels": strain,
+            "worse": len(worse),
+            "worse_line": "; ".join(f"{gl[g]} on {n} outcome{'s' if n > 1 else ''}" for g, n in worse) or "None this window",
+            "covered": len(covered), "covered_labels": covered,
+        },
+    }
+
+
+# ---------------------------------------------------------------- 4.3 league ladders
+
+LADDERS = [
+    # key, title, measure line, lower is better, value format, gap unit
+    ("fos_uphold", "Ombudsman uphold rate", "% of Financial Ombudsman cases upheld · Apr–Sep 2026", True,
+     lambda x: f"{x:.1f}%", "pts"),
+    ("cma_service", "Service quality", "% would recommend, GB personal current accounts · Aug 2026", False,
+     lambda x: f"{x:.0f}%", "pts"),
+    ("app_rating", "App rating", "App Store and Google Play UK, combined · fetched 3 Dec 2026", False,
+     lambda x: f"{x:.2f}", ""),
+    ("complaints_per_1000", "Complaints per 1,000 accounts", "FCA, banking and credit cards · Jan–Jun 2026", True,
+     lambda x: f"{x:.2f}", ""),
+]
+SOURCE_LINE = {
+    "fos_uphold": "Financial Ombudsman Service, half-yearly complaints data, Apr–Sep 2026",
+    "cma_service": "CMA and Ipsos service quality survey, Aug 2026 (fieldwork Jul 2025–Jun 2026)",
+    "app_rating": "App Store UK and Google Play UK, fetched 3 Dec 2026",
+    "complaints_per_1000": "FCA firm-level complaints data, Jan–Jun 2026; Monzo and Starling Oct 2025–Mar 2026",
+}
+PREV_SHORT = {"fos_uphold": "Jul 2025–Mar 2026", "cma_service": "Feb 2026", "complaints_per_1000": "Jul–Dec 2025"}
+PREV_KEY = {"fos_uphold": "fos_uphold", "cma_service": "cma_recommend", "complaints_per_1000": "fca_per_1000"}
+
+
+def ladders() -> dict:
+    path = PEERS_DIR / "peers.json"
+    if not path.exists():
+        sys.exit(f"cco.py: {path} is missing: section 4.3 reads only fetched, published peer figures")
+    raw = json.load(open(path, encoding="utf-8"))["measures"]
+    prev_path = PEERS_DIR / "peers_previous.json"
+    prev = json.load(open(prev_path, encoding="utf-8")) if prev_path.exists() else {}
+    tiles = []
+    for key, title, measure, lower, fmtv, unit in LADDERS:
+        vals = {bk: raw[key]["values"][bk] for bk in BANKS if raw[key]["values"].get(bk) is not None}
+        if "NatWest" not in vals:
+            sys.exit(f"cco.py: peers.json has no NatWest value for {key}")
+        order = sorted(vals.items(), key=lambda kv: kv[1], reverse=not lower)
+        rank = 1 + [bk for bk, _ in order].index("NatWest")
+        best_bank, best = order[0]
+        gap = abs(vals["NatWest"] - best)
+        unit_s = f" {unit}" if unit else ""
+        distance = ("Best of the six" if best_bank == "NatWest"
+                    else f"{'+' if lower else '−'}{gap:.1f}{unit_s} to {best_bank}" if unit
+                    else f"{'+' if lower else '−'}{gap:.2f} to {best_bank}")
+        worst = abs(order[-1][1] - best) or 1
+        # Movement: NatWest's rank in the previous published period, among the banks found in both periods.
+        pv = (prev.get(PREV_KEY.get(key, ""), {}) or {}).get("values", {})
+        movement, move_dir = None, None
+        both = [bk for bk in vals if bk in pv]
+        if "NatWest" in pv and len(both) >= 3:
+            now_rank = 1 + sorted(both, key=lambda bk: vals[bk], reverse=not lower).index("NatWest")
+            was_rank = 1 + sorted(both, key=lambda bk: pv[bk], reverse=not lower).index("NatWest")
+            d = was_rank - now_rank
+            movement = (f"▲ up {d} since {PREV_SHORT[key]}" if d > 0
+                        else f"▼ down {-d} since {PREV_SHORT[key]}" if d < 0
+                        else f"— unchanged since {PREV_SHORT[key]}")
+            move_dir = "up" if d > 0 else "down" if d < 0 else "same"
+        elif key == "app_rating":
+            movement, move_dir = "First fetched 3 Dec 2026", "same"
+        tiles.append({
+            "id": key, "title": title, "measure": measure, "lower_better": lower,
+            "rungs": [{"rank": i + 1, "bank": bk, "value": v, "label": fmtv(v)} for i, (bk, v) in enumerate(order)],
+            "rank": rank, "of": len(order), "distance": distance, "distance_share": round(gap / worst, 3),
+            "movement": movement, "move": move_dir, "source": SOURCE_LINE[key],
+        })
+    return {"tiles": tiles}
+
+
+# ---------------------------------------------------------------- 4.4 the vulnerable-customer gap
+
+GAP_ROWS = [
+    # id, label, higher is better, unit
+    ("ftr", "Resolved first time", True, "pts"),
+    ("noreply", "No reply within 48h", False, "pts"),
+    ("open10", "Open over 10 days", False, "pts"),
+    ("complaint_rate", "Complaint rate per 1,000", False, ""),
+    ("referred_rate", "Referred to the Ombudsman per 1,000", False, ""),
+    ("repeat", "Repeat contact rate", False, "pts"),
+    ("unreachable", "Could not get through", False, "pts"),
+]
+
+
+def gap_measures(inter, complaints, members: set[str] | None, w: dict) -> dict:
+    a, b = w["start"], w["end"]
+    inm = (lambda m: True) if members is None else (lambda m: m in members)
+    vol = [r for r in inter if P.in_win(r, a, b) and inm(r["masked_id"])]
+    n = P.wn(vol)
+    open_all = [r for r in inter if r["_c"] < b and P.is_open(r, b) and inm(r["masked_id"])]
+    recv = [c for c in complaints if a <= c["_received_at"] < b and not c["prior"] and inm(c["masked_id"])]
+    ref = [c for c in complaints if c.get("_referred_at") and a <= c["_referred_at"] < b and inm(c["masked_id"])]
+    n_recv = sum(c["w"] for c in recv)
+    return {
+        "n": n,
+        "ftr": pct(sum(r["w"] for r in vol if not P.open_at(r, b) and not r["repeat"] and not r.get("_chase")), n, 1),
+        "noreply": pct(sum(r["w"] for r in vol if P.no_resp_48(r, b)), n, 1),
+        "open10": pct(sum(r["w"] for r in open_all if b - r["_c"] > dt.timedelta(days=10)), P.wn(open_all), 1),
+        "complaint_rate": round(1000 * n_recv / n, 1) if n else None,
+        "referred_rate": round(1000 * sum(c["w"] for c in ref) / n_recv, 1) if n_recv else None,
+        "repeat": pct(sum(r["w"] for r in vol if r["repeat"]), n, 1),
+        "unreachable": pct(sum(r["w"] for r in vol if r["theme"] in REASON_THEMES["unreachable"]), n, 1),
+    }
+
+
+def gap(inter, complaints, customers, per, w) -> dict:
+    vul = {m for m, c in customers.items() if "priority_a" in c["cohorts"]}
+    al, vu = gap_measures(inter, complaints, None, w), gap_measures(inter, complaints, vul, w)
+    pa, pb = prev_window(w)
+    pw = {**w, "start": pa, "end": pb}
+    al_p, vu_p = gap_measures(inter, complaints, None, pw), gap_measures(inter, complaints, vul, pw)
+    rows = []
+    for k, label, higher, unit in GAP_ROWS:
+        x, y = al[k], vu[k]
+        if x is None or y is None:
+            continue
+        d = round(y - x, 1)
+        worse = (d < 0) if higher else (d > 0)
+        prev_d = (round(vu_p[k] - al_p[k], 1) if vu_p[k] is not None and al_p[k] is not None else None)
+        rows.append({"id": k, "label": label, "all": x, "vulnerable": y, "gap": d, "worse": worse and d != 0,
+                     "unit": unit, "gap_label": f"{'+' if d > 0 else '−' if d < 0 else ''}{abs(d):.1f}{' ' + unit if unit else ''}",
+                     "prev_gap": prev_d, "n_all": al["n"], "n_vulnerable": vu["n"]})
+    widest = max((r for r in rows if r["worse"] and r["unit"] == "pts"), key=lambda r: abs(r["gap"]), default=None)
+    pa_list = next(x for x in per["customer_pulse"]["lists"] if x["id"] == "priority_a")
+    cue_n = rnd((pa_list["in_contact"] or 0) * CUE_RATE)
+    drivers, left = [], cue_n
+    for i, (label, share) in enumerate(CUE_DRIVERS):
+        k = left if i == len(CUE_DRIVERS) - 1 else rnd(cue_n * share)
+        left -= k
+        drivers.append({"label": label, "n": k})
+    return {
+        "rows": rows,
+        "widest": {"label": widest["label"], "gap": widest["gap_label"]} if widest else None,
+        "open_issue": {"open": pa_list["open"], "alerted": pa_list["rm"]["alerted"], "of": pa_list["rm"]["of"]},
+        "cues": {"n": cue_n, "drivers": drivers, "owner": "Financial Health and Support lead"},
+    }
+
+
+# ---------------------------------------------------------------- 4.5 exposure
+
+FUNNEL = [
+    ("open", "Open, within 8 weeks"),
+    ("brink", "Within 10 days of the deadline"),
+    ("eligible", "Past 8 weeks, no final response"),
+    ("unhappy", "Unhappy with the final response"),
+    ("awaiting_io", "Referred to the Ombudsman"),
+]
+
+
 def deadline_note(complaints) -> dict:
-    """Section 5: complaints with no final response that reach the 8-week (or 15-business-day) deadline in the next five
-    working days. A snapshot of the register at the freeze, so the same in every window."""
+    """Complaints with no final response that reach the 8-week (or 15-business-day) deadline in the next five working
+    days. A snapshot of the register at the freeze, so the same in every window."""
     end = FREEZE
     d, n = end, 0
     while n < 5:
@@ -252,145 +520,64 @@ def deadline_note(complaints) -> dict:
         {"id": k, "label": PRODUCT_LABEL.get(k, k), "count": v} for k, v in by.most_common()]}
 
 
-# ---------------------------------------------------------------- section 1 and 2
+def exposure(complaints, w, products, per_omb, pid) -> dict:
+    blk = omb.block(complaints, w, products)
+    if pid != "all":  # one register: the same aggregate as the Head of CX page's Financial Ombudsman watch
+        assert blk["now"] == per_omb["now"] and blk["prev"] == per_omb["prev"], f"exposure {pid}: register differs"
+    now, prev = blk["now"], blk["prev"]
 
-def active(pattern: dict, a: dt.datetime, b: dt.datetime) -> bool:
-    """A pattern has activity in the window when it carries contacts or posts in it (daily series first, else weekly)."""
-    for x in pattern.get("daily") or []:
-        d = dt.datetime.fromisoformat(x["date"] + "T12:00:00+00:00")
-        if a <= d < b and x["count"]:
-            return True
-    for x in pattern.get("weekly") or []:
-        ws = dt.datetime.fromisoformat(x["week"] + "T00:00:00+00:00")
-        if ws < b and ws + dt.timedelta(days=7) > a and x["count"]:
-            return True
-    return False
+    def steps(x):
+        return {"open": x["open"] - x["brink"] - x["eligible"], "brink": x["brink"], "eligible": x["eligible"],
+                "unhappy": x["unhappy"], "awaiting_io": x["awaiting_io"]}
+
+    s_now, s_prev = steps(now), steps(prev)
+    assert s_now["awaiting_io"] <= s_now["unhappy"] + s_now["eligible"], f"exposure {pid}: referred > unhappy + past 8 weeks"
+    out = []
+    for (k, label), red in zip(FUNNEL, REDRESS):
+        gbp = s_now[k] * red + (s_now[k] * FOS_FEE if k == "awaiting_io" else 0)
+        out.append({"id": k, "label": label, "count": s_now[k], "delta": s_now[k] - s_prev[k], "gbp": gbp,
+                    "gbp_label": money(gbp)})
+    total = sum(x["gbp"] for x in out)
+    # Root causes behind the referred: theme category of complaints on the referred step now.
+    T = w["end"]
+    cats = collections.Counter()
+    for c, s in omb.snap(complaints, T):
+        if s["awaiting_io"]:
+            cats[P.theme_labels().get(c["theme"], c["theme"])] += c["w"]
+    return {"steps": out, "total": total, "total_label": money(total),
+            "since": COMPARE[pid], "causes": [{"label": k, "count": v} for k, v in cats.most_common(3)]}
 
 
-def decisions(v3: dict, w: dict) -> dict:
+# ---------------------------------------------------------------- 4.6 the leak
+
+def leak(inter, complaints, w) -> dict:
     a, b = w["start"], w["end"]
-    if w["period_id"] == "brief":  # Morning brief: activity on 12 Nov
-        a = dt.datetime(2026, 11, 12, tzinfo=dt.timezone.utc)
-        b = a + dt.timedelta(days=1)
-    pats = [p for p in v3["patterns"] if p["businessId"] == "retail" and active(p, a, b)]
-    cols = v3["columns"]
-    breaking = [p for p in pats if p["id"] in cols["breaking"]]
-    hot = [p for p in pats if p["id"] in cols["hot"]]
-    stable = [p for p in pats if p["id"] in cols["stable"]]
-    def decide_by(p):  # the date a decision or the owner's report is due; nothing due sorts last
-        f = p.get("facts2") or {}
-        due = f.get("batchDate") or f.get("reportsOn") or f.get("reportDate")
-        if not due and p["id"] in review_due:
-            due = review_due[p["id"]]
-        return (due or "9999", p.get("flaggedDate") or p.get("onsetDate") or "9999")
-
-    review_due = {a["patternId"]: "2026-11-20" for a in v3["actions"] if "20 Nov" in a["text"]}
-    order = sorted(breaking, key=decide_by) + sorted(hot, key=decide_by)
-    cards = []
-    for p in order[:3]:
-        f = p.get("facts2") or {}
-        owner_line = p.get("ownerLine") or p.get("ownerRole") or ""
-        owner, _, confirmed = owner_line.partition(" · ")
-        facts = [x["text"] for x in p.get("factLines") or []] or list(p.get("facts") or [])
-        if not facts:
-            facts = [f"Since {day_label(dt.date.fromisoformat(p['onsetDate']))}"]
-            if p.get("flaggedDate"):
-                facts.append(f"Flagged {day_label(dt.date.fromisoformat(p['flaggedDate']))}")
-        size = (p.get("sizeLine") or "").rstrip(".").replace(". ", " · ")
-        if not size and f.get("groupSize"):
-            size = f"{f['groupSize']:,} customers"
-            if f.get("contactNow") is not None:
-                size += f" · {f['contactNow']}% got in touch after a missed payment, against {f['contactBefore']}% before"
-        question = p.get("decision") or (
-            f"{p['phrase'].replace(' · ', '; ')}. Let the review run before you decide?" if p.get("phrase") else None)
-        cards.append({
-            "id": p["id"],
-            "status": "needs_decision" if p["status"] == "needs_executive" else "owner_acting",
-            "product": p.get("productName") if p.get("productName") not in (None, "Cards") else "Credit cards",
-            "evidence": "public" if p["anchor"] == "public" else "internal",
-            "title": p["title"],
-            "size": size,
-            "facts": facts[:2],
-            "question": question,
-            "owner": owner or p.get("ownerRole"),
-            "confirmed": confirmed or None,
-            "outcome": next(o for pid, o, _ in OUTCOMES if pid == p["promiseId"]),
-            "href": f"/signal-brief/pattern/{p['id']}" if p["id"] in v3["stories"] else None,
-        })
-    kinds = collections.Counter(p["type"] for p in stable)
-    stable_rows = [{"id": p["id"], "title": p.get("shortTitle") or p["title"], "status": p.get("pill") or p["statusLabel"]}
-                   for p in stable]
-    sy = v3["sinceYesterday"]
-    active_ids = {p["id"] for p in pats}
-    new = [x for x in sy["newNeedsYou"] if x in active_ids]
-    upd = [x for x in sy["ownerUpdates"] if x["patternId"] in active_ids]
-    return {
-        "need_you": len(breaking),
-        "owner_acting": len(hot),
-        "moving": len(breaking) + len(hot),
-        "themes": v3["strip"]["themes"],
-        "since": {"new": len(new), "updates": len(upd), "unchanged": len(pats) - len(new) - len(upd)},
-        "cards": cards,
-        "stable": {"fixed": kinds["fixed"], "good_news": kinds["good_news"], "set_aside": kinds["noise"],
-                   "settling": kinds["settling"], "within_range": v3["quietThemes"], "rows": stable_rows},
-        "pattern_outcomes": {p["id"]: next((o for pid, o, _ in OUTCOMES if pid == p["promiseId"]), None) for p in pats},
-    }
-
-
-def outcomes(v3: dict) -> dict:
-    grid = {row["promiseId"]: row for row in v3["grids"]["product"]}
-    new_today = set(v3["sinceYesterday"]["newNeedsYou"])
+    has_complaint = collections.defaultdict(list)
+    for c in complaints:
+        has_complaint[(c["masked_id"], c["product"])].append(c["_received_at"])
     rows = []
-    for pid, label, plain in OUTCOMES:
-        cells = grid[pid]["cells"]
-        state = RANK_STATE[max((STATE_RANK[c["state"]] for c in cells), default=0)]
-        vuln = WORSE[state] if pid in VULNERABLE_WORSE else state
-        marks = sorted({c["mark"] for c in cells if c["mark"]})
-        ids = sorted({x for c in cells for x in c["patternIds"]})
-        changed = None
-        if any(x in new_today for x in ids):
-            changed = f"All customers and vulnerable moved to {STATE_LABEL[state]}"
-        rows.append({"id": pid, "label": label, "plain": plain, "all": state, "vulnerable": vuln,
-                     "evidence": marks, "patterns": len(ids), "pattern_ids": ids, "changed": changed})
-    return {"rows": rows}
+    for pid in P.PRODUCT_ORDER:
+        exp = logged = 0
+        for r in inter:
+            if r["product"] != pid or not P.in_win(r, a, b) or not P.is_open(r, b):
+                continue
+            sig = sum([r["sentiment"] == "negative", bool(r["repeat"]), bool(r.get("escalation")), bool(r.get("_chase")),
+                       P.no_resp_48(r, b)])
+            if sig < LEAK_SIGNALS:
+                continue
+            exp += r["w"]
+            if is_complaint(r) or any(t <= b for t in has_complaint.get((r["masked_id"], pid), [])):
+                logged += r["w"]
+        rows.append({"id": pid, "label": PRODUCT_LABEL[pid], "expressed": exp, "logged": logged, "leak": exp - logged,
+                     "drop": round(1 - logged / exp, 3) if exp else 0})
+    steep = max(rows, key=lambda r: (r["drop"], r["leak"]))["id"] if rows else None
+    exp_t, leak_t = sum(r["expressed"] for r in rows), sum(r["leak"] for r in rows)
+    open_t = P.wn([r for r in inter if P.in_win(r, a, b) and P.is_open(r, b)])
+    return {"rows": rows, "steepest": steep, "expressed": exp_t, "leak": leak_t, "share": pct(leak_t, exp_t, 0),
+            "open": open_t, "share_of_open": pct(leak_t, open_t, 1)}
 
 
-# ---------------------------------------------------------------- section 3
-
-def peers() -> dict:
-    path = PEERS_DIR / "peers.json"
-    if not path.exists():
-        sys.exit(f"cco.py: {path} is missing: section 3 reads only fetched, published peer figures")
-    raw = json.load(open(path, encoding="utf-8"))["measures"]
-
-    def tile(key, title, caption_of, fmt_value, lower_better, numeral=None):
-        m = raw[key]
-        vals = {b: m["values"].get(b) for b in BANKS if m["values"].get(b) is not None}
-        if "NatWest" not in vals:
-            sys.exit(f"cco.py: peers.json has no NatWest value for {key}")
-        bars = sorted(vals.items(), key=lambda kv: kv[1], reverse=not lower_better)
-        return {"id": key, "title": title, "numeral": numeral or fmt_value(vals["NatWest"]), "caption": caption_of(m, vals),
-                "bars": [{"bank": b, "value": v, "label": fmt_value(v)} for b, v in bars], "lower_better": lower_better,
-                "source": SCREEN_SOURCE[key][0], "period": SCREEN_SOURCE[key][1]}
-
-    def ordinal(n):
-        return f"{n}{'th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
-
-    cma = raw["cma_service"]
-    app = raw["app_rating"]
-    return {"tiles": [
-        tile("fos_uphold", "Financial Ombudsman uphold rate", lambda m, v: "of NatWest cases decided were upheld",
-             lambda x: f"{x:.0f}%", True),
-        tile("cma_service", "Service quality rank", lambda m, v: f"would recommend NatWest: {v['NatWest']:.0f}%",
-             lambda x: f"{x:.0f}%", False, numeral=f"{ordinal(cma['natwest_rank'])} of {cma['of']}"),
-        tile("app_rating", "App rating", lambda m, v: "App Store, NatWest app; bars combine App Store and Google Play",
-             lambda x: f"{x:.2f}", False, numeral=f"{app['app_store']['NatWest']:.1f}"),
-        tile("complaints_per_1000", "Complaints per 1,000 accounts",
-             lambda m, v: f"{m.get('product_group', 'banking')}, NatWest", lambda x: f"{x:.2f}".rstrip("0").rstrip("."), True),
-    ]}
-
-
-# ---------------------------------------------------------------- section 6
+# ---------------------------------------------------------------- 4.6 ranked list
 
 def unlogged(inter, customers, w, complaint_custs) -> dict:
     a, b = w["start"], w["end"]
@@ -449,7 +636,7 @@ def unlogged(inter, customers, w, complaint_custs) -> dict:
             "older_share": pct(now["older"], now["count"], 0), "rows": rows}
 
 
-# ---------------------------------------------------------------- section 7
+# ---------------------------------------------------------------- 4.7
 
 def mark_chasing(inter) -> None:
     """Status-chasing: a contact that arrives while the same customer's earlier contact on the same product is still open
@@ -516,7 +703,7 @@ def failure(inter, w, status_share) -> dict:
     }
 
 
-# ---------------------------------------------------------------- section 8, 9, 10
+# ---------------------------------------------------------------- 4.8, 4.9, 4.10
 
 # NatWest-only page (NW-P3): a log row that names another group brand stays on the Group Executive page.
 OTHER_BRAND = re.compile(r"\b(?:Ulster|Royal Bank of Scotland|RBS|Coutts)\b")
@@ -538,96 +725,103 @@ def relabel(o):
     return o
 
 
-def decision_log(v3: dict) -> dict:
-    rows = sorted((x for x in v3["decisionsStrip"] if not OTHER_BRAND.search(" ".join(str(v) for v in x.values()))),
-                  key=lambda x: x["date"], reverse=True)
-    return {"rows": [{"date": x["dateLabel"], "iso": x["date"], "who": x["who"], "decision": x["decision"], "next": x["next"]}
-                     for x in rows], "track": v3["trackRecord"]}
+def week_mean(series: list[dict], a: dt.date, b: dt.date) -> float | None:
+    xs = [x["count"] for x in series if a <= dt.date.fromisoformat(x["week"]) < b]
+    return round(sum(xs) / len(xs)) if xs else None
 
 
-def morning_brief(v3, per, dec, unl, dl) -> dict:
+def log_v2(v3: dict) -> dict:
+    """4.8: the Group Executive decision log (Retail), newest first, with the metric each decision was meant to move:
+    the pattern's weekly count, the three weeks before the decision against the latest three full weeks after it."""
     pats = {p["id"]: p for p in v3["patterns"]}
-    biz = {x["id"]: x for x in per["businesses"]}
-    line_product = {"current": "current_accounts", "savings": "savings", "cards": "cards", "payments": "payments_fraud",
-                    "mortgages": "mortgages"}
+    rows = []
+    for x in sorted((x for x in v3["decisionsStrip"] if not OTHER_BRAND.search(" ".join(str(v) for v in x.values()))),
+                    key=lambda x: x["date"], reverse=True):
+        p = pats.get(x.get("patternId"))
+        if p and p["businessId"] != "retail":
+            continue
+        d = dt.date.fromisoformat(x["date"])
+        series = (p or {}).get("weekly") or []
+        before = week_mean(series, d - dt.timedelta(days=21), d)
+        after_start = d + dt.timedelta(days=7)
+        last_full = FREEZE.date() - dt.timedelta(days=7)
+        after = week_mean(series, max(after_start, last_full - dt.timedelta(days=21)), last_full) if after_start < last_full else None
+        lower_better = (p or {}).get("type") != "falling_contact"
+        improved = None if after is None or before is None else (after < before) == lower_better
+        status = "closed" if (p and p["status"] == "fixed") else "open" if x["next"].startswith("Open") else "watching"
+        rows.append({
+            "date": x["dateLabel"], "iso": x["date"], "who": x["who"], "decision": x["decision"], "next": x["next"],
+            "metric": f"Contacts on {((p or {}).get('shortTitle') or (p or {}).get('title') or 'this pattern').lower()}, per week",
+            "before": before, "after": after, "improved": improved,
+            "before_dates": f"{short_date((d - dt.timedelta(days=21)).isoformat())}–{short_date(d.isoformat())}",
+            "after_dates": (f"{short_date(max(after_start, last_full - dt.timedelta(days=21)).isoformat())}–"
+                            f"{short_date(last_full.isoformat())}") if after is not None else None,
+            "status": status,
+        })
+    return {"rows": rows, "track": v3["trackRecord"]}
 
-    def public_count(p):
-        b = biz.get(line_product.get(p["productLine"], ""))
-        n = b["external"]["volume"] if b else 0
-        name = PRODUCT_LABEL.get(line_product.get(p["productLine"], ""), p["productLineLabel"])
-        return f"{name}: {n:,} public item{'s' if n != 1 else ''} in the window."
 
-    def outcome(p):
-        return next(o for pid, o, _ in OUTCOMES if pid == p["promiseId"])
-
-    def item(pid, status, internal):
-        p = pats[pid]
-        return {"outcome": outcome(p).upper(), "status": status, "title": p.get("shortTitle") or p["title"],
-                "text": f"{internal} {public_count(p)}", "owner": p["ownerRole"]}
-
-    f1, f2, f3 = pats["p01"]["facts2"], pats["p02"]["facts2"], pats["p03"]["facts2"]
-    needs = [
-        item("p01", "WATCH", f"About {f1['groupSize']:,} app customers on older phones; {f1['didNextGroup']}% phoned or visited a branch this week, against {f1['didNextOthers']}%."),
-        item("p02", "WATCH", f"{f2['groupSize']:,} savers whose fixed term ends; {f2['gotInTouchPct']}% moved money out, against {f2['didNotPct']}%. Next letter batch Tue 17 Nov."),
-        {"outcome": "CONSUMER SUPPORT", "status": "WATCH", "title": "Complaints reaching the 8-week deadline",
-         "text": f"{dl['count']:,} complaints reach the final-response deadline by {dl['until']}; most in {dl['by_product'][0]['label'] if dl['by_product'] else 'no product'}.",
-         "owner": "Complaints lead"},
+def board(v3, exp, dl, dec) -> dict:
+    """4.9: three sentences for the board, each with its figures, owner and outcome (SW-D18 point 5 bucketing)."""
+    pats = {p["id"]: p for p in v3["patterns"]}
+    f2 = pats["p02"]["facts2"]
+    steps = {s["id"]: s for s in exp["steps"]}
+    top = dl["by_product"][0]["label"] if dl["by_product"] else "no product"
+    cards = [
+        {"tone": "red", "heading": "NEEDS A DECISION",
+         "text": (f"Savers are reading the maturity letter as a rate cut: {f2['gotInTouchPct']}% of {f2['groupSize']:,} moved money "
+                  f"out against {f2['didNotPct']}% normally, about £{f2['moneyLeft']}m. The next batch goes Tuesday 17 Nov; "
+                  "holding it needs your decision by Monday."),
+         "owner": "Savings Communications lead", "outcome": "Consumer understanding"},
+        {"tone": "amber", "heading": "BUILDING",
+         "text": (f"{steps['eligible']['count']:,} complaints are past 8 weeks with no final response and {dl['count']:,} more reach "
+                  f"the deadline by {dl['until']}, most in {top}. Redress exposure on the register is about {exp['total_label']}."),
+         "owner": "Complaints lead", "outcome": "Consumer support"},
+        {"tone": "green", "heading": "HOLDING",
+         "text": ("Debit cards declined at the till after a reissue have stayed within range since 9 Oct: 212 complaints, none "
+                  "after 9 Oct, once old cards stayed on until the new card was first used."),
+         "owner": "Card Operations lead", "outcome": "Products and services"},
     ]
-    p05 = pats["p05"]
-    building = [
-        item("p03", "WATCH", f"{f3['groupSize']:,} customers with a support need; {f3['contactNow']}% got in touch after a missed payment, against {f3['contactBefore']}% before."),
-        item("p05", "WATCH", f"Abandoned genuine payments after a scam warning {p05.get('changePct', 0)}% above the usual range, below the 30% line."),
-        {"outcome": "CONSUMER SUPPORT", "status": "WATCH", "title": "Dissatisfaction not logged as a complaint",
-         "text": f"{unl['now']['count']:,} open contacts express dissatisfaction with no complaint logged; {unl['now']['escalation']:,} use escalation language.",
-         "owner": "Complaints lead"},
-    ]
-    improving = [
-        item("p04", "IMPROVING", "Card declined at the till after a reissue: back within range since 9 Oct; no complaints after 9 Oct."),
-        item("p07", "STABLE", "\"Easy to use\" remains the most common praise for the app; five-star share steady at 69%."),
-        item("p06", "STABLE", "Switch-offer questions steady since late September; the top question is eligibility."),
-    ]
-    # SW-D18 point 5: an item whose text says "up" or "outside the bands" never sits under improving.
-    for it in improving:
-        assert " up " not in f" {it['text']} " and "outside the bands" not in it["text"], it
-    return {"needs_you": needs, "building": building, "improving": improving,
-            "retail": {"breaking": len(v3["columns"]["breaking"]), "hot": len(v3["columns"]["hot"])}}
+    for c in cards:
+        assert len(c["text"].split()) <= 45, (c["heading"], len(c["text"].split()))
+    assert " up " not in f" {cards[2]['text']} " and "outside the bands" not in cards[2]["text"]
+    return {"cards": cards}
 
 
-def ask(pid, dec, outc, unl, fail30, dl, peer, ov, label, v3_actions) -> list[dict]:
-    c = dec["cards"]
-    need = [x for x in c if x["status"] == "needs_decision"]
-    acts = {a["patternId"]: a["text"].split(". ")[0].rstrip(".") for a in v3_actions if a["state"] == "recommended"}
-    q1 = (f"{len(need)} decisions this week: "
-          + "; ".join(f"{(lambda t: t[:1].lower() + t[1:])(acts.get(x['id'], x['question']))} ({x['product']})" for x in need[:2]) + "."
-          + " If not, Tuesday's letters reach more savers and the app issue stays in public reviews. (Decisions that need you)")
-    cue = ov["lists"][-1]
-    vul = next(x for x in ov["lists"] if x["id"] == "priority_a")
-    worse = [r["label"] for r in outc["rows"] if STATE_RANK[r["vulnerable"]] > STATE_RANK[r["all"]]]
-    strain = [r["label"] for r in outc["rows"] if r["vulnerable"] == "strain"]
-    q2 = (f"{label}: vulnerable customers are under strain on {', '.join(strain[:3]).lower()}"
-          + (f"; worse than everyone on {', '.join(worse).lower()}" if worse else "; the same status as all customers")
-          + f". {cue['members']:,} customers showed vulnerability cues and are not on the register; "
-          + f"{vul['open']:,} contacts from financially vulnerable customers are open. (Customer outcomes; Customer pulse)")
-    top = dl["by_product"][:2]
-    q3 = (f"{dl['count']:,} complaints reach the 8-week deadline by {dl['until']}: "
-          + ", ".join(f"{x['label']} {x['count']:,}" for x in top)
-          + ". 15 business days for payment services. (Financial Ombudsman watch)")
-    rows = sorted(fail30["rows"], key=lambda r: -r["cost"])
+def ask(pid, dec, hm, gp, exp, dl, fail30, lad, label) -> list[dict]:
+    rows = dec["rows"]
+    q1 = (f"{len(rows)} decision{'s' if len(rows) != 1 else ''} on your runway: "
+          + "; ".join(f"{r['short'].rstrip('.')} (due {r['due']}, {r['per_day_label'] or 'cost not priced'})" for r in rows[:3])
+          + ". Waiting keeps each cost running. (What I must decide this week)")
+    wide = gp["widest"]
+    worse = [r["label"].lower() for r in gp["rows"] if r["worse"]][:3]
+    q2 = (f"{label}: vulnerable customers do worse on {', '.join(worse)}"
+          + (f"; widest gap {wide['label'].lower()}, {wide['gap']}" if wide else "")
+          + f". {gp['cues']['n']:,} customers show vulnerability cues and are not on the register. "
+          + f"Heatmap: {hm['kpi']['worse_line']}. (The vulnerable-customer gap)")
+    steps = {s["id"]: s for s in exp["steps"]}
+    q3 = (f"Redress exposure about {exp['total_label']} across the register; {steps['awaiting_io']['count']:,} referred to the "
+          f"Ombudsman, {steps['eligible']['count']:,} past 8 weeks. {dl['count']:,} reach the 8-week deadline by {dl['until']}, "
+          f"most in {dl['by_product'][0]['label'] if dl['by_product'] else 'no product'}. (Ombudsman exposure)")
+    top = sorted(fail30["rows"], key=lambda r: -r["cost"])
     q4 = (f"Last 30 days: {fail30['total']['contacts']:,} avoidable contacts, £{fail30['total']['cost']:,} at channel cost. "
-          f"Largest: {rows[0]['label']} £{rows[0]['cost']:,}, then {rows[1]['label']} £{rows[1]['cost']:,}. "
-          f"Top friction point: {fail30['top']['label']}. (Cost of failure demand)")
-    cma = next(t for t in peer["tiles"] if t["id"] == "cma_service")
-    val = {b["bank"]: b["label"] for b in cma["bars"]}
-    q5 = (f"Service quality, {cma['period']}: NatWest {cma['numeral']}, {val.get('NatWest')} would recommend; "
-          f"Monzo {val.get('Monzo', '—')}, Lloyds Bank {val.get('Lloyds Bank', '—')}. Source: {cma['source']}. (Where NatWest stands)")
+          f"Biggest reason: {top[0]['label']}, £{top[0]['cost']:,}; then {top[1]['label']}, £{top[1]['cost']:,}. "
+          "(What failure demand is costing)")
+    cma = next(t for t in lad["tiles"] if t["id"] == "cma_service")
+    val = {r["bank"]: r["label"] for r in cma["rungs"]}
+    rk = {r["bank"]: r["rank"] for r in cma["rungs"]}
+    q5 = (f"Service quality, Aug 2026: NatWest {val['NatWest']} would recommend, rank {rk['NatWest']} of the six here; "
+          f"Monzo {val.get('Monzo', '—')}, Lloyds Bank {val.get('Lloyds Bank', '—')}. {cma['distance']}. "
+          f"{cma['movement'] or ''} (Where we stand)")
     out = []
     for i, (q, a, href) in enumerate([
-        ("What should I decide this week, and what happens if I don't?", q1, "#decisions"),
-        ("Where are vulnerable customers getting a worse outcome than everyone else?", q2, "#outcomes"),
-        ("How many complaints breach the 8-week clock in the next five days, and in which product?", q3, "#ombudsman-watch"),
-        ("What is failure demand costing us this month, and where?", q4, "#failure-demand"),
+        ("What should I decide this week, and what does each day of waiting cost?", q1, "#decide"),
+        ("Where are vulnerable customers getting a worse outcome than everyone else?", q2, "#gap"),
+        ("What is our Ombudsman exposure today, and how many complaints reach the 8-week deadline this week?", q3, "#exposure"),
+        ("What is failure demand costing us, and which reason is the biggest?", q4, "#failure-demand"),
         ("How do we stand against Monzo and Lloyds on service quality right now?", q5, "#peers"),
     ]):
+        a = " ".join(a.split())
         assert len(a.split()) <= 60, (i, len(a.split()), a)
         out.append({"id": f"cco_{i + 1}", "q": q, "answer": a,
                     "link": {"label": "Go to the section", "href": f"/natwest-pulse/v1/cco?period={pid}{href}"}})
@@ -639,9 +833,7 @@ def ask(pid, dec, outc, unl, fail30, dl, peer, ov, label, v3_actions) -> list[di
 def main() -> int:
     per_all = load(OUT_APP / "periods.json")["periods"]
     v3 = json.load(open(V3, encoding="utf-8"))
-    inter, customers, notes = P.load_internal()
-    pub = P.load_public()
-    W = P.source_weights(pub)
+    inter, customers, _notes = P.load_internal()
     complaints = omb.load_complaints()
     products = [(pid, P.PRODUCT_LABEL[pid]) for pid in P.PRODUCT_ORDER]
     complaint_custs = {(c["masked_id"], c["product"]) for c in complaints}
@@ -649,80 +841,107 @@ def main() -> int:
     for r in inter:
         r["_reason"] = reason_of(r)
     status_share = sum(r["w"] for r in inter if r["_reason"] == "status") / sum(r["w"] for r in inter)
-    peer = peers()
+    groups = group_of(customers)
+    lad = ladders()
     dl = deadline_note(complaints)
-    out = {"freeze": FREEZE.isoformat(), "peers": peer, "deadline": dl, "outcomes": outcomes(v3), "log": decision_log(v3),
-           "periods": {}}
-    fail = {}
-    for p in PERIODS:
-        w = cco_window(p)
-        fail[p["id"]] = failure(inter, w, status_share)
+    out = {"freeze": FREEZE.isoformat(), "ladders": lad, "deadline": dl, "log": log_v2(v3), "periods": {}}
+    fail = {p["id"]: failure(inter, cco_window(p), status_share) for p in PERIODS}
     for p in PERIODS:
         pid, w, per = p["id"], cco_window(p), per_all[p["id"]]
-        ov = overlay(pid, per, w, inter, customers, notes, pub, W, complaints, products)
-        dec = decisions(v3, w)
+        dec = decisions(v3, w, pid)
+        hm = heatmap(v3, inter, customers, groups, w, complaints)
+        gp = gap(inter, complaints, customers, per, w)
+        exp = exposure(complaints, w, products, per["ombudsman"], pid)
+        lk = leak(inter, complaints, w)
         unl = unlogged(inter, customers, w, complaint_custs)
-        mb = morning_brief(v3, per, dec, unl, dl)
         out["periods"][pid] = {
-            "id": pid, "compare": COMPARE[pid], "overlay": ov, "decisions": dec, "unlogged": unl, "failure": fail[pid],
-            "brief": mb, "ask": ask(pid, dec, out["outcomes"], unl, fail["30d"], dl, peer, ov, per["label"], v3["actions"]),
+            "id": pid, "compare": COMPARE[pid], "decisions": dec, "heatmap": hm, "gap": gp, "exposure": exp,
+            "leak": {**lk, "ranked": unl["rows"]}, "failure": fail[pid], "board": board(v3, exp, dl, dec),
+            "ask": ask(pid, dec, hm, gp, exp, dl, fail["30d"], lad, per["label"]),
         }
-        print(pid, "decisions", dec["need_you"], dec["owner_acting"], dec["moving"], "| cue", ov["lists"][-1]["members"],
-              "| unlogged", unl["now"], "| failure", fail[pid]["total"]["contacts"], fail[pid]["total"]["cost"],
-              "| reply", ov["bank_response"]["n"], "of", ov["bank_response"]["m"])
+        print(pid, "decisions", len(dec["rows"]), "| strain", hm["kpi"]["strain"], "| widest", gp["widest"],
+              "| exposure", exp["total_label"], "| leak", lk["leak"], f"{lk['share']}%", f"({lk['share_of_open']}% of open)",
+              "| failure", fail[pid]["total"]["contacts"], fail[pid]["total"]["cost"])
+    check(out)
     out = relabel(out)
     dump(out, OUT_APP / "cco.json")
     write_validation(out, status_share)
     return 0
 
 
+def check(out: dict) -> None:
+    """Nesting: counts that sum over a window never shrink from brief to 7d to 30d to Full (rule 6)."""
+    order = ["brief", "7d", "30d", "all"]
+    get = {
+        "avoidable contacts": lambda x: x["failure"]["total"]["contacts"],
+        "expressed dissatisfaction": lambda x: x["leak"]["expressed"],
+        "leak": lambda x: x["leak"]["leak"],
+    }
+    for name, f in get.items():
+        vals = [f(out["periods"][k]) for k in order]
+        assert vals == sorted(vals), f"nesting: {name} {vals}"
+    # One register: every window's funnel is the register at the freeze.
+    ref = [s["count"] for s in out["periods"]["7d"]["exposure"]["steps"]]
+    for k in order:
+        assert [s["count"] for s in out["periods"][k]["exposure"]["steps"]] == ref, f"register differs in {k}"
+
+
 def write_validation(out: dict, status_share: float) -> None:
     v = out["periods"]["7d"]
-    prov("Vulnerability cues heard, not on the register (customers)", f"{v['overlay']['lists'][-1]['members']:,} (7 days)",
-         "ASSUMPTION", "4% of the Financially vulnerable cohort's customers in contact in the same window")
-    prov("Vulnerability cues: contacts, open, no reply 48h+, owners alerted", "4% of the cohort's figures", "DERIVED",
-         "Financially vulnerable cohort figures (periods.json) x 4%")
-    prov("Vulnerability cues by FCA driver", "Health 36% · Life events 22% · Resilience 28% · Capability 14%", "ASSUMPTION",
-         "Split of the cue contacts across the four FCA drivers (FG21/1 order)")
-    for s, share in REPLY_SHARE.items():
-        prov(f"Bank response, {P.SOURCE_LABEL[s]}", f"{share}% of the source's on-topic items", "ASSUMPTION",
-             "SW-D17 target share; n = round(share x m), at least 1; m = on-topic items in the window (public, real)")
-    prov("High-impact handled n of m", "social inbox records", "DERIVED", "data/seed/natwest_pulse/social_inbox.json (NW-D100)")
+    for r in v["decisions"]["rows"]:
+        prov(f"Cost of waiting, {r['short']}", r["per_day_label"] or "not priced", "ASSUMPTION",
+             "Pattern's £ impact ÷ its days (cco.wait_cost): p01 extra contacts × £6.50 a call; p02 £ moved out ÷ days; "
+             f"p03 customers missing a second payment × £{HARM_COST}")
+    prov("Heatmap: All customers status", "worst state of the Group Executive product grid", "DERIVED",
+         "data/out/natwest_v3/bundle.json grids.product; Fixed reads Settling")
+    prov("Heatmap: driving figures", "repeat contact · fees and value · letters and terms · no reply 48h+ · fraud and scams",
+         "DERIVED", "Share of the group's contacts in the window (internal seed); themes listed in cco.DRIVER")
+    prov("Heatmap: group columns (Vulnerable, Recent complainants, Premier, 65 and over)",
+         f"one step worse at {WORSE_BY:.0%} of all customers' figure, one step better at {BETTER_BY:.0%}", "ASSUMPTION",
+         "Seed rule; Vulnerable also one step worse on Consumer support and Products and services; capped at Under strain")
+    prov("Customers aged 65 and over", f"{AGE65_SHARE}% of customers", "ASSUMPTION", "Drawn from the masked id; the seed carries no age")
+    for t in out["ladders"]["tiles"]:
+        prov(f"Peers: {t['title']}", ", ".join(f"{r['bank']} {r['label']}" for r in t["rungs"]), "ANCHOR",
+             f"{t['source']} (data/raw/natwest/peers/2026-12-03/manifest.json)")
+        if t["movement"]:
+            prov(f"Peers movement: {t['title']}", t["movement"], "ANCHOR" if t["id"] != "app_rating" else "DERIVED",
+                 "data/raw/natwest/peers/2026-12-03/peers_previous.json; rank among banks found in both periods")
+    g = v["gap"]
+    for r in g["rows"]:
+        prov(f"Gap: {r['label']}", f"all {r['all']} · vulnerable {r['vulnerable']} (7 days)",
+             "DERIVED", "Internal seed and complaint register; vulnerable = Financially vulnerable cohort")
+    prov("Cues heard, not on the register", f"{g['cues']['n']:,} customers (7 days)", "ASSUMPTION",
+         "4% of the Financially vulnerable cohort's customers in contact; drivers Health 36% · Life events 22% · Resilience 28% · Capability 14%")
+    for (k, label), red in zip(FUNNEL, REDRESS):
+        prov(f"Redress per complaint: {label}", f"£{red}" + (f" + £{FOS_FEE} case fee" if k == "awaiting_io" else ""),
+             "ASSUMPTION", "Average redress per step; confirm with the bank")
+    prov("Funnel counts", ", ".join(f"{s['label']} {s['count']:,}" for s in v["exposure"]["steps"]), "DERIVED",
+         "Complaint register at the freeze (the Head of CX Financial Ombudsman watch aggregate)")
     prov("Complaints reaching the deadline in five working days", f"{out['deadline']['count']:,} (to {out['deadline']['until']})",
          "DERIVED", "Complaint register at the freeze: no final response, not past the deadline, due within five working days")
-    prov("Not logged as complaints", f"{v['unlogged']['now']['count']:,} (7 days)", "ASSUMPTION",
-         "3.5% of open contacts in the window (contacts received in the window still open at its end)")
-    prov("With escalation language", f"{v['unlogged']['now']['escalation']:,} (7 days)", "DERIVED",
-         "Not logged x the share of open contacts carrying escalation language (internal seed)")
-    prov("Older than 15 business days", f"{v['unlogged']['now']['older']:,} (7 days)", "DERIVED",
-         "Not logged x the share of open contacts more than 15 business days old at the window end (weekdays; bank holidays not modelled)")
-    prov("Five contacts not logged as complaints", "5 rows", "DERIVED",
-         "Internal seed: open at the window end, negative, not a complaint, no complaint on the product; ranked by negative, repeat, escalation, unresolved, status-chasing")
+    lk = v["leak"]
+    prov("Leak: dissatisfaction not on the register", f"{lk['leak']:,} contacts · {lk['share']}% of expressed · "
+         f"{lk['share_of_open']}% of open contacts (7 days)", "ASSUMPTION",
+         f"Expressed = open contacts with at least {LEAK_SIGNALS} of: negative, repeat, escalation, status-chasing, no reply 48h+; "
+         "logged = a complaint on the register for the customer and product; the brief's seed rate is about 3.5% of open contacts")
+    prov("Five ranked contacts not logged", "5 rows", "DERIVED",
+         "Internal seed: open at the window end, negative, not a complaint, no complaint on the product; ranked by save-list signals")
     for c, n, cost in CHANNEL_COST:
         prov(f"Cost per contact, {n}", f"£{cost:.2f}", "ASSUMPTION",
-             "Brief value; the public benchmark it cites is not in the repository (docs/natwest/research_pack.md has none): confirm in discovery")
-    prov("Repeat contact", "internal seed flag", "DERIVED", "Interactions marked repeat (the service question card's repeat rung)")
+             "Brief value; the public benchmark it cites is not in the repository (docs/natwest/research_pack.md has none)")
     prov("Status-chasing", f"{status_share:.1%} of all contacts (full window)", "DERIVED",
-         "Internal seed: a contact that arrives while the same customer's earlier contact on the same product is still open; counted before repeat contact")
-    prov("Could not get through", "themes care_unreachable, cora_no_person", "DERIVED", "Internal seed themes")
-    prov("App or login failure", "themes app login, speed and crashes, online banking, device block", "DERIVED", "Internal seed themes")
-    prov("Letter or statement query", "themes statements and documents, loan closure documents", "DERIVED", "Internal seed themes")
-    prov("Card reissue", "theme card dispatch", "DERIVED", "Internal seed theme")
+         "Internal seed: a contact that arrives while the same customer's earlier contact on the same product is still open")
     prov("Avoidable contacts and cost", f"{v['failure']['total']['contacts']:,} · £{v['failure']['total']['cost']:,} (7 days)",
-         "DERIVED", "Sum of the six reasons over Calls, Cora, Secure message, Email and Branch, at the channel costs above")
-    prov("Consumer Duty outcomes, all customers", "worst state of the Group Executive product grid", "DERIVED",
-         "data/out/natwest_v3/bundle.json grids.product; Fixed reads Settling")
-    prov("Consumer Duty outcomes, vulnerable customers", "one step worse on Consumer support and Products and services", "ASSUMPTION",
-         "Seed rule; capped at Under strain")
-    for t in out["peers"]["tiles"]:
-        prov(f"Peers: {t['title']}", ", ".join(f"{b['bank']} {b['label']}" for b in t["bars"]), "ANCHOR",
-             f"{t['source']}, {t['period']} (data/raw/natwest/peers/2026-12-03/manifest.json)")
-    lines = ["# NatWest · Chief Customer Officer: provenance of every figure (NW-D103 onward)", "",
+         "DERIVED", "Six reasons over Calls, Cora, Secure message, Email and Branch at the channel costs above")
+    for r in out["log"]["rows"]:
+        prov(f"Before and after: {r['decision'][:60]}", f"{r['before']} → {r['after']}", "DERIVED",
+             "Pattern weekly series in the Group Executive bundle: 3 weeks before the decision vs the latest 3 full weeks after")
+    lines = ["# NatWest · Chief Customer Officer: provenance of every figure (NW-D103 onward, brief v2)", "",
              "Written by `scripts/natwest_pulse/cco.py`. ANCHOR = a published figure; DERIVED = computed from the register or an",
              "anchor; ASSUMPTION = a seeded rate to confirm in discovery. None of these words appears on screen.", "",
              "| Figure | Value | Tag | Basis |", "|---|---|---|---|"]
     lines += [f"| {a} | {b} | {c} | {d} |" for a, b, c, d in validation]
-    VALIDATION.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    VALIDATION.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":

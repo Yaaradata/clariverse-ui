@@ -1,170 +1,210 @@
 {
  "freeze": "2026-11-13T07:45:00+00:00",
- "peers": {
+ "ladders": {
   "tiles": [
    {
     "id": "fos_uphold",
-    "title": "Financial Ombudsman uphold rate",
-    "numeral": "35%",
-    "caption": "of NatWest cases decided were upheld",
-    "bars": [
+    "title": "Ombudsman uphold rate",
+    "measure": "% of Financial Ombudsman cases upheld · Apr–Sep 2026",
+    "lower_better": true,
+    "rungs": [
      {
+      "rank": 1,
       "bank": "Starling",
       "value": 21.6,
-      "label": "22%"
+      "label": "21.6%"
      },
      {
+      "rank": 2,
       "bank": "Lloyds Bank",
       "value": 23.1,
-      "label": "23%"
+      "label": "23.1%"
      },
      {
+      "rank": 3,
       "bank": "Monzo",
       "value": 23.8,
-      "label": "24%"
+      "label": "23.8%"
      },
      {
+      "rank": 4,
       "bank": "Barclays",
       "value": 24.0,
-      "label": "24%"
+      "label": "24.0%"
      },
      {
+      "rank": 5,
       "bank": "HSBC UK",
       "value": 31.2,
-      "label": "31%"
+      "label": "31.2%"
      },
      {
+      "rank": 6,
       "bank": "NatWest",
       "value": 34.6,
-      "label": "35%"
+      "label": "34.6%"
      }
     ],
-    "lower_better": true,
-    "source": "Financial Ombudsman Service, half-yearly business data",
-    "period": "Apr–Sep 2026"
+    "rank": 6,
+    "of": 6,
+    "distance": "+13.0 pts to Starling",
+    "distance_share": 1.0,
+    "movement": "— unchanged since Jul 2025–Mar 2026",
+    "move": "same",
+    "source": "Financial Ombudsman Service, half-yearly complaints data, Apr–Sep 2026"
    },
    {
     "id": "cma_service",
-    "title": "Service quality rank",
-    "numeral": "12th of 17",
-    "caption": "would recommend NatWest: 57%",
-    "bars": [
+    "title": "Service quality",
+    "measure": "% would recommend, GB personal current accounts · Aug 2026",
+    "lower_better": false,
+    "rungs": [
      {
+      "rank": 1,
       "bank": "Monzo",
       "value": 79,
       "label": "79%"
      },
      {
+      "rank": 2,
       "bank": "Starling",
       "value": 76,
       "label": "76%"
      },
      {
+      "rank": 3,
       "bank": "Lloyds Bank",
       "value": 62,
       "label": "62%"
      },
      {
+      "rank": 4,
       "bank": "Barclays",
       "value": 61,
       "label": "61%"
      },
      {
+      "rank": 5,
       "bank": "HSBC UK",
       "value": 58,
       "label": "58%"
      },
      {
+      "rank": 6,
       "bank": "NatWest",
       "value": 57,
       "label": "57%"
      }
     ],
-    "lower_better": false,
-    "source": "Ipsos service quality survey, personal current accounts, GB",
-    "period": "Aug 2026"
+    "rank": 6,
+    "of": 6,
+    "distance": "−22.0 pts to Monzo",
+    "distance_share": 1.0,
+    "movement": "▼ down 1 since Feb 2026",
+    "move": "down",
+    "source": "CMA and Ipsos service quality survey, Aug 2026 (fieldwork Jul 2025–Jun 2026)"
    },
    {
     "id": "app_rating",
     "title": "App rating",
-    "numeral": "4.8",
-    "caption": "App Store, NatWest app; bars combine App Store and Google Play",
-    "bars": [
+    "measure": "App Store and Google Play UK, combined · fetched 3 Dec 2026",
+    "lower_better": false,
+    "rungs": [
      {
+      "rank": 1,
       "bank": "Starling",
       "value": 4.85,
       "label": "4.85"
      },
      {
+      "rank": 2,
       "bank": "Monzo",
       "value": 4.84,
       "label": "4.84"
      },
      {
+      "rank": 3,
       "bank": "Barclays",
       "value": 4.79,
       "label": "4.79"
      },
      {
+      "rank": 4,
       "bank": "HSBC UK",
       "value": 4.79,
       "label": "4.79"
      },
      {
+      "rank": 5,
       "bank": "Lloyds Bank",
       "value": 4.78,
       "label": "4.78"
      },
      {
+      "rank": 6,
       "bank": "NatWest",
       "value": 4.75,
       "label": "4.75"
      }
     ],
-    "lower_better": false,
-    "source": "App Store UK and Google Play UK",
-    "period": "fetched 3 Dec 2026"
+    "rank": 6,
+    "of": 6,
+    "distance": "−0.10 to Starling",
+    "distance_share": 1.0,
+    "movement": "First fetched 3 Dec 2026",
+    "move": "same",
+    "source": "App Store UK and Google Play UK, fetched 3 Dec 2026"
    },
    {
     "id": "complaints_per_1000",
     "title": "Complaints per 1,000 accounts",
-    "numeral": "2.74",
-    "caption": "Banking and credit cards, NatWest",
-    "bars": [
+    "measure": "FCA, banking and credit cards · Jan–Jun 2026",
+    "lower_better": true,
+    "rungs": [
      {
+      "rank": 1,
       "bank": "Barclays",
       "value": 2.14,
       "label": "2.14"
      },
      {
+      "rank": 2,
       "bank": "HSBC UK",
       "value": 2.26,
       "label": "2.26"
      },
      {
+      "rank": 3,
       "bank": "Monzo",
       "value": 2.39,
       "label": "2.39"
      },
      {
+      "rank": 4,
       "bank": "NatWest",
       "value": 2.74,
       "label": "2.74"
      },
      {
+      "rank": 5,
       "bank": "Starling",
       "value": 3.09,
       "label": "3.09"
      },
      {
+      "rank": 6,
       "bank": "Lloyds Bank",
       "value": 3.16,
       "label": "3.16"
      }
     ],
-    "lower_better": true,
-    "source": "FCA firm-level complaints data, banking and credit cards",
-    "period": "H1 2026; Monzo and Starling Oct 2025–Mar 2026"
+    "rank": 4,
+    "of": 6,
+    "distance": "+0.60 to Barclays",
+    "distance_share": 0.588,
+    "movement": "▲ up 1 since Jul–Dec 2025",
+    "move": "up",
+    "source": "FCA firm-level complaints data, Jan–Jun 2026; Monzo and Starling Oct 2025–Mar 2026"
    }
   ]
  },
@@ -204,83 +244,6 @@
    }
   ]
  },
- "outcomes": {
-  "rows": [
-   {
-    "id": "works",
-    "label": "Products and services",
-    "plain": "Products and services do what customers expect",
-    "all": "strain",
-    "vulnerable": "strain",
-    "evidence": [
-     "I",
-     "P"
-    ],
-    "patterns": 2,
-    "pattern_ids": [
-     "p01",
-     "p04"
-    ],
-    "changed": "All customers and vulnerable moved to Under strain"
-   },
-   {
-    "id": "value",
-    "label": "Price and value",
-    "plain": "The price is fair for what customers get",
-    "all": "quiet",
-    "vulnerable": "quiet",
-    "evidence": [],
-    "patterns": 0,
-    "pattern_ids": [],
-    "changed": null
-   },
-   {
-    "id": "clear",
-    "label": "Consumer understanding",
-    "plain": "Customers understand what we tell them",
-    "all": "strain",
-    "vulnerable": "strain",
-    "evidence": [
-     "I"
-    ],
-    "patterns": 1,
-    "pattern_ids": [
-     "p02"
-    ],
-    "changed": null
-   },
-   {
-    "id": "there",
-    "label": "Consumer support",
-    "plain": "Customers get help when they need it",
-    "all": "strain",
-    "vulnerable": "strain",
-    "evidence": [
-     "I"
-    ],
-    "patterns": 1,
-    "pattern_ids": [
-     "p03"
-    ],
-    "changed": null
-   },
-   {
-    "id": "safe",
-    "label": "Avoiding foreseeable harm",
-    "plain": "Customers are protected from fraud and scams",
-    "all": "building",
-    "vulnerable": "building",
-    "evidence": [
-     "I"
-    ],
-    "patterns": 1,
-    "pattern_ids": [
-     "p05"
-    ],
-    "changed": null
-   }
-  ]
- },
  "log": {
   "rows": [
    {
@@ -288,14 +251,28 @@
     "iso": "2026-10-20",
     "who": "Financial Health and Support lead",
     "decision": "A colleague reviews 40 accounts",
-    "next": "Open. Reports Fri 20 Nov"
+    "next": "Open. Reports Fri 20 Nov",
+    "metric": "Contacts on customers with a support need going quiet after a missed card payment, per week",
+    "before": 788,
+    "after": 785,
+    "improved": false,
+    "before_dates": "29 Sep–20 Oct",
+    "after_dates": "27 Oct–6 Nov",
+    "status": "open"
    },
    {
     "date": "2 Oct",
     "iso": "2026-10-02",
     "who": "Card Operations lead",
     "decision": "Old cards switched back on until the new card is first used",
-    "next": "Back within range by 9 Oct. 212 complaints, none after 9 Oct"
+    "next": "Back within range by 9 Oct. 212 complaints, none after 9 Oct",
+    "metric": "Contacts on cards declined at the till after a reissue, per week",
+    "before": 608,
+    "after": 479,
+    "improved": true,
+    "before_dates": "11 Sep–2 Oct",
+    "after_dates": "16 Oct–6 Nov",
+    "status": "closed"
    }
   ],
   "track": "Since 1 August: 7 patterns sent to an owner — 3 confirmed by the owner, 1 under review, 1 being watched, 2 passed on as requests. 1 spike set aside as not customers."
@@ -304,786 +281,609 @@
   "brief": {
    "id": "brief",
    "compare": "vs 12 Nov",
-   "overlay": {
-    "compare_detail": "vs 12 Nov",
-    "lists": [
+   "decisions": {
+    "days": [
      {
-      "id": "priority_a",
-      "label": "Financially vulnerable (Consumer Duty)",
-      "members": 1780000,
-      "in_contact": 13029,
-      "volume": 13029,
-      "prev_volume": 14178,
-      "change_pct": -8.1,
-      "open": 3569,
-      "waiting_on_customer": 2392,
-      "not_responded_48h": null,
-      "open_delta": null,
-      "open_change_pct": 4.5,
-      "not_responded_delta": null,
-      "rm": {
-       "alerted": 666,
-       "of": 1785
-      },
-      "not_responded_series": [
-       {
-        "end": "2026-11-06T07:45:00+00:00",
-        "count": 0
-       },
-       {
-        "end": "2026-11-07T07:45:00+00:00",
-        "count": 0
-       },
-       {
-        "end": "2026-11-08T07:45:00+00:00",
-        "count": 0
-       },
-       {
-        "end": "2026-11-09T07:45:00+00:00",
-        "count": 270
-       },
-       {
-        "end": "2026-11-10T07:45:00+00:00",
-        "count": 0
-       },
-       {
-        "end": "2026-11-11T07:45:00+00:00",
-        "count": 0
-       },
-       {
-        "end": "2026-11-12T07:45:00+00:00",
-        "count": 0
-       },
-       {
-        "end": "2026-11-13T07:45:00+00:00",
-        "count": 0
-       }
-      ],
-      "volume_series": [
-       {
-        "end": "2026-11-06T07:45:00+00:00",
-        "count": 17804
-       },
-       {
-        "end": "2026-11-07T07:45:00+00:00",
-        "count": 13395
-       },
-       {
-        "end": "2026-11-08T07:45:00+00:00",
-        "count": 13896
-       },
-       {
-        "end": "2026-11-09T07:45:00+00:00",
-        "count": 9483
-       },
-       {
-        "end": "2026-11-10T07:45:00+00:00",
-        "count": 18800
-       },
-       {
-        "end": "2026-11-11T07:45:00+00:00",
-        "count": 14931
-       },
-       {
-        "end": "2026-11-12T07:45:00+00:00",
-        "count": 14178
-       },
-       {
-        "end": "2026-11-13T07:45:00+00:00",
-        "count": 13029
-       }
-      ],
-      "by_channel": {
-       "calls": {
-        "volume": 4985,
-        "open": 724,
-        "waiting_on_customer": 1952,
-        "not_responded_48h": null
-       },
-       "whatsapp": {
-        "volume": 5370,
-        "open": 1650,
-        "waiting_on_customer": 0,
-        "not_responded_48h": null
-       },
-       "chat": {
-        "volume": 1807,
-        "open": 767,
-        "waiting_on_customer": 434,
-        "not_responded_48h": null
-       },
-       "emails": {
-        "volume": 497,
-        "open": 201,
-        "waiting_on_customer": 0,
-        "not_responded_48h": null
-       },
-       "social": {
-        "volume": 80,
-        "open": 51,
-        "waiting_on_customer": 0,
-        "not_responded_48h": null
-       },
-       "branch": {
-        "volume": 290,
-        "open": 176,
-        "waiting_on_customer": 6,
-        "not_responded_48h": null
-       }
-      }
+      "label": "FRI 13",
+      "today": true
      },
      {
-      "id": "priority_b",
-      "label": "Recent complainants (90 days)",
-      "members": 43000,
-      "in_contact": 984,
-      "volume": 1016,
-      "prev_volume": 549,
-      "change_pct": 85.1,
-      "open": 350,
-      "waiting_on_customer": 35,
-      "not_responded_48h": null,
-      "open_delta": null,
-      "open_change_pct": 25.7,
-      "not_responded_delta": null,
-      "rm": {
-       "alerted": 0,
-       "of": 222
-      },
-      "not_responded_series": [
-       {
-        "end": "2026-11-06T07:45:00+00:00",
-        "count": 0
-       },
-       {
-        "end": "2026-11-07T07:45:00+00:00",
-        "count": 0
-       },
-       {
-        "end": "2026-11-08T07:45:00+00:00",
-        "count": 0
-       },
-       {
-        "end": "2026-11-09T07:45:00+00:00",
-        "count": 0
-       },
-       {
-        "end": "2026-11-10T07:45:00+00:00",
-        "count": 0
-       },
-       {
-        "end": "2026-11-11T07:45:00+00:00",
-        "count": 0
-       },
-       {
-        "end": "2026-11-12T07:45:00+00:00",
-        "count": 0
-       },
-       {
-        "end": "2026-11-13T07:45:00+00:00",
-        "count": 0
-       }
-      ],
-      "volume_series": [
-       {
-        "end": "2026-11-06T07:45:00+00:00",
-        "count": 748
-       },
-       {
-        "end": "2026-11-07T07:45:00+00:00",
-        "count": 497
-       },
-       {
-        "end": "2026-11-08T07:45:00+00:00",
-        "count": 664
-       },
-       {
-        "end": "2026-11-09T07:45:00+00:00",
-        "count": 412
-       },
-       {
-        "end": "2026-11-10T07:45:00+00:00",
-        "count": 1696
-       },
-       {
-        "end": "2026-11-11T07:45:00+00:00",
-        "count": 521
-       },
-       {
-        "end": "2026-11-12T07:45:00+00:00",
-        "count": 549
-       },
-       {
-        "end": "2026-11-13T07:45:00+00:00",
-        "count": 1016
-       }
-      ],
-      "by_channel": {
-       "calls": {
-        "volume": 130,
-        "open": 0,
-        "waiting_on_customer": 35,
-        "not_responded_48h": null
-       },
-       "whatsapp": {
-        "volume": 538,
-        "open": 350,
-        "waiting_on_customer": 0,
-        "not_responded_48h": null
-       },
-       "chat": {
-        "volume": 0,
-        "open": 0,
-        "waiting_on_customer": 0,
-        "not_responded_48h": null
-       },
-       "emails": {
-        "volume": 0,
-        "open": 0,
-        "waiting_on_customer": 0,
-        "not_responded_48h": null
-       },
-       "social": {
-        "volume": 72,
-        "open": 0,
-        "waiting_on_customer": 0,
-        "not_responded_48h": null
-       },
-       "branch": {
-        "volume": 276,
-        "open": 0,
-        "waiting_on_customer": 0,
-        "not_responded_48h": null
-       }
-      }
+      "label": "MON 16",
+      "today": false
      },
      {
-      "id": "uhni",
-      "label": "Premier",
-      "members": 750000,
-      "in_contact": 3622,
-      "volume": 3654,
-      "prev_volume": 5296,
-      "change_pct": -31.0,
-      "open": 2124,
-      "waiting_on_customer": 170,
-      "not_responded_48h": null,
-      "open_delta": null,
-      "open_change_pct": 30.9,
-      "not_responded_delta": null,
-      "rm": {
-       "alerted": 707,
-       "of": 1971
-      },
-      "not_responded_series": [
-       {
-        "end": "2026-11-06T07:45:00+00:00",
-        "count": 0
-       },
-       {
-        "end": "2026-11-07T07:45:00+00:00",
-        "count": 0
-       },
-       {
-        "end": "2026-11-08T07:45:00+00:00",
-        "count": 0
-       },
-       {
-        "end": "2026-11-09T07:45:00+00:00",
-        "count": 270
-       },
-       {
-        "end": "2026-11-10T07:45:00+00:00",
-        "count": 0
-       },
-       {
-        "end": "2026-11-11T07:45:00+00:00",
-        "count": 0
-       },
-       {
-        "end": "2026-11-12T07:45:00+00:00",
-        "count": 0
-       },
-       {
-        "end": "2026-11-13T07:45:00+00:00",
-        "count": 0
-       }
-      ],
-      "volume_series": [
-       {
-        "end": "2026-11-06T07:45:00+00:00",
-        "count": 6297
-       },
-       {
-        "end": "2026-11-07T07:45:00+00:00",
-        "count": 5363
-       },
-       {
-        "end": "2026-11-08T07:45:00+00:00",
-        "count": 3387
-       },
-       {
-        "end": "2026-11-09T07:45:00+00:00",
-        "count": 2557
-       },
-       {
-        "end": "2026-11-10T07:45:00+00:00",
-        "count": 7415
-       },
-       {
-        "end": "2026-11-11T07:45:00+00:00",
-        "count": 4478
-       },
-       {
-        "end": "2026-11-12T07:45:00+00:00",
-        "count": 5296
-       },
-       {
-        "end": "2026-11-13T07:45:00+00:00",
-        "count": 3654
-       }
-      ],
-      "by_channel": {
-       "calls": {
-        "volume": 1103,
-        "open": 544,
-        "waiting_on_customer": 90,
-        "not_responded_48h": null
-       },
-       "whatsapp": {
-        "volume": 1859,
-        "open": 1057,
-        "waiting_on_customer": 22,
-        "not_responded_48h": null
-       },
-       "chat": {
-        "volume": 222,
-        "open": 181,
-        "waiting_on_customer": 18,
-        "not_responded_48h": null
-       },
-       "emails": {
-        "volume": 307,
-        "open": 234,
-        "waiting_on_customer": 5,
-        "not_responded_48h": null
-       },
-       "social": {
-        "volume": 8,
-        "open": 1,
-        "waiting_on_customer": 3,
-        "not_responded_48h": null
-       },
-       "branch": {
-        "volume": 155,
-        "open": 107,
-        "waiting_on_customer": 32,
-        "not_responded_48h": null
-       }
-      }
+      "label": "TUE 17",
+      "today": false
      },
      {
-      "id": "multi",
-      "label": "Multi-product customers (four or more products)",
-      "members": 757900,
-      "in_contact": 5155,
-      "volume": 5333,
-      "prev_volume": 5493,
-      "change_pct": -2.9,
-      "open": 2750,
-      "waiting_on_customer": 1029,
-      "not_responded_48h": null,
-      "open_delta": null,
-      "open_change_pct": 35.1,
-      "not_responded_delta": null,
-      "rm": {
-       "alerted": 94,
-       "of": 1325
-      },
-      "not_responded_series": [
-       {
-        "end": "2026-11-06T07:45:00+00:00",
-        "count": 0
-       },
-       {
-        "end": "2026-11-07T07:45:00+00:00",
-        "count": 0
-       },
-       {
-        "end": "2026-11-08T07:45:00+00:00",
-        "count": 0
-       },
-       {
-        "end": "2026-11-09T07:45:00+00:00",
-        "count": 0
-       },
-       {
-        "end": "2026-11-10T07:45:00+00:00",
-        "count": 0
-       },
-       {
-        "end": "2026-11-11T07:45:00+00:00",
-        "count": 0
-       },
-       {
-        "end": "2026-11-12T07:45:00+00:00",
-        "count": 0
-       },
-       {
-        "end": "2026-11-13T07:45:00+00:00",
-        "count": 0
-       }
-      ],
-      "volume_series": [
-       {
-        "end": "2026-11-06T07:45:00+00:00",
-        "count": 8257
-       },
-       {
-        "end": "2026-11-07T07:45:00+00:00",
-        "count": 8085
-       },
-       {
-        "end": "2026-11-08T07:45:00+00:00",
-        "count": 7455
-       },
-       {
-        "end": "2026-11-09T07:45:00+00:00",
-        "count": 3328
-       },
-       {
-        "end": "2026-11-10T07:45:00+00:00",
-        "count": 10321
-       },
-       {
-        "end": "2026-11-11T07:45:00+00:00",
-        "count": 5902
-       },
-       {
-        "end": "2026-11-12T07:45:00+00:00",
-        "count": 5493
-       },
-       {
-        "end": "2026-11-13T07:45:00+00:00",
-        "count": 5333
-       }
-      ],
-      "by_channel": {
-       "calls": {
-        "volume": 941,
-        "open": 52,
-        "waiting_on_customer": 577,
-        "not_responded_48h": null
-       },
-       "whatsapp": {
-        "volume": 2809,
-        "open": 2209,
-        "waiting_on_customer": 3,
-        "not_responded_48h": null
-       },
-       "chat": {
-        "volume": 1109,
-        "open": 385,
-        "waiting_on_customer": 440,
-        "not_responded_48h": null
-       },
-       "emails": {
-        "volume": 257,
-        "open": 11,
-        "waiting_on_customer": 0,
-        "not_responded_48h": null
-       },
-       "social": {
-        "volume": 1,
-        "open": 0,
-        "waiting_on_customer": 0,
-        "not_responded_48h": null
-       },
-       "branch": {
-        "volume": 216,
-        "open": 93,
-        "waiting_on_customer": 9,
-        "not_responded_48h": null
-       }
-      }
+      "label": "WED 18",
+      "today": false
      },
      {
-      "id": "cues",
-      "label": "Vulnerability cues heard, not on the register",
-      "members": 521,
-      "in_contact": 521,
-      "volume": 521,
-      "contacts": 521,
-      "prev_volume": 567,
-      "change_pct": -8.1,
-      "open": 143,
-      "waiting_on_customer": 96,
-      "not_responded_48h": null,
-      "open_delta": null,
-      "open_change_pct": 4.5,
-      "not_responded_delta": null,
-      "rm": {
-       "alerted": 27,
-       "of": 71
-      },
-      "owner": "Financial Health and Support lead",
-      "drivers": [
-       {
-        "label": "Health",
-        "contacts": 188
-       },
-       {
-        "label": "Life events",
-        "contacts": 115
-       },
-       {
-        "label": "Resilience",
-        "contacts": 146
-       },
-       {
-        "label": "Capability",
-        "contacts": 72
-       }
-      ],
-      "not_responded_series": [
-       {
-        "end": "2026-11-06T07:45:00+00:00",
-        "count": 0
-       },
-       {
-        "end": "2026-11-07T07:45:00+00:00",
-        "count": 0
-       },
-       {
-        "end": "2026-11-08T07:45:00+00:00",
-        "count": 0
-       },
-       {
-        "end": "2026-11-09T07:45:00+00:00",
-        "count": 11
-       },
-       {
-        "end": "2026-11-10T07:45:00+00:00",
-        "count": 0
-       },
-       {
-        "end": "2026-11-11T07:45:00+00:00",
-        "count": 0
-       },
-       {
-        "end": "2026-11-12T07:45:00+00:00",
-        "count": 0
-       },
-       {
-        "end": "2026-11-13T07:45:00+00:00",
-        "count": 0
-       }
-      ],
-      "volume_series": [
-       {
-        "end": "2026-11-06T07:45:00+00:00",
-        "count": 712
-       },
-       {
-        "end": "2026-11-07T07:45:00+00:00",
-        "count": 536
-       },
-       {
-        "end": "2026-11-08T07:45:00+00:00",
-        "count": 556
-       },
-       {
-        "end": "2026-11-09T07:45:00+00:00",
-        "count": 379
-       },
-       {
-        "end": "2026-11-10T07:45:00+00:00",
-        "count": 752
-       },
-       {
-        "end": "2026-11-11T07:45:00+00:00",
-        "count": 597
-       },
-       {
-        "end": "2026-11-12T07:45:00+00:00",
-        "count": 567
-       },
-       {
-        "end": "2026-11-13T07:45:00+00:00",
-        "count": 521
-       }
-      ]
+      "label": "THU 19",
+      "today": false
      }
     ],
-    "bank_response": {
-     "n": 31,
-     "m": 69,
-     "pct": 45.0,
-     "indicative": false,
-     "rows": [
-      {
-       "source": "appstore",
-       "label": "App Store",
-       "n": 16,
-       "m": 29,
-       "pct": 55.0,
-       "indicative": false
-      },
-      {
-       "source": "playstore",
-       "label": "Google Play",
-       "n": 6,
-       "m": 12,
-       "pct": 50.0,
-       "indicative": true
-      },
-      {
-       "source": "x",
-       "label": "X",
-       "n": 7,
-       "m": 26,
-       "pct": 27.0,
-       "indicative": false
-      },
-      {
-       "source": "reddit",
-       "label": "Reddit",
-       "n": 1,
-       "m": 1,
-       "pct": null,
-       "indicative": false
-      },
-      {
-       "source": "trustpilot",
-       "label": "Trustpilot",
-       "n": 1,
-       "m": 1,
-       "pct": null,
-       "indicative": false
-      }
-     ]
-    },
-    "high_impact_change_pct": null,
-    "high_impact_delta": 0
-   },
-   "decisions": {
-    "need_you": 2,
-    "owner_acting": 3,
-    "moving": 5,
-    "themes": 286,
-    "since": {
-     "new": 1,
-     "updates": 1,
-     "unchanged": 6
-    },
-    "cards": [
+    "rows": [
      {
+      "n": 1,
       "id": "p01",
-      "status": "needs_decision",
-      "product": "Mobile app",
-      "evidence": "public",
       "title": "App update: customers on older phones say they can no longer bank",
+      "short": "App update on older phones",
       "size": "About 310,000 customers · 11% phoned or visited a branch this week, against 3%",
-      "facts": [
-       "First mention Sun 8 Nov",
-       "12 reviews on Thu 12 Nov; usually under 1 a day"
-      ],
       "question": "Write to affected customers today with their other ways to bank?",
       "owner": "Digital lead",
-      "confirmed": "confirmed the change is deliberate, for security",
+      "due": "Fri 13 Nov",
+      "flagged": "flagged 4 days before the complaints report",
+      "evidence": "public",
       "outcome": "Products and services",
+      "col": 0,
+      "per_day": 23029,
+      "per_day_label": "£23,000/day",
       "href": "/signal-brief/pattern/p01"
-     },
-     {
-      "id": "p02",
-      "status": "needs_decision",
-      "product": "Savings",
-      "evidence": "internal",
-      "title": "Savers reading a maturity letter as a rate cut",
-      "size": "61,400 savers · 26% moved money out, against 18% · About £26m",
-      "facts": [
-       "Since Thu 22 Oct",
-       "Flagged 14 days before the complaints report"
-      ],
-      "question": "Next letter batch goes Tuesday 17 November. Hold it until the corrected letter is approved?",
-      "owner": "Savings Communications lead",
-      "confirmed": "confirmed what changed on 28 Oct",
-      "outcome": "Consumer understanding",
-      "href": "/signal-brief/pattern/p02"
-     },
-     {
-      "id": "p03",
-      "status": "owner_acting",
-      "product": "Credit cards",
-      "evidence": "internal",
-      "title": "Customers with a support need going quiet after a missed card payment",
-      "size": "9,800 customers · 15% got in touch after a missed payment, against 27% before",
-      "facts": [
-       "Since Mon 5 Oct",
-       "Flagged Mon 19 Oct"
-      ],
-      "question": "With a colleague for review; reports Fri 20 Nov. Let the review run before you decide?",
-      "owner": "Financial Health and Support lead",
-      "confirmed": null,
-      "outcome": "Consumer support",
-      "href": "/signal-brief/pattern/p03"
      }
     ],
-    "stable": {
-     "fixed": 1,
-     "good_news": 2,
-     "set_aside": 0,
-     "settling": 0,
-     "within_range": 275,
-     "rows": [
-      {
-       "id": "p04",
-       "title": "Debit cards declined at the till after a reissue",
-       "status": "Fixed"
-      },
-      {
-       "id": "p07",
-       "title": "The app: \"easy to use\" is still the most common praise",
-       "status": "Good news"
-      },
-      {
-       "id": "p08",
-       "title": "Rooster Money: parents' reviews",
-       "status": "Good news"
-      }
+    "later": 0,
+    "later_from": "Thu 19 Nov"
+   },
+   "heatmap": {
+    "groups": [
+     {
+      "id": "all",
+      "label": "All customers"
+     },
+     {
+      "id": "vulnerable",
+      "label": "Vulnerable"
+     },
+     {
+      "id": "recent",
+      "label": "Recent complainants"
+     },
+     {
+      "id": "premier",
+      "label": "Premier"
+     },
+     {
+      "id": "age65",
+      "label": "65 and over"
+     }
+    ],
+    "rows": [
+     {
+      "id": "works",
+      "label": "Products and services",
+      "plain": "Products and services do what customers expect",
+      "driver": "repeat contact",
+      "cells": [
+       {
+        "group": "all",
+        "state": "strain",
+        "label": "Under strain",
+        "figure": 2.7,
+        "n": 56528,
+        "indicative": false
+       },
+       {
+        "group": "vulnerable",
+        "state": "strain",
+        "label": "Under strain",
+        "figure": 10.6,
+        "n": 13029,
+        "indicative": false
+       },
+       {
+        "group": "recent",
+        "state": "building",
+        "label": "Building",
+        "figure": 0.0,
+        "n": 1016,
+        "indicative": false
+       },
+       {
+        "group": "premier",
+        "state": "strain",
+        "label": "Under strain",
+        "figure": 9.8,
+        "n": 3654,
+        "indicative": false
+       },
+       {
+        "group": "age65",
+        "state": "strain",
+        "label": "Under strain",
+        "figure": 3.5,
+        "n": 18895,
+        "indicative": false
+       }
+      ],
+      "evidence": [
+       "I",
+       "P"
+      ],
+      "patterns": [
+       "App update: customers on older phones say they can no longer bank",
+       "Debit cards declined at the till after a reissue"
+      ],
+      "changed": "New since yesterday: Under strain"
+     },
+     {
+      "id": "value",
+      "label": "Price and value",
+      "plain": "The price is fair for what customers get",
+      "driver": "fees and value",
+      "cells": [
+       {
+        "group": "all",
+        "state": "quiet",
+        "label": "Quiet",
+        "figure": 13.3,
+        "n": 56528,
+        "indicative": false
+       },
+       {
+        "group": "vulnerable",
+        "state": "quiet",
+        "label": "Quiet",
+        "figure": 11.9,
+        "n": 13029,
+        "indicative": false
+       },
+       {
+        "group": "recent",
+        "state": "quiet",
+        "label": "Quiet",
+        "figure": 12.6,
+        "n": 1016,
+        "indicative": false
+       },
+       {
+        "group": "premier",
+        "state": "quiet",
+        "label": "Quiet",
+        "figure": 7.1,
+        "n": 3654,
+        "indicative": false
+       },
+       {
+        "group": "age65",
+        "state": "quiet",
+        "label": "Quiet",
+        "figure": 11.5,
+        "n": 18895,
+        "indicative": false
+       }
+      ],
+      "evidence": [],
+      "patterns": [],
+      "changed": "No change since yesterday"
+     },
+     {
+      "id": "clear",
+      "label": "Consumer understanding",
+      "plain": "Customers understand what we tell them",
+      "driver": "letters and terms",
+      "cells": [
+       {
+        "group": "all",
+        "state": "strain",
+        "label": "Under strain",
+        "figure": 4.4,
+        "n": 56528,
+        "indicative": false
+       },
+       {
+        "group": "vulnerable",
+        "state": "strain",
+        "label": "Under strain",
+        "figure": 4.6,
+        "n": 13029,
+        "indicative": false
+       },
+       {
+        "group": "recent",
+        "state": "building",
+        "label": "Building",
+        "figure": 0.0,
+        "n": 1016,
+        "indicative": false
+       },
+       {
+        "group": "premier",
+        "state": "strain",
+        "label": "Under strain",
+        "figure": 14.6,
+        "n": 3654,
+        "indicative": false
+       },
+       {
+        "group": "age65",
+        "state": "strain",
+        "label": "Under strain",
+        "figure": 3.7,
+        "n": 18895,
+        "indicative": false
+       }
+      ],
+      "evidence": [
+       "I"
+      ],
+      "patterns": [
+       "Savers reading a maturity letter as a rate cut"
+      ],
+      "changed": "No change since yesterday"
+     },
+     {
+      "id": "there",
+      "label": "Consumer support",
+      "plain": "Customers get help when they need it",
+      "driver": "no reply 48h+",
+      "cells": [
+       {
+        "group": "all",
+        "state": "strain",
+        "label": "Under strain",
+        "figure": 0.0,
+        "n": 56528,
+        "indicative": false
+       },
+       {
+        "group": "vulnerable",
+        "state": "strain",
+        "label": "Under strain",
+        "figure": 0.0,
+        "n": 13029,
+        "indicative": false
+       },
+       {
+        "group": "recent",
+        "state": "strain",
+        "label": "Under strain",
+        "figure": 0.0,
+        "n": 1016,
+        "indicative": false
+       },
+       {
+        "group": "premier",
+        "state": "strain",
+        "label": "Under strain",
+        "figure": 0.0,
+        "n": 3654,
+        "indicative": false
+       },
+       {
+        "group": "age65",
+        "state": "strain",
+        "label": "Under strain",
+        "figure": 0.0,
+        "n": 18895,
+        "indicative": false
+       }
+      ],
+      "evidence": [
+       "I"
+      ],
+      "patterns": [
+       "Customers with a support need going quiet after a missed card payment"
+      ],
+      "changed": "No change since yesterday"
+     },
+     {
+      "id": "safe",
+      "label": "Avoiding foreseeable harm",
+      "plain": "Customers are protected from fraud and scams",
+      "driver": "fraud and scams",
+      "cells": [
+       {
+        "group": "all",
+        "state": "building",
+        "label": "Building",
+        "figure": 8.8,
+        "n": 56528,
+        "indicative": false
+       },
+       {
+        "group": "vulnerable",
+        "state": "building",
+        "label": "Building",
+        "figure": 7.3,
+        "n": 13029,
+        "indicative": false
+       },
+       {
+        "group": "recent",
+        "state": "settling",
+        "label": "Settling",
+        "figure": 0.0,
+        "n": 1016,
+        "indicative": false
+       },
+       {
+        "group": "premier",
+        "state": "settling",
+        "label": "Settling",
+        "figure": 1.6,
+        "n": 3654,
+        "indicative": false
+       },
+       {
+        "group": "age65",
+        "state": "strain",
+        "label": "Under strain",
+        "figure": 13.8,
+        "n": 18895,
+        "indicative": false
+       }
+      ],
+      "evidence": [
+       "I"
+      ],
+      "patterns": [
+       "Scam warnings: customers abandoning genuine payments"
+      ],
+      "changed": "No change since yesterday"
+     }
+    ],
+    "kpi": {
+     "strain": 3,
+     "strain_labels": [
+      "Products and services",
+      "Consumer understanding",
+      "Consumer support"
+     ],
+     "worse": 3,
+     "worse_line": "Premier on 2 outcomes; 65 and over on 2 outcomes; Vulnerable on 1 outcome",
+     "covered": 1,
+     "covered_labels": [
+      "Products and services"
      ]
-    },
-    "pattern_outcomes": {
-     "p01": "Products and services",
-     "p02": "Consumer understanding",
-     "p03": "Consumer support",
-     "p05": "Avoiding foreseeable harm",
-     "p06": "Consumer understanding",
-     "p04": "Products and services",
-     "p07": "Products and services",
-     "p08": "Products and services"
     }
    },
-   "unlogged": {
-    "now": {
-     "open": 17304,
-     "count": 606,
-     "escalation": 0,
-     "older": 0
-    },
-    "prev": {
-     "open": 17410,
-     "count": 609,
-     "escalation": 5,
-     "older": 0
-    },
-    "delta": -3,
-    "delta_escalation": -5,
-    "delta_older": 0,
-    "share": 3.5,
-    "escalation_share": 0.0,
-    "older_share": 0.0,
+   "gap": {
     "rows": [
+     {
+      "id": "ftr",
+      "label": "Resolved first time",
+      "all": 45.0,
+      "vulnerable": 46.2,
+      "gap": 1.2,
+      "worse": false,
+      "unit": "pts",
+      "gap_label": "+1.2 pts",
+      "prev_gap": 10.7,
+      "n_all": 56528,
+      "n_vulnerable": 13029
+     },
+     {
+      "id": "noreply",
+      "label": "No reply within 48h",
+      "all": 0.0,
+      "vulnerable": 0.0,
+      "gap": 0.0,
+      "worse": false,
+      "unit": "pts",
+      "gap_label": "0.0 pts",
+      "prev_gap": 0.0,
+      "n_all": 56528,
+      "n_vulnerable": 13029
+     },
+     {
+      "id": "open10",
+      "label": "Open over 10 days",
+      "all": 24.4,
+      "vulnerable": 18.8,
+      "gap": -5.6,
+      "worse": false,
+      "unit": "pts",
+      "gap_label": "−5.6 pts",
+      "prev_gap": -9.8,
+      "n_all": 56528,
+      "n_vulnerable": 13029
+     },
+     {
+      "id": "complaint_rate",
+      "label": "Complaint rate per 1,000",
+      "all": 4.8,
+      "vulnerable": 6.0,
+      "gap": 1.2,
+      "worse": true,
+      "unit": "",
+      "gap_label": "+1.2",
+      "prev_gap": 1.7,
+      "n_all": 56528,
+      "n_vulnerable": 13029
+     },
+     {
+      "id": "referred_rate",
+      "label": "Referred to the Ombudsman per 1,000",
+      "all": 25.5,
+      "vulnerable": 0.0,
+      "gap": -25.5,
+      "worse": false,
+      "unit": "",
+      "gap_label": "−25.5",
+      "prev_gap": -34.1,
+      "n_all": 56528,
+      "n_vulnerable": 13029
+     },
+     {
+      "id": "repeat",
+      "label": "Repeat contact rate",
+      "all": 2.7,
+      "vulnerable": 10.6,
+      "gap": 7.9,
+      "worse": true,
+      "unit": "pts",
+      "gap_label": "+7.9 pts",
+      "prev_gap": 10.4,
+      "n_all": 56528,
+      "n_vulnerable": 13029
+     },
+     {
+      "id": "unreachable",
+      "label": "Could not get through",
+      "all": 11.5,
+      "vulnerable": 16.2,
+      "gap": 4.7,
+      "worse": true,
+      "unit": "pts",
+      "gap_label": "+4.7 pts",
+      "prev_gap": 1.7,
+      "n_all": 56528,
+      "n_vulnerable": 13029
+     }
+    ],
+    "widest": {
+     "label": "Repeat contact rate",
+     "gap": "+7.9 pts"
+    },
+    "open_issue": {
+     "open": 3569,
+     "alerted": 666,
+     "of": 1785
+    },
+    "cues": {
+     "n": 521,
+     "drivers": [
+      {
+       "label": "Health",
+       "n": 188
+      },
+      {
+       "label": "Life events",
+       "n": 115
+      },
+      {
+       "label": "Resilience",
+       "n": 146
+      },
+      {
+       "label": "Capability",
+       "n": 72
+      }
+     ],
+     "owner": "Financial Health and Support lead"
+    }
+   },
+   "exposure": {
+    "steps": [
+     {
+      "id": "open",
+      "label": "Open, within 8 weeks",
+      "count": 3281,
+      "delta": -75,
+      "gbp": 0,
+      "gbp_label": "£0"
+     },
+     {
+      "id": "brink",
+      "label": "Within 10 days of the deadline",
+      "count": 408,
+      "delta": 0,
+      "gbp": 48960,
+      "gbp_label": "£49,000"
+     },
+     {
+      "id": "eligible",
+      "label": "Past 8 weeks, no final response",
+      "count": 713,
+      "delta": 10,
+      "gbp": 249550,
+      "gbp_label": "£250k"
+     },
+     {
+      "id": "unhappy",
+      "label": "Unhappy with the final response",
+      "count": 3179,
+      "delta": -2,
+      "gbp": 2066350,
+      "gbp_label": "£2.1m"
+     },
+     {
+      "id": "awaiting_io",
+      "label": "Referred to the Ombudsman",
+      "count": 1210,
+      "delta": 3,
+      "gbp": 1875500,
+      "gbp_label": "£1.9m"
+     }
+    ],
+    "total": 4240360,
+    "total_label": "£4.2m",
+    "since": "vs 12 Nov",
+    "causes": [
+     {
+      "label": "Mortgage rate switch",
+      "count": 138
+     },
+     {
+      "label": "Collections and arrears conduct",
+      "count": 102
+     },
+     {
+      "label": "Faster Payments or Open Banking failure",
+      "count": 87
+     }
+    ]
+   },
+   "leak": {
+    "rows": [
+     {
+      "id": "cards",
+      "label": "Credit cards",
+      "expressed": 195,
+      "logged": 184,
+      "leak": 11,
+      "drop": 0.056
+     },
+     {
+      "id": "current_accounts",
+      "label": "Current accounts and app",
+      "expressed": 3,
+      "logged": 2,
+      "leak": 1,
+      "drop": 0.333
+     },
+     {
+      "id": "payments_fraud",
+      "label": "Payments and fraud",
+      "expressed": 2,
+      "logged": 0,
+      "leak": 2,
+      "drop": 1.0
+     },
+     {
+      "id": "savings",
+      "label": "Savings",
+      "expressed": 0,
+      "logged": 0,
+      "leak": 0,
+      "drop": 0
+     },
+     {
+      "id": "mortgages",
+      "label": "Mortgages",
+      "expressed": 2,
+      "logged": 0,
+      "leak": 2,
+      "drop": 1.0
+     },
+     {
+      "id": "personal_loans",
+      "label": "Personal loans",
+      "expressed": 0,
+      "logged": 0,
+      "leak": 0,
+      "drop": 0
+     }
+    ],
+    "steepest": "payments_fraud",
+    "expressed": 202,
+    "leak": 16,
+    "share": 8.0,
+    "open": 17304,
+    "share_of_open": 0.1,
+    "ranked": [
      {
       "id": "INT-13164",
       "ref": "CMP-13164",
@@ -1353,113 +1153,63 @@
      "cost": 30940
     }
    },
-   "brief": {
-    "needs_you": [
+   "board": {
+    "cards": [
      {
-      "outcome": "PRODUCTS AND SERVICES",
-      "status": "WATCH",
-      "title": "App update: customers on older phones say they can no longer bank",
-      "text": "About 310,000 app customers on older phones; 11% phoned or visited a branch this week, against 3%. Current accounts and app: 55 public items in the window.",
-      "owner": "Digital lead"
+      "tone": "red",
+      "heading": "NEEDS A DECISION",
+      "text": "Savers are reading the maturity letter as a rate cut: 26% of 61,400 moved money out against 18% normally, about £26m. The next batch goes Tuesday 17 Nov; holding it needs your decision by Monday.",
+      "owner": "Savings Communications lead",
+      "outcome": "Consumer understanding"
      },
      {
-      "outcome": "CONSUMER UNDERSTANDING",
-      "status": "WATCH",
-      "title": "Savers reading a maturity letter as a rate cut",
-      "text": "61,400 savers whose fixed term ends; 26% moved money out, against 18%. Next letter batch Tue 17 Nov. Savings: 1 public item in the window.",
-      "owner": "Savings Communications lead"
+      "tone": "amber",
+      "heading": "BUILDING",
+      "text": "713 complaints are past 8 weeks with no final response and 333 more reach the deadline by Fri 20 Nov, most in Payments and fraud. Redress exposure on the register is about £4.2m.",
+      "owner": "Complaints lead",
+      "outcome": "Consumer support"
      },
      {
-      "outcome": "CONSUMER SUPPORT",
-      "status": "WATCH",
-      "title": "Complaints reaching the 8-week deadline",
-      "text": "333 complaints reach the final-response deadline by Fri 20 Nov; most in Payments and fraud.",
-      "owner": "Complaints lead"
+      "tone": "green",
+      "heading": "HOLDING",
+      "text": "Debit cards declined at the till after a reissue have stayed within range since 9 Oct: 212 complaints, none after 9 Oct, once old cards stayed on until the new card was first used.",
+      "owner": "Card Operations lead",
+      "outcome": "Products and services"
      }
-    ],
-    "building": [
-     {
-      "outcome": "CONSUMER SUPPORT",
-      "status": "WATCH",
-      "title": "Customers with a support need going quiet after a missed card payment",
-      "text": "9,800 customers with a support need; 15% got in touch after a missed payment, against 27% before. Credit cards: 4 public items in the window.",
-      "owner": "Financial Health and Support lead"
-     },
-     {
-      "outcome": "AVOIDING FORESEEABLE HARM",
-      "status": "WATCH",
-      "title": "Scam warnings: customers abandoning genuine payments",
-      "text": "Abandoned genuine payments after a scam warning 18% above the usual range, below the 30% line. Payments and fraud: 7 public items in the window.",
-      "owner": "Payments and Fraud lead"
-     },
-     {
-      "outcome": "CONSUMER SUPPORT",
-      "status": "WATCH",
-      "title": "Dissatisfaction not logged as a complaint",
-      "text": "606 open contacts express dissatisfaction with no complaint logged; 0 use escalation language.",
-      "owner": "Complaints lead"
-     }
-    ],
-    "improving": [
-     {
-      "outcome": "PRODUCTS AND SERVICES",
-      "status": "IMPROVING",
-      "title": "Debit cards declined at the till after a reissue",
-      "text": "Card declined at the till after a reissue: back within range since 9 Oct; no complaints after 9 Oct. Credit cards: 4 public items in the window.",
-      "owner": "Card Operations lead"
-     },
-     {
-      "outcome": "PRODUCTS AND SERVICES",
-      "status": "STABLE",
-      "title": "The app: \"easy to use\" is still the most common praise",
-      "text": "\"Easy to use\" remains the most common praise for the app; five-star share steady at 69%. Current accounts and app: 55 public items in the window.",
-      "owner": "Digital lead"
-     },
-     {
-      "outcome": "CONSUMER UNDERSTANDING",
-      "status": "STABLE",
-      "title": "Switch offer: what people are asking",
-      "text": "Switch-offer questions steady since late September; the top question is eligibility. Current accounts and app: 55 public items in the window.",
-      "owner": "Retail Marketing lead"
-     }
-    ],
-    "retail": {
-     "breaking": 2,
-     "hot": 3
-    }
+    ]
    },
    "ask": [
     {
      "id": "cco_1",
-     "q": "What should I decide this week, and what happens if I don't?",
-     "answer": "2 decisions this week: write to affected customers with their other ways to bank (Mobile app); hold the next letter batch on Tuesday 17 November until the corrected version is approved (Savings). If not, Tuesday's letters reach more savers and the app issue stays in public reviews. (Decisions that need you)",
+     "q": "What should I decide this week, and what does each day of waiting cost?",
+     "answer": "1 decision on your runway: App update on older phones (due Fri 13 Nov, £23,000/day). Waiting keeps each cost running. (What I must decide this week)",
      "link": {
       "label": "Go to the section",
-      "href": "/natwest-pulse/v1/cco?period=brief#decisions"
+      "href": "/natwest-pulse/v1/cco?period=brief#decide"
      }
     },
     {
      "id": "cco_2",
      "q": "Where are vulnerable customers getting a worse outcome than everyone else?",
-     "answer": "Morning brief: vulnerable customers are under strain on products and services, consumer understanding, consumer support; the same status as all customers. 521 customers showed vulnerability cues and are not on the register; 3,569 contacts from financially vulnerable customers are open. (Customer outcomes; Customer pulse)",
+     "answer": "Morning brief: vulnerable customers do worse on complaint rate per 1,000, repeat contact rate, could not get through; widest gap repeat contact rate, +7.9 pts. 521 customers show vulnerability cues and are not on the register. Heatmap: Premier on 2 outcomes; 65 and over on 2 outcomes; Vulnerable on 1 outcome. (The vulnerable-customer gap)",
      "link": {
       "label": "Go to the section",
-      "href": "/natwest-pulse/v1/cco?period=brief#outcomes"
+      "href": "/natwest-pulse/v1/cco?period=brief#gap"
      }
     },
     {
      "id": "cco_3",
-     "q": "How many complaints breach the 8-week clock in the next five days, and in which product?",
-     "answer": "333 complaints reach the 8-week deadline by Fri 20 Nov: Payments and fraud 193, Personal loans 42. 15 business days for payment services. (Financial Ombudsman watch)",
+     "q": "What is our Ombudsman exposure today, and how many complaints reach the 8-week deadline this week?",
+     "answer": "Redress exposure about £4.2m across the register; 1,210 referred to the Ombudsman, 713 past 8 weeks. 333 reach the 8-week deadline by Fri 20 Nov, most in Payments and fraud. (Ombudsman exposure)",
      "link": {
       "label": "Go to the section",
-      "href": "/natwest-pulse/v1/cco?period=brief#ombudsman-watch"
+      "href": "/natwest-pulse/v1/cco?period=brief#exposure"
      }
     },
     {
      "id": "cco_4",
-     "q": "What is failure demand costing us this month, and where?",
-     "answer": "Last 30 days: 503,689 avoidable contacts, £2,262,578 at channel cost. Largest: App or login failure £667,015, then Could not get through £428,402. Top friction point: App or login failure on Calls. (Cost of failure demand)",
+     "q": "What is failure demand costing us, and which reason is the biggest?",
+     "answer": "Last 30 days: 503,689 avoidable contacts, £2,262,578 at channel cost. Biggest reason: App or login failure, £667,015; then Could not get through, £428,402. (What failure demand is costing)",
      "link": {
       "label": "Go to the section",
       "href": "/natwest-pulse/v1/cco?period=brief#failure-demand"
@@ -1468,7 +1218,7 @@
     {
      "id": "cco_5",
      "q": "How do we stand against Monzo and Lloyds on service quality right now?",
-     "answer": "Service quality, Aug 2026: NatWest 12th of 17, 57% would recommend; Monzo 79%, Lloyds Bank 62%. Source: Ipsos service quality survey, personal current accounts, GB. (Where NatWest stands)",
+     "answer": "Service quality, Aug 2026: NatWest 57% would recommend, rank 6 of the six here; Monzo 79%, Lloyds Bank 62%. −22.0 pts to Monzo. ▼ down 1 since Feb 2026 (Where we stand)",
      "link": {
       "label": "Go to the section",
       "href": "/natwest-pulse/v1/cco?period=brief#peers"
@@ -1479,786 +1229,643 @@
   "7d": {
    "id": "7d",
    "compare": "vs previous 7 days",
-   "overlay": {
-    "compare_detail": "vs previous 7 days",
-    "lists": [
+   "decisions": {
+    "days": [
      {
-      "id": "priority_a",
-      "label": "Financially vulnerable (Consumer Duty)",
-      "members": 1780000,
-      "in_contact": 95053,
-      "volume": 97712,
-      "prev_volume": 99419,
-      "change_pct": -1.7,
-      "open": 9812,
-      "waiting_on_customer": 6953,
-      "not_responded_48h": 270,
-      "open_delta": null,
-      "open_change_pct": 23.5,
-      "not_responded_delta": 265,
-      "rm": {
-       "alerted": 2163,
-       "of": 4187
-      },
-      "not_responded_series": [
-       {
-        "end": "2026-09-25T07:45:00+00:00",
-        "count": 0
-       },
-       {
-        "end": "2026-10-02T07:45:00+00:00",
-        "count": 0
-       },
-       {
-        "end": "2026-10-09T07:45:00+00:00",
-        "count": 226
-       },
-       {
-        "end": "2026-10-16T07:45:00+00:00",
-        "count": 0
-       },
-       {
-        "end": "2026-10-23T07:45:00+00:00",
-        "count": 293
-       },
-       {
-        "end": "2026-10-30T07:45:00+00:00",
-        "count": 8
-       },
-       {
-        "end": "2026-11-06T07:45:00+00:00",
-        "count": 5
-       },
-       {
-        "end": "2026-11-13T07:45:00+00:00",
-        "count": 270
-       }
-      ],
-      "volume_series": [
-       {
-        "end": "2026-09-25T07:45:00+00:00",
-        "count": 87426
-       },
-       {
-        "end": "2026-10-02T07:45:00+00:00",
-        "count": 92955
-       },
-       {
-        "end": "2026-10-09T07:45:00+00:00",
-        "count": 94387
-       },
-       {
-        "end": "2026-10-16T07:45:00+00:00",
-        "count": 88888
-       },
-       {
-        "end": "2026-10-23T07:45:00+00:00",
-        "count": 94791
-       },
-       {
-        "end": "2026-10-30T07:45:00+00:00",
-        "count": 93094
-       },
-       {
-        "end": "2026-11-06T07:45:00+00:00",
-        "count": 99419
-       },
-       {
-        "end": "2026-11-13T07:45:00+00:00",
-        "count": 97712
-       }
-      ],
-      "by_channel": {
-       "calls": {
-        "volume": 45561,
-        "open": 4623,
-        "waiting_on_customer": 6013,
-        "not_responded_48h": 0
-       },
-       "whatsapp": {
-        "volume": 29616,
-        "open": 2072,
-        "waiting_on_customer": 0,
-        "not_responded_48h": 0
-       },
-       "chat": {
-        "volume": 10379,
-        "open": 1288,
-        "waiting_on_customer": 436,
-        "not_responded_48h": 0
-       },
-       "emails": {
-        "volume": 5151,
-        "open": 1463,
-        "waiting_on_customer": 0,
-        "not_responded_48h": 270
-       },
-       "social": {
-        "volume": 402,
-        "open": 51,
-        "waiting_on_customer": 45,
-        "not_responded_48h": 0
-       },
-       "branch": {
-        "volume": 6603,
-        "open": 315,
-        "waiting_on_customer": 459,
-        "not_responded_48h": 0
-       }
-      }
+      "label": "FRI 13",
+      "today": true
      },
      {
-      "id": "priority_b",
-      "label": "Recent complainants (90 days)",
-      "members": 43000,
-      "in_contact": 4761,
-      "volume": 5355,
-      "prev_volume": 4860,
-      "change_pct": 10.2,
-      "open": 784,
-      "waiting_on_customer": 245,
-      "not_responded_48h": 0,
-      "open_delta": null,
-      "open_change_pct": 35.1,
-      "not_responded_delta": 0,
-      "rm": {
-       "alerted": 202,
-       "of": 656
-      },
-      "not_responded_series": [
-       {
-        "end": "2026-09-25T07:45:00+00:00",
-        "count": 39
-       },
-       {
-        "end": "2026-10-02T07:45:00+00:00",
-        "count": 0
-       },
-       {
-        "end": "2026-10-09T07:45:00+00:00",
-        "count": 0
-       },
-       {
-        "end": "2026-10-16T07:45:00+00:00",
-        "count": 0
-       },
-       {
-        "end": "2026-10-23T07:45:00+00:00",
-        "count": 0
-       },
-       {
-        "end": "2026-10-30T07:45:00+00:00",
-        "count": 0
-       },
-       {
-        "end": "2026-11-06T07:45:00+00:00",
-        "count": 0
-       },
-       {
-        "end": "2026-11-13T07:45:00+00:00",
-        "count": 0
-       }
-      ],
-      "volume_series": [
-       {
-        "end": "2026-09-25T07:45:00+00:00",
-        "count": 4454
-       },
-       {
-        "end": "2026-10-02T07:45:00+00:00",
-        "count": 4124
-       },
-       {
-        "end": "2026-10-09T07:45:00+00:00",
-        "count": 5141
-       },
-       {
-        "end": "2026-10-16T07:45:00+00:00",
-        "count": 5432
-       },
-       {
-        "end": "2026-10-23T07:45:00+00:00",
-        "count": 5471
-       },
-       {
-        "end": "2026-10-30T07:45:00+00:00",
-        "count": 4062
-       },
-       {
-        "end": "2026-11-06T07:45:00+00:00",
-        "count": 4860
-       },
-       {
-        "end": "2026-11-13T07:45:00+00:00",
-        "count": 5355
-       }
-      ],
-      "by_channel": {
-       "calls": {
-        "volume": 2479,
-        "open": 265,
-        "waiting_on_customer": 245,
-        "not_responded_48h": 0
-       },
-       "whatsapp": {
-        "volume": 1505,
-        "open": 350,
-        "waiting_on_customer": 0,
-        "not_responded_48h": 0
-       },
-       "chat": {
-        "volume": 458,
-        "open": 22,
-        "waiting_on_customer": 0,
-        "not_responded_48h": 0
-       },
-       "emails": {
-        "volume": 125,
-        "open": 23,
-        "waiting_on_customer": 0,
-        "not_responded_48h": 0
-       },
-       "social": {
-        "volume": 145,
-        "open": 0,
-        "waiting_on_customer": 0,
-        "not_responded_48h": 0
-       },
-       "branch": {
-        "volume": 643,
-        "open": 124,
-        "waiting_on_customer": 0,
-        "not_responded_48h": 0
-       }
-      }
+      "label": "MON 16",
+      "today": false
      },
      {
-      "id": "uhni",
-      "label": "Premier",
-      "members": 750000,
-      "in_contact": 30553,
-      "volume": 32150,
-      "prev_volume": 38741,
-      "change_pct": -17.0,
-      "open": 4469,
-      "waiting_on_customer": 1926,
-      "not_responded_48h": 270,
-      "open_delta": null,
-      "open_change_pct": 30.1,
-      "not_responded_delta": 268,
-      "rm": {
-       "alerted": 1763,
-       "of": 4316
-      },
-      "not_responded_series": [
-       {
-        "end": "2026-09-25T07:45:00+00:00",
-        "count": 54
-       },
-       {
-        "end": "2026-10-02T07:45:00+00:00",
-        "count": 7
-       },
-       {
-        "end": "2026-10-09T07:45:00+00:00",
-        "count": 221
-       },
-       {
-        "end": "2026-10-16T07:45:00+00:00",
-        "count": 7
-       },
-       {
-        "end": "2026-10-23T07:45:00+00:00",
-        "count": 124
-       },
-       {
-        "end": "2026-10-30T07:45:00+00:00",
-        "count": 5
-       },
-       {
-        "end": "2026-11-06T07:45:00+00:00",
-        "count": 3
-       },
-       {
-        "end": "2026-11-13T07:45:00+00:00",
-        "count": 270
-       }
-      ],
-      "volume_series": [
-       {
-        "end": "2026-09-25T07:45:00+00:00",
-        "count": 30347
-       },
-       {
-        "end": "2026-10-02T07:45:00+00:00",
-        "count": 31450
-       },
-       {
-        "end": "2026-10-09T07:45:00+00:00",
-        "count": 34403
-       },
-       {
-        "end": "2026-10-16T07:45:00+00:00",
-        "count": 36364
-       },
-       {
-        "end": "2026-10-23T07:45:00+00:00",
-        "count": 35905
-       },
-       {
-        "end": "2026-10-30T07:45:00+00:00",
-        "count": 35833
-       },
-       {
-        "end": "2026-11-06T07:45:00+00:00",
-        "count": 38741
-       },
-       {
-        "end": "2026-11-13T07:45:00+00:00",
-        "count": 32150
-       }
-      ],
-      "by_channel": {
-       "calls": {
-        "volume": 15440,
-        "open": 2366,
-        "waiting_on_customer": 1775,
-        "not_responded_48h": 0
-       },
-       "whatsapp": {
-        "volume": 11428,
-        "open": 1111,
-        "waiting_on_customer": 28,
-        "not_responded_48h": 0
-       },
-       "chat": {
-        "volume": 1921,
-        "open": 224,
-        "waiting_on_customer": 54,
-        "not_responded_48h": 0
-       },
-       "emails": {
-        "volume": 1411,
-        "open": 615,
-        "waiting_on_customer": 9,
-        "not_responded_48h": 270
-       },
-       "social": {
-        "volume": 242,
-        "open": 5,
-        "waiting_on_customer": 7,
-        "not_responded_48h": 0
-       },
-       "branch": {
-        "volume": 1708,
-        "open": 148,
-        "waiting_on_customer": 53,
-        "not_responded_48h": 0
-       }
-      }
+      "label": "TUE 17",
+      "today": false
      },
      {
-      "id": "multi",
-      "label": "Multi-product customers (four or more products)",
-      "members": 757900,
-      "in_contact": 43899,
-      "volume": 45917,
-      "prev_volume": 47611,
-      "change_pct": -3.6,
-      "open": 6654,
-      "waiting_on_customer": 2642,
-      "not_responded_48h": 0,
-      "open_delta": null,
-      "open_change_pct": 38.4,
-      "not_responded_delta": -7,
-      "rm": {
-       "alerted": 962,
-       "of": 3409
-      },
-      "not_responded_series": [
-       {
-        "end": "2026-09-25T07:45:00+00:00",
-        "count": 46
-       },
-       {
-        "end": "2026-10-02T07:45:00+00:00",
-        "count": 5
-       },
-       {
-        "end": "2026-10-09T07:45:00+00:00",
-        "count": 9
-       },
-       {
-        "end": "2026-10-16T07:45:00+00:00",
-        "count": 5
-       },
-       {
-        "end": "2026-10-23T07:45:00+00:00",
-        "count": 172
-       },
-       {
-        "end": "2026-10-30T07:45:00+00:00",
-        "count": 1
-       },
-       {
-        "end": "2026-11-06T07:45:00+00:00",
-        "count": 8
-       },
-       {
-        "end": "2026-11-13T07:45:00+00:00",
-        "count": 0
-       }
-      ],
-      "volume_series": [
-       {
-        "end": "2026-09-25T07:45:00+00:00",
-        "count": 31131
-       },
-       {
-        "end": "2026-10-02T07:45:00+00:00",
-        "count": 36910
-       },
-       {
-        "end": "2026-10-09T07:45:00+00:00",
-        "count": 40280
-       },
-       {
-        "end": "2026-10-16T07:45:00+00:00",
-        "count": 37895
-       },
-       {
-        "end": "2026-10-23T07:45:00+00:00",
-        "count": 38500
-       },
-       {
-        "end": "2026-10-30T07:45:00+00:00",
-        "count": 41447
-       },
-       {
-        "end": "2026-11-06T07:45:00+00:00",
-        "count": 47611
-       },
-       {
-        "end": "2026-11-13T07:45:00+00:00",
-        "count": 45917
-       }
-      ],
-      "by_channel": {
-       "calls": {
-        "volume": 21930,
-        "open": 2745,
-        "waiting_on_customer": 2148,
-        "not_responded_48h": 0
-       },
-       "whatsapp": {
-        "volume": 13529,
-        "open": 2217,
-        "waiting_on_customer": 8,
-        "not_responded_48h": 0
-       },
-       "chat": {
-        "volume": 5437,
-        "open": 839,
-        "waiting_on_customer": 464,
-        "not_responded_48h": 0
-       },
-       "emails": {
-        "volume": 2349,
-        "open": 741,
-        "waiting_on_customer": 0,
-        "not_responded_48h": 0
-       },
-       "social": {
-        "volume": 74,
-        "open": 4,
-        "waiting_on_customer": 0,
-        "not_responded_48h": 0
-       },
-       "branch": {
-        "volume": 2598,
-        "open": 108,
-        "waiting_on_customer": 22,
-        "not_responded_48h": 0
-       }
-      }
+      "label": "WED 18",
+      "today": false
      },
      {
-      "id": "cues",
-      "label": "Vulnerability cues heard, not on the register",
-      "members": 3802,
-      "in_contact": 3802,
-      "volume": 3802,
-      "contacts": 3908,
-      "prev_volume": 3977,
-      "change_pct": -1.7,
-      "open": 392,
-      "waiting_on_customer": 278,
-      "not_responded_48h": 11,
-      "open_delta": null,
-      "open_change_pct": 23.5,
-      "not_responded_delta": 11,
-      "rm": {
-       "alerted": 87,
-       "of": 167
-      },
-      "owner": "Financial Health and Support lead",
-      "drivers": [
-       {
-        "label": "Health",
-        "contacts": 1407
-       },
-       {
-        "label": "Life events",
-        "contacts": 860
-       },
-       {
-        "label": "Resilience",
-        "contacts": 1094
-       },
-       {
-        "label": "Capability",
-        "contacts": 547
-       }
-      ],
-      "not_responded_series": [
-       {
-        "end": "2026-09-25T07:45:00+00:00",
-        "count": 0
-       },
-       {
-        "end": "2026-10-02T07:45:00+00:00",
-        "count": 0
-       },
-       {
-        "end": "2026-10-09T07:45:00+00:00",
-        "count": 9
-       },
-       {
-        "end": "2026-10-16T07:45:00+00:00",
-        "count": 0
-       },
-       {
-        "end": "2026-10-23T07:45:00+00:00",
-        "count": 12
-       },
-       {
-        "end": "2026-10-30T07:45:00+00:00",
-        "count": 0
-       },
-       {
-        "end": "2026-11-06T07:45:00+00:00",
-        "count": 0
-       },
-       {
-        "end": "2026-11-13T07:45:00+00:00",
-        "count": 11
-       }
-      ],
-      "volume_series": [
-       {
-        "end": "2026-09-25T07:45:00+00:00",
-        "count": 3497
-       },
-       {
-        "end": "2026-10-02T07:45:00+00:00",
-        "count": 3718
-       },
-       {
-        "end": "2026-10-09T07:45:00+00:00",
-        "count": 3775
-       },
-       {
-        "end": "2026-10-16T07:45:00+00:00",
-        "count": 3556
-       },
-       {
-        "end": "2026-10-23T07:45:00+00:00",
-        "count": 3792
-       },
-       {
-        "end": "2026-10-30T07:45:00+00:00",
-        "count": 3724
-       },
-       {
-        "end": "2026-11-06T07:45:00+00:00",
-        "count": 3977
-       },
-       {
-        "end": "2026-11-13T07:45:00+00:00",
-        "count": 3908
-       }
-      ]
+      "label": "THU 19",
+      "today": false
      }
     ],
-    "bank_response": {
-     "n": 162,
-     "m": 405,
-     "pct": 40.0,
-     "indicative": false,
-     "rows": [
-      {
-       "source": "appstore",
-       "label": "App Store",
-       "n": 78,
-       "m": 141,
-       "pct": 55.0,
-       "indicative": false
-      },
-      {
-       "source": "playstore",
-       "label": "Google Play",
-       "n": 32,
-       "m": 63,
-       "pct": 51.0,
-       "indicative": false
-      },
-      {
-       "source": "x",
-       "label": "X",
-       "n": 38,
-       "m": 151,
-       "pct": 25.0,
-       "indicative": false
-      },
-      {
-       "source": "reddit",
-       "label": "Reddit",
-       "n": 6,
-       "m": 29,
-       "pct": 21.0,
-       "indicative": false
-      },
-      {
-       "source": "trustpilot",
-       "label": "Trustpilot",
-       "n": 8,
-       "m": 21,
-       "pct": 38.0,
-       "indicative": false
-      }
-     ]
-    },
-    "high_impact_change_pct": -75.0,
-    "high_impact_delta": -3
-   },
-   "decisions": {
-    "need_you": 2,
-    "owner_acting": 3,
-    "moving": 5,
-    "themes": 286,
-    "since": {
-     "new": 1,
-     "updates": 1,
-     "unchanged": 6
-    },
-    "cards": [
+    "rows": [
      {
+      "n": 1,
       "id": "p01",
-      "status": "needs_decision",
-      "product": "Mobile app",
-      "evidence": "public",
       "title": "App update: customers on older phones say they can no longer bank",
+      "short": "App update on older phones",
       "size": "About 310,000 customers · 11% phoned or visited a branch this week, against 3%",
-      "facts": [
-       "First mention Sun 8 Nov",
-       "12 reviews on Thu 12 Nov; usually under 1 a day"
-      ],
       "question": "Write to affected customers today with their other ways to bank?",
       "owner": "Digital lead",
-      "confirmed": "confirmed the change is deliberate, for security",
+      "due": "Fri 13 Nov",
+      "flagged": "flagged 4 days before the complaints report",
+      "evidence": "public",
       "outcome": "Products and services",
+      "col": 0,
+      "per_day": 23029,
+      "per_day_label": "£23,000/day",
       "href": "/signal-brief/pattern/p01"
      },
      {
+      "n": 2,
       "id": "p02",
-      "status": "needs_decision",
-      "product": "Savings",
-      "evidence": "internal",
       "title": "Savers reading a maturity letter as a rate cut",
+      "short": "Maturity letter read as a rate cut",
       "size": "61,400 savers · 26% moved money out, against 18% · About £26m",
-      "facts": [
-       "Since Thu 22 Oct",
-       "Flagged 14 days before the complaints report"
-      ],
       "question": "Next letter batch goes Tuesday 17 November. Hold it until the corrected letter is approved?",
       "owner": "Savings Communications lead",
-      "confirmed": "confirmed what changed on 28 Oct",
+      "due": "Tue 17 Nov",
+      "flagged": "flagged 14 days before the complaints report",
+      "evidence": "internal",
       "outcome": "Consumer understanding",
+      "col": 2,
+      "per_day": 1181818,
+      "per_day_label": "£1.2m/day",
       "href": "/signal-brief/pattern/p02"
      },
      {
+      "n": 3,
       "id": "p03",
-      "status": "owner_acting",
-      "product": "Credit cards",
-      "evidence": "internal",
       "title": "Customers with a support need going quiet after a missed card payment",
-      "size": "9,800 customers · 15% got in touch after a missed payment, against 27% before",
-      "facts": [
-       "Since Mon 5 Oct",
-       "Flagged Mon 19 Oct"
-      ],
+      "short": "Support-need customers going quiet",
+      "size": "9,800 customers with a support need · 15% got in touch after a missed payment, against 27% before",
       "question": "With a colleague for review; reports Fri 20 Nov. Let the review run before you decide?",
       "owner": "Financial Health and Support lead",
-      "confirmed": null,
+      "due": "Fri 20 Nov",
+      "flagged": "flagged Mon 19 Oct",
+      "evidence": "internal",
       "outcome": "Consumer support",
+      "col": null,
+      "per_day": 1809,
+      "per_day_label": "£1,809/day",
       "href": "/signal-brief/pattern/p03"
      }
     ],
-    "stable": {
-     "fixed": 1,
-     "good_news": 2,
-     "set_aside": 0,
-     "settling": 0,
-     "within_range": 275,
-     "rows": [
-      {
-       "id": "p04",
-       "title": "Debit cards declined at the till after a reissue",
-       "status": "Fixed"
-      },
-      {
-       "id": "p07",
-       "title": "The app: \"easy to use\" is still the most common praise",
-       "status": "Good news"
-      },
-      {
-       "id": "p08",
-       "title": "Rooster Money: parents' reviews",
-       "status": "Good news"
-      }
+    "later": 1,
+    "later_from": "Thu 19 Nov"
+   },
+   "heatmap": {
+    "groups": [
+     {
+      "id": "all",
+      "label": "All customers"
+     },
+     {
+      "id": "vulnerable",
+      "label": "Vulnerable"
+     },
+     {
+      "id": "recent",
+      "label": "Recent complainants"
+     },
+     {
+      "id": "premier",
+      "label": "Premier"
+     },
+     {
+      "id": "age65",
+      "label": "65 and over"
+     }
+    ],
+    "rows": [
+     {
+      "id": "works",
+      "label": "Products and services",
+      "plain": "Products and services do what customers expect",
+      "driver": "repeat contact",
+      "cells": [
+       {
+        "group": "all",
+        "state": "strain",
+        "label": "Under strain",
+        "figure": 3.8,
+        "n": 428195,
+        "indicative": false
+       },
+       {
+        "group": "vulnerable",
+        "state": "strain",
+        "label": "Under strain",
+        "figure": 10.4,
+        "n": 97712,
+        "indicative": false
+       },
+       {
+        "group": "recent",
+        "state": "strain",
+        "label": "Under strain",
+        "figure": 10.7,
+        "n": 5355,
+        "indicative": false
+       },
+       {
+        "group": "premier",
+        "state": "strain",
+        "label": "Under strain",
+        "figure": 17.1,
+        "n": 32150,
+        "indicative": false
+       },
+       {
+        "group": "age65",
+        "state": "strain",
+        "label": "Under strain",
+        "figure": 5.5,
+        "n": 102514,
+        "indicative": false
+       }
+      ],
+      "evidence": [
+       "I",
+       "P"
+      ],
+      "patterns": [
+       "App update: customers on older phones say they can no longer bank",
+       "Debit cards declined at the till after a reissue"
+      ],
+      "changed": "New since yesterday: Under strain"
+     },
+     {
+      "id": "value",
+      "label": "Price and value",
+      "plain": "The price is fair for what customers get",
+      "driver": "fees and value",
+      "cells": [
+       {
+        "group": "all",
+        "state": "quiet",
+        "label": "Quiet",
+        "figure": 15.4,
+        "n": 428195,
+        "indicative": false
+       },
+       {
+        "group": "vulnerable",
+        "state": "quiet",
+        "label": "Quiet",
+        "figure": 14.6,
+        "n": 97712,
+        "indicative": false
+       },
+       {
+        "group": "recent",
+        "state": "quiet",
+        "label": "Quiet",
+        "figure": 9.4,
+        "n": 5355,
+        "indicative": false
+       },
+       {
+        "group": "premier",
+        "state": "quiet",
+        "label": "Quiet",
+        "figure": 9.8,
+        "n": 32150,
+        "indicative": false
+       },
+       {
+        "group": "age65",
+        "state": "quiet",
+        "label": "Quiet",
+        "figure": 14.0,
+        "n": 102514,
+        "indicative": false
+       }
+      ],
+      "evidence": [],
+      "patterns": [],
+      "changed": "No change since yesterday"
+     },
+     {
+      "id": "clear",
+      "label": "Consumer understanding",
+      "plain": "Customers understand what we tell them",
+      "driver": "letters and terms",
+      "cells": [
+       {
+        "group": "all",
+        "state": "strain",
+        "label": "Under strain",
+        "figure": 5.2,
+        "n": 428195,
+        "indicative": false
+       },
+       {
+        "group": "vulnerable",
+        "state": "building",
+        "label": "Building",
+        "figure": 2.8,
+        "n": 97712,
+        "indicative": false
+       },
+       {
+        "group": "recent",
+        "state": "building",
+        "label": "Building",
+        "figure": 0.4,
+        "n": 5355,
+        "indicative": false
+       },
+       {
+        "group": "premier",
+        "state": "strain",
+        "label": "Under strain",
+        "figure": 5.3,
+        "n": 32150,
+        "indicative": false
+       },
+       {
+        "group": "age65",
+        "state": "strain",
+        "label": "Under strain",
+        "figure": 5.1,
+        "n": 102514,
+        "indicative": false
+       }
+      ],
+      "evidence": [
+       "I"
+      ],
+      "patterns": [
+       "Savers reading a maturity letter as a rate cut"
+      ],
+      "changed": "No change since yesterday"
+     },
+     {
+      "id": "there",
+      "label": "Consumer support",
+      "plain": "Customers get help when they need it",
+      "driver": "no reply 48h+",
+      "cells": [
+       {
+        "group": "all",
+        "state": "strain",
+        "label": "Under strain",
+        "figure": 0.1,
+        "n": 428195,
+        "indicative": false
+       },
+       {
+        "group": "vulnerable",
+        "state": "strain",
+        "label": "Under strain",
+        "figure": 0.3,
+        "n": 97712,
+        "indicative": false
+       },
+       {
+        "group": "recent",
+        "state": "building",
+        "label": "Building",
+        "figure": 0.0,
+        "n": 5355,
+        "indicative": false
+       },
+       {
+        "group": "premier",
+        "state": "strain",
+        "label": "Under strain",
+        "figure": 0.8,
+        "n": 32150,
+        "indicative": false
+       },
+       {
+        "group": "age65",
+        "state": "building",
+        "label": "Building",
+        "figure": 0.0,
+        "n": 102514,
+        "indicative": false
+       }
+      ],
+      "evidence": [
+       "I"
+      ],
+      "patterns": [
+       "Customers with a support need going quiet after a missed card payment"
+      ],
+      "changed": "No change since yesterday"
+     },
+     {
+      "id": "safe",
+      "label": "Avoiding foreseeable harm",
+      "plain": "Customers are protected from fraud and scams",
+      "driver": "fraud and scams",
+      "cells": [
+       {
+        "group": "all",
+        "state": "building",
+        "label": "Building",
+        "figure": 10.2,
+        "n": 428195,
+        "indicative": false
+       },
+       {
+        "group": "vulnerable",
+        "state": "building",
+        "label": "Building",
+        "figure": 8.5,
+        "n": 97712,
+        "indicative": false
+       },
+       {
+        "group": "recent",
+        "state": "settling",
+        "label": "Settling",
+        "figure": 7.1,
+        "n": 5355,
+        "indicative": false
+       },
+       {
+        "group": "premier",
+        "state": "building",
+        "label": "Building",
+        "figure": 10.3,
+        "n": 32150,
+        "indicative": false
+       },
+       {
+        "group": "age65",
+        "state": "building",
+        "label": "Building",
+        "figure": 10.6,
+        "n": 102514,
+        "indicative": false
+       }
+      ],
+      "evidence": [
+       "I"
+      ],
+      "patterns": [
+       "Scam warnings: customers abandoning genuine payments"
+      ],
+      "changed": "No change since yesterday"
+     }
+    ],
+    "kpi": {
+     "strain": 3,
+     "strain_labels": [
+      "Products and services",
+      "Consumer understanding",
+      "Consumer support"
+     ],
+     "worse": 4,
+     "worse_line": "Vulnerable on 2 outcomes; Premier on 2 outcomes; Recent complainants on 1 outcome; 65 and over on 1 outcome",
+     "covered": 1,
+     "covered_labels": [
+      "Products and services"
      ]
-    },
-    "pattern_outcomes": {
-     "p01": "Products and services",
-     "p02": "Consumer understanding",
-     "p03": "Consumer support",
-     "p05": "Avoiding foreseeable harm",
-     "p06": "Consumer understanding",
-     "p04": "Products and services",
-     "p07": "Products and services",
-     "p08": "Products and services"
     }
    },
-   "unlogged": {
-    "now": {
-     "open": 44024,
-     "count": 1541,
-     "escalation": 25,
-     "older": 0
-    },
-    "prev": {
-     "open": 53016,
-     "count": 1856,
-     "escalation": 15,
-     "older": 0
-    },
-    "delta": -315,
-    "delta_escalation": 10,
-    "delta_older": 0,
-    "share": 3.5,
-    "escalation_share": 2.0,
-    "older_share": 0.0,
+   "gap": {
     "rows": [
+     {
+      "id": "ftr",
+      "label": "Resolved first time",
+      "all": 76.6,
+      "vulnerable": 69.3,
+      "gap": -7.3,
+      "worse": true,
+      "unit": "pts",
+      "gap_label": "−7.3 pts",
+      "prev_gap": -9.7,
+      "n_all": 428195,
+      "n_vulnerable": 97712
+     },
+     {
+      "id": "noreply",
+      "label": "No reply within 48h",
+      "all": 0.1,
+      "vulnerable": 0.3,
+      "gap": 0.2,
+      "worse": true,
+      "unit": "pts",
+      "gap_label": "+0.2 pts",
+      "prev_gap": -0.3,
+      "n_all": 428195,
+      "n_vulnerable": 97712
+     },
+     {
+      "id": "open10",
+      "label": "Open over 10 days",
+      "all": 24.4,
+      "vulnerable": 18.8,
+      "gap": -5.6,
+      "worse": false,
+      "unit": "pts",
+      "gap_label": "−5.6 pts",
+      "prev_gap": -11.1,
+      "n_all": 428195,
+      "n_vulnerable": 97712
+     },
+     {
+      "id": "complaint_rate",
+      "label": "Complaint rate per 1,000",
+      "all": 4.8,
+      "vulnerable": 7.6,
+      "gap": 2.8,
+      "worse": true,
+      "unit": "",
+      "gap_label": "+2.8",
+      "prev_gap": 2.7,
+      "n_all": 428195,
+      "n_vulnerable": 97712
+     },
+     {
+      "id": "referred_rate",
+      "label": "Referred to the Ombudsman per 1,000",
+      "all": 35.0,
+      "vulnerable": 29.5,
+      "gap": -5.5,
+      "worse": false,
+      "unit": "",
+      "gap_label": "−5.5",
+      "prev_gap": -0.8,
+      "n_all": 428195,
+      "n_vulnerable": 97712
+     },
+     {
+      "id": "repeat",
+      "label": "Repeat contact rate",
+      "all": 3.8,
+      "vulnerable": 10.4,
+      "gap": 6.6,
+      "worse": true,
+      "unit": "pts",
+      "gap_label": "+6.6 pts",
+      "prev_gap": 12.0,
+      "n_all": 428195,
+      "n_vulnerable": 97712
+     },
+     {
+      "id": "unreachable",
+      "label": "Could not get through",
+      "all": 6.9,
+      "vulnerable": 8.7,
+      "gap": 1.8,
+      "worse": true,
+      "unit": "pts",
+      "gap_label": "+1.8 pts",
+      "prev_gap": 2.1,
+      "n_all": 428195,
+      "n_vulnerable": 97712
+     }
+    ],
+    "widest": {
+     "label": "Resolved first time",
+     "gap": "−7.3 pts"
+    },
+    "open_issue": {
+     "open": 9812,
+     "alerted": 2163,
+     "of": 4187
+    },
+    "cues": {
+     "n": 3802,
+     "drivers": [
+      {
+       "label": "Health",
+       "n": 1369
+      },
+      {
+       "label": "Life events",
+       "n": 836
+      },
+      {
+       "label": "Resilience",
+       "n": 1065
+      },
+      {
+       "label": "Capability",
+       "n": 532
+      }
+     ],
+     "owner": "Financial Health and Support lead"
+    }
+   },
+   "exposure": {
+    "steps": [
+     {
+      "id": "open",
+      "label": "Open, within 8 weeks",
+      "count": 3281,
+      "delta": -579,
+      "gbp": 0,
+      "gbp_label": "£0"
+     },
+     {
+      "id": "brink",
+      "label": "Within 10 days of the deadline",
+      "count": 408,
+      "delta": 8,
+      "gbp": 48960,
+      "gbp_label": "£49,000"
+     },
+     {
+      "id": "eligible",
+      "label": "Past 8 weeks, no final response",
+      "count": 713,
+      "delta": 37,
+      "gbp": 249550,
+      "gbp_label": "£250k"
+     },
+     {
+      "id": "unhappy",
+      "label": "Unhappy with the final response",
+      "count": 3179,
+      "delta": 54,
+      "gbp": 2066350,
+      "gbp_label": "£2.1m"
+     },
+     {
+      "id": "awaiting_io",
+      "label": "Referred to the Ombudsman",
+      "count": 1210,
+      "delta": -72,
+      "gbp": 1875500,
+      "gbp_label": "£1.9m"
+     }
+    ],
+    "total": 4240360,
+    "total_label": "£4.2m",
+    "since": "vs previous 7 days",
+    "causes": [
+     {
+      "label": "Mortgage rate switch",
+      "count": 138
+     },
+     {
+      "label": "Collections and arrears conduct",
+      "count": 102
+     },
+     {
+      "label": "Faster Payments or Open Banking failure",
+      "count": 87
+     }
+    ]
+   },
+   "leak": {
+    "rows": [
+     {
+      "id": "cards",
+      "label": "Credit cards",
+      "expressed": 882,
+      "logged": 607,
+      "leak": 275,
+      "drop": 0.312
+     },
+     {
+      "id": "current_accounts",
+      "label": "Current accounts and app",
+      "expressed": 497,
+      "logged": 63,
+      "leak": 434,
+      "drop": 0.873
+     },
+     {
+      "id": "payments_fraud",
+      "label": "Payments and fraud",
+      "expressed": 248,
+      "logged": 2,
+      "leak": 246,
+      "drop": 0.992
+     },
+     {
+      "id": "savings",
+      "label": "Savings",
+      "expressed": 186,
+      "logged": 163,
+      "leak": 23,
+      "drop": 0.124
+     },
+     {
+      "id": "mortgages",
+      "label": "Mortgages",
+      "expressed": 12,
+      "logged": 10,
+      "leak": 2,
+      "drop": 0.167
+     },
+     {
+      "id": "personal_loans",
+      "label": "Personal loans",
+      "expressed": 0,
+      "logged": 0,
+      "leak": 0,
+      "drop": 0
+     }
+    ],
+    "steepest": "payments_fraud",
+    "expressed": 1825,
+    "leak": 980,
+    "share": 54.0,
+    "open": 44024,
+    "share_of_open": 2.2,
+    "ranked": [
      {
       "id": "INT-13164",
       "ref": "CMP-13164",
@@ -2527,113 +2134,63 @@
      "cost": 94309
     }
    },
-   "brief": {
-    "needs_you": [
+   "board": {
+    "cards": [
      {
-      "outcome": "PRODUCTS AND SERVICES",
-      "status": "WATCH",
-      "title": "App update: customers on older phones say they can no longer bank",
-      "text": "About 310,000 app customers on older phones; 11% phoned or visited a branch this week, against 3%. Current accounts and app: 321 public items in the window.",
-      "owner": "Digital lead"
+      "tone": "red",
+      "heading": "NEEDS A DECISION",
+      "text": "Savers are reading the maturity letter as a rate cut: 26% of 61,400 moved money out against 18% normally, about £26m. The next batch goes Tuesday 17 Nov; holding it needs your decision by Monday.",
+      "owner": "Savings Communications lead",
+      "outcome": "Consumer understanding"
      },
      {
-      "outcome": "CONSUMER UNDERSTANDING",
-      "status": "WATCH",
-      "title": "Savers reading a maturity letter as a rate cut",
-      "text": "61,400 savers whose fixed term ends; 26% moved money out, against 18%. Next letter batch Tue 17 Nov. Savings: 11 public items in the window.",
-      "owner": "Savings Communications lead"
+      "tone": "amber",
+      "heading": "BUILDING",
+      "text": "713 complaints are past 8 weeks with no final response and 333 more reach the deadline by Fri 20 Nov, most in Payments and fraud. Redress exposure on the register is about £4.2m.",
+      "owner": "Complaints lead",
+      "outcome": "Consumer support"
      },
      {
-      "outcome": "CONSUMER SUPPORT",
-      "status": "WATCH",
-      "title": "Complaints reaching the 8-week deadline",
-      "text": "333 complaints reach the final-response deadline by Fri 20 Nov; most in Payments and fraud.",
-      "owner": "Complaints lead"
+      "tone": "green",
+      "heading": "HOLDING",
+      "text": "Debit cards declined at the till after a reissue have stayed within range since 9 Oct: 212 complaints, none after 9 Oct, once old cards stayed on until the new card was first used.",
+      "owner": "Card Operations lead",
+      "outcome": "Products and services"
      }
-    ],
-    "building": [
-     {
-      "outcome": "CONSUMER SUPPORT",
-      "status": "WATCH",
-      "title": "Customers with a support need going quiet after a missed card payment",
-      "text": "9,800 customers with a support need; 15% got in touch after a missed payment, against 27% before. Credit cards: 14 public items in the window.",
-      "owner": "Financial Health and Support lead"
-     },
-     {
-      "outcome": "AVOIDING FORESEEABLE HARM",
-      "status": "WATCH",
-      "title": "Scam warnings: customers abandoning genuine payments",
-      "text": "Abandoned genuine payments after a scam warning 18% above the usual range, below the 30% line. Payments and fraud: 52 public items in the window.",
-      "owner": "Payments and Fraud lead"
-     },
-     {
-      "outcome": "CONSUMER SUPPORT",
-      "status": "WATCH",
-      "title": "Dissatisfaction not logged as a complaint",
-      "text": "1,541 open contacts express dissatisfaction with no complaint logged; 25 use escalation language.",
-      "owner": "Complaints lead"
-     }
-    ],
-    "improving": [
-     {
-      "outcome": "PRODUCTS AND SERVICES",
-      "status": "IMPROVING",
-      "title": "Debit cards declined at the till after a reissue",
-      "text": "Card declined at the till after a reissue: back within range since 9 Oct; no complaints after 9 Oct. Credit cards: 14 public items in the window.",
-      "owner": "Card Operations lead"
-     },
-     {
-      "outcome": "PRODUCTS AND SERVICES",
-      "status": "STABLE",
-      "title": "The app: \"easy to use\" is still the most common praise",
-      "text": "\"Easy to use\" remains the most common praise for the app; five-star share steady at 69%. Current accounts and app: 321 public items in the window.",
-      "owner": "Digital lead"
-     },
-     {
-      "outcome": "CONSUMER UNDERSTANDING",
-      "status": "STABLE",
-      "title": "Switch offer: what people are asking",
-      "text": "Switch-offer questions steady since late September; the top question is eligibility. Current accounts and app: 321 public items in the window.",
-      "owner": "Retail Marketing lead"
-     }
-    ],
-    "retail": {
-     "breaking": 2,
-     "hot": 3
-    }
+    ]
    },
    "ask": [
     {
      "id": "cco_1",
-     "q": "What should I decide this week, and what happens if I don't?",
-     "answer": "2 decisions this week: write to affected customers with their other ways to bank (Mobile app); hold the next letter batch on Tuesday 17 November until the corrected version is approved (Savings). If not, Tuesday's letters reach more savers and the app issue stays in public reviews. (Decisions that need you)",
+     "q": "What should I decide this week, and what does each day of waiting cost?",
+     "answer": "3 decisions on your runway: App update on older phones (due Fri 13 Nov, £23,000/day); Maturity letter read as a rate cut (due Tue 17 Nov, £1.2m/day); Support-need customers going quiet (due Fri 20 Nov, £1,809/day). Waiting keeps each cost running. (What I must decide this week)",
      "link": {
       "label": "Go to the section",
-      "href": "/natwest-pulse/v1/cco?period=7d#decisions"
+      "href": "/natwest-pulse/v1/cco?period=7d#decide"
      }
     },
     {
      "id": "cco_2",
      "q": "Where are vulnerable customers getting a worse outcome than everyone else?",
-     "answer": "Last 7 days: vulnerable customers are under strain on products and services, consumer understanding, consumer support; the same status as all customers. 3,802 customers showed vulnerability cues and are not on the register; 9,812 contacts from financially vulnerable customers are open. (Customer outcomes; Customer pulse)",
+     "answer": "Last 7 days: vulnerable customers do worse on resolved first time, no reply within 48h, complaint rate per 1,000; widest gap resolved first time, −7.3 pts. 3,802 customers show vulnerability cues and are not on the register. Heatmap: Vulnerable on 2 outcomes; Premier on 2 outcomes; Recent complainants on 1 outcome; 65 and over on 1 outcome. (The vulnerable-customer gap)",
      "link": {
       "label": "Go to the section",
-      "href": "/natwest-pulse/v1/cco?period=7d#outcomes"
+      "href": "/natwest-pulse/v1/cco?period=7d#gap"
      }
     },
     {
      "id": "cco_3",
-     "q": "How many complaints breach the 8-week clock in the next five days, and in which product?",
-     "answer": "333 complaints reach the 8-week deadline by Fri 20 Nov: Payments and fraud 193, Personal loans 42. 15 business days for payment services. (Financial Ombudsman watch)",
+     "q": "What is our Ombudsman exposure today, and how many complaints reach the 8-week deadline this week?",
+     "answer": "Redress exposure about £4.2m across the register; 1,210 referred to the Ombudsman, 713 past 8 weeks. 333 reach the 8-week deadline by Fri 20 Nov, most in Payments and fraud. (Ombudsman exposure)",
      "link": {
       "label": "Go to the section",
-      "href": "/natwest-pulse/v1/cco?period=7d#ombudsman-watch"
+      "href": "/natwest-pulse/v1/cco?period=7d#exposure"
      }
     },
     {
      "id": "cco_4",
-     "q": "What is failure demand costing us this month, and where?",
-     "answer": "Last 30 days: 503,689 avoidable contacts, £2,262,578 at channel cost. Largest: App or login failure £667,015, then Could not get through £428,402. Top friction point: App or login failure on Calls. (Cost of failure demand)",
+     "q": "What is failure demand costing us, and which reason is the biggest?",
+     "answer": "Last 30 days: 503,689 avoidable contacts, £2,262,578 at channel cost. Biggest reason: App or login failure, £667,015; then Could not get through, £428,402. (What failure demand is costing)",
      "link": {
       "label": "Go to the section",
       "href": "/natwest-pulse/v1/cco?period=7d#failure-demand"
@@ -2642,7 +2199,7 @@
     {
      "id": "cco_5",
      "q": "How do we stand against Monzo and Lloyds on service quality right now?",
-     "answer": "Service quality, Aug 2026: NatWest 12th of 17, 57% would recommend; Monzo 79%, Lloyds Bank 62%. Source: Ipsos service quality survey, personal current accounts, GB. (Where NatWest stands)",
+     "answer": "Service quality, Aug 2026: NatWest 57% would recommend, rank 6 of the six here; Monzo 79%, Lloyds Bank 62%. −22.0 pts to Monzo. ▼ down 1 since Feb 2026 (Where we stand)",
      "link": {
       "label": "Go to the section",
       "href": "/natwest-pulse/v1/cco?period=7d#peers"
@@ -2653,586 +2210,643 @@
   "30d": {
    "id": "30d",
    "compare": "vs previous 30 days",
-   "overlay": {
-    "compare_detail": "vs previous 30 days",
-    "lists": [
+   "decisions": {
+    "days": [
      {
-      "id": "priority_a",
-      "label": "Financially vulnerable (Consumer Duty)",
-      "members": 1780000,
-      "in_contact": 320978,
-      "volume": 414223,
-      "prev_volume": 391548,
-      "change_pct": 5.8,
-      "open": 12191,
-      "waiting_on_customer": 8577,
-      "not_responded_48h": 576,
-      "open_delta": null,
-      "open_change_pct": -11.3,
-      "not_responded_delta": 416,
-      "rm": {
-       "alerted": 2674,
-       "of": 5137
-      },
-      "not_responded_series": [
-       {
-        "end": "2026-09-14T07:45:00+00:00",
-        "count": 825
-       },
-       {
-        "end": "2026-10-14T07:45:00+00:00",
-        "count": 377
-       },
-       {
-        "end": "2026-11-13T07:45:00+00:00",
-        "count": 576
-       }
-      ],
-      "volume_series": [
-       {
-        "end": "2026-09-14T07:45:00+00:00",
-        "count": 368479
-       },
-       {
-        "end": "2026-10-14T07:45:00+00:00",
-        "count": 391548
-       },
-       {
-        "end": "2026-11-13T07:45:00+00:00",
-        "count": 414223
-       }
-      ],
-      "by_channel": {
-       "calls": {
-        "volume": 190219,
-        "open": 5912,
-        "waiting_on_customer": 6759,
-        "not_responded_48h": 0
-       },
-       "whatsapp": {
-        "volume": 118504,
-        "open": 2201,
-        "waiting_on_customer": 78,
-        "not_responded_48h": 132
-       },
-       "chat": {
-        "volume": 38052,
-        "open": 1402,
-        "waiting_on_customer": 436,
-        "not_responded_48h": 0
-       },
-       "emails": {
-        "volume": 23748,
-        "open": 1862,
-        "waiting_on_customer": 0,
-        "not_responded_48h": 444
-       },
-       "social": {
-        "volume": 4695,
-        "open": 88,
-        "waiting_on_customer": 45,
-        "not_responded_48h": 0
-       },
-       "branch": {
-        "volume": 39005,
-        "open": 726,
-        "waiting_on_customer": 1259,
-        "not_responded_48h": 0
-       }
-      }
+      "label": "FRI 13",
+      "today": true
      },
      {
-      "id": "priority_b",
-      "label": "Recent complainants (90 days)",
-      "members": 43000,
-      "in_contact": 15570,
-      "volume": 22219,
-      "prev_volume": 19114,
-      "change_pct": 16.2,
-      "open": 909,
-      "waiting_on_customer": 565,
-      "not_responded_48h": 0,
-      "open_delta": null,
-      "open_change_pct": 16.0,
-      "not_responded_delta": -39,
-      "rm": {
-       "alerted": 207,
-       "of": 781
-      },
-      "not_responded_series": [
-       {
-        "end": "2026-09-14T07:45:00+00:00",
-        "count": 1
-       },
-       {
-        "end": "2026-10-14T07:45:00+00:00",
-        "count": 39
-       },
-       {
-        "end": "2026-11-13T07:45:00+00:00",
-        "count": 0
-       }
-      ],
-      "volume_series": [
-       {
-        "end": "2026-09-14T07:45:00+00:00",
-        "count": 16340
-       },
-       {
-        "end": "2026-10-14T07:45:00+00:00",
-        "count": 19114
-       },
-       {
-        "end": "2026-11-13T07:45:00+00:00",
-        "count": 22219
-       }
-      ],
-      "by_channel": {
-       "calls": {
-        "volume": 10234,
-        "open": 386,
-        "waiting_on_customer": 561,
-        "not_responded_48h": 0
-       },
-       "whatsapp": {
-        "volume": 5753,
-        "open": 352,
-        "waiting_on_customer": 4,
-        "not_responded_48h": 0
-       },
-       "chat": {
-        "volume": 2604,
-        "open": 23,
-        "waiting_on_customer": 0,
-        "not_responded_48h": 0
-       },
-       "emails": {
-        "volume": 703,
-        "open": 24,
-        "waiting_on_customer": 0,
-        "not_responded_48h": 0
-       },
-       "social": {
-        "volume": 430,
-        "open": 0,
-        "waiting_on_customer": 0,
-        "not_responded_48h": 0
-       },
-       "branch": {
-        "volume": 2495,
-        "open": 124,
-        "waiting_on_customer": 0,
-        "not_responded_48h": 0
-       }
-      }
+      "label": "MON 16",
+      "today": false
      },
      {
-      "id": "uhni",
-      "label": "Premier",
-      "members": 750000,
-      "in_contact": 102036,
-      "volume": 155134,
-      "prev_volume": 141795,
-      "change_pct": 9.4,
-      "open": 5527,
-      "waiting_on_customer": 2833,
-      "not_responded_48h": 403,
-      "open_delta": null,
-      "open_change_pct": 5.5,
-      "not_responded_delta": 333,
-      "rm": {
-       "alerted": 2322,
-       "of": 5374
-      },
-      "not_responded_series": [
-       {
-        "end": "2026-09-14T07:45:00+00:00",
-        "count": 287
-       },
-       {
-        "end": "2026-10-14T07:45:00+00:00",
-        "count": 292
-       },
-       {
-        "end": "2026-11-13T07:45:00+00:00",
-        "count": 403
-       }
-      ],
-      "volume_series": [
-       {
-        "end": "2026-09-14T07:45:00+00:00",
-        "count": 125876
-       },
-       {
-        "end": "2026-10-14T07:45:00+00:00",
-        "count": 141795
-       },
-       {
-        "end": "2026-11-13T07:45:00+00:00",
-        "count": 155134
-       }
-      ],
-      "by_channel": {
-       "calls": {
-        "volume": 71505,
-        "open": 2951,
-        "waiting_on_customer": 2620,
-        "not_responded_48h": 0
-       },
-       "whatsapp": {
-        "volume": 47447,
-        "open": 1119,
-        "waiting_on_customer": 38,
-        "not_responded_48h": 121
-       },
-       "chat": {
-        "volume": 12553,
-        "open": 237,
-        "waiting_on_customer": 78,
-        "not_responded_48h": 0
-       },
-       "emails": {
-        "volume": 8398,
-        "open": 622,
-        "waiting_on_customer": 13,
-        "not_responded_48h": 277
-       },
-       "social": {
-        "volume": 2420,
-        "open": 9,
-        "waiting_on_customer": 8,
-        "not_responded_48h": 5
-       },
-       "branch": {
-        "volume": 12811,
-        "open": 589,
-        "waiting_on_customer": 76,
-        "not_responded_48h": 0
-       }
-      }
+      "label": "TUE 17",
+      "today": false
      },
      {
-      "id": "multi",
-      "label": "Multi-product customers (four or more products)",
-      "members": 757900,
-      "in_contact": 133227,
-      "volume": 187268,
-      "prev_volume": 154065,
-      "change_pct": 21.6,
-      "open": 7000,
-      "waiting_on_customer": 4230,
-      "not_responded_48h": 181,
-      "open_delta": null,
-      "open_change_pct": -11.2,
-      "not_responded_delta": -31,
-      "rm": {
-       "alerted": 993,
-       "of": 3470
-      },
-      "not_responded_series": [
-       {
-        "end": "2026-09-14T07:45:00+00:00",
-        "count": 326
-       },
-       {
-        "end": "2026-10-14T07:45:00+00:00",
-        "count": 214
-       },
-       {
-        "end": "2026-11-13T07:45:00+00:00",
-        "count": 181
-       }
-      ],
-      "volume_series": [
-       {
-        "end": "2026-09-14T07:45:00+00:00",
-        "count": 146437
-       },
-       {
-        "end": "2026-10-14T07:45:00+00:00",
-        "count": 154065
-       },
-       {
-        "end": "2026-11-13T07:45:00+00:00",
-        "count": 187268
-       }
-      ],
-      "by_channel": {
-       "calls": {
-        "volume": 85294,
-        "open": 2788,
-        "waiting_on_customer": 2912,
-        "not_responded_48h": 0
-       },
-       "whatsapp": {
-        "volume": 57315,
-        "open": 2344,
-        "waiting_on_customer": 14,
-        "not_responded_48h": 5
-       },
-       "chat": {
-        "volume": 15920,
-        "open": 952,
-        "waiting_on_customer": 476,
-        "not_responded_48h": 0
-       },
-       "emails": {
-        "volume": 10147,
-        "open": 787,
-        "waiting_on_customer": 0,
-        "not_responded_48h": 175
-       },
-       "social": {
-        "volume": 1392,
-        "open": 6,
-        "waiting_on_customer": 1,
-        "not_responded_48h": 1
-       },
-       "branch": {
-        "volume": 17200,
-        "open": 123,
-        "waiting_on_customer": 827,
-        "not_responded_48h": 0
-       }
-      }
+      "label": "WED 18",
+      "today": false
      },
      {
-      "id": "cues",
-      "label": "Vulnerability cues heard, not on the register",
-      "members": 12839,
-      "in_contact": 12839,
-      "volume": 12839,
-      "contacts": 16569,
-      "prev_volume": 15662,
-      "change_pct": 5.8,
-      "open": 488,
-      "waiting_on_customer": 343,
-      "not_responded_48h": 23,
-      "open_delta": null,
-      "open_change_pct": -11.3,
-      "not_responded_delta": 17,
-      "rm": {
-       "alerted": 107,
-       "of": 205
-      },
-      "owner": "Financial Health and Support lead",
-      "drivers": [
-       {
-        "label": "Health",
-        "contacts": 5965
-       },
-       {
-        "label": "Life events",
-        "contacts": 3645
-       },
-       {
-        "label": "Resilience",
-        "contacts": 4639
-       },
-       {
-        "label": "Capability",
-        "contacts": 2320
-       }
-      ],
-      "not_responded_series": [
-       {
-        "end": "2026-09-14T07:45:00+00:00",
-        "count": 33
-       },
-       {
-        "end": "2026-10-14T07:45:00+00:00",
-        "count": 15
-       },
-       {
-        "end": "2026-11-13T07:45:00+00:00",
-        "count": 23
-       }
-      ],
-      "volume_series": [
-       {
-        "end": "2026-09-14T07:45:00+00:00",
-        "count": 14739
-       },
-       {
-        "end": "2026-10-14T07:45:00+00:00",
-        "count": 15662
-       },
-       {
-        "end": "2026-11-13T07:45:00+00:00",
-        "count": 16569
-       }
-      ]
+      "label": "THU 19",
+      "today": false
      }
     ],
-    "bank_response": {
-     "n": 499,
-     "m": 1198,
-     "pct": 42.0,
-     "indicative": false,
-     "rows": [
-      {
-       "source": "appstore",
-       "label": "App Store",
-       "n": 224,
-       "m": 408,
-       "pct": 55.0,
-       "indicative": false
-      },
-      {
-       "source": "playstore",
-       "label": "Google Play",
-       "n": 135,
-       "m": 270,
-       "pct": 50.0,
-       "indicative": false
-      },
-      {
-       "source": "x",
-       "label": "X",
-       "n": 80,
-       "m": 318,
-       "pct": 25.0,
-       "indicative": false
-      },
-      {
-       "source": "reddit",
-       "label": "Reddit",
-       "n": 25,
-       "m": 115,
-       "pct": 22.0,
-       "indicative": false
-      },
-      {
-       "source": "trustpilot",
-       "label": "Trustpilot",
-       "n": 35,
-       "m": 87,
-       "pct": 40.0,
-       "indicative": false
-      }
-     ]
-    },
-    "high_impact_change_pct": -58.8,
-    "high_impact_delta": -20
-   },
-   "decisions": {
-    "need_you": 2,
-    "owner_acting": 3,
-    "moving": 5,
-    "themes": 286,
-    "since": {
-     "new": 1,
-     "updates": 1,
-     "unchanged": 6
-    },
-    "cards": [
+    "rows": [
      {
+      "n": 1,
       "id": "p01",
-      "status": "needs_decision",
-      "product": "Mobile app",
-      "evidence": "public",
       "title": "App update: customers on older phones say they can no longer bank",
+      "short": "App update on older phones",
       "size": "About 310,000 customers · 11% phoned or visited a branch this week, against 3%",
-      "facts": [
-       "First mention Sun 8 Nov",
-       "12 reviews on Thu 12 Nov; usually under 1 a day"
-      ],
       "question": "Write to affected customers today with their other ways to bank?",
       "owner": "Digital lead",
-      "confirmed": "confirmed the change is deliberate, for security",
+      "due": "Fri 13 Nov",
+      "flagged": "flagged 4 days before the complaints report",
+      "evidence": "public",
       "outcome": "Products and services",
+      "col": 0,
+      "per_day": 23029,
+      "per_day_label": "£23,000/day",
       "href": "/signal-brief/pattern/p01"
      },
      {
+      "n": 2,
       "id": "p02",
-      "status": "needs_decision",
-      "product": "Savings",
-      "evidence": "internal",
       "title": "Savers reading a maturity letter as a rate cut",
+      "short": "Maturity letter read as a rate cut",
       "size": "61,400 savers · 26% moved money out, against 18% · About £26m",
-      "facts": [
-       "Since Thu 22 Oct",
-       "Flagged 14 days before the complaints report"
-      ],
       "question": "Next letter batch goes Tuesday 17 November. Hold it until the corrected letter is approved?",
       "owner": "Savings Communications lead",
-      "confirmed": "confirmed what changed on 28 Oct",
+      "due": "Tue 17 Nov",
+      "flagged": "flagged 14 days before the complaints report",
+      "evidence": "internal",
       "outcome": "Consumer understanding",
+      "col": 2,
+      "per_day": 1181818,
+      "per_day_label": "£1.2m/day",
       "href": "/signal-brief/pattern/p02"
      },
      {
+      "n": 3,
       "id": "p03",
-      "status": "owner_acting",
-      "product": "Credit cards",
-      "evidence": "internal",
       "title": "Customers with a support need going quiet after a missed card payment",
-      "size": "9,800 customers · 15% got in touch after a missed payment, against 27% before",
-      "facts": [
-       "Since Mon 5 Oct",
-       "Flagged Mon 19 Oct"
-      ],
+      "short": "Support-need customers going quiet",
+      "size": "9,800 customers with a support need · 15% got in touch after a missed payment, against 27% before",
       "question": "With a colleague for review; reports Fri 20 Nov. Let the review run before you decide?",
       "owner": "Financial Health and Support lead",
-      "confirmed": null,
+      "due": "Fri 20 Nov",
+      "flagged": "flagged Mon 19 Oct",
+      "evidence": "internal",
       "outcome": "Consumer support",
+      "col": null,
+      "per_day": 1809,
+      "per_day_label": "£1,809/day",
       "href": "/signal-brief/pattern/p03"
      }
     ],
-    "stable": {
-     "fixed": 1,
-     "good_news": 2,
-     "set_aside": 0,
-     "settling": 0,
-     "within_range": 275,
-     "rows": [
-      {
-       "id": "p04",
-       "title": "Debit cards declined at the till after a reissue",
-       "status": "Fixed"
-      },
-      {
-       "id": "p07",
-       "title": "The app: \"easy to use\" is still the most common praise",
-       "status": "Good news"
-      },
-      {
-       "id": "p08",
-       "title": "Rooster Money: parents' reviews",
-       "status": "Good news"
-      }
+    "later": 1,
+    "later_from": "Thu 19 Nov"
+   },
+   "heatmap": {
+    "groups": [
+     {
+      "id": "all",
+      "label": "All customers"
+     },
+     {
+      "id": "vulnerable",
+      "label": "Vulnerable"
+     },
+     {
+      "id": "recent",
+      "label": "Recent complainants"
+     },
+     {
+      "id": "premier",
+      "label": "Premier"
+     },
+     {
+      "id": "age65",
+      "label": "65 and over"
+     }
+    ],
+    "rows": [
+     {
+      "id": "works",
+      "label": "Products and services",
+      "plain": "Products and services do what customers expect",
+      "driver": "repeat contact",
+      "cells": [
+       {
+        "group": "all",
+        "state": "strain",
+        "label": "Under strain",
+        "figure": 5.6,
+        "n": 1762847,
+        "indicative": false
+       },
+       {
+        "group": "vulnerable",
+        "state": "strain",
+        "label": "Under strain",
+        "figure": 14.8,
+        "n": 414223,
+        "indicative": false
+       },
+       {
+        "group": "recent",
+        "state": "strain",
+        "label": "Under strain",
+        "figure": 7.3,
+        "n": 22219,
+        "indicative": false
+       },
+       {
+        "group": "premier",
+        "state": "strain",
+        "label": "Under strain",
+        "figure": 21.3,
+        "n": 155134,
+        "indicative": false
+       },
+       {
+        "group": "age65",
+        "state": "strain",
+        "label": "Under strain",
+        "figure": 7.1,
+        "n": 424233,
+        "indicative": false
+       }
+      ],
+      "evidence": [
+       "I",
+       "P"
+      ],
+      "patterns": [
+       "App update: customers on older phones say they can no longer bank",
+       "Debit cards declined at the till after a reissue"
+      ],
+      "changed": "New since yesterday: Under strain"
+     },
+     {
+      "id": "value",
+      "label": "Price and value",
+      "plain": "The price is fair for what customers get",
+      "driver": "fees and value",
+      "cells": [
+       {
+        "group": "all",
+        "state": "quiet",
+        "label": "Quiet",
+        "figure": 17.9,
+        "n": 1762847,
+        "indicative": false
+       },
+       {
+        "group": "vulnerable",
+        "state": "quiet",
+        "label": "Quiet",
+        "figure": 16.8,
+        "n": 414223,
+        "indicative": false
+       },
+       {
+        "group": "recent",
+        "state": "quiet",
+        "label": "Quiet",
+        "figure": 11.4,
+        "n": 22219,
+        "indicative": false
+       },
+       {
+        "group": "premier",
+        "state": "quiet",
+        "label": "Quiet",
+        "figure": 16.3,
+        "n": 155134,
+        "indicative": false
+       },
+       {
+        "group": "age65",
+        "state": "quiet",
+        "label": "Quiet",
+        "figure": 19.8,
+        "n": 424233,
+        "indicative": false
+       }
+      ],
+      "evidence": [],
+      "patterns": [],
+      "changed": "No change since yesterday"
+     },
+     {
+      "id": "clear",
+      "label": "Consumer understanding",
+      "plain": "Customers understand what we tell them",
+      "driver": "letters and terms",
+      "cells": [
+       {
+        "group": "all",
+        "state": "strain",
+        "label": "Under strain",
+        "figure": 6.1,
+        "n": 1762847,
+        "indicative": false
+       },
+       {
+        "group": "vulnerable",
+        "state": "strain",
+        "label": "Under strain",
+        "figure": 5.7,
+        "n": 414223,
+        "indicative": false
+       },
+       {
+        "group": "recent",
+        "state": "building",
+        "label": "Building",
+        "figure": 4.6,
+        "n": 22219,
+        "indicative": false
+       },
+       {
+        "group": "premier",
+        "state": "strain",
+        "label": "Under strain",
+        "figure": 7.0,
+        "n": 155134,
+        "indicative": false
+       },
+       {
+        "group": "age65",
+        "state": "building",
+        "label": "Building",
+        "figure": 3.8,
+        "n": 424233,
+        "indicative": false
+       }
+      ],
+      "evidence": [
+       "I"
+      ],
+      "patterns": [
+       "Savers reading a maturity letter as a rate cut"
+      ],
+      "changed": "No change since yesterday"
+     },
+     {
+      "id": "there",
+      "label": "Consumer support",
+      "plain": "Customers get help when they need it",
+      "driver": "no reply 48h+",
+      "cells": [
+       {
+        "group": "all",
+        "state": "strain",
+        "label": "Under strain",
+        "figure": 0.2,
+        "n": 1762847,
+        "indicative": false
+       },
+       {
+        "group": "vulnerable",
+        "state": "strain",
+        "label": "Under strain",
+        "figure": 0.1,
+        "n": 414223,
+        "indicative": false
+       },
+       {
+        "group": "recent",
+        "state": "building",
+        "label": "Building",
+        "figure": 0.0,
+        "n": 22219,
+        "indicative": false
+       },
+       {
+        "group": "premier",
+        "state": "strain",
+        "label": "Under strain",
+        "figure": 0.3,
+        "n": 155134,
+        "indicative": false
+       },
+       {
+        "group": "age65",
+        "state": "strain",
+        "label": "Under strain",
+        "figure": 0.3,
+        "n": 424233,
+        "indicative": false
+       }
+      ],
+      "evidence": [
+       "I"
+      ],
+      "patterns": [
+       "Customers with a support need going quiet after a missed card payment"
+      ],
+      "changed": "No change since yesterday"
+     },
+     {
+      "id": "safe",
+      "label": "Avoiding foreseeable harm",
+      "plain": "Customers are protected from fraud and scams",
+      "driver": "fraud and scams",
+      "cells": [
+       {
+        "group": "all",
+        "state": "building",
+        "label": "Building",
+        "figure": 10.4,
+        "n": 1762847,
+        "indicative": false
+       },
+       {
+        "group": "vulnerable",
+        "state": "building",
+        "label": "Building",
+        "figure": 9.9,
+        "n": 414223,
+        "indicative": false
+       },
+       {
+        "group": "recent",
+        "state": "building",
+        "label": "Building",
+        "figure": 9.4,
+        "n": 22219,
+        "indicative": false
+       },
+       {
+        "group": "premier",
+        "state": "building",
+        "label": "Building",
+        "figure": 8.4,
+        "n": 155134,
+        "indicative": false
+       },
+       {
+        "group": "age65",
+        "state": "building",
+        "label": "Building",
+        "figure": 11.4,
+        "n": 424233,
+        "indicative": false
+       }
+      ],
+      "evidence": [
+       "I"
+      ],
+      "patterns": [
+       "Scam warnings: customers abandoning genuine payments"
+      ],
+      "changed": "No change since yesterday"
+     }
+    ],
+    "kpi": {
+     "strain": 3,
+     "strain_labels": [
+      "Products and services",
+      "Consumer understanding",
+      "Consumer support"
+     ],
+     "worse": 4,
+     "worse_line": "Premier on 2 outcomes; 65 and over on 2 outcomes; Vulnerable on 1 outcome; Recent complainants on 1 outcome",
+     "covered": 1,
+     "covered_labels": [
+      "Products and services"
      ]
-    },
-    "pattern_outcomes": {
-     "p01": "Products and services",
-     "p02": "Consumer understanding",
-     "p03": "Consumer support",
-     "p05": "Avoiding foreseeable harm",
-     "p06": "Consumer understanding",
-     "p04": "Products and services",
-     "p07": "Products and services",
-     "p08": "Products and services"
     }
    },
-   "unlogged": {
-    "now": {
-     "open": 55366,
-     "count": 1938,
-     "escalation": 67,
-     "older": 45
-    },
-    "prev": {
-     "open": 65312,
-     "count": 2286,
-     "escalation": 116,
-     "older": 50
-    },
-    "delta": -348,
-    "delta_escalation": -49,
-    "delta_older": -5,
-    "share": 3.5,
-    "escalation_share": 3.0,
-    "older_share": 2.0,
+   "gap": {
     "rows": [
+     {
+      "id": "ftr",
+      "label": "Resolved first time",
+      "all": 86.2,
+      "vulnerable": 74.2,
+      "gap": -12.0,
+      "worse": true,
+      "unit": "pts",
+      "gap_label": "−12.0 pts",
+      "prev_gap": -10.8,
+      "n_all": 1762847,
+      "n_vulnerable": 414223
+     },
+     {
+      "id": "noreply",
+      "label": "No reply within 48h",
+      "all": 0.2,
+      "vulnerable": 0.1,
+      "gap": -0.1,
+      "worse": false,
+      "unit": "pts",
+      "gap_label": "−0.1 pts",
+      "prev_gap": -0.2,
+      "n_all": 1762847,
+      "n_vulnerable": 414223
+     },
+     {
+      "id": "open10",
+      "label": "Open over 10 days",
+      "all": 24.4,
+      "vulnerable": 18.8,
+      "gap": -5.6,
+      "worse": false,
+      "unit": "pts",
+      "gap_label": "−5.6 pts",
+      "prev_gap": 7.9,
+      "n_all": 1762847,
+      "n_vulnerable": 414223
+     },
+     {
+      "id": "complaint_rate",
+      "label": "Complaint rate per 1,000",
+      "all": 7.2,
+      "vulnerable": 10.8,
+      "gap": 3.6,
+      "worse": true,
+      "unit": "",
+      "gap_label": "+3.6",
+      "prev_gap": 4.7,
+      "n_all": 1762847,
+      "n_vulnerable": 414223
+     },
+     {
+      "id": "referred_rate",
+      "label": "Referred to the Ombudsman per 1,000",
+      "all": 44.1,
+      "vulnerable": 29.5,
+      "gap": -14.6,
+      "worse": false,
+      "unit": "",
+      "gap_label": "−14.6",
+      "prev_gap": -16.1,
+      "n_all": 1762847,
+      "n_vulnerable": 414223
+     },
+     {
+      "id": "repeat",
+      "label": "Repeat contact rate",
+      "all": 5.6,
+      "vulnerable": 14.8,
+      "gap": 9.2,
+      "worse": true,
+      "unit": "pts",
+      "gap_label": "+9.2 pts",
+      "prev_gap": 8.4,
+      "n_all": 1762847,
+      "n_vulnerable": 414223
+     },
+     {
+      "id": "unreachable",
+      "label": "Could not get through",
+      "all": 5.9,
+      "vulnerable": 6.3,
+      "gap": 0.4,
+      "worse": true,
+      "unit": "pts",
+      "gap_label": "+0.4 pts",
+      "prev_gap": 0.0,
+      "n_all": 1762847,
+      "n_vulnerable": 414223
+     }
+    ],
+    "widest": {
+     "label": "Resolved first time",
+     "gap": "−12.0 pts"
+    },
+    "open_issue": {
+     "open": 12191,
+     "alerted": 2674,
+     "of": 5137
+    },
+    "cues": {
+     "n": 12839,
+     "drivers": [
+      {
+       "label": "Health",
+       "n": 4622
+      },
+      {
+       "label": "Life events",
+       "n": 2825
+      },
+      {
+       "label": "Resilience",
+       "n": 3595
+      },
+      {
+       "label": "Capability",
+       "n": 1797
+      }
+     ],
+     "owner": "Financial Health and Support lead"
+    }
+   },
+   "exposure": {
+    "steps": [
+     {
+      "id": "open",
+      "label": "Open, within 8 weeks",
+      "count": 3281,
+      "delta": -1468,
+      "gbp": 0,
+      "gbp_label": "£0"
+     },
+     {
+      "id": "brink",
+      "label": "Within 10 days of the deadline",
+      "count": 408,
+      "delta": -114,
+      "gbp": 48960,
+      "gbp_label": "£49,000"
+     },
+     {
+      "id": "eligible",
+      "label": "Past 8 weeks, no final response",
+      "count": 713,
+      "delta": 269,
+      "gbp": 249550,
+      "gbp_label": "£250k"
+     },
+     {
+      "id": "unhappy",
+      "label": "Unhappy with the final response",
+      "count": 3179,
+      "delta": 421,
+      "gbp": 2066350,
+      "gbp_label": "£2.1m"
+     },
+     {
+      "id": "awaiting_io",
+      "label": "Referred to the Ombudsman",
+      "count": 1210,
+      "delta": 30,
+      "gbp": 1875500,
+      "gbp_label": "£1.9m"
+     }
+    ],
+    "total": 4240360,
+    "total_label": "£4.2m",
+    "since": "vs previous 30 days",
+    "causes": [
+     {
+      "label": "Mortgage rate switch",
+      "count": 138
+     },
+     {
+      "label": "Collections and arrears conduct",
+      "count": 102
+     },
+     {
+      "label": "Faster Payments or Open Banking failure",
+      "count": 87
+     }
+    ]
+   },
+   "leak": {
+    "rows": [
+     {
+      "id": "cards",
+      "label": "Credit cards",
+      "expressed": 1044,
+      "logged": 767,
+      "leak": 277,
+      "drop": 0.265
+     },
+     {
+      "id": "current_accounts",
+      "label": "Current accounts and app",
+      "expressed": 1034,
+      "logged": 487,
+      "leak": 547,
+      "drop": 0.529
+     },
+     {
+      "id": "payments_fraud",
+      "label": "Payments and fraud",
+      "expressed": 253,
+      "logged": 7,
+      "leak": 246,
+      "drop": 0.972
+     },
+     {
+      "id": "savings",
+      "label": "Savings",
+      "expressed": 350,
+      "logged": 327,
+      "leak": 23,
+      "drop": 0.066
+     },
+     {
+      "id": "mortgages",
+      "label": "Mortgages",
+      "expressed": 14,
+      "logged": 12,
+      "leak": 2,
+      "drop": 0.143
+     },
+     {
+      "id": "personal_loans",
+      "label": "Personal loans",
+      "expressed": 503,
+      "logged": 503,
+      "leak": 0,
+      "drop": 0.0
+     }
+    ],
+    "steepest": "payments_fraud",
+    "expressed": 3198,
+    "leak": 1095,
+    "share": 34.0,
+    "open": 55366,
+    "share_of_open": 2.0,
+    "ranked": [
      {
       "id": "INT-13164",
       "ref": "CMP-13164",
@@ -3466,113 +3080,63 @@
      "cost": 415558
     }
    },
-   "brief": {
-    "needs_you": [
+   "board": {
+    "cards": [
      {
-      "outcome": "PRODUCTS AND SERVICES",
-      "status": "WATCH",
-      "title": "App update: customers on older phones say they can no longer bank",
-      "text": "About 310,000 app customers on older phones; 11% phoned or visited a branch this week, against 3%. Current accounts and app: 981 public items in the window.",
-      "owner": "Digital lead"
+      "tone": "red",
+      "heading": "NEEDS A DECISION",
+      "text": "Savers are reading the maturity letter as a rate cut: 26% of 61,400 moved money out against 18% normally, about £26m. The next batch goes Tuesday 17 Nov; holding it needs your decision by Monday.",
+      "owner": "Savings Communications lead",
+      "outcome": "Consumer understanding"
      },
      {
-      "outcome": "CONSUMER UNDERSTANDING",
-      "status": "WATCH",
-      "title": "Savers reading a maturity letter as a rate cut",
-      "text": "61,400 savers whose fixed term ends; 26% moved money out, against 18%. Next letter batch Tue 17 Nov. Savings: 33 public items in the window.",
-      "owner": "Savings Communications lead"
+      "tone": "amber",
+      "heading": "BUILDING",
+      "text": "713 complaints are past 8 weeks with no final response and 333 more reach the deadline by Fri 20 Nov, most in Payments and fraud. Redress exposure on the register is about £4.2m.",
+      "owner": "Complaints lead",
+      "outcome": "Consumer support"
      },
      {
-      "outcome": "CONSUMER SUPPORT",
-      "status": "WATCH",
-      "title": "Complaints reaching the 8-week deadline",
-      "text": "333 complaints reach the final-response deadline by Fri 20 Nov; most in Payments and fraud.",
-      "owner": "Complaints lead"
+      "tone": "green",
+      "heading": "HOLDING",
+      "text": "Debit cards declined at the till after a reissue have stayed within range since 9 Oct: 212 complaints, none after 9 Oct, once old cards stayed on until the new card was first used.",
+      "owner": "Card Operations lead",
+      "outcome": "Products and services"
      }
-    ],
-    "building": [
-     {
-      "outcome": "CONSUMER SUPPORT",
-      "status": "WATCH",
-      "title": "Customers with a support need going quiet after a missed card payment",
-      "text": "9,800 customers with a support need; 15% got in touch after a missed payment, against 27% before. Credit cards: 39 public items in the window.",
-      "owner": "Financial Health and Support lead"
-     },
-     {
-      "outcome": "AVOIDING FORESEEABLE HARM",
-      "status": "WATCH",
-      "title": "Scam warnings: customers abandoning genuine payments",
-      "text": "Abandoned genuine payments after a scam warning 18% above the usual range, below the 30% line. Payments and fraud: 121 public items in the window.",
-      "owner": "Payments and Fraud lead"
-     },
-     {
-      "outcome": "CONSUMER SUPPORT",
-      "status": "WATCH",
-      "title": "Dissatisfaction not logged as a complaint",
-      "text": "1,938 open contacts express dissatisfaction with no complaint logged; 67 use escalation language.",
-      "owner": "Complaints lead"
-     }
-    ],
-    "improving": [
-     {
-      "outcome": "PRODUCTS AND SERVICES",
-      "status": "IMPROVING",
-      "title": "Debit cards declined at the till after a reissue",
-      "text": "Card declined at the till after a reissue: back within range since 9 Oct; no complaints after 9 Oct. Credit cards: 39 public items in the window.",
-      "owner": "Card Operations lead"
-     },
-     {
-      "outcome": "PRODUCTS AND SERVICES",
-      "status": "STABLE",
-      "title": "The app: \"easy to use\" is still the most common praise",
-      "text": "\"Easy to use\" remains the most common praise for the app; five-star share steady at 69%. Current accounts and app: 981 public items in the window.",
-      "owner": "Digital lead"
-     },
-     {
-      "outcome": "CONSUMER UNDERSTANDING",
-      "status": "STABLE",
-      "title": "Switch offer: what people are asking",
-      "text": "Switch-offer questions steady since late September; the top question is eligibility. Current accounts and app: 981 public items in the window.",
-      "owner": "Retail Marketing lead"
-     }
-    ],
-    "retail": {
-     "breaking": 2,
-     "hot": 3
-    }
+    ]
    },
    "ask": [
     {
      "id": "cco_1",
-     "q": "What should I decide this week, and what happens if I don't?",
-     "answer": "2 decisions this week: write to affected customers with their other ways to bank (Mobile app); hold the next letter batch on Tuesday 17 November until the corrected version is approved (Savings). If not, Tuesday's letters reach more savers and the app issue stays in public reviews. (Decisions that need you)",
+     "q": "What should I decide this week, and what does each day of waiting cost?",
+     "answer": "3 decisions on your runway: App update on older phones (due Fri 13 Nov, £23,000/day); Maturity letter read as a rate cut (due Tue 17 Nov, £1.2m/day); Support-need customers going quiet (due Fri 20 Nov, £1,809/day). Waiting keeps each cost running. (What I must decide this week)",
      "link": {
       "label": "Go to the section",
-      "href": "/natwest-pulse/v1/cco?period=30d#decisions"
+      "href": "/natwest-pulse/v1/cco?period=30d#decide"
      }
     },
     {
      "id": "cco_2",
      "q": "Where are vulnerable customers getting a worse outcome than everyone else?",
-     "answer": "Last 30 days: vulnerable customers are under strain on products and services, consumer understanding, consumer support; the same status as all customers. 12,839 customers showed vulnerability cues and are not on the register; 12,191 contacts from financially vulnerable customers are open. (Customer outcomes; Customer pulse)",
+     "answer": "Last 30 days: vulnerable customers do worse on resolved first time, complaint rate per 1,000, repeat contact rate; widest gap resolved first time, −12.0 pts. 12,839 customers show vulnerability cues and are not on the register. Heatmap: Premier on 2 outcomes; 65 and over on 2 outcomes; Vulnerable on 1 outcome; Recent complainants on 1 outcome. (The vulnerable-customer gap)",
      "link": {
       "label": "Go to the section",
-      "href": "/natwest-pulse/v1/cco?period=30d#outcomes"
+      "href": "/natwest-pulse/v1/cco?period=30d#gap"
      }
     },
     {
      "id": "cco_3",
-     "q": "How many complaints breach the 8-week clock in the next five days, and in which product?",
-     "answer": "333 complaints reach the 8-week deadline by Fri 20 Nov: Payments and fraud 193, Personal loans 42. 15 business days for payment services. (Financial Ombudsman watch)",
+     "q": "What is our Ombudsman exposure today, and how many complaints reach the 8-week deadline this week?",
+     "answer": "Redress exposure about £4.2m across the register; 1,210 referred to the Ombudsman, 713 past 8 weeks. 333 reach the 8-week deadline by Fri 20 Nov, most in Payments and fraud. (Ombudsman exposure)",
      "link": {
       "label": "Go to the section",
-      "href": "/natwest-pulse/v1/cco?period=30d#ombudsman-watch"
+      "href": "/natwest-pulse/v1/cco?period=30d#exposure"
      }
     },
     {
      "id": "cco_4",
-     "q": "What is failure demand costing us this month, and where?",
-     "answer": "Last 30 days: 503,689 avoidable contacts, £2,262,578 at channel cost. Largest: App or login failure £667,015, then Could not get through £428,402. Top friction point: App or login failure on Calls. (Cost of failure demand)",
+     "q": "What is failure demand costing us, and which reason is the biggest?",
+     "answer": "Last 30 days: 503,689 avoidable contacts, £2,262,578 at channel cost. Biggest reason: App or login failure, £667,015; then Could not get through, £428,402. (What failure demand is costing)",
      "link": {
       "label": "Go to the section",
       "href": "/natwest-pulse/v1/cco?period=30d#failure-demand"
@@ -3581,7 +3145,7 @@
     {
      "id": "cco_5",
      "q": "How do we stand against Monzo and Lloyds on service quality right now?",
-     "answer": "Service quality, Aug 2026: NatWest 12th of 17, 57% would recommend; Monzo 79%, Lloyds Bank 62%. Source: Ipsos service quality survey, personal current accounts, GB. (Where NatWest stands)",
+     "answer": "Service quality, Aug 2026: NatWest 57% would recommend, rank 6 of the six here; Monzo 79%, Lloyds Bank 62%. −22.0 pts to Monzo. ▼ down 1 since Feb 2026 (Where we stand)",
      "link": {
       "label": "Go to the section",
       "href": "/natwest-pulse/v1/cco?period=30d#peers"
@@ -3592,1164 +3156,643 @@
   "all": {
    "id": "all",
    "compare": "vs first half",
-   "overlay": {
-    "compare_detail": "vs first half",
-    "lists": [
+   "decisions": {
+    "days": [
      {
-      "id": "priority_a",
-      "label": "Financially vulnerable (Consumer Duty)",
-      "members": 1780000,
-      "in_contact": 514862,
-      "volume": 1334976,
-      "prev_volume": 630402,
-      "change_pct": 11.8,
-      "open": 12496,
-      "waiting_on_customer": 8737,
-      "not_responded_48h": 1778,
-      "open_delta": null,
-      "open_change_pct": -3.3,
-      "not_responded_delta": -171,
-      "rm": {
-       "alerted": 2887,
-       "of": 5354
-      },
-      "not_responded_series": [
-       {
-        "end": "2026-08-14T07:45:00+00:00",
-        "count": 0
-       },
-       {
-        "end": "2026-08-21T07:45:00+00:00",
-        "count": 4
-       },
-       {
-        "end": "2026-08-28T07:45:00+00:00",
-        "count": 216
-       },
-       {
-        "end": "2026-09-04T07:45:00+00:00",
-        "count": 302
-       },
-       {
-        "end": "2026-09-11T07:45:00+00:00",
-        "count": 51
-       },
-       {
-        "end": "2026-09-18T07:45:00+00:00",
-        "count": 403
-       },
-       {
-        "end": "2026-09-25T07:45:00+00:00",
-        "count": 0
-       },
-       {
-        "end": "2026-10-02T07:45:00+00:00",
-        "count": 0
-       },
-       {
-        "end": "2026-10-09T07:45:00+00:00",
-        "count": 226
-       },
-       {
-        "end": "2026-10-16T07:45:00+00:00",
-        "count": 0
-       },
-       {
-        "end": "2026-10-23T07:45:00+00:00",
-        "count": 293
-       },
-       {
-        "end": "2026-10-30T07:45:00+00:00",
-        "count": 8
-       },
-       {
-        "end": "2026-11-06T07:45:00+00:00",
-        "count": 5
-       },
-       {
-        "end": "2026-11-13T07:45:00+00:00",
-        "count": 270
-       }
-      ],
-      "volume_series": [
-       {
-        "end": "2026-08-14T07:45:00+00:00",
-        "count": 85381
-       },
-       {
-        "end": "2026-08-21T07:45:00+00:00",
-        "count": 88533
-       },
-       {
-        "end": "2026-08-28T07:45:00+00:00",
-        "count": 92951
-       },
-       {
-        "end": "2026-09-04T07:45:00+00:00",
-        "count": 76633
-       },
-       {
-        "end": "2026-09-11T07:45:00+00:00",
-        "count": 83943
-       },
-       {
-        "end": "2026-09-18T07:45:00+00:00",
-        "count": 97471
-       },
-       {
-        "end": "2026-09-25T07:45:00+00:00",
-        "count": 87426
-       },
-       {
-        "end": "2026-10-02T07:45:00+00:00",
-        "count": 92955
-       },
-       {
-        "end": "2026-10-09T07:45:00+00:00",
-        "count": 94387
-       },
-       {
-        "end": "2026-10-16T07:45:00+00:00",
-        "count": 88888
-       },
-       {
-        "end": "2026-10-23T07:45:00+00:00",
-        "count": 94791
-       },
-       {
-        "end": "2026-10-30T07:45:00+00:00",
-        "count": 93094
-       },
-       {
-        "end": "2026-11-06T07:45:00+00:00",
-        "count": 99419
-       },
-       {
-        "end": "2026-11-13T07:45:00+00:00",
-        "count": 97712
-       }
-      ],
-      "by_channel": {
-       "calls": {
-        "volume": 607622,
-        "open": 6000,
-        "waiting_on_customer": 6845,
-        "not_responded_48h": 0
-       },
-       "whatsapp": {
-        "volume": 381344,
-        "open": 2201,
-        "waiting_on_customer": 78,
-        "not_responded_48h": 240
-       },
-       "chat": {
-        "volume": 118666,
-        "open": 1402,
-        "waiting_on_customer": 502,
-        "not_responded_48h": 0
-       },
-       "emails": {
-        "volume": 80220,
-        "open": 2067,
-        "waiting_on_customer": 0,
-        "not_responded_48h": 1133
-       },
-       "social": {
-        "volume": 14398,
-        "open": 88,
-        "waiting_on_customer": 45,
-        "not_responded_48h": 405
-       },
-       "branch": {
-        "volume": 132726,
-        "open": 738,
-        "waiting_on_customer": 1267,
-        "not_responded_48h": 0
-       }
-      }
+      "label": "FRI 13",
+      "today": true
      },
      {
-      "id": "priority_b",
-      "label": "Recent complainants (90 days)",
-      "members": 43000,
-      "in_contact": 23821,
-      "volume": 64491,
-      "prev_volume": 28031,
-      "change_pct": 30.1,
-      "open": 930,
-      "waiting_on_customer": 565,
-      "not_responded_48h": 40,
-      "open_delta": null,
-      "open_change_pct": 61.6,
-      "not_responded_delta": 0,
-      "rm": {
-       "alerted": 209,
-       "of": 802
-      },
-      "not_responded_series": [
-       {
-        "end": "2026-08-14T07:45:00+00:00",
-        "count": 0
-       },
-       {
-        "end": "2026-08-21T07:45:00+00:00",
-        "count": 0
-       },
-       {
-        "end": "2026-08-28T07:45:00+00:00",
-        "count": 0
-       },
-       {
-        "end": "2026-09-04T07:45:00+00:00",
-        "count": 1
-       },
-       {
-        "end": "2026-09-11T07:45:00+00:00",
-        "count": 0
-       },
-       {
-        "end": "2026-09-18T07:45:00+00:00",
-        "count": 0
-       },
-       {
-        "end": "2026-09-25T07:45:00+00:00",
-        "count": 39
-       },
-       {
-        "end": "2026-10-02T07:45:00+00:00",
-        "count": 0
-       },
-       {
-        "end": "2026-10-09T07:45:00+00:00",
-        "count": 0
-       },
-       {
-        "end": "2026-10-16T07:45:00+00:00",
-        "count": 0
-       },
-       {
-        "end": "2026-10-23T07:45:00+00:00",
-        "count": 0
-       },
-       {
-        "end": "2026-10-30T07:45:00+00:00",
-        "count": 0
-       },
-       {
-        "end": "2026-11-06T07:45:00+00:00",
-        "count": 0
-       },
-       {
-        "end": "2026-11-13T07:45:00+00:00",
-        "count": 0
-       }
-      ],
-      "volume_series": [
-       {
-        "end": "2026-08-14T07:45:00+00:00",
-        "count": 3691
-       },
-       {
-        "end": "2026-08-21T07:45:00+00:00",
-        "count": 4193
-       },
-       {
-        "end": "2026-08-28T07:45:00+00:00",
-        "count": 2764
-       },
-       {
-        "end": "2026-09-04T07:45:00+00:00",
-        "count": 4624
-       },
-       {
-        "end": "2026-09-11T07:45:00+00:00",
-        "count": 4238
-       },
-       {
-        "end": "2026-09-18T07:45:00+00:00",
-        "count": 3857
-       },
-       {
-        "end": "2026-09-25T07:45:00+00:00",
-        "count": 4454
-       },
-       {
-        "end": "2026-10-02T07:45:00+00:00",
-        "count": 4124
-       },
-       {
-        "end": "2026-10-09T07:45:00+00:00",
-        "count": 5141
-       },
-       {
-        "end": "2026-10-16T07:45:00+00:00",
-        "count": 5432
-       },
-       {
-        "end": "2026-10-23T07:45:00+00:00",
-        "count": 5471
-       },
-       {
-        "end": "2026-10-30T07:45:00+00:00",
-        "count": 4062
-       },
-       {
-        "end": "2026-11-06T07:45:00+00:00",
-        "count": 4860
-       },
-       {
-        "end": "2026-11-13T07:45:00+00:00",
-        "count": 5355
-       }
-      ],
-      "by_channel": {
-       "calls": {
-        "volume": 27932,
-        "open": 405,
-        "waiting_on_customer": 561,
-        "not_responded_48h": 0
-       },
-       "whatsapp": {
-        "volume": 18693,
-        "open": 352,
-        "waiting_on_customer": 4,
-        "not_responded_48h": 39
-       },
-       "chat": {
-        "volume": 5950,
-        "open": 23,
-        "waiting_on_customer": 0,
-        "not_responded_48h": 0
-       },
-       "emails": {
-        "volume": 3868,
-        "open": 26,
-        "waiting_on_customer": 0,
-        "not_responded_48h": 1
-       },
-       "social": {
-        "volume": 820,
-        "open": 0,
-        "waiting_on_customer": 0,
-        "not_responded_48h": 0
-       },
-       "branch": {
-        "volume": 7228,
-        "open": 124,
-        "waiting_on_customer": 0,
-        "not_responded_48h": 0
-       }
-      }
+      "label": "MON 16",
+      "today": false
      },
      {
-      "id": "uhni",
-      "label": "Premier",
-      "members": 750000,
-      "in_contact": 158944,
-      "volume": 478875,
-      "prev_volume": 217917,
-      "change_pct": 19.8,
-      "open": 5764,
-      "waiting_on_customer": 2877,
-      "not_responded_48h": 1005,
-      "open_delta": null,
-      "open_change_pct": 7.2,
-      "not_responded_delta": 334,
-      "rm": {
-       "alerted": 2539,
-       "of": 5611
-      },
-      "not_responded_series": [
-       {
-        "end": "2026-08-14T07:45:00+00:00",
-        "count": 12
-       },
-       {
-        "end": "2026-08-21T07:45:00+00:00",
-        "count": 11
-       },
-       {
-        "end": "2026-08-28T07:45:00+00:00",
-        "count": 3
-       },
-       {
-        "end": "2026-09-04T07:45:00+00:00",
-        "count": 17
-       },
-       {
-        "end": "2026-09-11T07:45:00+00:00",
-        "count": 1
-       },
-       {
-        "end": "2026-09-18T07:45:00+00:00",
-        "count": 261
-       },
-       {
-        "end": "2026-09-25T07:45:00+00:00",
-        "count": 54
-       },
-       {
-        "end": "2026-10-02T07:45:00+00:00",
-        "count": 7
-       },
-       {
-        "end": "2026-10-09T07:45:00+00:00",
-        "count": 221
-       },
-       {
-        "end": "2026-10-16T07:45:00+00:00",
-        "count": 7
-       },
-       {
-        "end": "2026-10-23T07:45:00+00:00",
-        "count": 124
-       },
-       {
-        "end": "2026-10-30T07:45:00+00:00",
-        "count": 5
-       },
-       {
-        "end": "2026-11-06T07:45:00+00:00",
-        "count": 3
-       },
-       {
-        "end": "2026-11-13T07:45:00+00:00",
-        "count": 270
-       }
-      ],
-      "volume_series": [
-       {
-        "end": "2026-08-14T07:45:00+00:00",
-        "count": 30109
-       },
-       {
-        "end": "2026-08-21T07:45:00+00:00",
-        "count": 27144
-       },
-       {
-        "end": "2026-08-28T07:45:00+00:00",
-        "count": 37802
-       },
-       {
-        "end": "2026-09-04T07:45:00+00:00",
-        "count": 28535
-       },
-       {
-        "end": "2026-09-11T07:45:00+00:00",
-        "count": 25835
-       },
-       {
-        "end": "2026-09-18T07:45:00+00:00",
-        "count": 32593
-       },
-       {
-        "end": "2026-09-25T07:45:00+00:00",
-        "count": 30347
-       },
-       {
-        "end": "2026-10-02T07:45:00+00:00",
-        "count": 31450
-       },
-       {
-        "end": "2026-10-09T07:45:00+00:00",
-        "count": 34403
-       },
-       {
-        "end": "2026-10-16T07:45:00+00:00",
-        "count": 36364
-       },
-       {
-        "end": "2026-10-23T07:45:00+00:00",
-        "count": 35905
-       },
-       {
-        "end": "2026-10-30T07:45:00+00:00",
-        "count": 35833
-       },
-       {
-        "end": "2026-11-06T07:45:00+00:00",
-        "count": 38741
-       },
-       {
-        "end": "2026-11-13T07:45:00+00:00",
-        "count": 32150
-       }
-      ],
-      "by_channel": {
-       "calls": {
-        "volume": 222310,
-        "open": 2969,
-        "waiting_on_customer": 2638,
-        "not_responded_48h": 0
-       },
-       "whatsapp": {
-        "volume": 136534,
-        "open": 1121,
-        "waiting_on_customer": 40,
-        "not_responded_48h": 173
-       },
-       "chat": {
-        "volume": 38697,
-        "open": 237,
-        "waiting_on_customer": 78,
-        "not_responded_48h": 0
-       },
-       "emails": {
-        "volume": 30610,
-        "open": 823,
-        "waiting_on_customer": 16,
-        "not_responded_48h": 815
-       },
-       "social": {
-        "volume": 6706,
-        "open": 9,
-        "waiting_on_customer": 8,
-        "not_responded_48h": 17
-       },
-       "branch": {
-        "volume": 44018,
-        "open": 605,
-        "waiting_on_customer": 97,
-        "not_responded_48h": 0
-       }
-      }
+      "label": "TUE 17",
+      "today": false
      },
      {
-      "id": "multi",
-      "label": "Multi-product customers (four or more products)",
-      "members": 757900,
-      "in_contact": 212602,
-      "volume": 556685,
-      "prev_volume": 251426,
-      "change_pct": 21.4,
-      "open": 7228,
-      "waiting_on_customer": 4251,
-      "not_responded_48h": 735,
-      "open_delta": null,
-      "open_change_pct": -5.2,
-      "not_responded_delta": -282,
-      "rm": {
-       "alerted": 1208,
-       "of": 3694
-      },
-      "not_responded_series": [
-       {
-        "end": "2026-08-14T07:45:00+00:00",
-        "count": 3
-       },
-       {
-        "end": "2026-08-21T07:45:00+00:00",
-        "count": 10
-       },
-       {
-        "end": "2026-08-28T07:45:00+00:00",
-        "count": 47
-       },
-       {
-        "end": "2026-09-04T07:45:00+00:00",
-        "count": 14
-       },
-       {
-        "end": "2026-09-11T07:45:00+00:00",
-        "count": 3
-       },
-       {
-        "end": "2026-09-18T07:45:00+00:00",
-        "count": 403
-       },
-       {
-        "end": "2026-09-25T07:45:00+00:00",
-        "count": 46
-       },
-       {
-        "end": "2026-10-02T07:45:00+00:00",
-        "count": 5
-       },
-       {
-        "end": "2026-10-09T07:45:00+00:00",
-        "count": 9
-       },
-       {
-        "end": "2026-10-16T07:45:00+00:00",
-        "count": 5
-       },
-       {
-        "end": "2026-10-23T07:45:00+00:00",
-        "count": 172
-       },
-       {
-        "end": "2026-10-30T07:45:00+00:00",
-        "count": 1
-       },
-       {
-        "end": "2026-11-06T07:45:00+00:00",
-        "count": 8
-       },
-       {
-        "end": "2026-11-13T07:45:00+00:00",
-        "count": 0
-       }
-      ],
-      "volume_series": [
-       {
-        "end": "2026-08-14T07:45:00+00:00",
-        "count": 36812
-       },
-       {
-        "end": "2026-08-21T07:45:00+00:00",
-        "count": 39509
-       },
-       {
-        "end": "2026-08-28T07:45:00+00:00",
-        "count": 31863
-       },
-       {
-        "end": "2026-09-04T07:45:00+00:00",
-        "count": 31093
-       },
-       {
-        "end": "2026-09-11T07:45:00+00:00",
-        "count": 33750
-       },
-       {
-        "end": "2026-09-18T07:45:00+00:00",
-        "count": 35431
-       },
-       {
-        "end": "2026-09-25T07:45:00+00:00",
-        "count": 31131
-       },
-       {
-        "end": "2026-10-02T07:45:00+00:00",
-        "count": 36910
-       },
-       {
-        "end": "2026-10-09T07:45:00+00:00",
-        "count": 40280
-       },
-       {
-        "end": "2026-10-16T07:45:00+00:00",
-        "count": 37895
-       },
-       {
-        "end": "2026-10-23T07:45:00+00:00",
-        "count": 38500
-       },
-       {
-        "end": "2026-10-30T07:45:00+00:00",
-        "count": 41447
-       },
-       {
-        "end": "2026-11-06T07:45:00+00:00",
-        "count": 47611
-       },
-       {
-        "end": "2026-11-13T07:45:00+00:00",
-        "count": 45917
-       }
-      ],
-      "by_channel": {
-       "calls": {
-        "volume": 251932,
-        "open": 2795,
-        "waiting_on_customer": 2927,
-        "not_responded_48h": 0
-       },
-       "whatsapp": {
-        "volume": 163316,
-        "open": 2344,
-        "waiting_on_customer": 15,
-        "not_responded_48h": 64
-       },
-       "chat": {
-        "volume": 48427,
-        "open": 952,
-        "waiting_on_customer": 476,
-        "not_responded_48h": 0
-       },
-       "emails": {
-        "volume": 31549,
-        "open": 994,
-        "waiting_on_customer": 1,
-        "not_responded_48h": 517
-       },
-       "social": {
-        "volume": 4940,
-        "open": 6,
-        "waiting_on_customer": 1,
-        "not_responded_48h": 154
-       },
-       "branch": {
-        "volume": 56521,
-        "open": 137,
-        "waiting_on_customer": 831,
-        "not_responded_48h": 0
-       }
-      }
+      "label": "WED 18",
+      "today": false
      },
      {
-      "id": "cues",
-      "label": "Vulnerability cues heard, not on the register",
-      "members": 20594,
-      "in_contact": 20594,
-      "volume": 20594,
-      "contacts": 53399,
-      "prev_volume": 25216,
-      "change_pct": 11.8,
-      "open": 500,
-      "waiting_on_customer": 349,
-      "not_responded_48h": 71,
-      "open_delta": null,
-      "open_change_pct": -3.3,
-      "not_responded_delta": -6,
-      "rm": {
-       "alerted": 115,
-       "of": 214
-      },
-      "owner": "Financial Health and Support lead",
-      "drivers": [
-       {
-        "label": "Health",
-        "contacts": 19224
-       },
-       {
-        "label": "Life events",
-        "contacts": 11748
-       },
-       {
-        "label": "Resilience",
-        "contacts": 14952
-       },
-       {
-        "label": "Capability",
-        "contacts": 7475
-       }
-      ],
-      "not_responded_series": [
-       {
-        "end": "2026-08-14T07:45:00+00:00",
-        "count": 0
-       },
-       {
-        "end": "2026-08-21T07:45:00+00:00",
-        "count": 0
-       },
-       {
-        "end": "2026-08-28T07:45:00+00:00",
-        "count": 9
-       },
-       {
-        "end": "2026-09-04T07:45:00+00:00",
-        "count": 12
-       },
-       {
-        "end": "2026-09-11T07:45:00+00:00",
-        "count": 2
-       },
-       {
-        "end": "2026-09-18T07:45:00+00:00",
-        "count": 16
-       },
-       {
-        "end": "2026-09-25T07:45:00+00:00",
-        "count": 0
-       },
-       {
-        "end": "2026-10-02T07:45:00+00:00",
-        "count": 0
-       },
-       {
-        "end": "2026-10-09T07:45:00+00:00",
-        "count": 9
-       },
-       {
-        "end": "2026-10-16T07:45:00+00:00",
-        "count": 0
-       },
-       {
-        "end": "2026-10-23T07:45:00+00:00",
-        "count": 12
-       },
-       {
-        "end": "2026-10-30T07:45:00+00:00",
-        "count": 0
-       },
-       {
-        "end": "2026-11-06T07:45:00+00:00",
-        "count": 0
-       },
-       {
-        "end": "2026-11-13T07:45:00+00:00",
-        "count": 11
-       }
-      ],
-      "volume_series": [
-       {
-        "end": "2026-08-14T07:45:00+00:00",
-        "count": 3415
-       },
-       {
-        "end": "2026-08-21T07:45:00+00:00",
-        "count": 3541
-       },
-       {
-        "end": "2026-08-28T07:45:00+00:00",
-        "count": 3718
-       },
-       {
-        "end": "2026-09-04T07:45:00+00:00",
-        "count": 3065
-       },
-       {
-        "end": "2026-09-11T07:45:00+00:00",
-        "count": 3358
-       },
-       {
-        "end": "2026-09-18T07:45:00+00:00",
-        "count": 3899
-       },
-       {
-        "end": "2026-09-25T07:45:00+00:00",
-        "count": 3497
-       },
-       {
-        "end": "2026-10-02T07:45:00+00:00",
-        "count": 3718
-       },
-       {
-        "end": "2026-10-09T07:45:00+00:00",
-        "count": 3775
-       },
-       {
-        "end": "2026-10-16T07:45:00+00:00",
-        "count": 3556
-       },
-       {
-        "end": "2026-10-23T07:45:00+00:00",
-        "count": 3792
-       },
-       {
-        "end": "2026-10-30T07:45:00+00:00",
-        "count": 3724
-       },
-       {
-        "end": "2026-11-06T07:45:00+00:00",
-        "count": 3977
-       },
-       {
-        "end": "2026-11-13T07:45:00+00:00",
-        "count": 3908
-       }
-      ]
+      "label": "THU 19",
+      "today": false
      }
     ],
-    "bank_response": {
-     "n": 1419,
-     "m": 3377,
-     "pct": 42.0,
-     "indicative": false,
-     "rows": [
-      {
-       "source": "appstore",
-       "label": "App Store",
-       "n": 593,
-       "m": 1079,
-       "pct": 55.0,
-       "indicative": false
-      },
-      {
-       "source": "playstore",
-       "label": "Google Play",
-       "n": 458,
-       "m": 915,
-       "pct": 50.0,
-       "indicative": false
-      },
-      {
-       "source": "x",
-       "label": "X",
-       "n": 194,
-       "m": 777,
-       "pct": 25.0,
-       "indicative": false
-      },
-      {
-       "source": "reddit",
-       "label": "Reddit",
-       "n": 83,
-       "m": 379,
-       "pct": 22.0,
-       "indicative": false
-      },
-      {
-       "source": "trustpilot",
-       "label": "Trustpilot",
-       "n": 91,
-       "m": 227,
-       "pct": 40.0,
-       "indicative": false
-      }
-     ]
-    },
-    "high_impact_change_pct": 114.3,
-    "high_impact_delta": -3,
-    "ombudsman": {
-     "provenance": "internal",
-     "as_of": "2026-11-13T07:45:00+00:00",
-     "prev_as_of": "2026-09-22T03:52:30+00:00",
-     "now": {
-      "brink": 408,
-      "eligible": 713,
-      "unhappy": 3179,
-      "awaiting_io": 1210,
-      "at_risk": 4300,
-      "open": 4402,
-      "buckets": {
-       "8-10": 75,
-       "4-7": 218,
-       "0-3": 115
-      },
-      "received": 45738
-     },
-     "prev": {
-      "brink": 522,
-      "eligible": 232,
-      "unhappy": 2617,
-      "awaiting_io": 1056,
-      "at_risk": 3371,
-      "open": 5387,
-      "buckets": {
-       "8-10": 262,
-       "4-7": 84,
-       "0-3": 176
-      },
-      "received": 21439
-     },
-     "delta": {
-      "brink": -114,
-      "eligible": 481,
-      "unhappy": 562,
-      "awaiting_io": 154,
-      "at_risk": 929,
-      "open": -985
-     },
-     "pending": 4402,
-     "io": {
-      "decided": 66549,
-      "reviewed": 62656
-     },
-     "became_eligible": 5625,
-     "on_lists": {
-      "at_risk": 3449,
-      "by_list": {
-       "priority_a": 1538,
-       "priority_b": 2731,
-       "uhni": 225,
-       "multi": 808
-      },
-      "labels": {
-       "priority_a": "Financially vulnerable (Consumer Duty)",
-       "priority_b": "Recent complainants (90 days)",
-       "uhni": "Premier",
-       "multi": "Multi-product customers (four or more products)"
-      }
-     },
-     "by_business": [
-      {
-       "id": "cards",
-       "label": "Credit cards",
-       "brink": 34,
-       "eligible": 65,
-       "unhappy": 278,
-       "awaiting_io": 229,
-       "at_risk": 377,
-       "open": 724,
-       "received": 7936
-      },
-      {
-       "id": "current_accounts",
-       "label": "Current accounts and app",
-       "brink": 51,
-       "eligible": 156,
-       "unhappy": 1413,
-       "awaiting_io": 448,
-       "at_risk": 1620,
-       "open": 1575,
-       "received": 18082
-      },
-      {
-       "id": "payments_fraud",
-       "label": "Payments and fraud",
-       "brink": 225,
-       "eligible": 415,
-       "unhappy": 342,
-       "awaiting_io": 141,
-       "at_risk": 982,
-       "open": 894,
-       "received": 9290
-      },
-      {
-       "id": "savings",
-       "label": "Savings",
-       "brink": 20,
-       "eligible": 0,
-       "unhappy": 387,
-       "awaiting_io": 141,
-       "at_risk": 407,
-       "open": 380,
-       "received": 3171
-      },
-      {
-       "id": "mortgages",
-       "label": "Mortgages",
-       "brink": 20,
-       "eligible": 54,
-       "unhappy": 336,
-       "awaiting_io": 199,
-       "at_risk": 410,
-       "open": 408,
-       "received": 4649
-      },
-      {
-       "id": "personal_loans",
-       "label": "Personal loans",
-       "brink": 58,
-       "eligible": 23,
-       "unhappy": 423,
-       "awaiting_io": 52,
-       "at_risk": 504,
-       "open": 421,
-       "received": 2610
-      }
-     ],
-     "rules": "Financial Ombudsman Service rules only (FCA DISP). The bank has 8 weeks to send a final response; 15 business days for payment-services complaints. The customer may refer the complaint to the Financial Ombudsman Service when there is no final response by then, or when unhappy with the final response, within 6 months of it. Eligibility and risk only: LisN never predicts that a customer will refer."
-    },
-    "external_change_pct": 32.4
-   },
-   "decisions": {
-    "need_you": 2,
-    "owner_acting": 3,
-    "moving": 5,
-    "themes": 286,
-    "since": {
-     "new": 1,
-     "updates": 1,
-     "unchanged": 7
-    },
-    "cards": [
+    "rows": [
      {
+      "n": 1,
       "id": "p01",
-      "status": "needs_decision",
-      "product": "Mobile app",
-      "evidence": "public",
       "title": "App update: customers on older phones say they can no longer bank",
+      "short": "App update on older phones",
       "size": "About 310,000 customers · 11% phoned or visited a branch this week, against 3%",
-      "facts": [
-       "First mention Sun 8 Nov",
-       "12 reviews on Thu 12 Nov; usually under 1 a day"
-      ],
       "question": "Write to affected customers today with their other ways to bank?",
       "owner": "Digital lead",
-      "confirmed": "confirmed the change is deliberate, for security",
+      "due": "Fri 13 Nov",
+      "flagged": "flagged 4 days before the complaints report",
+      "evidence": "public",
       "outcome": "Products and services",
+      "col": 0,
+      "per_day": 23029,
+      "per_day_label": "£23,000/day",
       "href": "/signal-brief/pattern/p01"
      },
      {
+      "n": 2,
       "id": "p02",
-      "status": "needs_decision",
-      "product": "Savings",
-      "evidence": "internal",
       "title": "Savers reading a maturity letter as a rate cut",
+      "short": "Maturity letter read as a rate cut",
       "size": "61,400 savers · 26% moved money out, against 18% · About £26m",
-      "facts": [
-       "Since Thu 22 Oct",
-       "Flagged 14 days before the complaints report"
-      ],
       "question": "Next letter batch goes Tuesday 17 November. Hold it until the corrected letter is approved?",
       "owner": "Savings Communications lead",
-      "confirmed": "confirmed what changed on 28 Oct",
+      "due": "Tue 17 Nov",
+      "flagged": "flagged 14 days before the complaints report",
+      "evidence": "internal",
       "outcome": "Consumer understanding",
+      "col": 2,
+      "per_day": 1181818,
+      "per_day_label": "£1.2m/day",
       "href": "/signal-brief/pattern/p02"
      },
      {
+      "n": 3,
       "id": "p03",
-      "status": "owner_acting",
-      "product": "Credit cards",
-      "evidence": "internal",
       "title": "Customers with a support need going quiet after a missed card payment",
-      "size": "9,800 customers · 15% got in touch after a missed payment, against 27% before",
-      "facts": [
-       "Since Mon 5 Oct",
-       "Flagged Mon 19 Oct"
-      ],
+      "short": "Support-need customers going quiet",
+      "size": "9,800 customers with a support need · 15% got in touch after a missed payment, against 27% before",
       "question": "With a colleague for review; reports Fri 20 Nov. Let the review run before you decide?",
       "owner": "Financial Health and Support lead",
-      "confirmed": null,
+      "due": "Fri 20 Nov",
+      "flagged": "flagged Mon 19 Oct",
+      "evidence": "internal",
       "outcome": "Consumer support",
+      "col": null,
+      "per_day": 1809,
+      "per_day_label": "£1,809/day",
       "href": "/signal-brief/pattern/p03"
      }
     ],
-    "stable": {
-     "fixed": 1,
-     "good_news": 2,
-     "set_aside": 1,
-     "settling": 0,
-     "within_range": 275,
-     "rows": [
-      {
-       "id": "p04",
-       "title": "Debit cards declined at the till after a reissue",
-       "status": "Fixed"
-      },
-      {
-       "id": "p07",
-       "title": "The app: \"easy to use\" is still the most common praise",
-       "status": "Good news"
-      },
-      {
-       "id": "p08",
-       "title": "Rooster Money: parents' reviews",
-       "status": "Good news"
-      },
-      {
-       "id": "p09",
-       "title": "\"Mortgage\" mentions jumped on 24 Sep",
-       "status": "Noise, set aside"
-      }
+    "later": 1,
+    "later_from": "Thu 19 Nov"
+   },
+   "heatmap": {
+    "groups": [
+     {
+      "id": "all",
+      "label": "All customers"
+     },
+     {
+      "id": "vulnerable",
+      "label": "Vulnerable"
+     },
+     {
+      "id": "recent",
+      "label": "Recent complainants"
+     },
+     {
+      "id": "premier",
+      "label": "Premier"
+     },
+     {
+      "id": "age65",
+      "label": "65 and over"
+     }
+    ],
+    "rows": [
+     {
+      "id": "works",
+      "label": "Products and services",
+      "plain": "Products and services do what customers expect",
+      "driver": "repeat contact",
+      "cells": [
+       {
+        "group": "all",
+        "state": "strain",
+        "label": "Under strain",
+        "figure": 4.5,
+        "n": 5801574,
+        "indicative": false
+       },
+       {
+        "group": "vulnerable",
+        "state": "strain",
+        "label": "Under strain",
+        "figure": 11.7,
+        "n": 1334976,
+        "indicative": false
+       },
+       {
+        "group": "recent",
+        "state": "strain",
+        "label": "Under strain",
+        "figure": 6.5,
+        "n": 64491,
+        "indicative": false
+       },
+       {
+        "group": "premier",
+        "state": "strain",
+        "label": "Under strain",
+        "figure": 17.4,
+        "n": 478875,
+        "indicative": false
+       },
+       {
+        "group": "age65",
+        "state": "strain",
+        "label": "Under strain",
+        "figure": 5.0,
+        "n": 1380868,
+        "indicative": false
+       }
+      ],
+      "evidence": [
+       "I",
+       "P"
+      ],
+      "patterns": [
+       "App update: customers on older phones say they can no longer bank",
+       "Debit cards declined at the till after a reissue"
+      ],
+      "changed": "New since yesterday: Under strain"
+     },
+     {
+      "id": "value",
+      "label": "Price and value",
+      "plain": "The price is fair for what customers get",
+      "driver": "fees and value",
+      "cells": [
+       {
+        "group": "all",
+        "state": "quiet",
+        "label": "Quiet",
+        "figure": 17.6,
+        "n": 5801574,
+        "indicative": false
+       },
+       {
+        "group": "vulnerable",
+        "state": "quiet",
+        "label": "Quiet",
+        "figure": 17.7,
+        "n": 1334976,
+        "indicative": false
+       },
+       {
+        "group": "recent",
+        "state": "quiet",
+        "label": "Quiet",
+        "figure": 16.5,
+        "n": 64491,
+        "indicative": false
+       },
+       {
+        "group": "premier",
+        "state": "quiet",
+        "label": "Quiet",
+        "figure": 17.4,
+        "n": 478875,
+        "indicative": false
+       },
+       {
+        "group": "age65",
+        "state": "quiet",
+        "label": "Quiet",
+        "figure": 18.6,
+        "n": 1380868,
+        "indicative": false
+       }
+      ],
+      "evidence": [],
+      "patterns": [],
+      "changed": "No change since yesterday"
+     },
+     {
+      "id": "clear",
+      "label": "Consumer understanding",
+      "plain": "Customers understand what we tell them",
+      "driver": "letters and terms",
+      "cells": [
+       {
+        "group": "all",
+        "state": "strain",
+        "label": "Under strain",
+        "figure": 5.9,
+        "n": 5801574,
+        "indicative": false
+       },
+       {
+        "group": "vulnerable",
+        "state": "strain",
+        "label": "Under strain",
+        "figure": 5.9,
+        "n": 1334976,
+        "indicative": false
+       },
+       {
+        "group": "recent",
+        "state": "strain",
+        "label": "Under strain",
+        "figure": 4.9,
+        "n": 64491,
+        "indicative": false
+       },
+       {
+        "group": "premier",
+        "state": "strain",
+        "label": "Under strain",
+        "figure": 6.2,
+        "n": 478875,
+        "indicative": false
+       },
+       {
+        "group": "age65",
+        "state": "strain",
+        "label": "Under strain",
+        "figure": 5.8,
+        "n": 1380868,
+        "indicative": false
+       }
+      ],
+      "evidence": [
+       "I"
+      ],
+      "patterns": [
+       "Savers reading a maturity letter as a rate cut"
+      ],
+      "changed": "No change since yesterday"
+     },
+     {
+      "id": "there",
+      "label": "Consumer support",
+      "plain": "Customers get help when they need it",
+      "driver": "no reply 48h+",
+      "cells": [
+       {
+        "group": "all",
+        "state": "strain",
+        "label": "Under strain",
+        "figure": 0.3,
+        "n": 5801574,
+        "indicative": false
+       },
+       {
+        "group": "vulnerable",
+        "state": "strain",
+        "label": "Under strain",
+        "figure": 0.1,
+        "n": 1334976,
+        "indicative": false
+       },
+       {
+        "group": "recent",
+        "state": "building",
+        "label": "Building",
+        "figure": 0.1,
+        "n": 64491,
+        "indicative": false
+       },
+       {
+        "group": "premier",
+        "state": "building",
+        "label": "Building",
+        "figure": 0.2,
+        "n": 478875,
+        "indicative": false
+       },
+       {
+        "group": "age65",
+        "state": "strain",
+        "label": "Under strain",
+        "figure": 0.3,
+        "n": 1380868,
+        "indicative": false
+       }
+      ],
+      "evidence": [
+       "I"
+      ],
+      "patterns": [
+       "Customers with a support need going quiet after a missed card payment"
+      ],
+      "changed": "No change since yesterday"
+     },
+     {
+      "id": "safe",
+      "label": "Avoiding foreseeable harm",
+      "plain": "Customers are protected from fraud and scams",
+      "driver": "fraud and scams",
+      "cells": [
+       {
+        "group": "all",
+        "state": "building",
+        "label": "Building",
+        "figure": 11.0,
+        "n": 5801574,
+        "indicative": false
+       },
+       {
+        "group": "vulnerable",
+        "state": "building",
+        "label": "Building",
+        "figure": 11.1,
+        "n": 1334976,
+        "indicative": false
+       },
+       {
+        "group": "recent",
+        "state": "building",
+        "label": "Building",
+        "figure": 9.5,
+        "n": 64491,
+        "indicative": false
+       },
+       {
+        "group": "premier",
+        "state": "building",
+        "label": "Building",
+        "figure": 11.4,
+        "n": 478875,
+        "indicative": false
+       },
+       {
+        "group": "age65",
+        "state": "building",
+        "label": "Building",
+        "figure": 10.3,
+        "n": 1380868,
+        "indicative": false
+       }
+      ],
+      "evidence": [
+       "I"
+      ],
+      "patterns": [
+       "Scam warnings: customers abandoning genuine payments"
+      ],
+      "changed": "No change since yesterday"
+     }
+    ],
+    "kpi": {
+     "strain": 3,
+     "strain_labels": [
+      "Products and services",
+      "Consumer understanding",
+      "Consumer support"
+     ],
+     "worse": 3,
+     "worse_line": "Vulnerable on 1 outcome; Recent complainants on 1 outcome; Premier on 1 outcome",
+     "covered": 1,
+     "covered_labels": [
+      "Products and services"
      ]
-    },
-    "pattern_outcomes": {
-     "p01": "Products and services",
-     "p02": "Consumer understanding",
-     "p03": "Consumer support",
-     "p05": "Avoiding foreseeable harm",
-     "p06": "Consumer understanding",
-     "p04": "Products and services",
-     "p07": "Products and services",
-     "p08": "Products and services",
-     "p09": null
     }
    },
-   "unlogged": {
-    "now": {
-     "open": 59068,
-     "count": 2067,
-     "escalation": 80,
-     "older": 174
-    },
-    "prev": {
-     "open": 53483,
-     "count": 1872,
-     "escalation": 125,
-     "older": 78
-    },
-    "delta": 195,
-    "delta_escalation": -45,
-    "delta_older": 96,
-    "share": 3.5,
-    "escalation_share": 4.0,
-    "older_share": 8.0,
+   "gap": {
     "rows": [
+     {
+      "id": "ftr",
+      "label": "Resolved first time",
+      "all": 91.2,
+      "vulnerable": 81.2,
+      "gap": -10.0,
+      "worse": true,
+      "unit": "pts",
+      "gap_label": "−10.0 pts",
+      "prev_gap": -7.4,
+      "n_all": 5801574,
+      "n_vulnerable": 1334976
+     },
+     {
+      "id": "noreply",
+      "label": "No reply within 48h",
+      "all": 0.3,
+      "vulnerable": 0.1,
+      "gap": -0.2,
+      "worse": false,
+      "unit": "pts",
+      "gap_label": "−0.2 pts",
+      "prev_gap": -0.1,
+      "n_all": 5801574,
+      "n_vulnerable": 1334976
+     },
+     {
+      "id": "open10",
+      "label": "Open over 10 days",
+      "all": 24.4,
+      "vulnerable": 18.8,
+      "gap": -5.6,
+      "worse": false,
+      "unit": "pts",
+      "gap_label": "−5.6 pts",
+      "prev_gap": 7.3,
+      "n_all": 5801574,
+      "n_vulnerable": 1334976
+     },
+     {
+      "id": "complaint_rate",
+      "label": "Complaint rate per 1,000",
+      "all": 7.9,
+      "vulnerable": 11.2,
+      "gap": 3.3,
+      "worse": true,
+      "unit": "",
+      "gap_label": "+3.3",
+      "prev_gap": 2.5,
+      "n_all": 5801574,
+      "n_vulnerable": 1334976
+     },
+     {
+      "id": "referred_rate",
+      "label": "Referred to the Ombudsman per 1,000",
+      "all": 45.8,
+      "vulnerable": 45.8,
+      "gap": 0.0,
+      "worse": false,
+      "unit": "",
+      "gap_label": "0.0",
+      "prev_gap": 21.8,
+      "n_all": 5801574,
+      "n_vulnerable": 1334976
+     },
+     {
+      "id": "repeat",
+      "label": "Repeat contact rate",
+      "all": 4.5,
+      "vulnerable": 11.7,
+      "gap": 7.2,
+      "worse": true,
+      "unit": "pts",
+      "gap_label": "+7.2 pts",
+      "prev_gap": 5.1,
+      "n_all": 5801574,
+      "n_vulnerable": 1334976
+     },
+     {
+      "id": "unreachable",
+      "label": "Could not get through",
+      "all": 5.8,
+      "vulnerable": 6.6,
+      "gap": 0.8,
+      "worse": true,
+      "unit": "pts",
+      "gap_label": "+0.8 pts",
+      "prev_gap": 1.8,
+      "n_all": 5801574,
+      "n_vulnerable": 1334976
+     }
+    ],
+    "widest": {
+     "label": "Resolved first time",
+     "gap": "−10.0 pts"
+    },
+    "open_issue": {
+     "open": 12496,
+     "alerted": 2887,
+     "of": 5354
+    },
+    "cues": {
+     "n": 20594,
+     "drivers": [
+      {
+       "label": "Health",
+       "n": 7414
+      },
+      {
+       "label": "Life events",
+       "n": 4531
+      },
+      {
+       "label": "Resilience",
+       "n": 5766
+      },
+      {
+       "label": "Capability",
+       "n": 2883
+      }
+     ],
+     "owner": "Financial Health and Support lead"
+    }
+   },
+   "exposure": {
+    "steps": [
+     {
+      "id": "open",
+      "label": "Open, within 8 weeks",
+      "count": 3281,
+      "delta": -1352,
+      "gbp": 0,
+      "gbp_label": "£0"
+     },
+     {
+      "id": "brink",
+      "label": "Within 10 days of the deadline",
+      "count": 408,
+      "delta": -114,
+      "gbp": 48960,
+      "gbp_label": "£49,000"
+     },
+     {
+      "id": "eligible",
+      "label": "Past 8 weeks, no final response",
+      "count": 713,
+      "delta": 481,
+      "gbp": 249550,
+      "gbp_label": "£250k"
+     },
+     {
+      "id": "unhappy",
+      "label": "Unhappy with the final response",
+      "count": 3179,
+      "delta": 562,
+      "gbp": 2066350,
+      "gbp_label": "£2.1m"
+     },
+     {
+      "id": "awaiting_io",
+      "label": "Referred to the Ombudsman",
+      "count": 1210,
+      "delta": 154,
+      "gbp": 1875500,
+      "gbp_label": "£1.9m"
+     }
+    ],
+    "total": 4240360,
+    "total_label": "£4.2m",
+    "since": "vs first half",
+    "causes": [
+     {
+      "label": "Mortgage rate switch",
+      "count": 138
+     },
+     {
+      "label": "Collections and arrears conduct",
+      "count": 102
+     },
+     {
+      "label": "Faster Payments or Open Banking failure",
+      "count": 87
+     }
+    ]
+   },
+   "leak": {
+    "rows": [
+     {
+      "id": "cards",
+      "label": "Credit cards",
+      "expressed": 1254,
+      "logged": 977,
+      "leak": 277,
+      "drop": 0.221
+     },
+     {
+      "id": "current_accounts",
+      "label": "Current accounts and app",
+      "expressed": 1055,
+      "logged": 508,
+      "leak": 547,
+      "drop": 0.518
+     },
+     {
+      "id": "payments_fraud",
+      "label": "Payments and fraud",
+      "expressed": 335,
+      "logged": 89,
+      "leak": 246,
+      "drop": 0.734
+     },
+     {
+      "id": "savings",
+      "label": "Savings",
+      "expressed": 350,
+      "logged": 327,
+      "leak": 23,
+      "drop": 0.066
+     },
+     {
+      "id": "mortgages",
+      "label": "Mortgages",
+      "expressed": 208,
+      "logged": 206,
+      "leak": 2,
+      "drop": 0.01
+     },
+     {
+      "id": "personal_loans",
+      "label": "Personal loans",
+      "expressed": 503,
+      "logged": 503,
+      "leak": 0,
+      "drop": 0.0
+     }
+    ],
+    "steepest": "payments_fraud",
+    "expressed": 3705,
+    "leak": 1095,
+    "share": 30.0,
+    "open": 59068,
+    "share_of_open": 1.9,
+    "ranked": [
      {
       "id": "INT-13164",
       "ref": "CMP-13164",
@@ -5060,113 +4103,63 @@
      "cost": 1219400
     }
    },
-   "brief": {
-    "needs_you": [
+   "board": {
+    "cards": [
      {
-      "outcome": "PRODUCTS AND SERVICES",
-      "status": "WATCH",
-      "title": "App update: customers on older phones say they can no longer bank",
-      "text": "About 310,000 app customers on older phones; 11% phoned or visited a branch this week, against 3%. Current accounts and app: 2,750 public items in the window.",
-      "owner": "Digital lead"
+      "tone": "red",
+      "heading": "NEEDS A DECISION",
+      "text": "Savers are reading the maturity letter as a rate cut: 26% of 61,400 moved money out against 18% normally, about £26m. The next batch goes Tuesday 17 Nov; holding it needs your decision by Monday.",
+      "owner": "Savings Communications lead",
+      "outcome": "Consumer understanding"
      },
      {
-      "outcome": "CONSUMER UNDERSTANDING",
-      "status": "WATCH",
-      "title": "Savers reading a maturity letter as a rate cut",
-      "text": "61,400 savers whose fixed term ends; 26% moved money out, against 18%. Next letter batch Tue 17 Nov. Savings: 75 public items in the window.",
-      "owner": "Savings Communications lead"
+      "tone": "amber",
+      "heading": "BUILDING",
+      "text": "713 complaints are past 8 weeks with no final response and 333 more reach the deadline by Fri 20 Nov, most in Payments and fraud. Redress exposure on the register is about £4.2m.",
+      "owner": "Complaints lead",
+      "outcome": "Consumer support"
      },
      {
-      "outcome": "CONSUMER SUPPORT",
-      "status": "WATCH",
-      "title": "Complaints reaching the 8-week deadline",
-      "text": "333 complaints reach the final-response deadline by Fri 20 Nov; most in Payments and fraud.",
-      "owner": "Complaints lead"
+      "tone": "green",
+      "heading": "HOLDING",
+      "text": "Debit cards declined at the till after a reissue have stayed within range since 9 Oct: 212 complaints, none after 9 Oct, once old cards stayed on until the new card was first used.",
+      "owner": "Card Operations lead",
+      "outcome": "Products and services"
      }
-    ],
-    "building": [
-     {
-      "outcome": "CONSUMER SUPPORT",
-      "status": "WATCH",
-      "title": "Customers with a support need going quiet after a missed card payment",
-      "text": "9,800 customers with a support need; 15% got in touch after a missed payment, against 27% before. Credit cards: 148 public items in the window.",
-      "owner": "Financial Health and Support lead"
-     },
-     {
-      "outcome": "AVOIDING FORESEEABLE HARM",
-      "status": "WATCH",
-      "title": "Scam warnings: customers abandoning genuine payments",
-      "text": "Abandoned genuine payments after a scam warning 18% above the usual range, below the 30% line. Payments and fraud: 328 public items in the window.",
-      "owner": "Payments and Fraud lead"
-     },
-     {
-      "outcome": "CONSUMER SUPPORT",
-      "status": "WATCH",
-      "title": "Dissatisfaction not logged as a complaint",
-      "text": "2,067 open contacts express dissatisfaction with no complaint logged; 80 use escalation language.",
-      "owner": "Complaints lead"
-     }
-    ],
-    "improving": [
-     {
-      "outcome": "PRODUCTS AND SERVICES",
-      "status": "IMPROVING",
-      "title": "Debit cards declined at the till after a reissue",
-      "text": "Card declined at the till after a reissue: back within range since 9 Oct; no complaints after 9 Oct. Credit cards: 148 public items in the window.",
-      "owner": "Card Operations lead"
-     },
-     {
-      "outcome": "PRODUCTS AND SERVICES",
-      "status": "STABLE",
-      "title": "The app: \"easy to use\" is still the most common praise",
-      "text": "\"Easy to use\" remains the most common praise for the app; five-star share steady at 69%. Current accounts and app: 2,750 public items in the window.",
-      "owner": "Digital lead"
-     },
-     {
-      "outcome": "CONSUMER UNDERSTANDING",
-      "status": "STABLE",
-      "title": "Switch offer: what people are asking",
-      "text": "Switch-offer questions steady since late September; the top question is eligibility. Current accounts and app: 2,750 public items in the window.",
-      "owner": "Retail Marketing lead"
-     }
-    ],
-    "retail": {
-     "breaking": 2,
-     "hot": 3
-    }
+    ]
    },
    "ask": [
     {
      "id": "cco_1",
-     "q": "What should I decide this week, and what happens if I don't?",
-     "answer": "2 decisions this week: write to affected customers with their other ways to bank (Mobile app); hold the next letter batch on Tuesday 17 November until the corrected version is approved (Savings). If not, Tuesday's letters reach more savers and the app issue stays in public reviews. (Decisions that need you)",
+     "q": "What should I decide this week, and what does each day of waiting cost?",
+     "answer": "3 decisions on your runway: App update on older phones (due Fri 13 Nov, £23,000/day); Maturity letter read as a rate cut (due Tue 17 Nov, £1.2m/day); Support-need customers going quiet (due Fri 20 Nov, £1,809/day). Waiting keeps each cost running. (What I must decide this week)",
      "link": {
       "label": "Go to the section",
-      "href": "/natwest-pulse/v1/cco?period=all#decisions"
+      "href": "/natwest-pulse/v1/cco?period=all#decide"
      }
     },
     {
      "id": "cco_2",
      "q": "Where are vulnerable customers getting a worse outcome than everyone else?",
-     "answer": "Full window: vulnerable customers are under strain on products and services, consumer understanding, consumer support; the same status as all customers. 20,594 customers showed vulnerability cues and are not on the register; 12,496 contacts from financially vulnerable customers are open. (Customer outcomes; Customer pulse)",
+     "answer": "Full window: vulnerable customers do worse on resolved first time, complaint rate per 1,000, repeat contact rate; widest gap resolved first time, −10.0 pts. 20,594 customers show vulnerability cues and are not on the register. Heatmap: Vulnerable on 1 outcome; Recent complainants on 1 outcome; Premier on 1 outcome. (The vulnerable-customer gap)",
      "link": {
       "label": "Go to the section",
-      "href": "/natwest-pulse/v1/cco?period=all#outcomes"
+      "href": "/natwest-pulse/v1/cco?period=all#gap"
      }
     },
     {
      "id": "cco_3",
-     "q": "How many complaints breach the 8-week clock in the next five days, and in which product?",
-     "answer": "333 complaints reach the 8-week deadline by Fri 20 Nov: Payments and fraud 193, Personal loans 42. 15 business days for payment services. (Financial Ombudsman watch)",
+     "q": "What is our Ombudsman exposure today, and how many complaints reach the 8-week deadline this week?",
+     "answer": "Redress exposure about £4.2m across the register; 1,210 referred to the Ombudsman, 713 past 8 weeks. 333 reach the 8-week deadline by Fri 20 Nov, most in Payments and fraud. (Ombudsman exposure)",
      "link": {
       "label": "Go to the section",
-      "href": "/natwest-pulse/v1/cco?period=all#ombudsman-watch"
+      "href": "/natwest-pulse/v1/cco?period=all#exposure"
      }
     },
     {
      "id": "cco_4",
-     "q": "What is failure demand costing us this month, and where?",
-     "answer": "Last 30 days: 503,689 avoidable contacts, £2,262,578 at channel cost. Largest: App or login failure £667,015, then Could not get through £428,402. Top friction point: App or login failure on Calls. (Cost of failure demand)",
+     "q": "What is failure demand costing us, and which reason is the biggest?",
+     "answer": "Last 30 days: 503,689 avoidable contacts, £2,262,578 at channel cost. Biggest reason: App or login failure, £667,015; then Could not get through, £428,402. (What failure demand is costing)",
      "link": {
       "label": "Go to the section",
       "href": "/natwest-pulse/v1/cco?period=all#failure-demand"
@@ -5175,7 +4168,7 @@
     {
      "id": "cco_5",
      "q": "How do we stand against Monzo and Lloyds on service quality right now?",
-     "answer": "Service quality, Aug 2026: NatWest 12th of 17, 57% would recommend; Monzo 79%, Lloyds Bank 62%. Source: Ipsos service quality survey, personal current accounts, GB. (Where NatWest stands)",
+     "answer": "Service quality, Aug 2026: NatWest 57% would recommend, rank 6 of the six here; Monzo 79%, Lloyds Bank 62%. −22.0 pts to Monzo. ▼ down 1 since Feb 2026 (Where we stand)",
      "link": {
       "label": "Go to the section",
       "href": "/natwest-pulse/v1/cco?period=all#peers"

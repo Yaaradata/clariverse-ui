@@ -31,6 +31,11 @@ const ROUTES = JSON.parse(fs.readFileSync("scripts/routes_natwest.json", "utf8")
   (r) => !r.includes("/signal/") || r.endsWith("/signal/complaint_handling"),
 );
 ROUTES.unshift("/role-based", "/role-based/natwest_bank");
+// ONLY=/cco,/mds-office runs the routes whose path ends with one of these (NW-D115: the CCO page against mds-office).
+if (process.env.ONLY) {
+  const only = process.env.ONLY.split(",");
+  ROUTES.splice(0, ROUTES.length, ...ROUTES.filter((r) => only.some((o) => r.split("?")[0].endsWith(o))));
+}
 const THEMES = (process.env.THEMES ?? "dark,light").split(",");
 const FONT_DIR = `${process.env.FONTSOURCE_DIR}/`;
 const fontCss = [

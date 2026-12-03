@@ -1333,78 +1333,100 @@ Numbered from NW-D45: NW-D40 to NW-D44 were already used by Pass 2 (§8–11 and
   (sentiment on X and Reddit is not checked). Total signals keep the review-based shares and the public Responded figure.
 - **NW-D102 · Back to roles (Usha, 17 Nov).** The sidebar's foot button is now "Back to roles" (to the NatWest role
   list, as on IndusInd) instead of "Ask LisN"; Ask LisN stays as the fixed bar on top (NW-D99).
-- **NW-D103..NW-D115 · Chief Customer Officer role (CCO build brief, 3 Dec).** The brief numbers its decisions
-  NW-D101..NW-D112. NW-D101 and NW-D102 were already taken, so they are logged here as NW-D103..NW-D114. The mapping
-  is: brief D101 → NW-D103, D102 → D104, D103 → D105, D104 → D106, D105 → D107, D106 → D108, D107 → D109,
-  D108 → D110, D109 → D111, D110 → D112, D111 → D113, D112 → D114. NW-D115 is the lint and crawl scope this build
-  added. Data: `scripts/natwest_pulse/cco.py` → `data/out/natwest_pulse/cco.json`. Provenance (ANCHOR / DERIVED /
-  ASSUMPTION): `docs/natwest/volume_validation.md`. Page: `/natwest-pulse/v1/cco`, `components/natwest-pulse/CcoView.tsx`.
-- **NW-D103 · Layout parity (brief D101).** The page reuses only the Head of CX components, tokens and grid
-  (`Shell`, `Tile`, `Table`, `ListCard`, `ExternalBlock`, `OmbudsmanBlock`, `BriefColumn`, `primitives`). No new
-  primitive, colour, font or spacing value. Where a section needed its own content, a React context
-  (`CcoVariantContext` in `Pulse.tsx`) carries it. With no provider, `/mds-office` renders as before. Small optional
-  props were added to existing components: `Shell` footer, rail item and Ask questions; `Ombudsman` note; `Brief` owner;
-  `Table` column widths and bold rows; `ProvenanceTag` label.
-- **NW-D104 · Route, role card, header (brief D102).** Route `/natwest-pulse/v1/cco`. The role list reads
-  Head of CX · Chief Customer Officer · Group Executive (`natwestBankIndustry.ts`, `registry.tsx`). The header and the
-  four windows match the Head of CX page. Comparisons: Morning brief vs 12 Nov; 7 and 30 days vs the previous 7 and 30;
-  Full window vs its first half. The Group Executive "illustrative" banner and chips do not carry over; internal
-  figures use the plain Internal chip (NW-D100). Footer as the brief gives it, plus "Data frozen 13 Nov 2026, 07:45".
-- **NW-D105 · Decisions that need you (brief D103).** KPI strip (needs you · owner acting · moving · themes watched)
-  and three decision cards from the Group Executive bundle (p01 app update, p02 maturity letters, p03 support need),
-  each with Accept / Assign to someone else / Not now. A choice is recorded in this session's decision log (13 Nov,
-  Chief Customer Officer). A collapsed "Stable" row lists fixed, good-news, set-aside, settling and within-range themes.
-- **NW-D106 · Consumer Duty outcomes (brief D104).** Five outcomes × All customers / Vulnerable customers, with
-  evidence, pattern count and "changed since yesterday". Open item: Vulnerable equals All on every row, because All is
-  already Under strain on both seeded outcomes and the rule caps at Under strain.
-- **NW-D107 · Where NatWest stands (brief D105).** Four tiles with real public data, fetched 3 Dec into
-  `data/raw/natwest/peers/2026-12-03/` (gitignored; manifest with source URLs):
-  - Financial Ombudsman uphold rate, Apr–Sep 2026.
-  - Ipsos service quality rank (12th of 17), Aug 2026.
-  - App rating (App Store and Google Play UK), 3 Dec 2026.
-  - FCA complaints per 1,000, H1 2026 (Monzo and Starling Oct 2025–Mar 2026).
-  Peers: Lloyds Bank, Barclays, HSBC UK, Monzo, Starling. The lint allows Starling on this route only, as for the
-  register's peer list (NW-D10). Bare "Ombudsman" became "Financial Ombudsman uphold rate".
-- **NW-D108 · Customer pulse (brief D106).** Five cohort cards. The fifth, "Vulnerability cues heard, not on the
-  register", is 4% of the Financially vulnerable cohort in contact (ASSUMPTION). Its rings are shares of its contacts,
-  and four FCA drivers sit in a tooltip. The Bank response card follows SW-D17: reply shares per source from the internal
-  social-inbox seed (App Store 55, Google Play 50, Trustpilot 40, X 25, Reddit 22), tagged Internal. n-rules (SW-D18):
-  n ≥ 20 share; 3–19 share + "indicative"; n < 3 "—" with the count. No 0% or 100% ring from n < 3. "Handled 0 of 1"
-  reads "Handled — (1 post in the period)".
-- **NW-D109 · Financial Ombudsman watch (brief D107).** The Head of CX block, plus an 8-week deadline note: 333
-  complaints reach the final-response deadline by Fri 20 Nov, by product. The brief says "Thu 20 Nov", but 20 Nov 2026
-  is a Friday. The Full window's deltas compare against the mid-window snapshot.
-- **NW-D110 · Before it's a complaint (brief D108).** Three tiles: open dissatisfaction not logged; escalation
-  language; older than 7 days. 3.5% of open contacts (ASSUMPTION), with changes against the comparison window. Five
-  ranked rows (Current accounts 2, credit cards 1, payments 1, savings 1), masked refs, each with Log as complaint /
-  Not a complaint (session only).
-- **NW-D111 · Cost of failure demand (brief D109).** Six reasons × five channels:
-  - Reasons: repeat contact, status-chasing, could not get through, app or login failure, letter or statement query,
-    card reissue. The brief names six reasons but seeds two; reasons 3–6 come from existing themes.
-  - Status-chasing means an earlier contact on the same product is still open.
-  - Channel unit costs: calls £6.50, Cora £0.30, secure message £2.20, email £2.60, branch £9.00. These are
-    ASSUMPTION; no benchmark source is in the repo.
-- **NW-D112 · Decisions, and what happened next (brief D110).** The Group Executive decision log and track record,
-  newest first, plus this session's rows. The 5 Nov row naming another group brand stays on the Group Executive page
-  (NW-P3). Two labels are reworded for NW-P2: "Debit cards declined at the till after a reissue" and "Card Operations
-  lead". The 20 Oct row reads "A colleague reviews 40 accounts", without "sample".
-- **NW-D113 · Today's morning brief (brief D111).** Row A has three columns tagged by Consumer Duty outcome, each item
-  with "Owner: …". Nothing whose text says "up" or "outside the bands" goes under Improving (asserted in `cco.py`).
-  Row B, By business: Retail Banking links to Head of CX; Private Banking & Wealth ("Coutts: settling") and Commercial &
-  Institutional ("Quiet") read "Not in this demo". These names are exempt from the bare "Private" and "business" rules
-  on this page only.
-- **NW-D114 · Ask LisN (brief D112).** The five rehearsed questions per window come from `cco.json`, each answer
-  ≤ 60 words (asserted in `cco.py`). Placeholder: "Ask LisN about your customers". There are no dropdowns.
-- **NW-D115 · CCO lint and crawl (task rule).** `lint_natwest.py` rule NW-CCO bans illustrative, synthetic, seed,
-  mock, dummy, sample, placeholder, assumption/assumed, estimate/estimated, TODO, lorem, "no earlier period", "no reply
-  data", "no data", "not available", "n/a", "unavailable", "not fetched", "no replies found", "0 of 0" and "not in this
-  demo" (allowed only after the By business heading). It runs on the CCO source, `cco.json`, the built page and the
-  crawl, with one must-fail fixture per string in `test_checks.py`. The crawl (`routes_natwest.json`) adds `/cco` × 4
-  windows. It skips the "internal figures illustrative" footer check there but still checks the freeze, allows links
-  to `/role-based/natwest_bank` and `/signal-brief`, and fails on undefined, NaN, null or "0 of 0".
-  Sources the brief names but the repo lacks: `claude/natwest/*`, `docs/natwest/malted_comparison.md`, and SW-D19
-  (category order; `periods_v3.py` says SW-D18 supersedes it). SW-D18's comparison and n-rule content is in
-  `docs/swedbank/SW-D18_REPORT.md`.
+- **NW-D103..NW-D115 · Chief Customer Officer role (CCO build brief v2, 3 Dec; replaces brief v1).** The brief numbers
+  its decisions NW-D101..NW-D112. NW-D101 and NW-D102 were already taken, so they are logged here as NW-D103..NW-D114,
+  in the brief's order. The mapping is: brief D101 → NW-D103, D102 → D104, D103 → D105, D104 → D106, D105 → D107,
+  D106 → D108, D107 → D109, D108 → D110, D109 → D111, D110 → D112, D111 → D113, D112 → D114. NW-D115 is the lint, import
+  lint and crawl scope this build added. Brief v2 replaces v1 ("same skin, different instruments"): the v1 build reused
+  the Head of CX cards through a variant context; that context is gone, `Pulse.tsx`, `Ombudsman.tsx` and `Brief.tsx` are
+  back to their state before the CCO build, and `/mds-office` is unchanged. Data: `scripts/natwest_pulse/cco.py` →
+  `data/out/natwest_pulse/cco.json`. Provenance (ANCHOR / DERIVED / ASSUMPTION): `docs/natwest/volume_validation.md`.
+  Page: `/natwest-pulse/v1/cco`, `components/natwest-pulse/CcoView.tsx`, instruments in `components/natwest-pulse/cco/`.
+- **NW-D103 · Same skin, different instruments (brief D101).** Chrome reused as is: `Shell` (header, four windows, Ask
+  bar, rail, footer), `Tile`, `Table`, `ProvenanceTag` and the `C`/`MONO`/`tint` tokens. Eight new instruments in
+  `components/natwest-pulse/cco/`: DecisionRunway, OutcomeHeatmap, LeagueLadder, GapDumbbell, ExposureFunnel,
+  LeakageSlope, CostWaterfall, BeforeAfterPair. They draw only with existing tokens, named as roles in `cco/kit.tsx`
+  (fill purple/blue/red/orange/green/track, label caps, numeral, card, primary/secondary/text buttons, native-title
+  tooltip with the Info mark). None of the banned cards (gauge ring, cohort card, product card, channel table, at-risk
+  bars, morning-brief list card, promise matrix, pattern card) is imported; NW-D115 enforces it. Dev-only fixture page
+  `/natwest-pulse/v1/cco/_kit` (folder `%5Fkit`) renders all eight with the Last 7 days props in dark and light; it
+  answers 404 in production. No dropdowns, tabs or collapsibles.
+- **NW-D104 · Route, role card, header, footer (brief D102).** Route `/natwest-pulse/v1/cco`. H1 "Chief Customer
+  Officer"; subtitle "What to decide, where we stand, what it is costing." Role card line as the brief gives it
+  (`natwestBankIndustry.ts`). Footer exactly as the brief gives it, ending "Data frozen Friday 13 November 2026, 07:45
+  GMT." Evidence badges only "Public · real, to 13 Nov" and "Internal" (`ProvenanceTag` takes an optional label); P / I
+  letters only in the 4.2 heatmap. Comparisons as SW-D18: Morning brief vs 12 Nov; 7 and 30 days vs the previous 7 and
+  30; Full window vs its first half.
+- **NW-D105 · What I must decide this week (brief D103, §4.1).** DecisionRunway over the five working days from today:
+  FRI 13 · MON 16 · TUE 17 · WED 18 · THU 19. The brief's labels (MON 10–FRI 14, THU 13) do not match the real calendar
+  (13 Nov 2026 is a Friday); the real calendar is used. Markers: p01 app update due today, p02 maturity letter due Tue
+  17 Nov (next batch). p03 support need is due Fri 20 Nov, after the runway; it is named under the runway ("After Thu
+  19 Nov: 3 · …, due Fri 20 Nov"). Cost of waiting per day (ASSUMPTION, `volume_validation.md`): p01 extra contacts ×
+  £6.50 ÷ 7 ≈ £23,000/day; p02 £26m at risk ÷ days to the batch ≈ £1.2m/day; p03 × £120 ÷ days. Three decision cards
+  with Accept / Assign to someone else / Not now; a choice appends a row to 4.8 (13 Nov · Chief Customer Officer · Open).
+  Morning brief shows only the decision due today.
+- **NW-D106 · Customer outcomes — Consumer Duty (brief D104, §4.2).** OutcomeHeatmap: five outcomes × All customers,
+  Vulnerable, Recent complainants, Premier, 65 and over. The cell figure is the driver: repeat contact (products and
+  services), fees and value themes (price and value), letters and terms themes (understanding), no reply in 48h+
+  (support), fraud and scams themes (foreseeable harm). The All column takes its state from the routed patterns; a group
+  moves one step worse at ≥ 120% of All's figure and one step better at ≤ 80% (ASSUMPTION); Vulnerable is also one step
+  worse on support and products. n-rule (SW-D18): n < 3 reads "—" with the count; 3–19 marked indicative. There is no
+  age field: 65 and over is a 24% draw by masked-id hash (ASSUMPTION). Three KPIs: outcomes under strain (3 of 5; the
+  brief expected 2, the data gives 3), groups worse than All (4), evidence coverage (1 of 5 outcomes with both public and
+  internal evidence). Where All is already Under strain, Vulnerable equals All (the scale caps).
+- **NW-D107 · Where we stand (brief D105, §4.3).** Four LeagueLadders with real peers (Lloyds Bank, Barclays, HSBC UK,
+  Monzo, Starling) from `data/raw/natwest/peers/2026-12-03/` (gitignored; manifest with URLs): Financial Ombudsman
+  uphold Apr–Sep 2026 (NatWest 6th, +13.0 pts to Starling); CMA / Ipsos service quality Aug 2026 (6th, −22 pts to
+  Monzo); app rating fetched 3 Dec 2026 (6th); FCA complaints per 1,000 Jan–Jun 2026 (4th). Movement lines from
+  `peers_previous.json`: FOS Jul 2025–Mar 2026 "unchanged" (note: a 9-month period with a different threshold, not like
+  for like); CMA Feb 2026 "down 1"; FCA Jul–Dec 2025 "up 1"; app rating has no earlier fetch and reads "First fetched 3
+  Dec 2026". Starling is allowed on this route only (NW-D10). No synthetic public figure.
+- **NW-D108 · The vulnerable-customer gap (brief D106, §4.4).** GapDumbbell over seven measures (resolved first time,
+  no reply in 48h, open over 10 days, complaint rate per 1,000, referred per 1,000, repeat contact, could not get
+  through); red where Vulnerable is worse, green where better. One axis per unit (0–100 for percentages, a shared scale
+  for per-1,000), so small gaps read small. Side panel: widest gap, vulnerable customers with an open issue (owners
+  alerted), and cues heard but not on the register (4% of the Financially vulnerable cohort in contact, ASSUMPTION; four FCA
+  drivers).
+- **NW-D109 · Ombudsman exposure (brief D107, §4.5).** ExposureFunnel from the one register (`ombudsman_v3.block`):
+  open within 8 weeks · within 10 days of the deadline · past 8 weeks with no final response · unhappy with the final
+  response · referred. Counts equal `periods.json` ombudsman for every non-all window (asserted); referred ≤ unhappy +
+  eligible (asserted). £ exposure = count × average redress for the step (£0 / £120 / £350 / £650 / £900, plus the £650
+  case fee on referred; ASSUMPTION): £4.2m. Tiles: 333 complaints reach the 8-week deadline by Fri 20 Nov (the brief
+  says Thu 20 Nov; 20 Nov 2026 is a Friday), and root causes of the referred, ordered by count.
+- **NW-D110 · Complaints we have not logged (brief D108, §4.6).** LeakageSlope per product from dissatisfaction
+  expressed (open contacts with ≥ 2 signals) to complaints logged (a complaint on the register for the same customer
+  and product). The leak is computed from the signals (Last 7 days: 980 contacts, 54% of expressed, 2.2% of open
+  contacts), not seeded at the brief's 3.5%. Five ranked rows, masked refs, Log as complaint / Not a complaint (session
+  only); "A ranking, not a probability."
+- **NW-D111 · What failure demand is costing (brief D109, §4.7).** CostWaterfall: all contacts → avoidable (28% in 7
+  days) → six reasons (repeat contact, status-chasing, could not get through, app or login failure, letter or statement
+  query, card reissue) → cost this window, with the change against the comparison window. Table reasons × five channels
+  with a bold Total row and no trend column. Channel unit costs (calls £6.50, Cora £0.30, secure message £2.20, email
+  £2.60, branch £9.00) are ASSUMPTION: no channel-cost benchmark is in the repo.
+- **NW-D112 · Decisions, and what they did (brief D110, §4.8).** The decision log with BeforeAfterPair: weekly mean of
+  the target metric before and after each decision, with dates; status closed / open / watching. Rows: 20 Oct "A
+  colleague reviews 40 accounts" (open); 2 Oct "Old cards switched back on until the new card is first used" (closed).
+  This session's choices from 4.1 are added on top. Labels reworded for NW-P2 as in v1 ("Debit cards declined…",
+  "Card Operations lead").
+- **NW-D113 · What I would tell the board today (brief D111, §4.9).** Three cards (needs a decision, building, holding),
+  each ≤ 45 words with its number, owner and outcome (asserted in `cco.py`).
+- **NW-D114 · Ask LisN (brief D112, §4.10).** Five new questions per window from `cco.json` (decide this week;
+  vulnerable gap; Ombudsman exposure and the deadline; failure-demand cost; standing against Monzo and Lloyds), each
+  answer ≤ 60 words (asserted). No dropdowns.
+- **NW-D115 · CCO lint, import lint and crawl (task rule).** `lint_natwest.py` rule NW-CCO bans illustrative,
+  synthetic, seed, mock, dummy, sample, placeholder, assumption/assumed, estimate/estimated, TODO, lorem, "no earlier
+  period", "no reply data", "no data", "not available", "n/a", "unavailable", "not fetched", "no replies found", "0 of 0"
+  and "not in this demo" (brief v2 has no By business section, so the v1 exemption is removed). Scope: CcoView,
+  `cco/*.tsx`, the cco route pages, `cco.json`, the built page and the crawl. New rule NW-CCO-IMPORT: a CCO source may
+  import from `components/natwest-pulse` only the chrome (C, MONO, cols, tint, Tile, Table, ProvenanceTag, usePeriod,
+  Shell) plus its own instruments; the banned cards are named in the hit. Must-fail fixtures for every string and every
+  banned card, plus clean-chrome and real-source passes, in `test_checks.py`. The crawl (`routes_natwest.json`) covers
+  `/cco` × 4 windows and `/role-based/natwest_bank`, allows `/role-based/natwest_bank` and `/signal-brief` links, and
+  fails on undefined, NaN, null or "0 of 0". `qa_cco_parity.mjs` is now a chrome diff against `/mds-office`: chrome,
+  tile/table/heading styles, fonts and colours must match; sizes, radii and paddings new to the instruments are reported
+  as instrument novelty. Sources the brief names but the repo lacks: `docs/natwest/malted_comparison.md`, SW-D19 (category
+  order; `periods_v3.py` says SW-D18 supersedes it, so `PRODUCT_ORDER` is used) and a channel-cost benchmark. SW-D18's
+  comparison and n-rule content is in `docs/swedbank/SW-D18_REPORT.md`.
 - **IV-70 · IndusInd pulse V3: the HDFC V4 changes applied (user request, 2 Dec).** Source: the "LisN HDFC Bank demo
   review" session.
   - Karthik's 7 Oct review: Ask LisN pinned in the header with a white input; one "Public · live" tag per block.

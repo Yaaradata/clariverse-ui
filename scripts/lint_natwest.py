@@ -11,8 +11,11 @@ pages. Every hit starts with its rule id so a fixture can tell which rule fired:
 - NW-BANK   another demo bank's name (HDFC, IndusInd, Sterling, Starling, Openbank).
 - NW-P3     "NatWest Group" as the subject, or another brand (Royal Bank of Scotland, RBS, Ulster) on screen.
 - NW-CCO    on the Chief Customer Officer page (source, cco.json, built page, crawl): an internal label or a
-            missing-data phrase (illustrative, synthetic, seed, mock, ..., "no data", "n/a", "0 of 0"). "Not in this demo"
-            is allowed only on the By business cards of the Morning brief section (NW-D115).
+            missing-data phrase (illustrative, synthetic, seed, mock, ..., "no data", "n/a", "0 of 0", "not in this demo";
+            brief v2 has no By business section, so the phrase has no exemption) (NW-D115).
+- NW-CCO-IMPORT  a CCO source file (CcoView.tsx, cco/*.tsx, the cco route pages) imports a Head of CX card the brief
+            v2 bans (gauge ring, cohort card, product card, channel table, at-risk bars, morning-brief list, promise
+            matrix, pattern card), or anything from components/natwest-pulse outside the chrome allowlist (NW-D115).
 - NW-P2     a word the Pass 2 fit review bans (business head, deliverable, timeline, backend, Private as a tier, bare
             "Cards" as a product name, ...).
 
@@ -294,31 +297,65 @@ CCO_TERMS: list[tuple[str, str]] = [
     ("not in this demo", r"(?i)\bnot in this demo\b"),
 ]
 CCO_RX = [(t, re.compile(p)) for t, p in CCO_TERMS]
-# The brief's own names on the CCO page's By business cards: exempt from the bare "Private" and "business" rules there.
-CCO_EXEMPT = ["Private Banking & Wealth", "By business"]
 CCO_ROUTE = "/natwest-pulse/v1/cco"
-CCO_SOURCES = [FE / "components" / "natwest-pulse" / "CcoView.tsx", FE / "app" / "natwest-pulse" / "v1" / "cco" / "page.tsx"]
+_CCO_APP = FE / "app" / "natwest-pulse" / "v1" / "cco"
+CCO_SOURCES = (
+    [FE / "components" / "natwest-pulse" / "CcoView.tsx"]
+    + sorted((FE / "components" / "natwest-pulse" / "cco").glob("*.tsx"))
+    + sorted(_CCO_APP.rglob("*.tsx"))
+)
 CCO_DATA = OUT / "cco.json"
 CCO_BUILD = [BUILD / "v1" / "cco.html"]
 
+# NW-D115 (brief v2 §1, §7): same skin, different instruments. The Head of CX cards the CCO page must not import.
+CCO_BANNED_IMPORTS = {
+    "SmallRing": "gauge ring", "Dial": "gauge ring", "DialsRow": "gauge ring", "HalfGauge": "gauge ring",
+    "CohortStrip": "cohort card", "CustomerPulse": "morning-brief list card", "CardsModule": "product card",
+    "DigitalModule": "product card", "ProductPulseTable": "product card", "Service": "channel table",
+    "StoresPanel": "channel table", "SaveList": "at-risk bars", "BarRow": "at-risk bars",
+    "MorningBrief": "morning-brief list card", "ServicePromiseView": "promise matrix",
+    "SignalDetail": "pattern card", "EvidenceList": "pattern card", "OmbudsmanWatch": "Head of CX Ombudsman card",
+}
+# The only names a CCO file may take from components/natwest-pulse outside cco/: the chrome (shell, tile, table, tag,
+# tokens, period hook).
+CCO_IMPORT_ALLOW = {"C", "MONO", "cols", "tint", "Tile", "Table", "ProvenanceTag", "usePeriod", "Shell", "CcoView"}
+_IMPORT = re.compile(r'import\s+(?:type\s+)?\{([^}]*)\}\s+from\s+"([^"]+)"|import\s+(\w+)\s+from\s+"([^"]+)"')
 
-def cco_rules(s: str, where: str, allow_demo: bool = False) -> list[str]:
-    """NW-CCO. allow_demo: the text is the By business cards, where "Not in this demo" is the brief's wording."""
-    return [f"NW-CCO {where}: banned on the CCO page '{t}' in: {s.strip()[:90]}" for t, rx in CCO_RX
-            if rx.search(s) and not (allow_demo and t == "not in this demo")]
+
+def cco_import_rules(text: str, where: str) -> list[str]:
+    """NW-CCO-IMPORT: a banned Head of CX card, or a natwest-pulse name outside the chrome allowlist."""
+    hits = []
+    for m in _IMPORT.finditer(text):
+        names, mod = (m.group(1), m.group(2)) if m.group(2) else (m.group(3), m.group(4))
+        if "natwest-pulse" not in mod and not mod.startswith("."):
+            continue  # react, next, lucide-react, ...
+        if "/lib/" in mod:
+            continue  # data and types, not cards
+        in_cco = "/components/natwest-pulse/cco/" in where.replace("\\", "/")
+        own = (
+            "/cco/" in mod  # the eight instruments and their kit
+            or mod == "./KitView"
+            or (in_cco and mod.startswith("./"))
+        )
+        for raw in names.split(","):
+            n = raw.strip().replace("type ", "").split(" as ")[0].strip()
+            if not n:
+                continue
+            if n in CCO_BANNED_IMPORTS:
+                hits.append(f"NW-CCO-IMPORT {where}: imports {n} ({CCO_BANNED_IMPORTS[n]}) from {mod}")
+            elif not own and n not in CCO_IMPORT_ALLOW:
+                hits.append(f"NW-CCO-IMPORT {where}: imports {n} from {mod}, outside the chrome allowlist")
+    return hits
+
+
+def cco_rules(s: str, where: str) -> list[str]:
+    """NW-CCO."""
+    return [f"NW-CCO {where}: banned on the CCO page '{t}' in: {s.strip()[:90]}" for t, rx in CCO_RX if rx.search(s)]
 
 
 def cco_page_text(text: str, where: str) -> list[str]:
-    """A whole CCO page's text: "Not in this demo" is allowed only after the By business heading (section 9)."""
-    i = text.find("By business")
-    head, tail = (text, "") if i < 0 else (text[:i], text[i:])
-    return cco_rules(head, where) + cco_rules(tail, where, allow_demo=True)
-
-
-def cco_exempt(s: str) -> str:
-    for e in CCO_EXEMPT:
-        s = s.replace(e, " ")
-    return s
+    """A whole CCO page's text."""
+    return cco_rules(text, where)
 
 
 def run() -> tuple[list[str], int]:
@@ -333,8 +370,8 @@ def run() -> tuple[list[str], int]:
                 rel = str(f.relative_to(ROOT))
                 for u in ui_strings(text):
                     if not u.startswith(("@/", "./", "../", "/", "http", "node:")):
-                        hits += cco_rules(IDENTIFIER.sub("", u), rel, allow_demo=u.strip() == "Not in this demo")
-                text = cco_exempt(text)
+                        hits += cco_rules(IDENTIFIER.sub("", u), rel)
+                hits += cco_import_rules(text, rel)
             hits += _ui_hits(text, str(f.relative_to(ROOT)))
             scanned += 1
     for f in data_files():
@@ -356,7 +393,6 @@ def run() -> tuple[list[str], int]:
             cco = f in CCO_BUILD
             if cco:
                 hits += cco_page_text(visible, str(f.relative_to(ROOT)))
-                visible = cco_exempt(visible)
             hits += text_rules(visible, str(f.relative_to(ROOT)), allow_peer_names=cco)
             hits += p3_rules(visible, str(f.relative_to(ROOT)))
             hits += screen_rules(visible, str(f.relative_to(ROOT)))
@@ -377,8 +413,6 @@ def run() -> tuple[list[str], int]:
                 if len(line) >= 30 and line in quote_text:
                     continue
                 line = without_quotes(line, quotes)
-                if cco:
-                    line = cco_exempt(line)
                 if line.strip():
                     hits += text_rules(line, f"route {page['route']}", allow_peer_names=cco or page["route"].split("?")[0].endswith("/market"))
                     hits += p3_rules(line, f"route {page['route']}")

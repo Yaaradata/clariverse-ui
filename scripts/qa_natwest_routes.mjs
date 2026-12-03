@@ -62,8 +62,9 @@ while (queue.length && pages.length < 300) {
   for (const href of links) {
     if (!href) continue;
     const l = new URL(href, base + final);
-    const ccoOut = cco && l.origin === new URL(base).origin && /^\/(?:role-based\/natwest_bank|signal-brief)\b/.test(l.pathname);
-    if (ccoOut) continue;
+    // NW-D102: every NatWest page's sidebar has Back to roles; the CCO page also links to the Group Executive brief.
+    const same = l.origin === new URL(base).origin;
+    if (same && (l.pathname === "/role-based/natwest_bank" || (cco && /^\/signal-brief(?:\/|$)/.test(l.pathname)))) continue;
     if (l.origin !== new URL(base).origin || !l.pathname.startsWith(ROOT)) {
       problems.push(`link leaves the NatWest pages: ${href}`);
       continue;

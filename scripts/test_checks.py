@@ -447,15 +447,37 @@ def natwest_lint_fixtures(fails: list[str]) -> int:
         print(("PASS " if ok else "FAIL ") + f"NatWest lint NW-CCO flags {text!r}")
         if not ok:
             fails.append(f"NatWest lint NW-CCO missed {term!r} in {text!r} ({h})")
-    for text in ("By business\nPrivate Banking & Wealth\nNot in this demo", "Handled 10 of 20", "Uphold rate 34.6%",
-                 "Data frozen 13 Nov 2026, 07:45 GMT"):
+    for text in ("Handled 10 of 20", "Uphold rate 34.6%", "Data frozen 13 Nov 2026, 07:45 GMT"):
         n += 1
         if ln.cco_page_text(text, "fixture"):
-            fails.append(f"NatWest lint NW-CCO flagged clean or exempt copy {text!r}")
+            fails.append(f"NatWest lint NW-CCO flagged clean copy {text!r}")
+    # Brief v2 has no By business section: "Not in this demo" has no exemption anywhere on the page (NW-D115).
     n += 1
-    if ln.text_rules(ln.cco_exempt("By business · Private Banking & Wealth"), "fixture") or ln.screen_rules(
-            ln.cco_exempt("By business · Private Banking & Wealth"), "fixture"):
-        fails.append("NatWest lint: the CCO By business names were not exempt")
+    if not ln.cco_page_text("By business\nPrivate Banking & Wealth\nNot in this demo", "fixture"):
+        fails.append("NatWest lint NW-CCO: 'Not in this demo' after a By business heading was let through")
+    # NW-CCO-IMPORT: each banned Head of CX card, and a name outside the chrome allowlist, must fail; the chrome passes.
+    for name, mod in (("SmallRing", "./primitives"), ("HalfGauge", "./Pulse"), ("CohortStrip", "./Pulse"),
+                      ("CustomerPulse", "./Pulse"), ("ProductPulseTable", "./Pulse"), ("Service", "./Pulse"),
+                      ("SaveList", "./Pulse"), ("MorningBrief", "./Brief"), ("ServicePromiseView", "./Pulse"),
+                      ("SignalDetail", "./Pulse"), ("Kpi", "./primitives")):
+        n += 1
+        h = ln.cco_import_rules(f'import {{ {name} }} from "{mod}";', "frontend/components/natwest-pulse/CcoView.tsx")
+        ok = any(x.startswith("NW-CCO-IMPORT") and name in x for x in h)
+        print(("PASS " if ok else "FAIL ") + f"NatWest lint NW-CCO-IMPORT flags {name} from {mod}")
+        if not ok:
+            fails.append(f"NatWest lint NW-CCO-IMPORT missed {name} from {mod} ({h})")
+    n += 1
+    clean = ('import { C, MONO, ProvenanceTag, Table, Tile } from "./primitives";\n'
+             'import { usePeriod } from "./Pulse";\nimport { OutcomeHeatmap } from "./cco/OutcomeHeatmap";\n'
+             'import type { CcoFile } from "@/lib/natwest-pulse/cco";')
+    if ln.cco_import_rules(clean, "frontend/components/natwest-pulse/CcoView.tsx"):
+        fails.append("NatWest lint NW-CCO-IMPORT flagged the chrome imports")
+    # The real CCO sources must be clean.
+    for f in ln.CCO_SOURCES:
+        n += 1
+        h = ln.cco_import_rules(f.read_text(encoding="utf-8"), str(f.relative_to(ln.ROOT)))
+        if h:
+            fails.append(f"NatWest lint NW-CCO-IMPORT on the CCO page: {h}")
     # Code is not copy: an import path or identifier holding a banned word does not fire; JSX text does.
     h = ln._ui_hits('import { x } from "@/lib/natwest-pulse/load";\nconst a = indiaTerms;\n<p>Ask the RBI</p>', "f.tsx")
     n += 1
