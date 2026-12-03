@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 
+import type { CcoFile } from "./cco";
 import type { Bundle, Evidence } from "./types";
 
 /**
@@ -52,4 +53,9 @@ export function loadBundle(): Bundle {
     periods: read("out", PUBLIC, "periods.json"),
   };
   return cache;
+}
+
+/** NW-D103: the Chief Customer Officer payload (scripts/natwest_pulse/cco.py), read fresh with the period figures. */
+export function loadCco(): CcoFile {
+  return read("out", PUBLIC, "cco.json");
 }

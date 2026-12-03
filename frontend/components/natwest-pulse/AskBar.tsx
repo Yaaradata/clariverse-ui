@@ -132,11 +132,14 @@ export function AnswerBody({ a }: { a: AskQA }) {
 export function AskBar({
   ask,
   periods,
+  questions,
   open,
   setOpen,
 }: {
   ask: AskFile;
   periods?: PeriodsFile;
+  /** NW-D112: a page's own questions per period id; when given they are the whole list. */
+  questions?: Record<string, AskQA[]>;
   open: boolean;
   setOpen: (v: boolean) => void;
 }) {
@@ -158,14 +161,16 @@ export function AskBar({
     : period?.customer_pulse
       ? "md"
       : null;
-  const viewLabel =
-    scope === "cards"
+  const viewLabel = questions
+    ? "Chief Customer Officer"
+    : scope === "cards"
       ? "Credit cards product view"
       : scope === "md"
         ? "Head of Customer Experience"
         : "Full window";
 
   const suggestions: AskQA[] = useMemo(() => {
+    if (questions && period) return questions[period.id] ?? [];
     // The five persona questions (Pass 2 section 13) lead the list on every view, then the view's own questions.
     const persona: AskQA[] = ask.prompts.slice(0, 5).map((x) => ({
       id: x.id,
@@ -186,7 +191,7 @@ export function AskBar({
             }));
     const seen = new Set(persona.map((x) => x.q));
     return [...persona, ...own.filter((x) => !seen.has(x.q))];
-  }, [period, scope, ask]);
+  }, [period, scope, ask, questions]);
 
   useEffect(() => {
     if (open) input.current?.focus();
@@ -294,8 +299,16 @@ export function AskBar({
             value={q}
             onChange={(e) => setQ(e.target.value)}
             onFocus={() => setOpen(true)}
-            aria-label="Ask LisN about your product"
-            placeholder="Ask LisN about your product"
+            aria-label={
+              questions
+                ? "Ask LisN about your customers"
+                : "Ask LisN about your product"
+            }
+            placeholder={
+              questions
+                ? "Ask LisN about your customers"
+                : "Ask LisN about your product"
+            }
             style={{
               flex: 1,
               minWidth: 0,

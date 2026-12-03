@@ -13,6 +13,7 @@ import {
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { type ReactNode, Suspense, useEffect, useState } from "react";
+import type { AskQA } from "@/lib/natwest-pulse/askAnswers";
 import { rangeLabel } from "@/lib/natwest-pulse/format";
 import type { PeriodsFile } from "@/lib/natwest-pulse/periods";
 import { THEME_KEY, type ThemeName } from "@/lib/natwest-pulse/theme";
@@ -41,6 +42,12 @@ export type ShellProps = {
    * small label. The number is how many rows the sample holds.
    */
   sampleRows?: number;
+  /** NW-D104: the CCO page's own footer sentence (replaces the default footer text). */
+  footer?: ReactNode;
+  /** NW-D104: which rail icon shows as active when the route is not one of the rail's own (the CCO page: 0). */
+  railActive?: number;
+  /** NW-D112: the page's own rehearsed questions, per period id, answered from its payload. */
+  askQuestions?: Record<string, AskQA[]>;
   children: ReactNode;
 };
 
@@ -51,10 +58,18 @@ export function withFrom(href: string, from: View): string {
 export function useFrom(fallback: View = "mds-office"): View {
   const sp = useSearchParams();
   const f = sp?.get("from");
-  return f === "head-cx" || f === "mds-office" ? f : fallback;
+  return f === "head-cx" || f === "mds-office" || f === "cco" ? f : fallback;
 }
 
-function Nav({ view, collapsed }: { view: View; collapsed: boolean }) {
+function Nav({
+  view,
+  collapsed,
+  railActive,
+}: {
+  view: View;
+  collapsed: boolean;
+  railActive?: number;
+}) {
   const pathname = usePathname() ?? "";
   const items = [
     {
@@ -84,8 +99,8 @@ function Nav({ view, collapsed }: { view: View; collapsed: boolean }) {
       aria-label="LisN screens"
       style={{ display: "flex", flexDirection: "column", gap: 4 }}
     >
-      {items.map((it) => {
-        const active = pathname === it.href.split("?")[0];
+      {items.map((it, i) => {
+        const active = pathname === it.href.split("?")[0] || railActive === i;
         const Icon = it.icon;
         return (
           <Link
@@ -211,6 +226,9 @@ function ShellInner({
   periods,
   context,
   sampleRows,
+  footer,
+  railActive,
+  askQuestions,
   children,
 }: ShellProps) {
   const from = useFrom(view ?? "mds-office");
@@ -291,7 +309,7 @@ function ShellInner({
               </div>
             ) : null}
           </div>
-          <Nav view={current} collapsed={!navHover} />
+          <Nav view={current} collapsed={!navHover} railActive={railActive} />
           <div style={{ marginTop: "auto" }}>
             {/* NW-D102 (Usha, 17 Nov): back to the role list, as on IndusInd; Ask LisN stays as the bar on top. */}
             <Link
@@ -397,6 +415,7 @@ function ShellInner({
                 <AskBar
                   ask={ask}
                   periods={periods}
+                  questions={askQuestions}
                   open={askOpen}
                   setOpen={setAskOpen}
                 />
@@ -473,18 +492,22 @@ function ShellInner({
                 lineHeight: 1.6,
               }}
             >
-              {meta.scope_note} Window{" "}
-              {rangeLabel(meta.window.start, meta.window.end)}. Every action is
-              a recommendation routed to its owner; LisN does not execute,
-              authorise or decide. Public figures from NatWest and regulator
-              disclosures as dated in the research pack (12 Nov 2026);
-              regulatory rules as published by the FCA, the PSR and the
-              Financial Ombudsman Service; internal figures illustrative until
-              discovery. Data frozen{" "}
-              <span data-testid="freeze">
-                {meta.brief_label}, {meta.brief_time}
-              </span>
-              .
+              {footer ?? (
+                <>
+                  {meta.scope_note} Window{" "}
+                  {rangeLabel(meta.window.start, meta.window.end)}. Every action
+                  is a recommendation routed to its owner; LisN does not
+                  execute, authorise or decide. Public figures from NatWest and
+                  regulator disclosures as dated in the research pack (12 Nov
+                  2026); regulatory rules as published by the FCA, the PSR and
+                  the Financial Ombudsman Service; internal figures illustrative
+                  until discovery. Data frozen{" "}
+                  <span data-testid="freeze">
+                    {meta.brief_label}, {meta.brief_time}
+                  </span>
+                  .
+                </>
+              )}
             </footer>
           </main>
         </div>

@@ -7,6 +7,7 @@
  */
 
 import { Info, Scale } from "lucide-react";
+import type { ReactNode } from "react";
 import { fmt, fmtDateTime } from "@/lib/natwest-pulse/format";
 import type {
   CardsOmbudsman,
@@ -157,10 +158,13 @@ export function OmbudsmanWatch({
   o,
   p,
   scope,
+  note,
 }: {
   o: OmbudsmanBlock | CardsOmbudsman;
   p: Period;
   scope: "bank" | "cards";
+  /** NW-D108 (CCO page): one small grey line under the gauges. */
+  note?: ReactNode;
 }) {
   const n = o.now;
   const since = `since ${fmtDateTime(o.prev_as_of)}`;
@@ -265,6 +269,21 @@ export function OmbudsmanWatch({
               }
             />
           </div>
+          {note ? (
+            <div
+              data-testid="ombudsman-note"
+              style={{
+                fontSize: 12.5,
+                color: C.textMut,
+                lineHeight: 1.45,
+                marginTop: 12,
+                borderTop: `1px solid ${C.border}`,
+                paddingTop: 8,
+              }}
+            >
+              {note}
+            </div>
+          ) : null}
         </div>
         <div
           style={{

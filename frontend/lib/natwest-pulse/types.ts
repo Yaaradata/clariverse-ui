@@ -9,7 +9,7 @@ export type StatusValue =
   | "watching"
   | "routed"
   | "improving";
-export type View = "mds-office" | "head-cx";
+export type View = "mds-office" | "head-cx" | "cco";
 
 /** A weekly series: raw trend-basis count, and (for theme and flag series) the source-weighted share of voice (%). */
 export type Weekly = { week: string; count: number; share?: number | null };
