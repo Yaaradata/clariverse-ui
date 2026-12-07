@@ -22,6 +22,7 @@ Built by `scripts/indusind_v4/b8_ingest.py`. Raw files stay in `data/raw/indusin
 
 Rows delivered per file: Play Store 2,691, App Store 93, X 3,991, YouTube 742, Reddit 698, Google Maps (branches) 49.
 X backfill (parents of the bank's replies, fetched by id; IV-79): 1,665 rows delivered, 1,574 kept, fetched ['2026-12-07']; all posted before the freeze, so it stands. Likes and replies on these rows are as of the fetch date. Parents that are the bank's own posts are dropped. Never counted in a reply rate: each already has a reply.
+- Looked up: 1,837 parent ids (all dated inside the window by the id). Returned: 1,665. Unavailable: 172 (deleted, private or a suspended account; empty on 3 tries; ids in `v2data/x_*/x_unavailable_ids.txt`). Of the returned, 91 were the bank's own replies and are dropped.
 
 ## 2. Gaps, jumps and coverage
 

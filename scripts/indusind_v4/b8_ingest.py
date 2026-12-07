@@ -429,6 +429,13 @@ def write_check(out: list[dict], raw_counts: dict):
         add(f"X backfill (parents of the bank's replies, fetched by id; IV-79): {raw_counts['x_backfill']:,} rows delivered, {len(bf):,} kept, "
             f"fetched {sorted({r['fetch_date'] for r in bf})}; all posted before the freeze, so it stands. Likes and replies on these rows are "
             "as of the fetch date. Parents that are the bank's own posts are dropped. Never counted in a reply rate: each already has a reply.")
+        unav = sorted(RAW.glob("v2data/x_*/x_unavailable_ids.txt"))
+        n_unav = sum(1 for line in open(unav[0], encoding="utf-8") if line.strip()) if unav else None
+        asked = RAW / "x_missing_parent_ids.txt"
+        n_asked = sum(1 for line in open(asked, encoding="utf-8") if line.strip()) if asked.exists() else None
+        add(f"- Looked up: {n_asked:,} parent ids (all dated inside the window by the id). Returned: {raw_counts['x_backfill']:,}. "
+            f"Unavailable: {n_unav:,} (deleted, private or a suspended account; empty on 3 tries; ids in `v2data/x_*/x_unavailable_ids.txt`). "
+            f"Of the returned, {raw_counts['x_backfill'] - len(bf):,} were the bank's own replies and are dropped.")
     add("")
     add("## 2. Gaps, jumps and coverage")
     add("")

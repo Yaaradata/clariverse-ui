@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parents[2]
 TAGGED = ROOT / "data" / "raw" / "indusind" / "public_tagged.jsonl"
 GLOSS = ROOT / "data" / "raw" / "indusind" / "b8_gloss.json"  # id → English gloss (written for non-English rows)
 OUT = ROOT / "qa" / "samples"
-SEED = 20261208  # second draw, after the fixes of 7 Dec (the first draw used 20261207)
+SEED = 20261209  # third draw, with the X backfill (earlier draws used 20261207 and 20261208)
 FULL = {"F4"}  # checked in full (close to the minimum)
 N = 50
 

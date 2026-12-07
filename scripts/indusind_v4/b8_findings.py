@@ -210,8 +210,15 @@ def main():
         add("")
         add(f"{problem}")
         add("")
+        rs0 = [r for r in rs if not r.get("fetched_by_id")]  # the 6 Dec pull alone, without the X parents fetched by id
+        a0 = collections.Counter(r["author_hash"] for r in rs0 if r["author_hash"])
+        t0 = a0.most_common(1)[0][1] if a0 else 0
+        without = (f"- **Without the X parents fetched by id:** {len(rs0):,} posts from {len(a0):,} authors"
+                   + (f"; one author wrote {t0} ({round(100 * t0 / len(rs0))}%), above 15%" if rs0 and t0 / len(rs0) > 0.15 else "")
+                   + f". The backfill adds {n - len(rs0):,}.")
         if n < MIN_ITEMS:
             add(f"- **Too few public items in the window ({WINDOW}):** {n} tagged, below the minimum of {MIN_ITEMS}. Not reported as a finding.")
+            add(without)
             add("")
             continue
         m, flag = mix(rs)
@@ -219,6 +226,12 @@ def main():
         top = authors.most_common(1)[0][1] if authors else 0
         add(f"- **Count:** {n:,} posts from {len(authors):,} different authors (Maps reviews carry no author), {100 * n / total:.1f}% of "
             f"{total:,} public items, {WINDOW}." + (f" **One author wrote {top} of the {n} ({round(100 * top / n)}%), above 15%:** read it as partly one voice." if n and top / n > 0.15 else ""))
+        add(without)
+        xs_all = sum(1 for r in rs if r["source"] == "x")
+        if any(r.get("fetched_by_id") for r in rs):
+            add(f"- **X share both ways:** {round(100 * xs_all / n)}% of this finding with the fetched-by-id rows, "
+                f"{round(100 * sum(1 for r in rs0 if r['source'] == 'x') / len(rs0)) if rs0 else 0}% without. The fetched rows are tweets the bank "
+                "replied to, so they lean toward problems raised with the bank; they are not a random sample of X.")
         if fid == "F4" or n < MIN_ITEMS + 5:
             add(f"- **Close to the minimum:** {n} items against a minimum of {MIN_ITEMS}; every item is hand-checked, and a few wrong tags would drop it below.")
         add(f"- **Source mix:** {m}." + (" **One source is above 60%:** read this finding as mostly that source's voice." if flag else ""))
