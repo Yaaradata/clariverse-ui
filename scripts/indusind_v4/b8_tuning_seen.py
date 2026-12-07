@@ -42,7 +42,7 @@ def main():
             ids = d.keys() if name == "b8_gloss.json" else d.get("_text", {}).keys()
             for i in ids:
                 seen.setdefault(i, []).append(rnd)
-    # Hand-marked samples whose marks drove a later rule fix ({"round": [id, ...]}).
+    # Sample rows whose marks (hand or pre-score) drove a later rule fix ({"round": [id, ...]}).
     p = RAW / "b8_marked_ids.json"
     if p.exists():
         for rnd, ids in json.loads(p.read_text(encoding="utf-8")).items():

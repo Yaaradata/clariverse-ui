@@ -185,7 +185,8 @@ def direction_of(rec: dict, c: dict, low: str) -> str:
     if bare and bare.group(1).lower() not in ("nice", "good"):
         return "neutral"  # "ok" says nothing about whether it worked
     if short_praise(low):
-        return "holds"  # short praise with no complaint holds, whatever the star rating
+        # short praise with no complaint holds with no rating or 3+ stars; against 1-2 stars it is a mixed signal
+        return "neutral" if rec["rating"] is not None and rec["rating"] <= 2 else "holds"
     if rec["rating"] is not None:
         if rec["rating"] <= 2:
             return "breaks"

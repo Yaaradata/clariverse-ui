@@ -1714,3 +1714,21 @@ Numbered from NW-D45: NW-D40 to NW-D44 were already used by Pass 2 (§8–11 and
     - Staff-name redaction now also covers a name after "support", "care", "representative", "advisor".
     - Redrawn with seed 20261210: every finding under 50 in full, tuning rows marked; direction 50. Pre-scored one row
       at a time by independent reviewers. business, F6 and journey files are left as they are for the human marks.
+
+- **IV-83 · IND-B8 step 1, direction fix and the Breaking rule (7 Dec).**
+    - Direction, two patterns fixed (5,098 items):
+        - Short praise with no complaint (8 words or fewer: "good", "great 👍", "nice app") → holds when there is no
+          rating or 3+ stars: 44 posts move from neutral to holds (42 on 3 stars, 2 with no rating).
+        - Correction: short praise against a 1 or 2-star rating is a mixed signal → neutral, not holds: 34 posts
+          (they were breaks before this round).
+        - Stated failures (can't log in, frozen, blocked, not received, no reply) → breaks with no rating or a middle
+          rating: 19 posts move to breaks (18 from neutral, 1 from holds).
+    - Totals: breaks 2,051 → 2,036, holds 1,750 → 1,793, neutral 1,297 → 1,269. F6 1,721 → 1,764. F1–F5, F7, F8
+      unchanged.
+    - The 50 direction rows drawn with seed 20261210 were pre-scored by an independent reviewer (39 of 50), not marked
+      by the human checker. Their reasons drove this fix, so they are left out of the new draw (seed 20261211); a copy
+      is kept as `qa/samples/direction_seed20261210.md`. The new direction sample did not change with the correction,
+      so it was not redrawn. One of its rows (a Hinglish YouTube comment) was glossed after the draw.
+    - Map 1: a cell is Breaking only from F1, F3 or F7 items, and only for those findings that stand on the human marks
+      (at least 15 correct, 85% or more). Otherwise it shows Under strain. breaking_min_flagged is 1. Baselines are
+      rounded to one decimal. Before the marks: 7 holding, 6 under strain, 0 breaking, 27 no signal.
