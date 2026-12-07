@@ -1516,3 +1516,40 @@ Numbered from NW-D45: NW-D40 to NW-D44 were already used by Pass 2 (§8–11 and
   - Action lists show "Case N"; the real ID stays in the CSV and the tooltip.
   - Fixed a glossary bug: `DEFS` now lives in `lib/indusind-v4/defs.ts`.
   - V3 unchanged.
+- **IV-74 · IND-B8 step 1: the public pull of 1 Nov – 4 Dec 2026 (Ranjith BK, delivered 6 Dec).**
+  - **Window and freeze:** 1 Nov 2026 00:00 IST to 4 Dec 2026 23:59:59 IST (34 days). The freeze is Ranjith BK's recorded
+    cut-off. Accepted by Sir. Every finding states this window, never "30 days".
+  - **Sources in:** Play Store, App Store, X, Reddit (`reddit_filtered.jsonl` only), YouTube (official Data API v3) and a
+    Google Maps branch sample.
+  - **X and Reddit through Apify (Ranjith BK, 5 Dec 2026).** This overrides IND-B8a §1 ("permitted routes only").
+    - X: `scrape.badger/twitter-tweets-scraper` (31 queries × 5 weekly windows; 140 of 155 searches saved results, 15
+      empty) plus a `xquik/x-tweet-scraper` top-up (2 runs, 4 tweets found only there). The 2 partial xquik runs left
+      on Apify are not added; the freeze stands.
+    - Reddit: `automation-lab/reddit-scraper` and `maximedupre/reddit-historical-archive-scraper`.
+  - **Google Maps branch reviews (Ranjith BK, 5 Dec 2026; Sir, 6 Dec).** This overrides IND-B8a §1.
+    - The sample: 49 reviews from 26 of 49 sampled metro branches in 7 cities.
+    - Only the 24 reviews with text are tagged and used in findings. The 25 rating-only reviews count only in the star
+      mix and the branch-cell counts.
+    - Every branch cell shows its small n. Chennai (1) and Kolkata (3) never get a city-level state.
+    - All 49 carry a bank reply drawn from 5 stock templates, with no reply time. Report "replied: 49 of 49, stock
+      wording" only: no time-to-reply, and a stock reply never counts as the promise kept.
+    - Staff and customer names are redacted.
+    - **Delete all Maps text on this machine (raw and redacted) by 4 Jan 2027**, the same date as Ranjith BK's copy.
+      After that, only counts and our own paraphrases remain. Deleted on: _pending_.
+  - **Out on their terms (checked by Ranjith BK, 5 Dec 2026):**
+    - consumercomplaints.in: its terms allow personal use only.
+    - MouthShut: its terms sit behind a bot check and could not be confirmed; robots.txt says ai-train=no.
+  - **Bank replies:**
+    - X `is_bank_reply` (2,709) and `is_bank_post` (10) are kept apart from customer voice, and used only for F2 (bank
+      replied, time to reply).
+    - Play's reply and its time sit on the review itself.
+  - **Language:**
+    - App Store, Reddit and YouTube give none, so it is detected at ingest: Unicode script range, then a Hinglish word
+      list (2 or more hits = hi-Latn), else en. The method is recorded per item.
+    - Play, X and Maps give their own.
+  - **App Store** is shown as totals and shares only, never as a monthly trend. Only 3 apps had reviews in the window:
+    INDIE 83, INDIE For Business 7, IndusDIRECT Corporate 3.
+  - **Exclusions from findings:** bank replies and posts, items not about the bank, homonyms, duplicate text, insurer-only
+    items, investor chatter and trust and governance items. All of them stay in the data.
+  - Insurer-only means GROUP_RE with no bank product named, so IndusInd-sold insurance stays in.
+  - Code: `scripts/indusind_v4/b8_ingest.py`. Check: `qa/indusind_public_pull_check.md`.
