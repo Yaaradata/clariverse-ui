@@ -114,6 +114,17 @@ def v4_only(b: dict) -> dict:
     # 09 B9: every one-star share carries its period.
     b = _replace_all(b, "App Store one-star share moved from 20% to 32%.",
                      "App Store one-star share moved from 20% (1 Oct – 7 Nov) to 32% (since 8 Nov).")
+    b = _replace_all(b, "the one-star share moved from 20% to 32% since 8 Nov",
+                     "the one-star share moved from 20% (1 Oct – 7 Nov) to 32% (since 8 Nov)")
+    # 09 A4: on the quiet day the app cell (It just works × NatWest) reads Quiet.
+    for row in b["quietDay"]["grid"]:
+        if row["promiseId"] == "works":
+            for c in row["cells"]:
+                if c["col"] == "natwest":
+                    c.update({"state": "quiet", "label": "Quiet", "patternIds": [], "mark": None, "changed": False})
+    f1 = b["facts"]["p01"]
+    b["copy"]["oneStarMentionLine"] = (f"{f1['oneStarMentioning']} of {f1['oneStarTotalSince']} one-star App Store reviews "
+                                       f"since {wshort(d(b['publicFacts']['p01']['onsetDate']))[4:]} mention it.")
     s = b["strip"]
     s["needYouLabel"], s["ownerActingLabel"] = "need you", "with an owner acting"
     s["byPeriod"]["full"].update({

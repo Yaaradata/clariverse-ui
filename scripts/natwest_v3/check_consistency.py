@@ -22,9 +22,11 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-B = json.loads((ROOT / "data" / "out" / "natwest_v3" / "bundle.json").read_text(encoding="utf-8"))
+V4 = len(sys.argv) > 1 and sys.argv[1] == "v4"  # python check_consistency.py v4 -> the v4 bundle and v4 code
+DATA, COMP, APP = ("natwest_v4", "natwest-v4", "signal-brief-v4") if V4 else ("natwest_v3", "natwest-v3", "signal-brief")
+B = json.loads((ROOT / "data" / "out" / DATA / "bundle.json").read_text(encoding="utf-8"))
 FRONT = ROOT / "frontend"
-SCAN = [FRONT / "components" / "natwest-v3", FRONT / "app" / "signal-brief", FRONT / "lib" / "natwest-v3" / "copy.ts"]
+SCAN = [FRONT / "components" / COMP, FRONT / "app" / APP, FRONT / "lib" / COMP / "copy.ts"]
 EXEMPT = {"format.ts"}  # the date formatter: month names, no figures
 FAILS: list[str] = []
 

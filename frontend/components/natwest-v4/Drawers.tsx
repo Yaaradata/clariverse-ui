@@ -46,6 +46,9 @@ export function Drawers() {
               .map((s) => `${s.channel} ${s.count.toLocaleString("en-GB")}`)
               .join(" · ")}
           </p>
+          {drawer.patternId === "p01" && b.copy.oneStarMentionLine ? (
+            <p style={{ margin: "4px 0 0" }}>{b.copy.oneStarMentionLine}</p>
+          ) : null}
         </section>
         <section>
           <div className="ia-t">Compared with</div>

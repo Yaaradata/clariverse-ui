@@ -294,6 +294,7 @@ export type Bundle = {
   note: { subject: string; lines: string[]; cta: string };
   copy: {
     gridLegend: string;
+    oneStarMentionLine?: string;
     gridLegendStates?: Record<string, string>;
     periodNote: string;
     phaseTitle: string;

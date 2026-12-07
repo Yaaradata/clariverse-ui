@@ -194,11 +194,8 @@ function ThreeColumns({ id }: { id: string }) {
             <LayerChip layer={say.layer} />
           </div>
           <div className="ovhead">{sayHead}</div>
-          {id === "p01" && b.facts?.p01?.oneStarMentioning ? (
-            <div className="small">
-              {b.facts.p01.oneStarMentioning} of {b.facts.p01.oneStarTotalSince}{" "}
-              one-star App Store reviews since 8 Nov mention it.
-            </div>
+          {id === "p01" && b.copy.oneStarMentionLine ? (
+            <div className="small">{b.copy.oneStarMentionLine}</div>
           ) : null}
           {(say.picture.quotes ?? [])
             .slice(0, 2)
