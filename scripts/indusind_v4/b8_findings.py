@@ -173,6 +173,20 @@ def hand_stands(tag: str):
     return (y >= MIN_CORRECT and 100 * y / n >= PRECISION_BAR), y, n
 
 
+def hand_fields(tag: str):
+    """Field accuracy on the human marks: 'fields correct' Y out of Y+N, over rows whose tag is marked Y ('–' not counted)."""
+    p = SAMPLES / f"{tag}.md"
+    fy = fn = 0
+    if p.exists():
+        for line in p.read_text(encoding="utf-8").splitlines():
+            if re.match(r"^\| \d+ \|", line):
+                cols = [c.strip() for c in line.strip().strip("|").split("|")]
+                if len(cols) >= 11 and cols[8].upper()[:1] == "Y" and cols[9].upper()[:1] in ("Y", "N"):
+                    fn += 1
+                    fy += cols[9].upper()[:1] == "Y"
+    return (round(100 * fy / fn) if fn else None), fy, fn
+
+
 def map_states(use: list[dict], standing: set) -> tuple[dict, dict]:
     """Map 1 (B8 §5B.3): Holding · Under strain · Breaking · No signal, from public items only.
     Only items of findings in `standing` (those that stand on the human marks) count toward Breaking."""
@@ -304,16 +318,22 @@ def main():
         add(f"- **Test:** {test}.")
         add(f"- **Precision:** pending hand-check ({scored} rows in qa/samples/{fid}.md{'; every remaining item' if scored < HANDCHECK_ALL else ', random'})"
             + (f"; independent pre-score {pre}% of {scored} rows ({PRESCORE_Y.get(fid, 0)} correct)." if pre is not None else "; pre-score not yet run."))
-        if n < HANDCHECK_ALL:
+        hok, hy, hn = hand_stands(fid)
+        if hok is not None:
+            add(f"- **Hand-check:** {hy} of {hn} rows carry the right tag ({round(100 * hy / hn)}%). "
+                f"Stands only with at least {MIN_CORRECT} correct and {PRECISION_BAR}% or more: **{'stands' if hok else 'does not stand'}**.")
+        elif n < HANDCHECK_ALL:
             ok = pre is not None and PRESCORE_Y.get(fid, 0) >= MIN_CORRECT and pre >= PRECISION_BAR
             add(f"- **Stands only if** at least {MIN_CORRECT} items carry the right tag and tag precision is {PRECISION_BAR}% or more on the hand-check. "
                 + ("On the pre-score it would " + ("stand." if ok else "not stand.") if pre is not None else "Not yet checked."))
-        facc, fy, fn = FIELDS_ACC.get(fid, (None, 0, 0))
+        hf = hand_fields(fid)
+        facc, fy, fn = hf if hf[0] is not None else FIELDS_ACC.get(fid, (None, 0, 0))
+        who = "hand-check" if hf[0] is not None else "pre-score"
         if facc is not None and facc >= FIELD_BAR and field_summary(rs, fid):
-            add(f"- **Fields** (pre-score accuracy {facc}%, {fy} of {fn}): {field_summary(rs, fid)}.")
+            add(f"- **Fields** ({who} accuracy {facc}%, {fy} of {fn}): {field_summary(rs, fid)}.")
         else:
             add("- **Fields:** not reliable from public text"
-                + (f" (pre-score accuracy {facc}%, {fy} of {fn}, below {FIELD_BAR}%)." if facc is not None else " (not yet checked)."))
+                + (f" ({who} accuracy {facc}%, {fy} of {fn}, below {FIELD_BAR}%)." if facc is not None else " (not yet checked)."))
         if fid == "F2":
             rp = reply_facts(rows)
             add("- **The bank's reply** (from the reply data, not from what customers say):")
