@@ -1537,6 +1537,8 @@ Numbered from NW-D45: NW-D40 to NW-D44 were already used by Pass 2 (§8–11 and
     - **Delete all Maps text on this machine (raw and redacted) by 4 Jan 2027**, the same date as Ranjith BK's copy.
       After that, only counts and our own paraphrases remain. Deleted on: _pending_.
       - The raw file: `data/raw/indusind/google_maps_2026-11-01_to_2026-12-04/gmaps.jsonl`.
+      - Its second copy in Ranjith BK's re-delivery of 7 Dec:
+        `data/raw/indusind/v2data/google_maps_2026-11-01_to_2026-12-04/gmaps.jsonl`.
       - The delivery zip, kept in Downloads: `Indusind-V2-data-nov1st-dec4th-2026-20261207T061243Z-1-001.zip`. It holds
         the same Maps file.
       - Derived files that carry redacted Maps text:
@@ -1680,3 +1682,21 @@ Numbered from NW-D45: NW-D40 to NW-D44 were already used by Pass 2 (§8–11 and
     - Rows are marked `fetched_by_id` and are never counted in a reply rate.
   - **Samples.** `b8_samples.py` never overwrites a sample file that has hand marks, and `--only` redraws just the named
     samples, so business, F6 and journey stay as they are while they are marked.
+- **IV-81 · Ranjith BK's re-delivery of 7 Dec (`data/raw/indusind/v2data/`), checked before use.**
+  - **Five sources unchanged.** Play, App Store, Reddit (filtered), YouTube and Maps are byte-identical to the files in
+    use. The Maps copy is added to the deletion list in IV-74.
+  - **X grows from 3,991 to 5,656 rows.** The original 3,991 rows are present and unchanged.
+    - 1,665 rows are added: the parents of the bank's replies, fetched by tweet id.
+      `scrape.badger/twitter-tweets-scraper` in "Get a Few Tweets" mode, 48 runs, on 7 Dec (per the README;
+      `calls.json` has no run dates).
+    - 172 of the 1,837 ids came back empty after 3 tries (deleted, private or suspended).
+    - Returned and empty together are exactly the 1,837 looked up, with none extra.
+    - All 1,665 fall inside 1 Nov – 4 Dec, by the date in the id and by `created_at` (they agree within a minute).
+    - None duplicates an existing row; the fields are the same as `x.jsonl`.
+  - **Not swapped in.**
+    - The original `x.jsonl` stays as delivered on 6 Dec.
+    - The 1,665 new rows are extracted into `data/raw/indusind/x_backfill_20261207/x_backfill.jsonl`, with a manifest
+      ("fetched: 2026-12-07").
+    - The ingest marks them `fetched_by_id`, never counts them in a reply rate (IV-79), and notes that likes and
+      replies are as of 7 Dec.
+    - 91 of them are the bank's own replies, earlier tweets in its threads, and are dropped.

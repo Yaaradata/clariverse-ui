@@ -11,8 +11,8 @@ Built by `scripts/indusind_v4/b8_ingest.py`. Raw files stay in `data/raw/indusin
 | Play Store | 2026-12 | 629 | 629 | 0 | 2026-12-01 00:07 | 2026-12-04 16:32 |
 | App Store | 2026-11 | 64 | 64 | 0 | 2026-11-01 10:18 | 2026-11-30 20:45 |
 | App Store | 2026-12 | 29 | 29 | 0 | 2026-12-01 10:03 | 2026-12-04 10:12 |
-| X | 2026-11 | 3195 | 867 | 2328 | 2026-11-01 00:10 | 2026-11-30 23:58 |
-| X | 2026-12 | 796 | 405 | 391 | 2026-12-01 00:01 | 2026-12-04 23:59 |
+| X | 2026-11 | 4648 | 2320 | 2328 | 2026-11-01 00:04 | 2026-11-30 23:58 |
+| X | 2026-12 | 917 | 526 | 391 | 2026-12-01 00:01 | 2026-12-04 23:59 |
 | YouTube | 2026-11 | 407 | 406 | 1 | 2026-11-01 10:08 | 2026-11-30 23:50 |
 | YouTube | 2026-12 | 335 | 335 | 0 | 2026-12-01 00:45 | 2026-12-04 22:10 |
 | Reddit | 2026-11 | 526 | 526 | 0 | 2026-11-01 02:52 | 2026-11-30 23:53 |
@@ -21,12 +21,13 @@ Built by `scripts/indusind_v4/b8_ingest.py`. Raw files stay in `data/raw/indusin
 | Google Maps (branches) | 2026-12 | 5 | 5 | 0 | 2026-12-01 00:04 | 2026-12-04 17:15 |
 
 Rows delivered per file: Play Store 2,691, App Store 93, X 3,991, YouTube 742, Reddit 698, Google Maps (branches) 49.
+X backfill (parents of the bank's replies, fetched by id; IV-79): 1,665 rows delivered, 1,574 kept, fetched ['2026-12-07']; all posted before the freeze, so it stands. Likes and replies on these rows are as of the fetch date. Parents that are the bank's own posts are dropped. Never counted in a reply rate: each already has a reply.
 
 ## 2. Gaps, jumps and coverage
 
 - **Play Store**: 34 of 34 days have rows; median 69 a day; days above 3× the median: 2026-12-02, 2026-12-03.
 - **App Store**: 30 of 34 days have rows; median 3 a day; days with none: 4; days above 3× the median: 2026-12-02.
-- **X**: 34 of 34 days have rows; median 126 a day; no sudden jump.
+- **X**: 34 of 34 days have rows; median 186 a day; no sudden jump.
 - **YouTube**: 34 of 34 days have rows; median 14 a day; days above 3× the median: 2026-11-21, 2026-12-04.
 - **Reddit**: 34 of 34 days have rows; median 18 a day; days above 3× the median: 2026-12-02.
 - **Google Maps (branches)**: 24 of 34 days have rows; median 1 a day; days with none: 10; no sudden jump.
@@ -43,8 +44,8 @@ Rows delivered per file: Play Store 2,691, App Store 93, X 3,991, YouTube 742, R
 
 ## 3. Duplicates
 
-- By item id: 0 duplicate ids across 8,264 rows.
-- By text (normalised text of 20+ characters, customer items): 151 repeats of an earlier item (YouTube 87, Reddit 34, X 29, Play Store 1); across sources or stores: 0. Repeats are kept in the data and left out of findings.
+- By item id: 0 duplicate ids across 9,838 rows.
+- By text (normalised text of 20+ characters, customer items): 180 repeats of an earlier item (YouTube 87, X 58, Reddit 34, Play Store 1); across sources or stores: 0. Repeats are kept in the data and left out of findings.
 
 ## 4. Fields present per source (share of rows with a value)
 
@@ -54,8 +55,8 @@ Rows delivered per file: Play Store 2,691, App Store 93, X 3,991, YouTube 742, R
 | date | 100% | 100% | 100% | 100% | 100% | 100% |
 | app version | 90% | 100% | 0% | 0% | 0% | 0% |
 | rating | 100% | 100% | 0% | 0% | 0% | 100% |
-| bank reply | 99% | 3% | 68% | 0% | 0% | 100% |
-| reply date | 99% | 3% | 68% | 0% | 0% | 0% |
+| bank reply | 99% | 3% | 49% | 0% | 0% | 100% |
+| reply date | 99% | 3% | 49% | 0% | 0% | 0% |
 | post or thread id | 100% | 100% | 100% | 100% | 100% | 100% |
 | author (hashed) | 100% | 100% | 100% | 100% | 100% | 0% |
 | likes / replies / reach | 100% | 100% | 100% | 100% | 100% | 100% |
@@ -63,7 +64,7 @@ Rows delivered per file: Play Store 2,691, App Store 93, X 3,991, YouTube 742, R
 
 - **Bank reply**: Play carries `reply_text` and `reply_at` on the review (2,677 of 2,691). X carries the bank's replies as their own tweets (`is_bank_reply`, 2,709), joined to the customer tweet by `replied_to_id` / `conversation_id`. App Store has 3 replies. Maps: every review has a stock reply and no reply time. Reddit and YouTube: none from the bank on Reddit; YouTube marks the channel's own replies.
 - **Language**: given by Play, X and Maps; detected at ingest for App Store, Reddit and YouTube (method: detected: Unicode script range, then a Hinglish word list (2+ hits = hi-Latn), else en).
-- Languages (customer items with text): en 4964, hi-Latn 342, hi 62, in 20, ro 11, ja 9, ko 9, tl 7.
+- Languages (customer items with text): en 6414, hi-Latn 342, hi 105, in 28, und 27, qme 23, tl 18, ro 11.
 - **Reach**: only what the platform returns (X views, likes, reposts, replies; Reddit score; Play thumbs-up; YouTube likes). Followers are never reach.
 - **Author handles**: hashed at ingest (first 16 hex of SHA-256); Maps has none by design.
 
@@ -73,13 +74,13 @@ Rows delivered per file: Play Store 2,691, App Store 93, X 3,991, YouTube 742, R
 |---|--:|--:|---|
 | Play Store | 2,691 | 2,685 | non-bank homonym 5; duplicate text 1 |
 | App Store | 93 | 92 | non-bank homonym 1 |
-| X | 3,991 | 700 | bank reply or post (F2 only) 2719; non-bank homonym 217; creator, card-news or bank-news post 111; not about the bank 55; investor chatter (kept, excluded) 44; trust and governance (kept, excluded) 35; not English or an Indian language 31; group-company insurer 28; too little text (mostly handles or links) 26; deal or coupon post 18; duplicate text 7 |
+| X | 5,565 | 2,097 | bank reply or post (F2 only) 2719; non-bank homonym 217; creator, card-news or bank-news post 112; too little text (mostly handles or links) 101; not English or an Indian language 80; not about the bank 58; investor chatter (kept, excluded) 56; trust and governance (kept, excluded) 40; duplicate text 32; group-company insurer 31; deal or coupon post 22 |
 | YouTube | 742 | 199 | not about the bank 531; too little text (mostly handles or links) 3; non-bank homonym 3; duplicate text 2; creator, card-news or bank-news post 2; bank reply or post (F2 only) 1; no text 1 |
 | Reddit | 698 | 309 | not about the bank 258; no text 60; duplicate text 22; bot message 20; creator, card-news or bank-news post 8; deal or coupon post 8; group-company insurer 8; investor chatter (kept, excluded) 4; too little text (mostly handles or links) 1 |
 | Google Maps (branches) | 49 | 24 | rating only (star mix and branch counts only) 25 |
-| **All** | **8,264** | **4,009** | |
+| **All** | **9,838** | **5,406** | |
 
-- Out of window: 0 rows. Group-company insurer: 37 rows (insurer apps were excluded at collection; these are mentions in posts). Non-bank homonym: 236. Investor chatter: 123. Trust and governance: 63 (both stay in the data, excluded from findings).
+- Out of window: 0 rows. Group-company insurer: 40 rows (insurer apps were excluded at collection; these are mentions in posts). Non-bank homonym: 236. Investor chatter: 135. Trust and governance: 68 (both stay in the data, excluded from findings).
 
 ## 6. Verdict
 
