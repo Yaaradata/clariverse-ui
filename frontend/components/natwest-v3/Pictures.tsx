@@ -14,8 +14,8 @@ type Pt = { date: string; value: number };
 function DailyBars({ p }: { p: Picture }) {
   const [box, W] = useBoxWidth();
   const series: { date: string; count: number }[] = p.series;
-  const H = 230;
-  const top = 34;
+  const H = 340;
+  const top = 48;
   const max = Math.max(...series.map((s) => s.count), 1);
   const bw = W / series.length;
   const y = (v: number) => H - (v / max) * (H - top);
@@ -90,9 +90,18 @@ function DailyBars({ p }: { p: Picture }) {
         {(p.marks ?? []).map(
           (m: { date: string; label: string; accent?: boolean }, i: number) => (
             <g key={m.date}>
+              <line
+                x1={xOf(m.date)}
+                x2={xOf(m.date)}
+                y1={8 + i * 18}
+                y2={H}
+                stroke={m.accent ? "#6D28D9" : "var(--dim)"}
+                strokeWidth={m.accent ? 1.5 : 1}
+                strokeDasharray={m.accent ? "5 4" : undefined}
+              />
               <text
                 x={xOf(m.date) - 6}
-                y={14 + i * 16}
+                y={20 + i * 18}
                 fontSize={14}
                 fontWeight={m.accent ? 700 : 400}
                 fill={m.accent ? "var(--accent-ink)" : "var(--sec)"}
@@ -109,7 +118,7 @@ function DailyBars({ p }: { p: Picture }) {
             x={xOf(t.date)}
             y={H + 18}
             fontSize={13}
-            fill="var(--mut)"
+            fill="var(--sec)"
             textAnchor={
               t.date === series[series.length - 1].date ? "end" : "start"
             }
@@ -620,7 +629,7 @@ export function PictureView({ p }: { p: Picture; opsHidden?: boolean }) {
               <div style={{ fontSize: 19, fontWeight: 600 }}>{p.line}</div>
             ) : null}
             <div className="chips xs muted">
-              <span>○ LisN</span>
+              <span>LiSN</span>
               <span>● Owner</span>
               <span style={{ color: "var(--accent-ink)" }}>● Decision</span>
             </div>

@@ -319,4 +319,40 @@ font-family:var(--font-outfit),system-ui,sans-serif;color-scheme:dark}
 @media (max-width:760px){.v3 .vol{margin-left:0;text-align:left}.v3 .askgrid{grid-template-columns:1fr}.v3 .askdrop{left:0;right:0}.v3 .rail{display:none}.v3 table.t{display:block;overflow-x:auto;max-width:100%}.v3 .hdr-r{flex-wrap:wrap;width:100%;gap:8px}.v3 .hdr-l{width:100%}.v3 .seg button{padding:5px 9px;font-size:13px}.v3 .chip{white-space:normal}.v3 .linkbtn{white-space:normal;text-align:left}.v3 .tiles6{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.v3 .steps{max-width:100%}.v3 .seg{max-width:100%;overflow-x:auto}.v3 .wrap{padding:0 16px}.v3 .grid2,.v3 .grid3,.v3 .outcome{grid-template-columns:1fr}.v3 .askbox{width:auto;flex:1}.v3 .hdr-in{height:auto;flex-wrap:wrap;padding:8px 0}.v3 .maker-line{white-space:normal;align-items:flex-start}.v3 .hdr-l{flex-wrap:wrap}.v3 .foot-in{flex-wrap:wrap}
 .v3 .strip{flex-direction:column}.v3 .strip>div::after{display:none}.v3 .headline{font-size:26px}
 .v3 .ladder{flex-direction:column}.v3 .bracket{display:none}.v3 table.pg{font-size:14px}.v3 .stage{padding:18px}.v3 h1{font-size:28px}}
+
+/* ---- 8 Dec fixes, Part 2: readable from 3-5 m on a projector ---- */
+/* A1 banner */
+.v3 .banner{font-size:15px;font-weight:600;color:#1F2937;background:#EFE9FB;border-bottom:1px solid #C9B8F0;padding:8px 16px;text-align:center}
+/* A2 one layer chip: solid public, dashed internal, so colour is not the only difference */
+.v3 .layer,.v3 .chip.layer-public,.v3 .chip.layer-internal{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.04em;padding:3px 8px;border-radius:4px;white-space:nowrap;text-transform:uppercase;font-variant-caps:normal;line-height:1.3;vertical-align:middle}
+.v3 .layer-public,.v3 .chip.layer-public{background:#0B6FA4;color:#FFFFFF;border:1.5px solid #0B6FA4}
+.v3 .layer-internal,.v3 .chip.layer-internal{background:#FFFFFF;color:#374151;border:1.5px dashed #4B5563}
+.v3 .chip.layer-public::before,.v3 .chip.layer-internal::before{display:none}
+.v3 .layer-note{font-size:13px;font-weight:600;color:#374151;margin-left:2px}
+.v3 .layer.layer-sm{font-size:11px;padding:1px 6px}
+.v3 .metaline .layer{margin-left:2px}
+/* A3 breaking cards: equal height, footers and Open buttons aligned, the "earlier" line readable */
+.v3 .grid2:has(>.bcard){align-items:stretch}
+.v3 .bcard{height:100%}
+.v3 .bcard .expo{margin-top:auto}
+.v3 .bcard .nextseen{font-size:14px;color:#374151}
+/* A4 decision block buttons and caption */
+.v3 .decbar .btn.small{font-size:16px;height:40px;padding:0 20px}
+.v3 .ia-cap{font-size:14px;color:#4B5563}
+/* A6 promise grid legend and markers */
+.v3 .legend{display:flex;flex-direction:column;gap:2px;margin-top:10px;font-size:14px;color:#374151}
+.v3 .pmark{font-size:12px;font-weight:700;min-width:18px;text-align:center;display:inline-block}
+.v3 .cdot{width:10px;height:10px}
+.v3 table.pg td.cell:has(.mk-building){box-shadow:0 0 0 1.5px #8B5CF6 inset}
+/* B3 who-card title wraps under the chip; all bars the same track width */
+.v3 .ov3 .panel-h:has(.whohead){flex-wrap:wrap-reverse}
+.v3 .ov3 .pair{grid-template-columns:minmax(0,1fr) 120px}
+.v3 .ov3 .pair .mono{text-align:right}
+/* B4 heading dots in one neutral grey */
+.v3 .sec-h h2::before,.v3 .panel>.panel-h h3::before,.v3 .panel>h3::before,.v3 .panel:has(.layer-public)>.panel-h h3::before,.v3 .panel:has(.layer-public)>h3::before{background:#9CA3AF !important;box-shadow:none !important}
+/* B5 footer, links, table */
+.v3 .foot-in{padding-right:32px}
+.v3 a.linkbtn{display:inline}
+.v3 td.since-c{white-space:nowrap;min-width:72px}
+.v3 .row .rp.keyfig{color:var(--text);font-weight:600}
 `;

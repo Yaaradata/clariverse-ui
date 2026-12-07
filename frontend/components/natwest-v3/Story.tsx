@@ -92,7 +92,7 @@ function OpsPanel({ id }: { id: string }) {
           </tbody>
         </table>
         <div className="xs muted" style={{ marginTop: 6 }}>
-          LisN recommends. People call.
+          LiSN recommends. People call.
         </div>
       </div>
     </section>
@@ -133,8 +133,7 @@ function DecisionBar({ id }: { id: string }) {
       <div className="decfoot">
         {dec.watch ? <span>{dec.watch}</span> : null}
         <span>
-          <Dot layer="internal" />
-          {dec.confirmation}
+          {dec.confirmation} <Dot layer="internal" />
         </span>
       </div>
       <div className="ia-cap">{b.acceptCaption}</div>
@@ -203,7 +202,7 @@ function ThreeColumns({ id }: { id: string }) {
       ) : null}
       <section className="panel">
         <div className="panel-h">
-          <h3>Who, and what they did next</h3>
+          <h3 className="whohead">Who, and what they did next</h3>
           <LayerChip layer="internal" />
         </div>
         {who ? <div className="ovhead">{who.headline}</div> : null}
@@ -395,9 +394,7 @@ export function PatternPage({ id }: { id: string }) {
           <div style={{ marginTop: 4 }}>
             <LayerChip
               layer={p.layer}
-              note={
-                p.layer === "public" ? `· ${b.copy.mixedHeaderNote}` : undefined
-              }
+              note={p.layer === "public" ? b.copy.mixedHeaderNote : undefined}
             />
           </div>
           {p.businessView ? (
@@ -541,7 +538,9 @@ export function PatternPage({ id }: { id: string }) {
         >
           {COPY.frame.why}
         </button>
-        <Link href={nextHref}>{COPY.pattern.next}</Link>
+        <Link href={nextHref} className="linkbtn">
+          {COPY.pattern.next}
+        </Link>
       </div>
     </div>
   );

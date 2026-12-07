@@ -25,7 +25,7 @@ export function Actions() {
       </div>
       <section className="panel" style={{ padding: 0 }}>
         <div className="panel-h" style={{ padding: "16px 18px 0" }}>
-          <h3>What has LisN recommended, and who has it?</h3>
+          <h3>What has LiSN recommended, and who has it?</h3>
           <LayerChip layer="internal" />
         </div>
         <table className="t">
@@ -182,7 +182,7 @@ export function MorningNote() {
       </div>
       <article className="mail">
         <div className="mail-h">
-          <span className="xs muted">From: LisN · To: Group Executive</span>
+          <span className="xs muted">From: LiSN · To: Group Executive</span>
           <h2>{n.subject}</h2>
         </div>
         <ol>

@@ -127,14 +127,14 @@ function Rail() {
         </span>
         {open ? (
           <div>
-            <div className="rail-name">LisN</div>
+            <div className="rail-name">LiSN</div>
             <div className="rail-sub">
               NatWest Group · Customer Signal Brief
             </div>
           </div>
         ) : null}
       </div>
-      <nav aria-label="LisN screens" className="rail-nav">
+      <nav aria-label="LiSN screens" className="rail-nav">
         {items.map(([href, label, icon]) => (
           <Link
             key={href}

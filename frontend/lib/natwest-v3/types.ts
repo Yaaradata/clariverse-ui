@@ -85,6 +85,8 @@ export type Pattern = {
   promisePlain: string | null;
   promiseOutcome: string | null;
   sizeLine?: string;
+  /** 8 Dec fixes 2.5 and 2.6: the agreed figures, shown under the title in pattern lists. */
+  keyFigures?: string;
   whyLine?: string;
   exposure?: string;
   nextSeen?: string;
@@ -290,6 +292,7 @@ export type Bundle = {
   note: { subject: string; lines: string[]; cta: string };
   copy: {
     gridLegend: string;
+    gridLegendStates?: Record<string, string>;
     periodNote: string;
     phaseTitle: string;
     periodLabels: Record<string, string>;

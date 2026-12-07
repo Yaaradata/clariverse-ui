@@ -8,6 +8,10 @@ import type { Action, Layer } from "@/lib/natwest-v3/types";
 
 import { BriefRow } from "./Brief";
 import { useV3 } from "./state";
+
+/** 8 Dec fix 5.1: the case-level review list is hidden; the footer says "group-level figures only". */
+const SHOW_CASE_LIST = false;
+
 import {
   BarRow,
   InsightAction,
@@ -228,7 +232,7 @@ export function Cards() {
               sub={`${nf(pp.last14)} in the last 14 days`}
             />
             <Stat
-              label="Average rating, app reviews"
+              label="Average rating, app reviews (both stores)"
               value={pp.storeAvg ?? "—"}
             />
             <Stat
@@ -239,7 +243,7 @@ export function Cards() {
         </Sub>
       </Mixed>
 
-      <div className="grid2">
+      <div className={SHOW_CASE_LIST ? "grid2" : undefined}>
         {/* 3. Complaints clock: cards */}
         <Panel
           title="Complaints clock: cards"
@@ -273,50 +277,52 @@ export function Cards() {
           </div>
         </Panel>
 
-        {/* 4. For a colleague to review */}
-        <Panel
-          title="Which card customers should a colleague review today?"
-          layer="internal"
-          insight="These five are closest to a deadline or have come back most often."
-          action={{
-            id: "w-c-review",
-            text: "Each row: the named owner to call.",
-            ownerId: null,
-            ownerRole: null,
-            state: "recommended",
-            stateDate: null,
-          }}
-        >
-          <table className="t">
-            <thead>
-              <tr>
-                <th>Reference</th>
-                <th>Reason</th>
-                <th>Owner</th>
-              </tr>
-            </thead>
-            <tbody>
-              {c.review.map((r: Record<string, string>) => (
-                <tr key={r.ref}>
-                  <td className="mono small" style={{ whiteSpace: "nowrap" }}>
-                    {r.ref}
-                  </td>
-                  <td>
-                    {r.reason}
-                    <div className="xs muted">
-                      {r.category} · {r.list}
-                    </div>
-                  </td>
-                  <td className="small">{r.ownerRole}</td>
+        {/* 4. For a colleague to review: hidden for 8 Dec (group-level figures only); flip SHOW_CASE_LIST to restore. */}
+        {SHOW_CASE_LIST ? (
+          <Panel
+            title="Which card customers should a colleague review today?"
+            layer="internal"
+            insight="These five are closest to a deadline or have come back most often."
+            action={{
+              id: "w-c-review",
+              text: "Each row: the named owner to call.",
+              ownerId: null,
+              ownerRole: null,
+              state: "recommended",
+              stateDate: null,
+            }}
+          >
+            <table className="t">
+              <thead>
+                <tr>
+                  <th>Reference</th>
+                  <th>Reason</th>
+                  <th>Owner</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-          <div className="xs muted">
-            The score orders the list; it is not a probability. LisN recommends.
-            People call.
-          </div>
-        </Panel>
+              </thead>
+              <tbody>
+                {c.review.map((r: Record<string, string>) => (
+                  <tr key={r.ref}>
+                    <td className="mono small" style={{ whiteSpace: "nowrap" }}>
+                      {r.ref}
+                    </td>
+                    <td>
+                      {r.reason}
+                      <div className="xs muted">
+                        {r.category} · {r.list}
+                      </div>
+                    </td>
+                    <td className="small">{r.ownerRole}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <div className="xs muted">
+              The score orders the list; it is not a probability. LiSN
+              recommends. People call.
+            </div>
+          </Panel>
+        ) : null}
       </div>
 
       {/* 5. Issues by category */}

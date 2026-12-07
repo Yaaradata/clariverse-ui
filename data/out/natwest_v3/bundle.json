@@ -20,12 +20,12 @@
    }
   ],
   "banner": "Public voice is real, collected 1 Aug – 13 Nov 2026. Internal figures are illustrative until discovery. Not NatWest internal data.",
-  "footer": "LisN recommends. People decide. Every pattern is routed to an owner; LisN does not contact customers, execute or authorise. Group-level figures only.",
+  "footer": "LiSN recommends. People decide. Every pattern is routed to an owner; LiSN does not contact customers, execute or authorise. Group-level figures only.",
   "chips": {
    "public": "Public · real, to 13 Nov",
    "internal": "Internal · illustrative"
   },
-  "productName": "LisN · Customer Signal Brief",
+  "productName": "LiSN · Customer Signal Brief",
   "headerCentre": "NatWest Group",
   "risingRule": {
    "public": "A theme is above range on a day when its count exceeds the highest daily count of the previous 90 days.",
@@ -443,7 +443,7 @@
      "layer": "public"
     }
    ],
-   "sizeLine": "About 310,000 customers. 11% phoned or visited a branch this week, against 3%.",
+   "sizeLine": "About 310,000 customers. 11% phoned or visited a branch, against 3%.",
    "whyLine": "A third are aged 65 and over, and it is already in public reviews.",
    "exposure": "Already visible in public",
    "nextSeen": "You would next see this in: weekly complaints report, Mon 16 Nov",
@@ -605,7 +605,7 @@
    "sizeLine": "61,400 savers. 26% moved money out, against 18%. About £26m.",
    "whyLine": "One letter, three brands. The next batch goes Tuesday.",
    "exposure": "Only visible inside the bank so far",
-   "nextSeen": "First appeared in the weekly complaints report on Mon 9 Nov, 14 days after LisN flagged it",
+   "nextSeen": "First appeared in the weekly complaints report on Mon 9 Nov, 14 days after LiSN flagged it",
    "dayBadge": "Decision by Tue 17 Nov · 2 working days",
    "productName": "Savings",
    "metaLine": "NatWest, Royal Bank, Ulster Bank (starting) · Savings",
@@ -732,7 +732,8 @@
    "metaLine": "NatWest, Royal Bank · Cards",
    "layerLabel": "Internal · illustrative",
    "promisePlain": "Customers get help when they need it",
-   "promiseOutcome": "Consumer support"
+   "promiseOutcome": "Consumer support",
+   "keyFigures": "Contact from these customers down from 27% to 15%; second missed payments up from 24% to 30%."
   },
   {
    "id": "p05",
@@ -758,8 +759,8 @@
    "onsetDate": "2026-10-19",
    "detail": "inline",
    "changePct": 18,
-   "phrase": "+18%, below the 30% line · owner informed",
-   "rowText": "+18%, below the 30% line. Owner informed.",
+   "phrase": "+18%, up less than 30% on its usual level · owner informed",
+   "rowText": "+18%, up less than 30% on its usual level. Owner informed.",
    "builtFrom": "Illustrative: payment journeys abandoned after a scam warning, telephone contact summaries.",
    "ownerRole": "Payments and Fraud lead",
    "productLineLabel": "Payments and fraud",
@@ -849,7 +850,7 @@
      "layer": "internal"
     }
    ],
-   "statusLine": "Owner informed on 9 Nov. Below the 30% line; reviewed again on 20 Nov.",
+   "statusLine": "Owner informed on 9 Nov. Up less than 30% on its usual level; reviewed again on 20 Nov.",
    "facts2": {
     "changePct": 18,
     "threshold": 30,
@@ -1107,7 +1108,8 @@
    "metaLine": "NatWest · Cards",
    "layerLabel": "Internal · illustrative",
    "promisePlain": "Products and services do what customers expect",
-   "promiseOutcome": "Products and services"
+   "promiseOutcome": "Products and services",
+   "keyFigures": "“Card declined” contacts up 70% in two postcode areas; card spending down 6%."
   },
   {
    "id": "p07",
@@ -2427,7 +2429,7 @@
        },
        {
         "date": "2026-11-12",
-        "label": "Flagged by LisN · Thu 12 Nov",
+        "label": "Flagged by LiSN · Thu 12 Nov",
         "accent": true
        }
       ],
@@ -2558,14 +2560,14 @@
        {
         "date": "2026-11-08",
         "status": "First mention in public reviews",
-        "by": "LisN",
+        "by": "LiSN",
         "enteredBy": "lisn",
         "note": "One App Store review"
        },
        {
         "date": "2026-11-12",
         "status": "Above range and flagged",
-        "by": "LisN",
+        "by": "LiSN",
         "enteredBy": "lisn",
         "note": "Sent to the Digital lead with the start date, the customer group and the reviews."
        },
@@ -2574,7 +2576,7 @@
         "status": "What changed: confirmed by the owner",
         "by": "Digital lead",
         "enteredBy": "owner",
-        "note": "The current version needs a newer operating system. Older versions stopped working on 12 November. The change is deliberate, for security."
+        "note": "The current version needs a newer operating system. Customers were asked to update from 8 November, and older versions stopped working on 12 November. The change is deliberate, for security."
        },
        {
         "date": "2026-11-13",
@@ -2585,10 +2587,10 @@
        }
       ],
       "ownerCard": {
-       "text": "The current version needs a newer operating system. Older versions stopped working on 12 November. The change is deliberate, for security.",
+       "text": "The current version needs a newer operating system. Customers were asked to update from 8 November, and older versions stopped working on 12 November. The change is deliberate, for security.",
        "by": "Digital lead, 12 Nov"
       },
-      "line": "LisN gave the owner the date, the customer group and the reviews. The owner named the change."
+      "line": "LiSN gave the owner the date, the customer group and the reviews. The owner named the change."
      }
     },
     {
@@ -2603,7 +2605,7 @@
         "label": "First review 8 Nov"
        },
        {
-        "label": "LisN flags it 12 Nov",
+        "label": "LiSN flags it 12 Nov",
         "accent": true
        },
        {
@@ -4579,7 +4581,7 @@
        },
        {
         "date": "2026-10-26",
-        "label": "Flagged by LisN · 26 Oct",
+        "label": "Flagged by LiSN · 26 Oct",
         "accent": true
        }
       ],
@@ -4593,7 +4595,7 @@
        {
         "date": "2026-10-20",
         "label": "Owner: letter refreshed · 20 Oct",
-        "tooltip": "Entered by the owner on 28 Oct. LisN did not have this date."
+        "tooltip": "Entered by the owner on 28 Oct. LiSN did not have this date."
        }
       ],
       "unit": "Contacts per 1,000 maturing customers"
@@ -4738,13 +4740,13 @@
        {
         "date": "2026-10-22",
         "status": "First day above range",
-        "by": "LisN",
+        "by": "LiSN",
         "enteredBy": "lisn"
        },
        {
         "date": "2026-10-26",
         "status": "Flagged and routed",
-        "by": "LisN",
+        "by": "LiSN",
         "enteredBy": "lisn"
        },
        {
@@ -4777,7 +4779,7 @@
        {
         "date": "2026-11-05",
         "status": "Same pattern starting in Ulster Bank",
-        "by": "LisN",
+        "by": "LiSN",
         "enteredBy": "lisn"
        },
        {
@@ -4806,7 +4808,7 @@
         "label": "First above range 22 Oct"
        },
        {
-        "label": "LisN flags it 26 Oct",
+        "label": "LiSN flags it 26 Oct",
         "accent": true
        },
        {
@@ -5053,7 +5055,7 @@
        },
        {
         "week": "2026-10-19",
-        "label": "Flagged by LisN · 19 Oct",
+        "label": "Flagged by LiSN · 19 Oct",
         "accent": true
        }
       ]
@@ -5067,7 +5069,7 @@
       "kind": "single",
       "value": "9,800",
       "label": "Customers with a support need recorded who missed a card payment",
-      "line": "The support need comes from the bank's own register. LisN does not infer it."
+      "line": "The support need comes from the bank's own register. LiSN does not infer it."
      }
     },
     {
@@ -5192,11 +5194,11 @@
        {
         "date": "2026-10-19",
         "status": "Flagged and routed",
-        "by": "LisN",
+        "by": "LiSN",
         "enteredBy": "lisn"
        },
        {
-        "date": "2026-10-20",
+        "date": "2026-10-28",
         "status": "With a colleague for review",
         "by": "Financial Health and Support lead",
         "enteredBy": "owner"
@@ -5210,10 +5212,10 @@
        }
       ],
       "ownerCard": {
-       "text": "With a colleague for review since 20 Oct. A sample of 40 accounts is being called by the specialist team. Reports Friday 20 November.",
+       "text": "With a colleague for review since 28 Oct. A sample of 40 accounts is being called by the specialist team. Reports Friday 20 November.",
        "by": "Financial Health and Support lead"
       },
-      "line": "No customer has been contacted by LisN."
+      "line": "No customer has been contacted by LiSN."
      }
     },
     {
@@ -5558,7 +5560,7 @@
        },
        {
         "date": "2026-09-30",
-        "label": "Flagged by LisN · 30 Sep",
+        "label": "Flagged by LiSN · 30 Sep",
         "accent": true
        },
        {
@@ -5646,13 +5648,13 @@
        {
         "date": "2026-09-28",
         "status": "First day above range",
-        "by": "LisN",
+        "by": "LiSN",
         "enteredBy": "lisn"
        },
        {
         "date": "2026-09-30",
         "status": "Flagged and routed",
-        "by": "LisN",
+        "by": "LiSN",
         "enteredBy": "lisn"
        },
        {
@@ -5672,7 +5674,7 @@
        {
         "date": "2026-10-09",
         "status": "Back to normal",
-        "by": "LisN",
+        "by": "LiSN",
         "enteredBy": "lisn"
        }
       ],
@@ -5695,7 +5697,7 @@
         "label": "First above range 28 Sep"
        },
        {
-        "label": "LisN flags it 30 Sep",
+        "label": "LiSN flags it 30 Sep",
         "accent": true
        },
        {
@@ -5953,7 +5955,7 @@
    "text": "Have a colleague review a sample of 40 accounts.",
    "ownerId": "fin_health",
    "state": "accepted",
-   "stateDate": "2026-10-20",
+   "stateDate": "2026-10-28",
    "ruleFired": "A falling-contact pattern in a customer group with a support need",
    "ownerRole": "Financial Health and Support lead",
    "patternTitle": "Customers with a support need going quiet after a missed card payment"
@@ -5962,7 +5964,7 @@
    "id": "a06",
    "patternId": "p05",
    "templateId": "A8",
-   "text": "Watch: below the 30% line. Review again on 20 Nov.",
+   "text": "Watch: up less than 30% on its usual level. Review again on 20 Nov.",
    "ownerId": "pay_fraud",
    "state": "recommended",
    "stateDate": null,
@@ -7839,7 +7841,7 @@
   },
   {
    "id": 11,
-   "question": "What did LisN set aside?",
+   "question": "What did LiSN set aside?",
    "keywords": [
     "set aside",
     "noise",
@@ -7914,6 +7916,46 @@
    "layer": "internal",
    "builtFrom": "The one-minute brief: every pattern, its owner and status.",
    "link": null
+  },
+  {
+   "id": 16,
+   "question": "What are customers on older phones saying?",
+   "keywords": [
+    "older phone",
+    "older phones",
+    "older iphone",
+    "ipad",
+    "old phone",
+    "update",
+    "unsupported"
+   ],
+   "answer": "Since Sun 8 Nov, 18 public reviews say the latest app update will not run on an older iPhone or iPad, nearly all on the App Store: 12 on Thu 12 Nov, against under 1 a day before. App Store one-star share moved from 20% (1 Oct – 7 Nov) to 32% (since 8 Nov).",
+   "show": "app_reviews",
+   "layer": "public",
+   "builtFrom": "App Store, Google Play and Trustpilot reviews (public).",
+   "link": "/signal-brief/pattern/p01",
+   "quotes": [
+    {
+     "id": "q2155f917",
+     "patternId": "p01",
+     "layer": "public",
+     "channel": "App Store",
+     "date": "2026-11-13",
+     "dateLabel": "13 Nov",
+     "text": "I can no longer access this app it says to update but no options to do so",
+     "trimmed": false
+    },
+    {
+     "id": "qa35be752",
+     "patternId": "p01",
+     "layer": "public",
+     "channel": "App Store",
+     "date": "2026-11-13",
+     "dateLabel": "13 Nov",
+     "text": "We don’t all have the most modern phone that supports this and I now have no access to my account??",
+     "trimmed": false
+    }
+   ]
   }
  ],
  "askPages": {
@@ -7948,7 +7990,7 @@
    15
   ]
  },
- "acceptCaption": "Recommended by LisN. A person decides. LisN records the decision; it does not act on it.",
+ "acceptCaption": "Recommended by LiSN. A person decides. LiSN records the decision; it does not act on it.",
  "publicFacts": {
   "p01": {
    "onsetDate": "2026-11-08",
@@ -8123,8 +8165,8 @@
    "patternId": "p04"
   },
   {
-   "date": "2026-10-20",
-   "dateLabel": "20 Oct",
+   "date": "2026-10-28",
+   "dateLabel": "28 Oct",
    "who": "Financial Health and Support lead",
    "decision": "A colleague reviews a sample of 40 accounts",
    "next": "Open. Reports Fri 20 Nov",
@@ -8439,7 +8481,7 @@
   }
  },
  "note": {
-  "subject": "LisN · Friday 13 November · 2 need you",
+  "subject": "LiSN · Friday 13 November · 2 need you",
   "lines": [
    "New: customers on older phones say the app update has locked them out. About 310,000 customers; already in public reviews. Decision today.",
    "Maturity letter: next batch goes Tuesday 17 November. Hold it until the corrected letter is approved?",
@@ -8448,7 +8490,7 @@
   "cta": "Open the brief →"
  },
  "copy": {
-  "gridLegend": "Under strain: a pattern is rising against this promise and those customers then do something that costs them or the bank. Building: rising, below the 30% line. Quiet: within the normal range.",
+  "gridLegend": "Under strain: a pattern is rising against this promise and those customers then do something that costs them or the bank. Building: rising, but up less than 30% on its usual level. Settling: was rising, now falling back towards its usual level. Quiet: within the normal range.",
   "periodNote": "Internal figures run to Thursday 12 November. Public reviews include those posted before 07:45 on Friday 13 November.",
   "phaseTitle": "Phase 1: the 12-week test",
   "periodLabels": {
@@ -8459,7 +8501,14 @@
   "publicWindow": "1 Aug – 13 Nov",
   "collectedNote": "4,946 items collected; 3,613 are about NatWest customers' experience and are counted here.",
   "mixedCardNote": "○ = internal · illustrative",
-  "mixedHeaderNote": "internal panels are marked"
+  "mixedHeaderNote": "internal panels are marked",
+  "gridLegendStates": {
+   "strain": "Under strain: a pattern is rising against this promise and those customers then do something that costs them or the bank.",
+   "building": "Building: rising, but up less than 30% on its usual level.",
+   "settling": "Settling: was rising, now falling back towards its usual level.",
+   "fixed": "Fixed: the owner acted and it is back within its usual range.",
+   "quiet": "Quiet: within the normal range."
+  }
  },
  "publicCounts": {
   "collected": 4946,

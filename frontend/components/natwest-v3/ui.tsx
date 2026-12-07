@@ -21,10 +21,10 @@ export const nf = (n: number) => n.toLocaleString("en-GB");
 export function LayerChip({ layer, note }: { layer: Layer; note?: string }) {
   const { b } = useV3();
   return (
-    <span className={`layer layer-${layer}`}>
-      {b.scenario.chips[layer]}
+    <>
+      <span className={`layer layer-${layer}`}>{b.scenario.chips[layer]}</span>
       {note ? <span className="layer-note"> {note}</span> : null}
-    </span>
+    </>
   );
 }
 
@@ -168,9 +168,9 @@ export function ActionLine({
           {a.text}
           {a.ownerRole ? <> → {a.ownerRole}</> : null}
         </span>
-        <span className={`chip${st.state === "recommended" ? " accent" : ""}`}>
-          {label}
-        </span>
+        {st.state === "recommended" ? null : (
+          <span className="chip">{label}</span>
+        )}
       </div>
       {st.state === "recommended" ? (
         <div className="ia-row">

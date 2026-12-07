@@ -28,7 +28,7 @@ const mono = localFont({
 
 /** v3 (docs/spec): neutral title and URL, never indexed. The bundle is read at build time; the page makes no fetch. */
 export const metadata: Metadata = {
-  title: "LisN · Customer Signal Brief",
+  title: "LiSN · Customer Signal Brief",
   icons: { icon: "/natwest-v3/yaaralabs-logo.png" },
   robots: { index: false, follow: false, nocache: true },
 };

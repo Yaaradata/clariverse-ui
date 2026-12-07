@@ -28,7 +28,7 @@ export function matchIntent(q: string, intents: AskIntent[]): AskIntent | null {
   let score = 0;
   for (const i of intents) {
     const s = i.keywords.reduce(
-      (n, k) => n + (t.includes(k) ? k.split(" ").length + 1 : 0),
+      (n, k) => n + (` ${t} `.includes(` ${k} `) ? k.split(" ").length + 1 : 0),
       0,
     );
     if (s > score) {
@@ -308,14 +308,14 @@ export function AskBar() {
           <button
             type="button"
             className="askdrop-bg"
-            aria-label="Close Ask LisN"
+            aria-label="Close Ask LiSN"
             onClick={closeAsk}
           />
-          <section className="askdrop" aria-label="Ask LisN">
+          <section className="askdrop" aria-label="Ask LiSN">
             <div className="askdrop-h">
               <span>
                 <Sparkles size={16} className="spark" aria-hidden="true" />{" "}
-                <b>Ask LisN</b>
+                <b>Ask LiSN</b>
                 <span className="muted">
                   {" "}
                   · {viewName} · {periodLabel}

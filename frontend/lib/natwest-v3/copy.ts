@@ -6,14 +6,14 @@ export const BASE = "/signal-brief";
 
 export const COPY = {
   frame: {
-    askPlaceholder: "Ask LisN about your customers",
+    askPlaceholder: "Ask LiSN about your customers",
     builtFromSuffix: "Read-only. Group-level.",
-    why: "Why LisN flagged this",
+    why: "Why LiSN flagged this",
     how: "How this is measured",
     backToRoles: "Back to roles",
     actions: "Actions",
     byMaker: "by YaaraLabs",
-    makerLine: "LisN is a YaaraLabs product · Confidential · Demonstration",
+    makerLine: "LiSN is a YaaraLabs product · Confidential · Demonstration",
   },
   brief: {
     title: "Group Executive brief",
@@ -81,7 +81,7 @@ export const COPY = {
     next: "Next pattern",
     businessView: "Business view",
     illustrationCaption:
-      "Shown for illustration. LisN records the decision; it does not act on it.",
+      "Shown for illustration. LiSN records the decision; it does not act on it.",
   },
   insight: {
     tells: "What this tells you",
@@ -122,7 +122,7 @@ export const MEASURED = {
     ],
     [
       "Under strain",
-      "A pattern is rising against the promise, above the {threshold}% line, and those customers then do something that costs them or the bank.",
+      "A pattern is rising against the promise, up more than {threshold}% on its usual level, and those customers then do something that costs them or the bank.",
     ],
     [
       "Pattern",
@@ -130,7 +130,7 @@ export const MEASURED = {
     ],
     [
       "Rising and building",
-      "Rising: more than {threshold}% above the normal range. Building: above the range, below the {threshold}% line.",
+      "Rising: up more than {threshold}% on its usual level. Building: rising, but up less than {threshold}% on its usual level.",
     ],
     [
       "The two layers",
@@ -138,7 +138,7 @@ export const MEASURED = {
     ],
     [
       "Customer group",
-      "A list the bank already keeps: tier, product, maturity date, the support-need register. LisN does not infer a group.",
+      "A list the bank already keeps: tier, product, maturity date, the support-need register. LiSN does not infer a group.",
     ],
     [
       "What they do next",
@@ -146,7 +146,7 @@ export const MEASURED = {
     ],
     [
       "Days earlier",
-      "The first weekly complaints report that shows the theme, minus the day LisN flagged it.",
+      "The first weekly complaints report that shows the theme, minus the day LiSN flagged it.",
     ],
     ["Owner", "A role, never a person's name. The owner names the change."],
     [
@@ -169,7 +169,7 @@ export const MEASURED = {
     ],
     [
       "The owner names the change",
-      "LisN suggests a likely change for the owner to confirm",
+      "LiSN suggests a likely change for the owner to confirm",
     ],
   ],
   closing: "Read-only. Runs in the bank's environment. Replaces nothing.",

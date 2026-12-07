@@ -19,20 +19,18 @@ import {
   WeeklyBars,
 } from "./ui";
 
-/** A layer dot before a line: ● public (real), ○ internal (illustrative) (08 A1). */
+/** 8 Dec B1: an illustrative line is marked by a small INTERNAL chip placed after it (was a 5px "○" before it). */
 export function Dot({ layer }: { layer: "public" | "internal" }) {
+  const { b } = useV3();
   return (
-    <span
-      className={`ldot ldot-${layer}`}
-      role="img"
-      aria-label={layer === "public" ? "Public" : "Internal"}
-    />
+    <span className={`layer layer-${layer} layer-sm`}>
+      {b.scenario.chips[layer]}
+    </span>
   );
 }
 
 /** Breaking card, 10 §3: [deadline pill] brand · product, the layer line, the title; hollow dots only on a public card. */
 function BreakingCard({ p }: { p: Pattern }) {
-  const { b } = useV3();
   const mixed = p.layer === "public";
   return (
     <article className={`bcard lp-${p.layer}`}>
@@ -40,34 +38,37 @@ function BreakingCard({ p }: { p: Pattern }) {
         <Pill>{p.dayBadge ?? p.attentionTag}</Pill>
         <span className="metaline">{p.metaLine}</span>
       </div>
-      <LayerChip
-        layer={p.layer}
-        note={mixed ? b.copy.mixedCardNote : undefined}
-      />
+      <div className="chips">
+        <LayerChip layer={p.layer} />
+        {mixed ? (
+          <>
+            <LayerChip layer="internal" />
+            <span className="layer-note">marks illustrative lines</span>
+          </>
+        ) : null}
+      </div>
       <h3>{p.title}</h3>
       {p.sizeLine ? (
         <p className="size">
-          {mixed ? <Dot layer="internal" /> : null}
-          {p.sizeLine}
+          {p.sizeLine} {mixed ? <Dot layer="internal" /> : null}
         </p>
       ) : null}
       <ul className="facts">
         {(p.factLines ?? []).map((f) => (
           <li key={f.text}>
+            {f.text}{" "}
             {mixed && f.layer === "internal" ? <Dot layer="internal" /> : null}
-            {f.text}
           </li>
         ))}
       </ul>
       <div className="decision">{p.decision}</div>
       <div className="small">
-        {mixed ? <Dot layer="internal" /> : null}
-        Owner: {p.ownerLine}
+        Owner: {p.ownerLine} {mixed ? <Dot layer="internal" /> : null}
       </div>
       {p.whyLine ? <div className="small muted">{p.whyLine}</div> : null}
       <div className="expo">
         <span className="small">{p.exposure}.</span>
-        <span className="xs muted">{p.nextSeen}</span>
+        <span className="nextseen">{p.nextSeen}</span>
         <Link
           className="btn small"
           href={`/signal-brief/pattern/${p.id}`}
@@ -152,8 +153,7 @@ function DecisionsStrip() {
         </tbody>
       </table>
       <div className="small">
-        <Dot layer="internal" />
-        {b.trackRecord}
+        {b.trackRecord} <Dot layer="internal" />
       </div>
     </section>
   );
@@ -167,6 +167,7 @@ export function BriefRow({ p, stable }: { p: Pattern; stable?: boolean }) {
     <>
       <span className="rt">{p.shortTitle ?? p.title}</span>
       <MetaLine p={p} layer />
+      {p.keyFigures ? <div className="rp keyfig">{p.keyFigures}</div> : null}
       {p.phrase ? <div className="rp">{p.phrase}</div> : null}
     </>
   );
@@ -336,7 +337,7 @@ function PatternList() {
                 <td>
                   <Sparkline data={p.weekly} />
                 </td>
-                <td>{p.sinceLabel ?? "—"}</td>
+                <td className="since-c">{p.sinceLabel ?? "—"}</td>
                 <td>
                   <Pill>{p.pill ?? p.statusLabel}</Pill>
                 </td>
@@ -378,8 +379,7 @@ export function Brief() {
           <h1>{COPY.brief.title}</h1>
           {quiet ? null : (
             <span className="since">
-              <Dot layer="internal" />
-              {b.sinceYesterday.line}
+              {b.sinceYesterday.line} <Dot layer="internal" />
             </span>
           )}
         </div>
@@ -404,8 +404,7 @@ export function Brief() {
 
         {quiet ? (
           <div className="quietcard">
-            <Dot layer="internal" />
-            {b.quietDay.line}
+            {b.quietDay.line} <Dot layer="internal" />
           </div>
         ) : (
           <>
@@ -466,6 +465,9 @@ export function Brief() {
           <span className="chip">{COPY.brief.gridChip}</span>
         </div>
         <div className="panel">
+          <div className="panel-h" style={{ justifyContent: "flex-end" }}>
+            <LayerChip layer="internal" />
+          </div>
           <PromiseGrid
             rows={quiet ? b.quietDay.grid : b.grids.brand}
             columns={brandCols}

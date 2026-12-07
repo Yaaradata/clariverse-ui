@@ -13,6 +13,8 @@ Run: python scripts/natwest_v3/check_consistency.py
 """
 from __future__ import annotations
 
+import sys
+sys.stdout.reconfigure(encoding="utf-8")
 import datetime as dt
 import json
 import re
@@ -147,6 +149,8 @@ for name, rx, want in rules:
     for path, t in ALL:
         if path.startswith(".facts"):
             continue
+        if name.startswith("p02") and path.endswith("keyFigures"):
+            continue  # p04's own "contacts up 70%" (8 Dec 2.5), checked against its series in revision3.py
         for m in re.findall(rx, t):
             if int(str(m).replace(",", "")) != want:
                 bad3b.append(f"{name}: '{m}' at {path} (facts say {want})")

@@ -15,6 +15,7 @@ import internal_layer as I
 import public_layer
 import revision1
 import revision2
+import revision3
 from common import OUT, REPORT, SEED, d, read_json, short, write_json, wshort
 
 STATE_ORDER = ["strain", "building", "fixed", "settling", "quiet"]
@@ -698,7 +699,10 @@ def main():
         a["patternTitle"] = by_id[a["patternId"]]["title"]
     revision1.apply(bundle, pub)  # 08_REVISION-1: facts, rebuilt sentences, new brief data
     revision2.apply(bundle, pub)  # 09 and 10: totals that agree, quiet day, labels
+    bundle = revision3.apply(bundle, pub)  # fixes for 8 Dec: copy, dates, agreed figures, LiSN
     write_json(OUT / "bundle.json", bundle)
+    # v4 (the Group Executive demo for 8 Dec, /signal-brief-v4, its own role): the same bundle, its links on the v4 route.
+    write_json(OUT.parent / "natwest_v4" / "bundle.json", revision3.v4_only(bundle))
 
     # Public-layer report for Ranjith (T04/T05): pipeline value next to the brief's expected value.
     lines_md = ["# Public layer report (v3)", "", "Written by `scripts/natwest_v3/build_bundle.py`. The pipeline's figure is the one on screen.", "",

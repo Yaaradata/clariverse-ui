@@ -28,7 +28,7 @@ export function Drawers() {
       .filter((q) => !shown.has(q.text));
     const trail = steps.find((x) => x.key === "changed")?.picture.trail;
     const ladderCap = steps.find((x) => x.key === "earlier")?.caption;
-    title = "Why LisN flagged this";
+    title = "Why LiSN flagged this";
     body = ex ? (
       <>
         <div className="chips">
@@ -100,7 +100,7 @@ export function Drawers() {
           </section>
         ) : null}
         <section>
-          <div className="ia-t">What LisN did not use</div>
+          <div className="ia-t">What LiSN did not use</div>
           <p style={{ margin: "4px 0 0" }}>{MEASURED.notUsed}</p>
         </section>
         <p className="small muted" style={{ margin: 0 }}>
