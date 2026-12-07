@@ -58,11 +58,12 @@ FINDINGS = [
 
 
 def prescore(tag: str):
-    """Share of rows the independent pre-scorer marked Y, from qa/samples/<tag>.md (column 'pre-score')."""
+    """Tag precision from the independent pre-score in qa/samples/<tag>.md (column 'pre-score tag'; the older
+    9-column files use 'pre-score'). Field accuracy (column 'pre-score fields') is counted over rows whose tag is Y."""
     p = SAMPLES / f"{tag}.md"
     if not p.exists():
         return None, 0
-    y = n = 0
+    y = n = fy = fn = 0
     for line in p.read_text(encoding="utf-8").splitlines():
         if not re.match(r"^\| \d+ \|", line):
             continue
@@ -73,12 +74,31 @@ def prescore(tag: str):
         if mark in ("Y", "N"):
             n += 1
             y += mark == "Y"
+        if len(cols) >= 11 and mark == "Y":
+            fm = cols[7].upper()[:1]
+            if fm in ("Y", "N"):
+                fn += 1
+                fy += fm == "Y"
     rows_in_file = sum(1 for line in p.read_text(encoding="utf-8").splitlines() if re.match(r"^\| \d+ \|", line))
     PRESCORE_Y[tag] = y
+    FIELDS_ACC[tag] = (round(100 * fy / fn) if fn else None, fy, fn)
     return (round(100 * y / n) if n else None), (n or rows_in_file)
 
 
 PRESCORE_Y: dict[str, int] = {}
+FIELDS_ACC: dict[str, tuple] = {}
+FIELD_BAR = 85  # a finding's fields are shown only when their own accuracy is 85% or more
+
+
+def field_summary(rs: list[dict], fid: str) -> str:
+    """Top values of each field of a finding, for the fields line (shown only above FIELD_BAR)."""
+    keys = collections.Counter(k for r in rs for k, v in (r[fid] or {}).items() if v not in (None, [], "") and not isinstance(v, (list, dict)))
+    out = []
+    for k, _ in keys.most_common(4):
+        vals = collections.Counter(str(r[fid][k]) for r in rs if (r[fid] or {}).get(k) not in (None, [], ""))
+        if 1 < len(vals) <= 12:
+            out.append(f"{k}: " + ", ".join(f"{v} {c}" for v, c in vals.most_common(3)))
+    return "; ".join(out)
 MIN_CORRECT = 15  # a finding stands only with at least 15 items confirmed correct and 85% precision
 
 
@@ -158,6 +178,11 @@ def map_states(use: list[dict]) -> tuple[dict, dict]:
     return cells, {"map_median": map_median, "baselines": baselines}
 
 
+def on_line(c: dict) -> bool:
+    """A qualifying cell whose breaks share equals its row baseline exactly."""
+    return c["n"] >= MIN_ITEMS and c["share"] == c["baseline"]
+
+
 def write_params(base: dict):
     lines = [
         "# IND-B8 promise map parameters (B8 §5B.3). Written by scripts/indusind_v4/b8_findings.py.",
@@ -177,6 +202,8 @@ def write_params(base: dict):
         "  under_strain: breaks share above the baseline",
         "  breaking: under strain, and at least breaking_min_flagged items with repeat (F1), escalation (F7) or closure (F3)",
         "  breaking_min_flagged: 1",
+        "  on_the_line: breaks share exactly equal to the row baseline; shown as a mark on the cell, not a separate state",
+        "  fixed_threshold: not_used",
         "  rising_two_periods: not_used   # one 34-day window; no earlier period in this pull",
     ]
     PARAMS.parent.mkdir(parents=True, exist_ok=True)
@@ -246,8 +273,14 @@ def main():
             + (f"; independent pre-score {pre}% of {scored} rows ({PRESCORE_Y.get(fid, 0)} correct)." if pre is not None else "; pre-score not yet run."))
         if n < HANDCHECK_ALL:
             ok = pre is not None and PRESCORE_Y.get(fid, 0) >= MIN_CORRECT and pre >= PRECISION_BAR
-            add(f"- **Stands only if** at least {MIN_CORRECT} items are correct and precision is {PRECISION_BAR}% or more on the hand-check. "
+            add(f"- **Stands only if** at least {MIN_CORRECT} items carry the right tag and tag precision is {PRECISION_BAR}% or more on the hand-check. "
                 + ("On the pre-score it would " + ("stand." if ok else "not stand.") if pre is not None else "Not yet checked."))
+        facc, fy, fn = FIELDS_ACC.get(fid, (None, 0, 0))
+        if facc is not None and facc >= FIELD_BAR and field_summary(rs, fid):
+            add(f"- **Fields** (pre-score accuracy {facc}%, {fy} of {fn}): {field_summary(rs, fid)}.")
+        else:
+            add("- **Fields:** not reliable from public text"
+                + (f" (pre-score accuracy {facc}%, {fy} of {fn}, below {FIELD_BAR}%)." if facc is not None else " (not yet checked)."))
         if fid == "F2":
             rp = reply_facts(rows)
             add("- **The bank's reply** (from the reply data, not from what customers say):")
@@ -306,13 +339,18 @@ def main():
     add("## The promise map, public only (Map 1): businesses against journey steps")
     add("")
     st = collections.Counter(c["state"] for c in cells.values())
-    add(f"{st['Holding']} processes holding · {st['Under strain']} under strain · {st['Breaking']} breaking · {st['No signal']} with no signal.")
+    lines_on = [k for k in cells if on_line(cells[k])]
+    add(f"{st['Holding']} processes holding · {st['Under strain']} under strain · {st['Breaking']} breaking · {st['No signal']} with no signal."
+        + (" " + ", ".join(f"{BLABEL[b]} · {JLABEL[j]}" for b, j in lines_on)
+           + f" {'is' if len(lines_on) == 1 else 'are'} **on the line**: breaks share exactly at the row baseline "
+           + f"({', '.join(str(cells[k]['share']) + '%' for k in lines_on)}), so it holds only on the \"at or below\" rule; one more break would tip it."
+           if lines_on else ""))
     add("")
     add("| Business | " + " | ".join(JLABEL[j] for j in JOURNEY) + " |")
     add("|---|" + "---|" * len(JOURNEY))
     for b in BUSINESSES:
         add(f"| {BLABEL[b]} | " + " | ".join(
-            f"{cells[(b, j)]['state']} · {cells[(b, j)]['n']}"
+            f"{cells[(b, j)]['state']}{' (on the line)' if on_line(cells[(b, j)]) else ''} · {cells[(b, j)]['n']}"
             + (f" (before backfill: {cells0[(b, j)]['n']}" + (f", {cells0[(b, j)]['state']}" if cells0[(b, j)]['state'] != cells[(b, j)]['state'] else "") + ")"
                if cells0[(b, j)]["n"] != cells[(b, j)]["n"] else "")
             for j in JOURNEY) + " |")
@@ -346,8 +384,8 @@ def main():
         + (f"No thin cell reached the minimum of {MIN_ITEMS}." if not crossed else f"Cells that crossed the minimum: {len(crossed)}.")
         + (" " + ", ".join(f"{BLABEL[b]} · {JLABEL[j]}" for b, j in edge) + " now sits exactly on its baseline, so it holds only on the "
            "\"at or below\" rule." if edge else ""))
-    add("The row-median baseline compares a cell with the rest of its row, not with a fixed level; a backfill that adds problems everywhere "
-        "moves the baseline too. A fixed threshold would read this differently and is a parameter to decide, not changed here.")
+    add("The row-median baseline (B8 §5B.3) compares a cell with the rest of its row, not with a fixed level; a backfill that adds problems "
+        "everywhere moves the baseline too. No fixed threshold is used.")
     add("")
     # ---------------------------------------------------------------- map 2
     add("## The seams (Map 2): passed from one part of the bank to another")

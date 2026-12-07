@@ -1700,3 +1700,17 @@ Numbered from NW-D45: NW-D40 to NW-D44 were already used by Pass 2 (§8–11 and
     - The ingest marks them `fetched_by_id`, never counts them in a reply rate (IV-79), and notes that likes and
       replies are as of 7 Dec.
     - 91 of them are the bank's own replies, earlier tweets in its threads, and are dropped.
+
+- **IV-82 · IND-B8 step 1, last fix round before the hand marks (7 Dec).**
+    - Fixed from the pre-scorer's reasons only, no new rows read: F5 existing customers (replacement, second or add-on
+      card, long-time customer) are not new; F2 "handled by" and "no reply" must match the text; F3 a swap to another
+      IndusInd card is not leaving; F4 a need must name a specific feature (vague words like refund or pending rejected);
+      F8 a complaint is not a need.
+    - Sample marks split into "tag correct (Y/N)" and "fields correct (Y/N)". A finding stands on the tag: at least 15
+      correct items and 85% or more. A finding's fields are shown only if their own accuracy is 85% or more; otherwise
+      the draft says "not reliable from public text".
+    - Map 1 keeps the row-median baseline (B8 §5B.3), no fixed threshold. A cell exactly on its baseline (Cards · Use)
+      is marked "on the line".
+    - Staff-name redaction now also covers a name after "support", "care", "representative", "advisor".
+    - Redrawn with seed 20261210: every finding under 50 in full, tuning rows marked; direction 50. Pre-scored one row
+      at a time by independent reviewers. business, F6 and journey files are left as they are for the human marks.

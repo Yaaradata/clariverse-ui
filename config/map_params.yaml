@@ -7,19 +7,21 @@ baseline:
   rule: row_median        # median share of 'breaks' across the row's cells with at least the minimum
   fallback: map_median    # a row with fewer than two qualifying cells uses the median of all qualifying cells
   trailing_average: not_used   # the window (34 days) is too short for a trailing series
-  map_median_breaks_share_pct: 36.6
+  map_median_breaks_share_pct: 41.5
   row_baselines_breaks_share_pct:
-    deposits_branch: 46.85
-    cards: 29.9
-    vehicle_finance: 36.6
-    personal_loans: 36.6
-    home_loans: 36.6
-    micro_loans: 36.6
-    app_digital: 64.05
-    wealth: 36.6
+    deposits_branch: 50.05
+    cards: 37.6
+    vehicle_finance: 41.5
+    personal_loans: 41.5
+    home_loans: 41.5
+    micro_loans: 41.5
+    app_digital: 62.099999999999994
+    wealth: 41.5
 states:
   holding: breaks share at or below the baseline, with at least one 'holds' item
   under_strain: breaks share above the baseline
   breaking: under strain, and at least breaking_min_flagged items with repeat (F1), escalation (F7) or closure (F3)
   breaking_min_flagged: 1
+  on_the_line: breaks share exactly equal to the row baseline; shown as a mark on the cell, not a separate state
+  fixed_threshold: not_used
   rising_two_periods: not_used   # one 34-day window; no earlier period in this pull
