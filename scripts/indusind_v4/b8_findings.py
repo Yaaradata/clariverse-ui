@@ -148,8 +148,38 @@ def hours(h):
     return f"{round(h * 60)} minutes" if h < 1 else f"{h:.1f} hours" if h < 48 else f"{h / 24:.1f} days"
 
 
-def map_states(use: list[dict]) -> tuple[dict, dict]:
-    """Map 1 (B8 §5B.3): Holding · Under strain · Breaking · No signal, from public items only."""
+BREAKING_FINDINGS = ("F1", "F3", "F7")  # repeat, closure, escalation: the only findings that can make a cell Breaking
+BREAKING_MIN_FLAGGED = 1
+
+
+def hand_stands(tag: str):
+    """Whether a finding stands on the human marks ('tag correct (Y/N)', column 9 of the 11-column sample):
+    at least MIN_CORRECT items marked Y and Y/(Y+N) at or above PRECISION_BAR. None when no row is marked yet."""
+    p = SAMPLES / f"{tag}.md"
+    if not p.exists():
+        return None, 0, 0
+    y = n = 0
+    for line in p.read_text(encoding="utf-8").splitlines():
+        if not re.match(r"^\| \d+ \|", line):
+            continue
+        cols = [c.strip() for c in line.strip().strip("|").split("|")]
+        if len(cols) >= 11:
+            m = cols[8].upper()[:1]
+            if m in ("Y", "N"):
+                n += 1
+                y += m == "Y"
+    if not n:
+        return None, 0, 0
+    return (y >= MIN_CORRECT and 100 * y / n >= PRECISION_BAR), y, n
+
+
+def map_states(use: list[dict], standing: set) -> tuple[dict, dict]:
+    """Map 1 (B8 §5B.3): Holding · Under strain · Breaking · No signal, from public items only.
+    Only items of findings in `standing` (those that stand on the human marks) count toward Breaking."""
+    def flag(r):
+        return (("F1" in standing and r["F1"]) or ("F7" in standing and r["F7"])
+                or ("F3" in standing and r["F3"] and r["F3"]["intent"] != "added_product"))
+
     cells = {}
     for b in BUSINESSES:
         for j in JOURNEY:
@@ -157,20 +187,20 @@ def map_states(use: list[dict]) -> tuple[dict, dict]:
             n = len(rs)
             brk = sum(r["direction"] == "breaks" for r in rs)
             hold = sum(r["direction"] == "holds" for r in rs)
-            flagged = sum(1 for r in rs if r["F1"] or r["F7"] or (r["F3"] and r["F3"]["intent"] != "added_product"))
+            flagged = sum(1 for r in rs if flag(r))
             cells[(b, j)] = {"n": n, "breaks": brk, "holds": hold, "share": round(100 * brk / n, 1) if n else None, "flagged": flagged}
     qualifying = [c["share"] for c in cells.values() if c["n"] >= MIN_ITEMS]
-    map_median = median(qualifying)
+    map_median = round(median(qualifying), 1)
     baselines = {}
     for b in BUSINESSES:
         row = [cells[(b, j)]["share"] for j in JOURNEY if cells[(b, j)]["n"] >= MIN_ITEMS]
-        baselines[b] = median(row) if len(row) >= 2 else map_median  # a row with one qualifying cell uses the map median
+        baselines[b] = round(median(row), 1) if len(row) >= 2 else map_median  # a row with one qualifying cell uses the map median
     for (b, j), c in cells.items():
         if c["n"] < MIN_ITEMS:
             c["state"] = "No signal"
         elif c["share"] <= baselines[b] and c["holds"] > 0:
             c["state"] = "Holding"
-        elif c["flagged"] >= 1:
+        elif c["flagged"] >= BREAKING_MIN_FLAGGED:
             c["state"] = "Breaking"
         else:
             c["state"] = "Under strain"
@@ -201,7 +231,8 @@ def write_params(base: dict):
         "  holding: breaks share at or below the baseline, with at least one 'holds' item",
         "  under_strain: breaks share above the baseline",
         "  breaking: under strain, and at least breaking_min_flagged items with repeat (F1), escalation (F7) or closure (F3)",
-        "  breaking_min_flagged: 1",
+        f"  breaking_min_flagged: {BREAKING_MIN_FLAGGED}",
+        f"  breaking_counts_only_standing_findings: [{', '.join(BREAKING_FINDINGS)}]   # a finding counts only if it stands on the human marks",
         "  on_the_line: breaks share exactly equal to the row baseline; shown as a mark on the cell, not a separate state",
         "  fixed_threshold: not_used",
         "  rising_two_periods: not_used   # one 34-day window; no earlier period in this pull",
@@ -219,8 +250,10 @@ def main():
     total = len(use)
     ex = json.loads(EXAMPLES.read_text(encoding="utf-8")) if EXAMPLES.exists() else {}
     byid = {r["id"]: r for r in rows}
-    cells, base = map_states(use)
-    cells0, base0 = map_states([r for r in use if not r.get("fetched_by_id")])  # the map before the X backfill
+    marks = {f: hand_stands(f) for f in BREAKING_FINDINGS}
+    standing = {f for f, (ok, _, _) in marks.items() if ok}
+    cells, base = map_states(use, standing)
+    cells0, base0 = map_states([r for r in use if not r.get("fetched_by_id")], standing)  # the map before the X backfill
     write_params(base)
     L = []
     add = L.append
@@ -357,8 +390,18 @@ def main():
     add("")
     add(f"Each cell: its state and its count of public items. A cell needs {MIN_ITEMS} items or it reads \"No signal\"; thin cells are "
         "never padded. Baseline: the median share of \"breaks\" across the row's cells with enough items (the map's median for a row "
-        "with fewer than two such cells). Holding: at or below the baseline, with holds present. Under strain: above it. Breaking: above it, "
-        "with customers repeating, escalating or closing. Parameters in `config/map_params.yaml`.")
+        "with fewer than two such cells), rounded to one decimal. Holding: at or below the baseline, with holds present. Under strain: above it. "
+        f"Breaking: above it, with at least {BREAKING_MIN_FLAGGED} item (breaking_min_flagged = {BREAKING_MIN_FLAGGED}) of customers repeating (F1), "
+        "closing (F3) or escalating (F7), counted only from those findings that stand on the hand marks. "
+        "Parameters in `config/map_params.yaml`.")
+    add("")
+    add("Row baselines (breaks share): " + "; ".join(f"{BLABEL[b]} {base['baselines'][b]:.1f}%" for b in BUSINESSES)
+        + f"; map median {base['map_median']:.1f}%.")
+    add("Findings that count toward Breaking: " + "; ".join(
+        f"{f} " + ("not yet hand-marked, so not counted" if ok is None else
+                   f"{'stands' if ok else 'does not stand'} on the hand marks ({y} of {n} correct, {round(100 * y / n)}%)"
+                   + ("" if ok else ", so not counted"))
+        for f, (ok, y, n) in marks.items()) + ". Cells above their baseline with only uncounted items show Under strain.")
     nob = sum(1 for r in use if not r["business"] or not r["journey"])
     add(f"{nob} items about the bank name no business or no journey step and sit outside the map.")
     fetched = [r for r in use if r.get("fetched_by_id")]
@@ -371,7 +414,7 @@ def main():
     rose = sum(1 for k in qual if cells[k]["share"] > cells0[k]["share"])
     crossed = [k for k in cells if (cells[k]["n"] >= MIN_ITEMS) != (cells0[k]["n"] >= MIN_ITEMS)]
     edge = [k for k in qual if cells[k]["share"] == cells[k]["baseline"]]
-    rows_shift = "; ".join(f"{BLABEL[b]} {base0['baselines'][b]:.0f}% → {base['baselines'][b]:.0f}%" for b in ("deposits_branch", "cards", "app_digital"))
+    rows_shift = "; ".join(f"{BLABEL[b]} {base0['baselines'][b]:.1f}% → {base['baselines'][b]:.1f}%" for b in ("deposits_branch", "cards", "app_digital"))
     add(f"**The backfill on the map.** {len(fetched):,} X parents fetched by id are in the findings and went through the same tagging. "
         f"{len(on_map):,} name a business and a journey step and reach the map (most in {top_cells}); "
         f"{len(fetched) - len(on_map):,} name the bank only in general and sit outside it.")

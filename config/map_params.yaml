@@ -9,19 +9,20 @@ baseline:
   trailing_average: not_used   # the window (34 days) is too short for a trailing series
   map_median_breaks_share_pct: 42.9
   row_baselines_breaks_share_pct:
-    deposits_branch: 50.75
+    deposits_branch: 50.8
     cards: 37.6
     vehicle_finance: 42.9
     personal_loans: 42.9
     home_loans: 42.9
     micro_loans: 42.9
-    app_digital: 62.55
+    app_digital: 62.5
     wealth: 42.9
 states:
   holding: breaks share at or below the baseline, with at least one 'holds' item
   under_strain: breaks share above the baseline
   breaking: under strain, and at least breaking_min_flagged items with repeat (F1), escalation (F7) or closure (F3)
   breaking_min_flagged: 1
+  breaking_counts_only_standing_findings: [F1, F3, F7]   # a finding counts only if it stands on the human marks
   on_the_line: breaks share exactly equal to the row baseline; shown as a mark on the cell, not a separate state
   fixed_threshold: not_used
   rising_two_periods: not_used   # one 34-day window; no earlier period in this pull
