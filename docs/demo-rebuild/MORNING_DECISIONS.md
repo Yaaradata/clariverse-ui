@@ -1655,3 +1655,28 @@ Numbered from NW-D45: NW-D40 to NW-D44 were already used by Pass 2 (§8–11 and
   - 1,837 of the missing tweets fall inside 1 Nov – 4 Dec, dated from the time X encodes in the tweet id; 4 are earlier.
   - Their ids alone are in `data/raw/indusind/x_missing_parent_ids.txt` (gitignored).
   - Tweets fetched from that list cannot be used for the bank's reply rate: every one of them already has a reply.
+- **IV-80 · IND-B8 step 1, the second fixes and the X backfill (7 Dec).**
+  - **Method.** The fixes were made from the pre-scorer's reasons, without reading more rows.
+  - **The fixes:**
+    - Third-party disputes: when an airline or merchant is the counterpart and IndusInd appears only as the card used,
+      the post is not about the bank's service, unless the bank itself acts (its team, a chargeback, a refusal). This
+      is why one flight-refund post sat in F1, F2 and F8: the chasing, the missing reply and the travel plan were all
+      about the airline.
+    - F2 "handled by": a person only when one was reached ("spoke to an agent", "the executive said"); bot or IVR
+      when that is all the customer got; "nobody" when they say there was no reply.
+    - F5: IndusInd must be named within 100 characters of the joining words. Existing customers, complaints about an
+      unasked credit check, and posts mainly about other banks are not new customers. "Never declined" is not stalled.
+    - F7: a first-person escalation verb aimed at the body in one clause, the body named in the text; advice to
+      others, a relayed account (a friend or relative) or a campaign call is not F7.
+    - F8: an upgrade or limit ask is a stated need; a plan only when the post is not a complaint; a comparison only
+      with IndusInd inside it. A card-portfolio post counts only when the title or the question names an IndusInd
+      product.
+    - Business: a debit card or an ATM is Deposits and branch, not Cards.
+  - **Result:** F1 11, F2 19, F3 27, F4 9, F5 28, F7 8, F8 14. F1, F4, F7 and F8 are under the minimum.
+  - **X backfill.** BK fetches the 1,837 missing parents by id; read from `data/raw/indusind/x_backfill*/`.
+    - The freeze stands: every one was posted before 4 Dec.
+    - The fetch date comes from its manifest; likes and replies on those rows are as of that date.
+    - Parents that are the bank's own posts are dropped.
+    - Rows are marked `fetched_by_id` and are never counted in a reply rate.
+  - **Samples.** `b8_samples.py` never overwrites a sample file that has hand marks, and `--only` redraws just the named
+    samples, so business, F6 and journey stay as they are while they are marked.

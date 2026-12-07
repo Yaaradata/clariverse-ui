@@ -245,17 +245,34 @@ def relevance(source: str, text: str, title: str, thread_title: str, author: str
     return "on_topic"
 
 
+def sources():
+    """The six delivered files, then any X backfill BK fetched by id (data/raw/indusind/x_backfill*/ *.jsonl). The
+    backfill's fetch date comes from a line "fetched: YYYY-MM-DD" in its manifest.md, else the file's own date."""
+    import os
+
+    for s in FILES:
+        yield s, read(s), None
+    for f in sorted(RAW.glob("x_backfill*/*.jsonl")):
+        man = f.parent / "manifest.md"
+        m = re.search(r"fetch(?:ed)?(?: on| date)?:\s*(\d{4}-\d{2}-\d{2})", man.read_text(encoding="utf-8"), re.I) if man.exists() else None
+        date = m.group(1) if m else dt.datetime.fromtimestamp(os.path.getmtime(f), IST).strftime("%Y-%m-%d")
+        yield "x", [json.loads(line) for line in open(f, encoding="utf-8") if line.strip()], date
+
+
 def main():
     assert_clean_scripts()
     out, counts, seen_ids = [], collections.Counter(), set()
     raw_counts = {}
     reddit_posts = {}
-    for s in FILES:
-        rows = read(s)
-        raw_counts[s] = len(rows)
+    bank_handles = {str(r.get("author_handle") or "").lower() for r in read("x") if as_bool(r.get("is_bank_reply")) or as_bool(r.get("is_bank_post"))} - {""}
+    for s, rows, fetched in sources():
+        raw_counts[s if not fetched else "x_backfill"] = raw_counts.get(s if not fetched else "x_backfill", 0) + len(rows)
         if s == "reddit":
             reddit_posts = {r["item_id"]: r for r in rows if r.get("record_type") == "post"}
         for r in rows:
+            if fetched and (as_bool(r.get("is_bank_post")) or as_bool(r.get("is_bank_reply")) or str(r.get("author_handle") or "").lower() in bank_handles):
+                counts["backfill_bank_own"] += 1  # a parent that is the bank's own post is dropped
+                continue
             created = to_ist(r["created_at"])
             role = "customer"
             if as_bool(r.get("is_bank_reply")):
@@ -322,6 +339,12 @@ def main():
                 "content_words": content_words(f"{title} {text}"),
                 "trust_governance": bool(TRUST_RE.search(full)),
                 "text_hash": norm_hash(raw_text),
+                # Backfill (IV-79): parents fetched by id after the freeze. Posted before it, so the freeze stands; their
+                # likes and replies are as of the fetch date; never counted in a reply rate (each already has a reply).
+                "fetched_by_id": bool(fetched),
+                "fetch_date": fetched,
+                "engagement_as_of": fetched or FREEZE,
+                "in_reply_rate": not fetched,
             }
             if rec["id"] in seen_ids:
                 counts["duplicate_id"] += 1
@@ -401,6 +424,11 @@ def write_check(out: list[dict], raw_counts: dict):
                 f"{min(r['created_at'] for r in mm)[:16].replace('T', ' ')} | {max(r['created_at'] for r in mm)[:16].replace('T', ' ')} |")
     add("")
     add("Rows delivered per file: " + ", ".join(f"{LABEL[s]} {raw_counts[s]:,}" for s in FILES) + ".")
+    bf = [r for r in out if r.get("fetched_by_id")]
+    if raw_counts.get("x_backfill"):
+        add(f"X backfill (parents of the bank's replies, fetched by id; IV-79): {raw_counts['x_backfill']:,} rows delivered, {len(bf):,} kept, "
+            f"fetched {sorted({r['fetch_date'] for r in bf})}; all posted before the freeze, so it stands. Likes and replies on these rows are "
+            "as of the fetch date. Parents that are the bank's own posts are dropped. Never counted in a reply rate: each already has a reply.")
     add("")
     add("## 2. Gaps, jumps and coverage")
     add("")

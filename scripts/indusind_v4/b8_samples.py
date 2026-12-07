@@ -44,6 +44,18 @@ TAGS = {
 }
 
 
+def has_hand_marks(path: Path) -> bool:
+    """True when any row of an existing sample file has a mark in the "correct (Y/N)" column."""
+    if not path.exists():
+        return False
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if line.startswith("| ") and line.split("|")[1].strip().isdigit():
+            cols = [c.strip() for c in line.strip().strip("|").split("|")]
+            if len(cols) >= 9 and cols[7]:
+                return True
+    return False
+
+
 def cell(s) -> str:
     return str(s if s is not None else "—").replace("|", "/").replace("\n", " ").replace("\r", " ").strip() or "—"
 
@@ -70,7 +82,13 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     need_gloss = []
     summary = []
+    # --only F1,F2,... redraws just those samples (files being hand-checked are left alone)
+    only = None
+    if "--only" in sys.argv:
+        only = set(sys.argv[sys.argv.index("--only") + 1].split(","))
     for tag, desc in {**FINDINGS, **TAGS}.items():
+        if only and tag not in only:
+            continue
         tagged = [r for r in use if (r[tag] if tag in FINDINGS else r[tag] is not None)]
         # Items read while tuning the rules are left out (tuning leakage); F4 is checked in full on request, marked.
         pool = tagged if tag in FULL else [r for r in tagged if r["id"] not in seen]
@@ -97,7 +115,13 @@ def main():
                 need_gloss.append({"id": r["id"], "language": r["language"], "text": text})
             L.append(f"| {i} | {r['id']} | {cell(text)} | {cell(g) if lang not in ('en', None) else ''} | "
                      f"{SOURCE[r['source']]} · {r['created_at'][:10]} | {cell(fields(r, tag))} |  |  | {'tuning' if r['id'] in seen else ''} |")
-        (OUT / f"{tag}.md").write_text("\n".join(L) + "\n", encoding="utf-8", newline="\n")
+        target = OUT / f"{tag}.md"
+        if has_hand_marks(target):
+            # the hand-check has started on this file: never overwrite it
+            print(f"  {tag}: kept as is (hand marks present)")
+            summary.append((tag, len(tagged), left_out, len(pool), -1))
+            continue
+        target.write_text("\n".join(L) + "\n", encoding="utf-8", newline="\n")
         summary.append((tag, len(tagged), left_out, len(pool), len(pick)))
     # rows still needing an English gloss, for the gloss pass
     (ROOT / "data" / "raw" / "indusind" / "b8_gloss_todo.json").write_text(json.dumps({x["id"]: x for x in need_gloss}, ensure_ascii=False, indent=1), encoding="utf-8")

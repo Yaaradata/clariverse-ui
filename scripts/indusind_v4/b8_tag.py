@@ -79,6 +79,10 @@ THEME_BUSINESS = {
 
 def business_of(rec: dict, c: dict, low: str) -> tuple[str | None, str]:
     """Business and how it was set. Store reviews of the bank's apps are App and digital unless they name a product."""
+    # a debit card or an ATM is the account, not Cards ("debit card blocked" also matches the card rule)
+    if re.search(r"debit card|\batm\b", low) and not re.search(r"credit card", low):
+        if not (rec["source"] in ("play", "appstore") and c["themes"][0] in APP_THEMES):
+            return "deposits_branch", "rules"
     for b, r in BUSINESS_RULES:
         if b == "app_digital":
             continue
@@ -308,12 +312,43 @@ NEED_CAPTURE = [
 ]
 GLITCH_RX = rx(r"\berror\b", r"\bcrash", r"not (working|opening|loading)", r"\bbug", r"server", r"malware", r"rooted", r"something went wrong", r"\bfail")
 # F7: the writer's own escalation, not advice to others or a campaign call
-OWN_ESCALATION = rx(r"\b(i|we|i'?ve|i have|i will|i'?ll|i am|i'?m going to|my)\b.{0,50}\b(complain\w*|complaint|escalat\w*|approach\w*|file|filed|filing|lodg\w*|raised|report\w*|writ\w*|tagg\w*|sue)\b",
-                    r"\b(complain\w*|escalat\w*|approach\w*|filed|lodged|raised|reported)\b.{0,30}\b(to|with|in) (the )?(rbi|ombuds\w*|consumer (court|forum|commission)|court|banking ombudsman)\b",
-                    r"(@rbi|\brbi\b|ombuds\w*).{0,80}\b(my|me|i)\b")
-CAMPAIGN_OR_ADVICE = rx(r"\bjoin (this|the|our)\b", r"share your (own )?(factual |verified )?experience", r"\byou (should|can|could|may|need to) (approach|complain|file|escalate|go to|write to)",
-                        r"\bif your complaint\b", r"#boycott", r"\bcustomers deserve\b")
+# The writer's own escalation: a first-person verb aimed at the body, in one clause.
+OWN_ESCALATION = rx(r"\b(i|we)( have| had|'ve|'d| will|'ll| am going to|'m going to| already)? (complained|complain|escalated|escalate|approached|approach|filed|file|lodged|lodge|raised|reported|report|wrote|write|went|will go|moved)\b.{0,50}\b(rbi|ombuds\w*|consumer (court|forum|commission)|court|legal)\b",
+                    r"\bmy (complaint|case|grievance)\b.{0,50}\b(rbi|ombuds\w*|consumer (court|forum|commission)|court)\b",
+                    r"\b(rbi|ombuds\w*|consumer (court|forum|commission))\b.{0,40}\b(closed|rejected|forwarded|referred|replied to|registered|accepted)\b.{0,20}\bmy\b",
+                    r"\b(i|we)('ll| will| am going to|'m going to) (take|drag|see) (you|them|indusind|the bank) to (court|the ombudsman|consumer court)\b")
+# Advice to others, a relayed account or a campaign call is not the writer's own escalation.
+CAMPAIGN_OR_ADVICE = rx(r"\bjoin (this|the|our)\b", r"share your (own )?(factual |verified )?experience", r"\byou (should|can|could|may|might|need to|have to|must) (approach|complain|file|escalate|go to|write to|raise|contact|take)",
+                        r"\bif your complaint\b", r"#boycott", r"\bcustomers deserve\b", r"\b(one|people|anyone|customers) (can|should) (approach|complain|file|escalate)",
+                        r"\b(just|simply) (escalate|complain|file|go to)\b", r"\bmy (friend|brother|sister|father|mother|dad|mom|colleague|relative)\b")
+BODY_IN_TEXT = rx(r"\brbi\b", r"ombuds", r"consumer (court|forum|commission)", r"\bcourt\b", r"legal (notice|action)")
+# F2: who handled it. "none" when the customer says nobody replied; a person only when one was actually reached.
+HANDLED_BOT = rx(r"\b(chat ?bot|bot|ivr|automated (reply|response|call|message)|auto[- ]?reply|press \d)\b")
+HANDLED_PERSON = rx(r"\b(spoke|talked|speaking|talking) (to|with) (an? |the )?(agent|executive|person|representative|manager|officer|staff|rm|someone)",
+                    r"\b(agent|executive|representative|manager|officer|staff|rm)\b.{0,15}\b(said|told|assured|promised|asked|informed|replied)\b",
+                    r"\bconnected (me )?(to|with) (an? )?(agent|executive|person|representative)")
+# Third-party disputes: the merchant or airline is the counterpart and the bank appears only as the card used.
+THIRD_PARTY = rx(r"\b(spicejet|indigo|air ?india|vistara|akasa|agoda|makemytrip|mmt|goibibo|cleartrip|yatra|booking\.com|flipkart|amazon|myntra|ajio|meesho|irctc|swiggy|zomato|blinkit|zepto|uber|ola|apple|samsung|airline|merchant|seller)\b")
+BANK_ACTOR = rx(r"indus ?ind (bank )?(team|care|support|customer care|staff|branch|executive)", r"\bthe bank (said|did|didn'?t|refused|denied|rejected|blocked|charged|is not|isn'?t|hasn'?t)",
+                r"\bchargeback\b", r"\bdispute (raised )?(with|to) (the )?(bank|indusind)", r"indus ?ind (bank )?(said|did|didn'?t|refused|denied|rejected|blocked|charged|has not|hasn'?t|is not|isn'?t)")
+# F5: existing customers and other banks are not new customers of IndusInd
+EXISTING_CUSTOMER = rx(r"\balready (have|hold|using|use|an?) (an? )?(indusind )?(account|card|customer)", r"\bexisting (customer|account|card ?holder)",
+                       r"\b(i|we) (have|hold) (an? |my )?indusind (account|savings|card|credit card)", r"\b(been|was) (using|with) indusind",
+                       r"\bmy (indusind )?(salary|savings) account\b")
+CREDIT_CHECK_ONLY = rx(r"\b(cibil|credit score|credit report|hard (inquiry|enquiry))\b.{0,60}\b(without (my )?(permission|consent)|didn'?t apply|never applied|not applied)")
+NOT_STALLED = rx(r"\bnever (declined|rejected|failed)", r"\bnot (declined|rejected)", r"\bwithout (any )?(issue|problem|hassle|delay)")
+# F8: a card-portfolio or card-stack post is not an IndusInd need unless the ask is about an IndusInd product
+PORTFOLIO = rx(r"card (stack|portfolio|collection|lineup|setup)", r"\bcurrent cards\b", r"\bmy cards\b", r"\b(rate|roast|review) my\b", r"\bwhich (card|one|ones) (to|should i) (close|keep|cancel)",
+               r"\bcards i (have|hold)\b", r"\bi (have|hold) (these|the following|below) cards\b")
+UPGRADE_ASK = rx(r"\bupgrad(e|ed|ing)\b", r"\blimit (increase|enhancement|hike)\b", r"\b(lifetime free|ltf) (upgrade|conversion|offer)\b")
 NOT_F7_BODY = rx(r"#?\bnch\b", r"national consumer helpline", r"#?\birdai?\b", r"insurance regulator")
+
+
+def RIVAL_ONLY(low: str) -> bool:
+    """The post is about joining another bank: a rival named and IndusInd only in passing (named once, far from the ask)."""
+    rivals = RIVAL.findall(low)
+    ours = re.findall(r"indus ?ind", low)
+    return bool(rivals) and len(ours) <= 1 and len(rivals) >= 2
 
 
 def need_of(text: str) -> str | None:
@@ -343,9 +378,12 @@ def tag(rec: dict) -> dict:
     passed = bool(PASSED.search(low))
     parts = [p for p, r in F1_PART if r.search(low)]
     about = rec["source"] in ("play", "appstore", "gmaps") or bool(BANK_RE.search(text))
+    # a dispute with an airline or a merchant, where IndusInd is only the card used, is not about the bank's service
+    third_party_only = bool(THIRD_PARTY.search(low)) and not BANK_ACTOR.search(low) and rec["source"] not in ("play", "appstore", "gmaps")
+    bank_service = about and not third_party_only
     repeat = bool(REPEAT_CONTACT.search(low))
     f1 = None
-    if (passed or repeat) and about:
+    if (passed or repeat) and bank_service:
         f1 = {"passed": passed, "repeat": repeat,
               "from_part": parts[0] if len(parts) >= 2 else (business if parts else None),
               "to_part": parts[1] if len(parts) >= 2 else (parts[0] if parts and parts[0] != business else None)}
@@ -357,12 +395,20 @@ def tag(rec: dict) -> dict:
     f2 = None
     promise = bool(PROMISE_RX.search(low))
     contact = bool(re.search(CONTACT, low)) or bool(re.search(r"customer (care|service|support)|helpline|\bbranch\b|\bivr\b|\bemail", low))
-    if ((promise and c["promise_break"]) or (no_reply and contact) or person_bot) and direction == "breaks" and about:
+    if ((promise and c["promise_break"]) or (no_reply and contact) or person_bot) and direction == "breaks" and bank_service:
         promised = None
         m = re.search(r"(within|in) (\d{1,3}) (working )?(days|hours|hrs|weeks)", low)
         if m:
             promised = f"{m.group(2)} {m.group(4)}"
-        handled = "bot" if re.search(r"chat ?bot|\bbot\b|\bivr\b|automated", low) else "person" if re.search(r"executive|agent|staff|manager|\brm\b|officer|person", low) else None
+        # who handled it: a person only if one was reached; the bot or IVR if that is all they got; nobody if no reply
+        if HANDLED_PERSON.search(low):
+            handled = "person"
+        elif HANDLED_BOT.search(low):
+            handled = "bot"
+        elif no_reply:
+            handled = "nobody"
+        else:
+            handled = None
         f2 = {"business": business, "channel": channels[0] if channels else None, "promised": promised,
               "experienced_days": c["days_elapsed"], "handled_by": handled, "says_no_reply": no_reply, "missed_timeline": bool(promise and c["promise_break"])}
     # F3: leaving or staying (closure intent, switching) and adding a product
@@ -384,24 +430,33 @@ def tag(rec: dict) -> dict:
         f4 = {"need": need, "rival_named": rv.group(1).lower() if rv else None}
     # F5: new customers: the Join step, and whether they stalled
     f5 = None
-    if journey == "join" and about:
-        f5 = {"journey_step": "join", "stalled": bool(STALL.search(low)) or direction == "breaks"}
+    # IndusInd must be the bank being joined: named within 100 characters of the joining words (store reviews of its
+    # own apps excepted); existing customers and complaints about an unasked credit check are not new customers.
+    join_m = JOIN.search(low)
+    join_here = rec["source"] in ("play", "appstore", "gmaps") or bool(join_m and any(
+        abs(m.start() - join_m.start()) <= 100 for m in re.finditer(r"indus ?ind|\bindie\b|tiger|legend|pinnacle|eazy ?diner|avios|celesta|pioneer", low)))
+    if journey == "join" and about and join_here and not EXISTING_CUSTOMER.search(low) and not CREDIT_CHECK_ONLY.search(low) and not RIVAL_ONLY(low):
+        stalled = (bool(STALL.search(low)) or direction == "breaks") and not NOT_STALLED.search(low)
+        f5 = {"journey_step": "join", "stalled": stalled}
     # F6: where it holds
     f6 = {"businesses": [business] if business else [], "journey_step": journey} if direction == "holds" and about else None
     # F7: escalation, a body named (RBI, Ombudsman, court)
     # F7: a body named (RBI, Ombudsman, court) in a post that escalates or complains; tagging @RBI in a list of
     # handles with nothing to say is not escalation.
     f7 = None
-    if (about and c["escalation_intent"] and c["escalation_target"] in F7_BODY and OWN_ESCALATION.search(low)
-            and not CAMPAIGN_OR_ADVICE.search(low) and not (NOT_F7_BODY.search(low) and not re.search(r"\brbi\b|ombuds|court", low))):
+    if (bank_service and c["escalation_intent"] and c["escalation_target"] in F7_BODY and OWN_ESCALATION.search(low)
+            and BODY_IN_TEXT.search(low) and not CAMPAIGN_OR_ADVICE.search(low)
+            and not (NOT_F7_BODY.search(low) and not re.search(r"\brbi\b|ombuds|court", low))):
         f7 = {"body_named": F7_BODY[c["escalation_target"]]}
     # F8: opportunity signals (B8 §5B.5 types)
     sig = None
-    if ASK_PRODUCT.search(low):
+    # signal type: an ask (including an upgrade or limit ask) first; a plan only when the post is not a complaint;
+    # a comparison only when IndusInd sits inside the comparison itself
+    if ASK_PRODUCT.search(low) or (UPGRADE_ASK.search(low) and re.search(r"\?|want|need|looking|how|can i|eligible|apply|request", low)):
         sig = "stated_need"
-    elif PLAN.search(low):
+    elif PLAN.search(low) and direction != "breaks":
         sig = "plan_or_life_event"
-    elif COMPARE.search(low) and re.search(r"\?|should i|which|better|vs", low):
+    elif re.search(r"indus ?ind.{0,60}\b(vs\.?|versus|or|better than|compared)\b|\b(vs\.?|versus|or|better than|compared (to|with))\b.{0,60}indus ?ind", low) and re.search(r"\?|should i|which|better|vs", low):
         sig = "comparison"
     elif direction == "holds" and re.search(r"resolved|sorted|fixed|got (it|my \w+) back|refund(ed)? (received|credited)", low):
         sig = "satisfied_and_settled"
@@ -423,7 +478,14 @@ def tag(rec: dict) -> dict:
     fam = business
     if sig and re.search(r"credit card|\bcard\b|lounge|reward|avios|tiger|legend|pinnacle|eazy ?diner", low):
         fam = "cards"
-    f8 = {"signal_type": sig, "product_family": fam, "context": direction} if sig and about and near else None
+    # a card-portfolio post is an IndusInd signal only when the ask is about an IndusInd product (the title, or the
+    # sentence with the question, names it)
+    if sig and PORTFOLIO.search(low) and rec["source"] not in ("play", "appstore", "gmaps"):
+        asks = [s for s in re.split(r"(?<=[.?!\n])\s+", text) if "?" in s or re.search(r"\b(should i|which|suggest|help me|advice)\b", s, re.I)]
+        title = rec.get("title") or ""
+        if not (re.search(r"indus ?ind", title, re.I) or any(re.search(r"indus ?ind|tiger|legend|pinnacle|eazy ?diner|avios|celesta", s, re.I) for s in asks)):
+            near = False
+    f8 = {"signal_type": sig, "product_family": fam, "context": direction} if sig and bank_service and near else None
     excluded = rec["trust_governance"] or rec["investor"] or c["themes"][0] in INVESTOR_TOPIC
     method = "rules" if business and journey else "rules (unplaced)"
     return {

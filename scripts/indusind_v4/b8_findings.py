@@ -88,7 +88,8 @@ def mix(rs: list[dict]) -> tuple[str, bool]:
 def reply_facts(rows: list[dict]) -> dict:
     """What the reply data can and cannot show (checked 7 Dec): Play reply templates and time; X reply linkage."""
     x = [r for r in rows if r["source"] == "x"]
-    cust = {r["id"].split(":", 1)[1]: r for r in x if r["role"] == "customer"}
+    # the original pull only: parents fetched by id (IV-79) already have a reply and would make the linkage look complete
+    cust = {r["id"].split(":", 1)[1]: r for r in x if r["role"] == "customer" and r.get("in_reply_rate", True)}
     own = {r["id"].split(":", 1)[1] for r in x if r["role"] != "customer"}
     bank = [r for r in x if r["role"] == "bank_reply"]
     tgt = [str(r.get("replied_to_id") or "") for r in bank]
