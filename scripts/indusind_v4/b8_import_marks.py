@@ -27,7 +27,8 @@ HERE = Path(__file__).resolve().parent
 SAMPLES = XLSX.parent
 NEW_HEAD = ("| # | id | text (redacted) | English gloss | source · date | tag and fields | pre-score tag | pre-score fields "
             "| tag correct (Y/N) | fields correct (Y/N) | note |")
-NEW_SEP = "|--:|---|---|---|---|---|---|---|---|---|---|"
+NO_FIELDS = ("direction", "business", "journey")  # sheets whose tag has no fields
+NEW_SEP ="|--:|---|---|---|---|---|---|---|---|---|---|"
 
 
 def norm(v, allowed: tuple[str, ...]) -> str | None:
@@ -54,7 +55,10 @@ def read_marks() -> tuple[dict, list[str]]:
                 continue
             no, rid = r[0], str(r[1]).strip()
             t = norm(r[TAG_COL - 1], ("Y", "N"))
-            f = norm(r[FIELD_COL - 1], ("Y", "N", "–"))
+            fraw = r[FIELD_COL - 1]
+            if tag in NO_FIELDS and str(fraw if fraw is not None else "").strip() == "":
+                fraw = "–"  # sheets with no fields: a blank "Fields correct?" means "–"; elsewhere a blank still blocks
+            f = norm(fraw, ("Y", "N", "–"))
             missing = [name for name, val, raw in (("tag", t, r[TAG_COL - 1]), ("fields", f, r[FIELD_COL - 1])) if val is None]
             if missing:
                 bad = [str(raw) for _, val, raw in (("tag", t, r[TAG_COL - 1]), ("fields", f, r[FIELD_COL - 1])) if val is None and raw not in (None, "")]

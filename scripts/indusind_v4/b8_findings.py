@@ -418,7 +418,9 @@ def main():
     add("Row baselines (breaks share): " + "; ".join(f"{BLABEL[b]} {base['baselines'][b]:.1f}%" for b in BUSINESSES)
         + f"; map median {base['map_median']:.1f}%.")
     add("Findings that count toward Breaking: " + "; ".join(
-        f"{f} " + ("not yet hand-marked, so not counted" if ok is None else
+        f"{f} " + (f"has {sum(1 for r in use if r[f])} items, below the minimum of {MIN_ITEMS}, so it cannot stand and is not counted"
+                   if ok is None and sum(1 for r in use if r[f]) < MIN_ITEMS else
+                   "not yet hand-marked, so not counted" if ok is None else
                    f"{'stands' if ok else 'does not stand'} on the hand marks ({y} of {n} correct, {round(100 * y / n)}%)"
                    + ("" if ok else ", so not counted"))
         for f, (ok, y, n) in marks.items()) + ". Cells above their baseline with only uncounted items show Under strain.")
