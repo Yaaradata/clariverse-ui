@@ -1622,3 +1622,31 @@ Numbered from NW-D45: NW-D40 to NW-D44 were already used by Pass 2 (§8–11 and
   - **Labels joined by id.** All 1,015 batch labels joined their post by item id, with none unmatched; 932 changed a
     business or journey step.
   - **Authors.** Every finding shows its count of different authors, and flags one author above 15% of its posts.
+- **IV-78 · IND-B8 step 1, the seven fixes and the reply check (7 Dec).**
+  - **Method.** The fixes were made from the pre-scorer's general reasons, without reading sample rows.
+    - Rows read by hand for another reason (glossed, or used as examples) are added to the tuning list: 220 rows in all.
+    - Fresh samples use seed 20261208, and leave out those rows.
+  - **The fixes:**
+    - F1: going back to the bank (a contact verb with "many times", "already raised", "again"), not retrying the app.
+    - F2: a promise word with a missed timeline, or no reply after contacting the bank, or person against bot; how long
+      an outage lasted is not enough.
+    - F3: the writer's own closure or switch, not advice to others; the reason is taken from the post's words (charges,
+      unwanted calls, recovery, foreclosure, app, card value, service, frozen account), never a catch-all.
+    - F4: the need is named from the words after the pattern, and a bug or glitch is not a missing feature.
+    - F7: the writer's own escalation, not advice or a campaign call. The consumer helpline or the insurance regulator
+      alone is not F7.
+    - F8: IndusInd named within 120 characters of the signal, and card posts are product family Cards. A card
+      "portfolio" is no longer Wealth.
+    - Direction: a bare "ok", "fine" or "average" is neutral; failure words (frozen, blocked, stuck, not received,
+      harassment) make a breaks without a rating.
+  - **Staff names in reviews.** A name next to sir, mam or ji, or after a staff word, in any case, is replaced with
+    [staff member].
+  - **Result:** F1 13 and F4 9, both under the minimum, so "too few"; F2 21, F3 27, F5 43, F6 1,717, F7 15, F8 38.
+  - **Replies:**
+    - Of the bank's 2,709 X replies, 234 (9%) answer a customer post in the pull, 589 continue the bank's own threads,
+      and about 1,886 answer posts the search did not collect. So no X reply rate is stated.
+    - Every Play reply opens with one of 13 stock openings (the top three cover 2,413), median 5 minutes after the
+      review: an acknowledgement, not a resolution.
+    - Lead 2 (One standard by channel) is therefore not supported from public data.
+  - **Cross-business (lead 1):** the rule needs two different parts of the bank named in one post. The count is low
+    because few posts name any team, not because of the rule, which was not widened.

@@ -32,7 +32,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from normalise import BANK_PRODUCT_RE, BANK_RE, CARE_VOICE_RE, CX_RE, GROUP_RE, LEADING_HANDLES_RE, STOCK_RE, redact  # noqa: E402
+from normalise import BANK_PRODUCT_RE, BANK_RE, CARE_VOICE_RE, CX_RE, GROUP_RE, LEADING_HANDLES_RE, STOCK_RE, redact as _redact  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 RAW = ROOT / "data" / "raw" / "indusind"
@@ -121,6 +121,43 @@ HINGLISH = re.compile(
 SCRIPTS = [("hi", r"[ऀ-ॿ]"), ("bn", r"[ঀ-৿]"), ("pa", r"[਀-੿]"), ("gu", r"[઀-૿]"),
            ("ta", r"[஀-௿]"), ("te", r"[ఀ-౿]"), ("kn", r"[ಀ-೿]"), ("ml", r"[ഀ-ൿ]")]
 LANG_METHOD = "detected: Unicode script range, then a Hinglish word list (2+ hits = hi-Latn), else en"
+
+
+# Staff names the shared redactor misses in reviews: a name beside "sir", "mam", "ji" and the like, or after a staff
+# word, in any case ("very good employee SHAHBAZ ...", "thank you ashwini mam"). Replaced with [staff member].
+_HON = r"(?:sir|mam|maam|ma'am|madam|ji|bhaiya|didi|bhai)"
+_STAFF_WORD = r"(?:employee|employees|staff|executive|executives|manager|officer|rm|agent|banker|associate|team member|lady|gentleman|guy|person|mr|mrs|ms|miss)"
+_BLOCK = {"the", "a", "an", "and", "very", "so", "is", "was", "are", "were", "good", "nice", "great", "best", "excellent", "helpful",
+          "thank", "thanks", "you", "your", "our", "my", "branch", "bank", "indusind", "team", "all", "for", "of", "to", "in", "at", "from",
+          "very", "much", "really", "really", "polite", "supportive", "support", "service", "customer", "care", "this", "that", "sir", "mam"}
+NAME_BEFORE_HON = re.compile(rf"\b([A-Za-z]{{3,15}})(\s+[A-Za-z]{{3,15}})?\s+{_HON}\b", re.I)
+NAME_AFTER_STAFF = re.compile(rf"\b(?i:{_STAFF_WORD})\s+(?:named\s+|name\s+is\s+)?([A-Z][A-Za-z]{{2,15}}|[A-Z]{{3,15}})(\s+(?:[A-Z][A-Za-z]{{2,15}}|[A-Z]{{3,15}}))?\b")
+
+
+def redact_staff(s: str) -> str:
+    def before(m):
+        w1, w2 = m.group(1), (m.group(2) or "").strip()
+        b1, b2 = w1.lower() in _BLOCK, (not w2) or w2.lower() in _BLOCK
+        if b1 and b2:
+            return m.group(0)
+        if b1:  # "thank you ashwini mam": the name is the second word
+            return m.group(0).replace(w2, "[staff member]", 1)
+        if b2:
+            return m.group(0).replace(w1, "[staff member]", 1)
+        return m.group(0).replace(w1 + m.group(2), "[staff member]", 1)
+
+    def after(m):
+        name = m.group(1) + (m.group(2) or "")
+        if m.group(1).lower() in _BLOCK:
+            return m.group(0)
+        return m.group(0).replace(name, " [staff member]" if name.startswith(" ") else "[staff member]", 1)
+
+    s = NAME_BEFORE_HON.sub(before, s)
+    return NAME_AFTER_STAFF.sub(after, s)
+
+
+def redact(text: str | None) -> str:
+    return redact_staff(_redact(text))
 
 
 HOMONYM_PRONE = re.compile(r"\bindie\b|\bbfil\b", re.I)

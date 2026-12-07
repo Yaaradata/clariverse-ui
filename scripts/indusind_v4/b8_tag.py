@@ -52,7 +52,7 @@ BUSINESS_RULES = [
                            r"vehicle (finance|was seized|seized)", r"\brc\b.{0,20}(release|transfer|noc)", r"hypothecation")),
     ("home_loans", rx(r"home loan", r"housing loan", r"\blap\b", r"loan against property", r"mortgage")),
     ("personal_loans", rx(r"personal loan", r"\bpl\b", r"instant loan", r"pre-?approved loan", r"loan on (credit )?card", r"top[- ]?up loan", r"consumer (durable )?loan")),
-    ("wealth", rx(r"mutual fund", r"\bsip\b", r"demat", r"\bpms\b", r"wealth", r"portfolio", r"\bbond", r"insurance (policy|plan)", r"\bulip\b",
+    ("wealth", rx(r"mutual fund", r"\bsip\b", r"demat", r"\bpms\b", r"wealth", r"investment portfolio", r"\bbond", r"insurance (policy|plan)", r"\bulip\b",
                   r"investment (plan|product|advis)", r"pioneer private", r"\bnps\b")),
     ("cards", rx(r"credit card", r"\bcc\b", r"\bcard (limit|bill|statement|payment|fee|upgrade|block|reward)", r"credit limit", r"reward points?",
                  r"\blounge", r"pioneer heritage", r"pioneer legacy", r"\blegend\b", r"eazydiner", r"\bavios\b", r"jio-?bp", r"\btiger\b",
@@ -159,14 +159,23 @@ HOLDS_RX = rx(r"resolved", r"sorted", r"fixed (it|my|the)", r"got (it|my \w+) (b
 BREAKS_RX = C.NEG
 
 
+NEUTRAL_ONLY = re.compile(r"^\W*(ok+|okay|k|fine|average|avg|hmm+|nice|good|test|testing)\W*$", re.I)
+FAILED_RX = rx(r"\bfrozen\b", r"\bfreeze\b", r"\bblocked\b", r"\bstuck\b", r"not (received|credited|refunded|resolved|working|reversed)",
+               r"\bdeducted\b", r"\bharass", r"no (response|reply|resolution|update)", r"\bpending\b", r"\bunable to\b", r"\bcan'?t (access|login|use|withdraw)\b",
+               r"\bnot able to\b", r"\bscam(med)?\b", r"\bcheated\b")
+
+
 def direction_of(rec: dict, c: dict, low: str) -> str:
+    bare = NEUTRAL_ONLY.match(low.strip())
+    if bare and bare.group(1).lower() not in ("nice", "good"):
+        return "neutral"  # "ok" says nothing about whether it worked
     if rec["rating"] is not None:
         if rec["rating"] <= 2:
             return "breaks"
         if rec["rating"] >= 4 and not re.search(r"\bbut\b.{0,60}(not|no|issue|problem|fail|error|slow)", low):
             return "holds"
         return "neutral"
-    if c["sentiment"] == "negative":
+    if c["sentiment"] == "negative" or FAILED_RX.search(low):
         return "breaks"
     if c["sentiment"] == "positive" and HOLDS_RX.search(low):
         return "holds"
@@ -259,6 +268,65 @@ ADDED_NEW = rx(r"(got|took|opened|applied for|received|bought|added|taking) (a |
                r"(from|left) (hdfc|icici|axis|sbi|kotak).{0,30}to indusind", r"(also|now) (hold|have) (an? )?(indusind )?(fd|card|account|loan)")
 
 
+# F1: going back to the bank, not retrying the app. A contact verb is required.
+CONTACT = r"(called|call(ed)? up|mailed|emailed|e-?mailed|wrote|written|complained|raised|reported|visited|contacted|followed up|chased|messaged|dm'?d|tweeted|escalated)"
+REPEAT_CONTACT = rx(rf"{CONTACT}.{{0,40}}(\d+|multiple|several|many|countless|so many|numerous) times",
+                    rf"(multiple|several|many|countless|so many|numerous|\d+) (calls|emails|e-?mails|mails|complaints|tickets|visits|follow[- ]?ups|requests)",
+                    rf"{CONTACT}.{{0,30}}(again and again|repeatedly|again|once more)",
+                    r"already (raised|complained|called|mailed|emailed|informed|told|explained|reported|visited|submitted|written)",
+                    r"(third|3rd|fourth|4th|fifth|5th|tenth|10th) (time|call|mail|email|complaint|visit|follow[- ]?up)",
+                    r"baar baar (call|complaint|bata|mail|visit)", r"(new|another|fresh|different) (ticket|complaint|reference|request)( number| no\.?)? (every|each) time",
+                    r"(explain|tell|repeat)(ed|ing)? (my |the |same )?(issue|problem|story|details|case) again", r"every time (i|we) (call|write|mail|visit)")
+# F2: a promise or the bank's handling, not just how long an outage has lasted
+PROMISE_RX = rx(r"promised", r"\btat\b", r"within \d+ (working )?(days|hours|hrs)", r"(was|were|am|been) (told|assured|informed) (that |it )?(would|will|it'?ll)",
+                r"(said|says) (it )?(would|will) be (done|resolved|credited|delivered|closed|refunded)", r"expected (by|within)", r"committed", r"deadline")
+# F3: the writer's own account, card or loan; advice to others is not closure intent
+OWN_CLOSE = rx(r"\b(i|we|i'?m|i am|i'?ll|i will|i have|i want|i wanted|i'?ve|my)\b.{0,60}\b(clos(e|ed|ing|ure)|cancel(l?ed|l?ing)?|surrender(ed)?|switch(ed|ing)?|leav(e|ing)|foreclos\w*|port(ed|ing)?|move|moving|shift(ed|ing)?)\b",
+               r"\b(clos(e|ed|ing|ure)|cancel(l?ed|l?ing)?|foreclos\w*|surrender(ed)?)\b.{0,30}\bmy\b")
+ADVICE_TO_OTHERS = rx(r"\byou (should|can|could|may|might|need to|have to) (close|cancel|surrender|switch|port)", r"\bjust (close|cancel)\b", r"\bwhy (would|should) you\b")
+CLOSE_REASON = [
+    ("charges and fees", rx(r"charge", r"\bfee", r"penalt", r"deduct", r"\bamb\b", r"minimum balance", r"annual fee")),
+    ("unwanted calls", rx(r"\bcalls?\b.{0,30}(daily|every ?day|times|spam|promotion|telemarket)", r"spam", r"promotional calls?")),
+    ("recovery conduct", rx(r"recovery", r"harass", r"threat")),
+    ("loan foreclosure", rx(r"foreclos", r"pre-?clos", r"\bnoc\b", r"no dues")),
+    ("app problems", rx(r"\bapp\b", r"login", r"net ?banking", r"\bupi\b")),
+    ("card value", rx(r"devalu", r"reward", r"lounge", r"benefit", r"milestone", r"better card", r"other cards")),
+    ("service and no response", rx(r"no (response|reply|resolution)", r"customer (care|service|support)", r"not (resolved|solved)", r"service")),
+    ("frozen or blocked account", rx(r"frozen", r"freeze", r"blocked", r"lien", r"hold")),
+]
+# F4: name the need, from the words after the pattern; bugs and glitches are not a missing feature
+NEED_CAPTURE = [
+    re.compile(r"\bno (?:option|facility|feature|way) (?:of|for|to) ([a-z][\w /-]{2,40})", re.I),
+    re.compile(r"(?:should|must|please|pls|kindly) (?:add|introduce|launch|offer|provide|bring back|allow|enable) (?:an? |the )?(?:option (?:to|for) )?([a-z][\w /-]{2,40})", re.I),
+    re.compile(r"(?:asking|asked|requesting|requested) for (?:an? |the )?([a-z][\w /-]{2,40}?) (?:option|facility|feature)", re.I),
+    re.compile(r"([a-z][\w/-]{2,25}(?: [a-z][\w/-]{2,20}){0,2}) (?:option|facility|feature) (?:is )?(?:not|isn'?t) (?:available|there|provided)", re.I),
+    re.compile(r"(?:not (?:yet )?provided|no) (?:an? )?([a-z][\w/-]{2,20}(?: [a-z][\w/-]{2,20})?) facility", re.I),
+    re.compile(r"\bwish (?:there (?:was|were) |the app (?:had|would) |indusind (?:had|would) |they (?:had|would) )([a-z][\w /-]{2,40})", re.I),
+    re.compile(r"other banks (?:have|offer|give|provide|allow) ([a-z][\w /-]{2,40})", re.I),
+    re.compile(r"bring back (?:the )?([a-z][\w /-]{2,40})", re.I),
+    re.compile(r"(?:add|need) (?:an? )?option (?:to|for) ([a-z][\w /-]{2,40})", re.I),
+]
+GLITCH_RX = rx(r"\berror\b", r"\bcrash", r"not (working|opening|loading)", r"\bbug", r"server", r"malware", r"rooted", r"something went wrong", r"\bfail")
+# F7: the writer's own escalation, not advice to others or a campaign call
+OWN_ESCALATION = rx(r"\b(i|we|i'?ve|i have|i will|i'?ll|i am|i'?m going to|my)\b.{0,50}\b(complain\w*|complaint|escalat\w*|approach\w*|file|filed|filing|lodg\w*|raised|report\w*|writ\w*|tagg\w*|sue)\b",
+                    r"\b(complain\w*|escalat\w*|approach\w*|filed|lodged|raised|reported)\b.{0,30}\b(to|with|in) (the )?(rbi|ombuds\w*|consumer (court|forum|commission)|court|banking ombudsman)\b",
+                    r"(@rbi|\brbi\b|ombuds\w*).{0,80}\b(my|me|i)\b")
+CAMPAIGN_OR_ADVICE = rx(r"\bjoin (this|the|our)\b", r"share your (own )?(factual |verified )?experience", r"\byou (should|can|could|may|need to) (approach|complain|file|escalate|go to|write to)",
+                        r"\bif your complaint\b", r"#boycott", r"\bcustomers deserve\b")
+NOT_F7_BODY = rx(r"#?\bnch\b", r"national consumer helpline", r"#?\birdai?\b", r"insurance regulator")
+
+
+def need_of(text: str) -> str | None:
+    for rx_ in NEED_CAPTURE:
+        m = rx_.search(text)
+        if m:
+            words = re.split(r"[.,;!?\n]| and | but | so | because | which | that ", m.group(1).strip())[0].split()
+            words = [w for w in words if w.lower() not in ("the", "a", "an")][:6]
+            if len(words) >= 1 and not re.fullmatch(r"(it|this|that|them|me|us|you|any|one|some)", " ".join(words), re.I):
+                return " ".join(words).lower()
+    return None
+
+
 def tag(rec: dict) -> dict:
     src_map = {"play": "playstore", "appstore": "appstore", "x": "x", "reddit": "reddit", "youtube": "youtube", "gmaps": "forum"}
     biz_hint = {"INDIE For Business": "sme_merchant", "BHIM IndusPay": "payments", "IndusDIRECT Corporate": "corporate"}.get(rec.get("app_name") or "", "retail_banking")
@@ -275,7 +343,7 @@ def tag(rec: dict) -> dict:
     passed = bool(PASSED.search(low))
     parts = [p for p, r in F1_PART if r.search(low)]
     about = rec["source"] in ("play", "appstore", "gmaps") or bool(BANK_RE.search(text))
-    repeat = bool(REPEAT_EXPLAIN.search(low))
+    repeat = bool(REPEAT_CONTACT.search(low))
     f1 = None
     if (passed or repeat) and about:
         f1 = {"passed": passed, "repeat": repeat,
@@ -287,27 +355,33 @@ def tag(rec: dict) -> dict:
     no_reply = bool(NOT_REPLIED.search(low))
     person_bot = bool(PERSON_BOT.search(low))
     f2 = None
-    if (c["promise_break"] or no_reply or person_bot) and direction == "breaks" and about:
+    promise = bool(PROMISE_RX.search(low))
+    contact = bool(re.search(CONTACT, low)) or bool(re.search(r"customer (care|service|support)|helpline|\bbranch\b|\bivr\b|\bemail", low))
+    if ((promise and c["promise_break"]) or (no_reply and contact) or person_bot) and direction == "breaks" and about:
         promised = None
         m = re.search(r"(within|in) (\d{1,3}) (working )?(days|hours|hrs|weeks)", low)
         if m:
             promised = f"{m.group(2)} {m.group(4)}"
         handled = "bot" if re.search(r"chat ?bot|\bbot\b|\bivr\b|automated", low) else "person" if re.search(r"executive|agent|staff|manager|\brm\b|officer|person", low) else None
         f2 = {"business": business, "channel": channels[0] if channels else None, "promised": promised,
-              "experienced_days": c["days_elapsed"], "handled_by": handled, "says_no_reply": no_reply, "missed_timeline": bool(c["promise_break"])}
+              "experienced_days": c["days_elapsed"], "handled_by": handled, "says_no_reply": no_reply, "missed_timeline": bool(promise and c["promise_break"])}
     # F3: leaving or staying (closure intent, switching) and adding a product
     f3 = None
-    if about and (c["closure_intent"] or c["switching"] or (journey == "leave" and direction == "breaks" and LEAVE.search(low))):
+    own_close = bool(OWN_CLOSE.search(low)) and not ADVICE_TO_OTHERS.search(low) and bool(BANK_RE.search(text) or rec["source"] in ("play", "appstore", "gmaps"))
+    if about and own_close and (c["closure_intent"] or c["switching"] or (journey == "leave" and LEAVE.search(low))):
         sw = c["switching"]
+        reason = next((label for label, r in CLOSE_REASON if r.search(low)), None)
         f3 = {"intent": "switching" if sw and sw["direction"] == "to" else "joined_from_rival" if sw else "closing",
-              "reason": C.T[c["themes"][0]]["label"] if c["themes"][0] in C.T else None, "peer_named": sw["bank"] if sw else (RIVAL.search(low).group(1).lower() if RIVAL.search(low) else None)}
+              "reason": reason, "peer_named": sw["bank"] if sw else (RIVAL.search(low).group(1).lower() if RIVAL.search(low) else None)}
     elif about and ADDED_NEW.search(low) and direction != "breaks":
         f3 = {"intent": "added_product", "reason": None, "peer_named": RIVAL.search(low).group(1).lower() if RIVAL.search(low) else None}
     # F4: what is missing (classify's feature request, plus asks and rivals' features)
     f4 = None
-    if about and (c["feature_request"] or OWN_NEED.search(low)):
+    need = need_of(text) or (c["feature_request"] if c["feature_request"] and len(c["feature_request"].split()) >= 2 else None)
+    glitch_only = bool(GLITCH_RX.search(low)) and not re.search(r"\bno (option|facility|feature)\b|please (add|provide|introduce)|other banks", low)
+    if about and need and not glitch_only:
         rv = RIVAL.search(low)
-        f4 = {"need": c["feature_request"] or (OWN_NEED.search(low).group(0)[:60]), "rival_named": rv.group(1).lower() if rv else None}
+        f4 = {"need": need, "rival_named": rv.group(1).lower() if rv else None}
     # F5: new customers: the Join step, and whether they stalled
     f5 = None
     if journey == "join" and about:
@@ -318,7 +392,8 @@ def tag(rec: dict) -> dict:
     # F7: a body named (RBI, Ombudsman, court) in a post that escalates or complains; tagging @RBI in a list of
     # handles with nothing to say is not escalation.
     f7 = None
-    if about and c["escalation_intent"] and c["escalation_target"] in F7_BODY and (ESCALATE_RX.search(low) or (direction == "breaks" and rec.get("content_words", 99) >= 8)):
+    if (about and c["escalation_intent"] and c["escalation_target"] in F7_BODY and OWN_ESCALATION.search(low)
+            and not CAMPAIGN_OR_ADVICE.search(low) and not (NOT_F7_BODY.search(low) and not re.search(r"\brbi\b|ombuds|court", low))):
         f7 = {"body_named": F7_BODY[c["escalation_target"]]}
     # F8: opportunity signals (B8 §5B.5 types)
     sig = None
@@ -330,7 +405,25 @@ def tag(rec: dict) -> dict:
         sig = "comparison"
     elif direction == "holds" and re.search(r"resolved|sorted|fixed|got (it|my \w+) back|refund(ed)? (received|credited)", low):
         sig = "satisfied_and_settled"
-    f8 = {"signal_type": sig, "product_family": business, "context": direction} if sig and about else None
+    near = False
+    if sig:
+        for m in re.finditer(r"indus ?ind|\bindie\b|legend|pinnacle|tiger|eazy ?diner|avios|celesta|pioneer|bharat financial", low):
+            sig_rx = {"stated_need": ASK_PRODUCT, "plan_or_life_event": PLAN, "comparison": COMPARE}.get(sig)
+            if sig_rx is None:
+                near = True
+                break
+            for n in sig_rx.finditer(low):
+                if abs(n.start() - m.start()) <= 120:
+                    near = True
+                    break
+            if near:
+                break
+        if rec["source"] in ("play", "appstore", "gmaps"):
+            near = True  # a review of the bank's own app or branch is about IndusInd throughout
+    fam = business
+    if sig and re.search(r"credit card|\bcard\b|lounge|reward|avios|tiger|legend|pinnacle|eazy ?diner", low):
+        fam = "cards"
+    f8 = {"signal_type": sig, "product_family": fam, "context": direction} if sig and about and near else None
     excluded = rec["trust_governance"] or rec["investor"] or c["themes"][0] in INVESTOR_TOPIC
     method = "rules" if business and journey else "rules (unplaced)"
     return {

@@ -34,6 +34,14 @@ def main():
                 missing.append((rnd, f))
             for i in hits:
                 seen.setdefault(i, []).append(rnd)
+    # Rows whose text was read for another reason also count as read: rows glossed by hand, rows used as examples.
+    for name, rnd in (("b8_gloss.json", "glossed"), ("b8_examples.json", "examples")):
+        p = RAW / name
+        if p.exists():
+            d = json.loads(p.read_text(encoding="utf-8"))
+            ids = d.keys() if name == "b8_gloss.json" else d.get("_text", {}).keys()
+            for i in ids:
+                seen.setdefault(i, []).append(rnd)
     (RAW / "b8_tuning_seen.json").write_text(json.dumps(seen, indent=1), encoding="utf-8")
     print(f"items read while tuning: {len(seen)}; fragments with no match: {len(missing)}")
     for rnd, f in missing:

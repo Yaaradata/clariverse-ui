@@ -73,7 +73,8 @@ def prescore(tag: str):
         if mark in ("Y", "N"):
             n += 1
             y += mark == "Y"
-    return (round(100 * y / n) if n else None), n
+    rows_in_file = sum(1 for line in p.read_text(encoding="utf-8").splitlines() if re.match(r"^\| \d+ \|", line))
+    return (round(100 * y / n) if n else None), (n or rows_in_file)
 
 
 def mix(rs: list[dict]) -> tuple[str, bool]:
@@ -82,6 +83,28 @@ def mix(rs: list[dict]) -> tuple[str, bool]:
     top = c.most_common(1)[0] if c else (None, 0)
     flag = top[1] / tot > 0.6
     return ", ".join(f"{SOURCE[s]} {round(100 * n / tot)}%" for s, n in c.most_common()), flag
+
+
+def reply_facts(rows: list[dict]) -> dict:
+    """What the reply data can and cannot show (checked 7 Dec): Play reply templates and time; X reply linkage."""
+    x = [r for r in rows if r["source"] == "x"]
+    cust = {r["id"].split(":", 1)[1]: r for r in x if r["role"] == "customer"}
+    own = {r["id"].split(":", 1)[1] for r in x if r["role"] != "customer"}
+    bank = [r for r in x if r["role"] == "bank_reply"]
+    tgt = [str(r.get("replied_to_id") or "") for r in bank]
+    linked = sum(1 for t in tgt if t in cust)
+    own_thread = sum(1 for t in tgt if t and t not in cust and t in own)
+    play = [r for r in rows if r["source"] == "play"]
+    replies = [r for r in play if r.get("reply")]
+    openings = collections.Counter(re.sub(r"\W+", " ", (r["reply"]["text"] or "").lower())[:70] for r in replies)
+    xh = [r["bank_reply"]["hours_to_reply"] for r in x if r["role"] == "customer" and r["bank_reply"].get("how") == "reply to the tweet"]
+    return {
+        "play_reviews": len(play), "play_replied": len(replies), "play_openings": len(openings),
+        "play_top3": sum(n for _, n in openings.most_common(3)),
+        "play_median": median([r["bank_reply"]["hours_to_reply"] for r in replies]),
+        "x_bank_replies": len(bank), "x_linked": linked, "x_own_thread": own_thread, "x_missing": len(bank) - linked - own_thread,
+        "x_median": median(xh),
+    }
 
 
 def pct(a, b):
@@ -202,23 +225,17 @@ def main():
         add(f"- **Precision:** pending hand-check ({scored} rows in qa/samples/{fid}.md{'; every remaining item' if scored < HANDCHECK_ALL else ', random'})"
             + (f"; independent pre-score {pre}% of {scored} rows." if pre is not None else "; pre-score not yet run."))
         if fid == "F2":
-            add("- **The bank's reply, by source** (from the reply data, not from what customers say; public items used for findings):")
-            for src in ("play", "x", "appstore", "gmaps"):
-                cs = [r for r in use if r["source"] == src]
-                rep = [r for r in cs if r["bank_reply"]["replied"]]
-                br = [r for r in cs if r["direction"] == "breaks"]
-                brr = [r for r in br if r["bank_reply"]["replied"]]
-                if src == "gmaps":
-                    add(f"  - {SOURCE[src]}: replied {len(rep)} of {len(cs)} reviews with text, stock wording; no reply time in the data. A stock reply is not counted as the promise kept.")
-                elif src == "appstore":
-                    add(f"  - {SOURCE[src]}: replied {len(rep)} of {len(cs)}.")
-                else:
-                    add(f"  - {SOURCE[src]}: replied to {len(rep):,} of {len(cs):,} ({pct(len(rep), len(cs))}%), median {hours(median([r['bank_reply']['hours_to_reply'] for r in rep]))}; "
-                        f"where the customer describes a failure: {len(brr):,} of {len(br):,} ({pct(len(brr), len(br))}%), median {hours(median([r['bank_reply']['hours_to_reply'] for r in brr]))}.")
-            add("  - Reddit and YouTube: the data carries no reply from the bank.")
-            add("  - X coverage: the pull holds 2,709 of the bank's replies but fewer customer posts, so many customers the bank answered are not in it. "
-                "X's share is a share of the customer posts collected, not the bank's reply rate.")
-        picks = [i for i in ex.get(fid, []) if i in byid][:3]
+            rp = reply_facts(rows)
+            add("- **The bank's reply** (from the reply data, not from what customers say):")
+            add(f"  - Play Store: {rp['play_replied']:,} of {rp['play_reviews']:,} reviews carry a reply; every reply opens with one of "
+                f"{rp['play_openings']} stock openings (the top three cover {rp['play_top3']:,}). Median {hours(rp['play_median'])} after the review: "
+                "an acknowledgement, not a resolution.")
+            add(f"  - X: of the bank's {rp['x_bank_replies']:,} replies in the pull, {rp['x_linked']:,} ({pct(rp['x_linked'], rp['x_bank_replies'])}%) answer a customer post "
+                f"we hold; {rp['x_own_thread']:,} continue the bank's own threads; about {rp['x_missing']:,} answer customer posts that are not in the pull. "
+                f"So no X reply rate can be stated from this pull. Where we hold both, the median reply came after {hours(rp['x_median'])}.")
+            add("  - App Store: 3 of 93 reviews carry a reply. Google Maps: 49 of 49 carry one of five stock replies, with no time; "
+                "a stock reply is not counted as the promise kept. Reddit and YouTube: no reply from the bank in the data.")
+        picks = [i for i in ex.get(fid, []) if i in byid and byid[i].get(fid) and not byid[i]["excluded_from_findings"]][:3]
         if picks:
             add("- **Examples** (paraphrased; no handle; nobody identifiable):")
             for i in picks:
@@ -241,19 +258,18 @@ def main():
         add(f"Public data cannot support this as a cross-business finding yet. {len(f1)} items describe being passed around or repeating "
             f"themselves (F1), but only {len(f1x)} name the two parts of the bank involved, below the minimum of {MIN_ITEMS}. "
             "Most posts say \"I have raised this again and again\" without saying which teams. Choose again, or read F1 as a repeat-contact finding.")
+        add("The rule: an F1 post counts as crossing businesses only when it names two different parts of the bank (a card or loan team, "
+            "the branch, customer care, the app, the relationship manager). That rule is not why the count is low: few posts name any team "
+            "at all. It was not widened to reach the minimum.")
     add("")
     add("**2. A break in standard between businesses or channels (One standard).**")
-    pb = [r for r in use if r["source"] == "play" and r["direction"] == "breaks"]
-    xb = [r for r in use if r["source"] == "x" and r["direction"] == "breaks"]
-    pbr = [r for r in pb if r["bank_reply"]["replied"]]
-    xbr = [r for r in xb if r["bank_reply"]["replied"]]
-    add(f"Customers who say something failed meet two standards, depending on where they say it. On the Play Store the bank replied to "
-        f"{len(pbr):,} of {len(pb):,} such reviews ({pct(len(pbr), len(pb))}%), median {hours(median([r['bank_reply']['hours_to_reply'] for r in pbr]))}. "
-        f"On X its reply is in the pull for {len(xbr):,} of {len(xb):,} such posts ({pct(len(xbr), len(xb))}%), median "
-        f"{hours(median([r['bank_reply']['hours_to_reply'] for r in xbr]))}. Branch reviews on Maps all carry one of five stock replies, with no time.")
-    add("**Partly supported.** The difference is in whether the bank replies, not how fast. Two limits: the X pull misses many customer "
-        "posts the bank answered (it holds 2,709 bank replies), so X's share may be low; and a reply is not a resolution, which needs the bank's data. "
-        "A cleaner test of One standard (the same request in cards against loans, or in the branch against the bot) has too few public items.")
+    rp = reply_facts(rows)
+    add(f"**Not supported from public data.** A comparison of reply rates by channel is not sound here. On X only {rp['x_linked']:,} of the bank's "
+        f"{rp['x_bank_replies']:,} replies answer a customer post in the pull; most answer posts the search did not collect, so an X reply rate "
+        f"would measure the pull, not the bank. Play replies are stock acknowledgements ({rp['play_openings']} openings), so a Play reply rate "
+        "says nothing about resolution. Reply speed is similar where both are held (median "
+        f"{hours(rp['play_median'])} on Play, {hours(rp['x_median'])} on X). The same request in two businesses or two channels "
+        "has too few public items to compare.")
     add("")
     f4 = [r for r in use if r["F4"]]
     add("**3. An unmet need (What is missing).**")
