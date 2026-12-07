@@ -42,6 +42,12 @@ def main():
             ids = d.keys() if name == "b8_gloss.json" else d.get("_text", {}).keys()
             for i in ids:
                 seen.setdefault(i, []).append(rnd)
+    # Hand-marked samples whose marks drove a later rule fix ({"round": [id, ...]}).
+    p = RAW / "b8_marked_ids.json"
+    if p.exists():
+        for rnd, ids in json.loads(p.read_text(encoding="utf-8")).items():
+            for i in ids:
+                seen.setdefault(i, []).append(rnd)
     (RAW / "b8_tuning_seen.json").write_text(json.dumps(seen, indent=1), encoding="utf-8")
     print(f"items read while tuning: {len(seen)}; fragments with no match: {len(missing)}")
     for rnd, f in missing:

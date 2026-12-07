@@ -166,19 +166,32 @@ BREAKS_RX = C.NEG
 NEUTRAL_ONLY = re.compile(r"^\W*(ok+|okay|k|fine|average|avg|hmm+|nice|good|test|testing)\W*$", re.I)
 FAILED_RX = rx(r"\bfrozen\b", r"\bfreeze\b", r"\bblocked\b", r"\bstuck\b", r"not (received|credited|refunded|resolved|working|reversed)",
                r"\bdeducted\b", r"\bharass", r"no (response|reply|resolution|update)", r"\bpending\b", r"\bunable to\b", r"\bcan'?t (access|login|use|withdraw)\b",
-               r"\bnot able to\b", r"\bscam(med)?\b", r"\bcheated\b")
+               r"\bnot able to\b", r"\bscam(med)?\b", r"\bcheated\b",
+               # stated failures, rating or not (direction fix after the hand marks)
+               r"\bcan'?t (log ?in|sign ?in|login|open|transfer|pay)\b", r"\bcannot (log ?in|sign ?in|login|access|use|open)\b",
+               r"\b(unable|not able) to (log ?in|sign ?in|login)\b", r"\b(didn'?t|did not|haven'?t|have not|never) (get|got|receive|received)\b",
+               r"\bstill (frozen|blocked|not)\b", r"\bno (one|body) (replied|responded|called)\b", r"\bnot (replied|responded)\b")
+SHORT_PRAISE = rx(r"\b(good|nice|great|excellent|awesome|superb|super|best|amazing|wonderful|fantastic|perfect|love|thank(s| you))\b", r"👍")
+COMPLAINT_WORD = re.compile(r"\b(not|no|never|but|bad|worst|poor|issue|problem|error|fail\w*|slow|useless|waste|fraud)\b|n'?t\b")
+
+
+def short_praise(low: str) -> bool:
+    """A short post of praise with no complaint in it, e.g. "good", "great 👍", "nice app"."""
+    return len(low.split()) <= 8 and bool(SHORT_PRAISE.search(low)) and not COMPLAINT_WORD.search(low) and not FAILED_RX.search(low)
 
 
 def direction_of(rec: dict, c: dict, low: str) -> str:
     bare = NEUTRAL_ONLY.match(low.strip())
     if bare and bare.group(1).lower() not in ("nice", "good"):
         return "neutral"  # "ok" says nothing about whether it worked
+    if short_praise(low):
+        return "holds"  # short praise with no complaint holds, whatever the star rating
     if rec["rating"] is not None:
         if rec["rating"] <= 2:
             return "breaks"
         if rec["rating"] >= 4 and not re.search(r"\bbut\b.{0,60}(not|no|issue|problem|fail|error|slow)", low):
             return "holds"
-        return "neutral"
+        return "breaks" if FAILED_RX.search(low) else "neutral"  # a stated failure breaks even on a middle rating
     if c["sentiment"] == "negative" or FAILED_RX.search(low):
         return "breaks"
     if c["sentiment"] == "positive" and HOLDS_RX.search(low):

@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parents[2]
 TAGGED = ROOT / "data" / "raw" / "indusind" / "public_tagged.jsonl"
 GLOSS = ROOT / "data" / "raw" / "indusind" / "b8_gloss.json"  # id → English gloss (written for non-English rows)
 OUT = ROOT / "qa" / "samples"
-SEED = 20261210  # fourth draw, split marks (earlier draws used 20261207, 20261208, 20261209)
+SEED = 20261211  # fifth draw, direction only after the direction fix (earlier: 20261207-20261210)
 FULL = {"F4"}  # checked in full (close to the minimum)
 N = 50
 
