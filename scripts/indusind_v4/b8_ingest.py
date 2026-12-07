@@ -126,7 +126,7 @@ LANG_METHOD = "detected: Unicode script range, then a Hinglish word list (2+ hit
 # Staff names the shared redactor misses in reviews: a name beside "sir", "mam", "ji" and the like, or after a staff
 # word, in any case ("very good employee SHAHBAZ ...", "thank you ashwini mam"). Replaced with [staff member].
 _HON = r"(?:sir|mam|maam|ma'am|madam|ji|bhaiya|didi|bhai)"
-_STAFF_WORD = r"(?:employee|employees|staff|executive|executives|manager|officer|rm|agent|banker|associate|team member|lady|gentleman|guy|person|mr|mrs|ms|miss)"
+_STAFF_WORD = r"(?:employee|employees|staff|executive|executives|manager|officer|rm|agent|banker|associate|team member|lady|gentleman|guy|person|mr|mrs|ms|miss|support|care|representative|rep|advisor)"
 _BLOCK = {"the", "a", "an", "and", "very", "so", "is", "was", "are", "were", "good", "nice", "great", "best", "excellent", "helpful",
           "thank", "thanks", "you", "your", "our", "my", "branch", "bank", "indusind", "team", "all", "for", "of", "to", "in", "at", "from",
           "very", "much", "really", "really", "polite", "supportive", "support", "service", "customer", "care", "this", "that", "sir", "mam"}
