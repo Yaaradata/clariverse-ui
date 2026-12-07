@@ -524,7 +524,6 @@ export const INDUSTRIES = [
       { ...NATWEST_ROLE_COPY[0], icon: Headphones, defaultLens: "ops", primaryTile: 0 },
       { ...NATWEST_ROLE_COPY[1], icon: Users, defaultLens: "ops", primaryTile: 0 },
       { ...NATWEST_ROLE_COPY[2], icon: Landmark, defaultLens: "ops", primaryTile: 0 },
-      { ...NATWEST_ROLE_COPY[3], icon: Landmark, defaultLens: "ops", primaryTile: 0 },
     ],
   },
   {
