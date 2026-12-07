@@ -153,11 +153,67 @@ def redact_staff(s: str) -> str:
         return m.group(0).replace(name, " [staff member]" if name.startswith(" ") else "[staff member]", 1)
 
     s = NAME_BEFORE_HON.sub(before, s)
-    return NAME_AFTER_STAFF.sub(after, s)
+    s = NAME_AFTER_STAFF.sub(after, s)
+    return redact_names_in_context(s)
+
+
+# A name in any case after "especially (the)", "with", "named"/"name is", after a staff word, or before "banker".
+# Lowercase is allowed, so a word counts as a name only if it is not a common word: COMMON holds the words that occur
+# COMMON_MIN+ times in any case across the whole pull (built by set_common before redaction), plus _BLOCK.
+COMMON: set[str] = set()
+COMMON_MIN = 5
+_W = r"[A-Za-z]{3,15}"
+NAME_CONTEXT = [
+    re.compile(rf"\b(especially\s+(?:the\s+)?(?:{_STAFF_WORD}\s+)?)({_W})(\s+{_W})?", re.I),
+    # after "with" only a capitalised word (Title or ALL CAPS): in lowercase it is too often an ordinary word
+    re.compile(rf"\b((?i:(?:spoke|talked|talking|dealt|met|connected|chatted)\s+)?(?i:with)\s+(?:(?i:{_STAFF_WORD})\s+)?)([A-Z][A-Za-z]{{2,14}})(\s+[A-Z][A-Za-z]{{2,14}})?"),
+    re.compile(rf"\b((?:named|name\s+is|name\s+was)\s+)({_W})(\s+{_W})?", re.I),
+    re.compile(rf"\b({_STAFF_WORD}\s+)({_W})(\s+{_W})?", re.I),
+]
+NAME_BEFORE_BANKER = re.compile(rf"\b({_W})(\s+{_W})?(\s+(?:the\s+)?banker)\b", re.I)
+CARD_DIGITS = re.compile(r"\b(?:ending(?:\s+with)?|ends\s+with|last\s*(?:4|four)(?:\s+digits)?|xx+|\*{2,}|card\s*(?:no\.?|number|#)?)\s*[:#-]?\s*\d{4}\b", re.I)
+
+
+def _name(w: str | None) -> bool:
+    if re.search(r"[a-z][A-Z]", w or ""):
+        return False  # CamelCase ("RedeemChamp") is a product or brand, not a person
+    w = (w or "").strip().lower()
+    return len(w) >= 3 and w not in _BLOCK and w not in COMMON
+
+
+def _surname(w: str | None) -> bool:
+    """A second name word: capitalised in the post and not a common word."""
+    w = (w or "").strip()
+    return bool(w) and w[0].isupper() and _name(w)
+
+
+def set_common(texts) -> None:
+    c = collections.Counter(w for t in texts for w in re.findall(r"\b[a-z]{3,15}\b", (t or "").lower()))
+    COMMON.clear()
+    COMMON.update(w for w, n in c.items() if n >= COMMON_MIN)
+
+
+def redact_names_in_context(s: str) -> str:
+    def ctx(m):
+        lead, w1, w2 = m.group(1), m.group(2), m.group(3)
+        if not _name(w1):
+            return m.group(0)
+        return lead + "[named person]" + (w2 if w2 and not _surname(w2) else "")
+
+    def bank(m):
+        w1, w2, tail = m.group(1), m.group(2), m.group(3)
+        if w2 and _surname(w2):
+            return (w1 if not _name(w1) else "[named person]") + " [named person]" + tail
+        return ("[named person]" if _name(w1) else w1) + (w2 or "") + tail
+
+    for rx_ in NAME_CONTEXT:
+        s = rx_.sub(ctx, s)
+    return NAME_BEFORE_BANKER.sub(bank, s)
 
 
 def redact(text: str | None) -> str:
-    return redact_staff(_redact(text))
+    return CARD_DIGITS.sub(lambda m: ("card " if m.group(0).lower().startswith("card") else "") + "[card digits]",
+                           redact_staff(_redact(text)))
 
 
 HOMONYM_PRONE = re.compile(r"\bindie\b|\bbfil\b", re.I)
@@ -265,7 +321,9 @@ def main():
     raw_counts = {}
     reddit_posts = {}
     bank_handles = {str(r.get("author_handle") or "").lower() for r in read("x") if as_bool(r.get("is_bank_reply")) or as_bool(r.get("is_bank_post"))} - {""}
-    for s, rows, fetched in sources():
+    srcs = list(sources())
+    set_common(f"{r.get('text') or ''} {r.get('title') or ''} {r.get('reply_text') or ''}" for _, rows, _ in srcs for r in rows)
+    for s, rows, fetched in srcs:
         raw_counts[s if not fetched else "x_backfill"] = raw_counts.get(s if not fetched else "x_backfill", 0) + len(rows)
         if s == "reddit":
             reddit_posts = {r["item_id"]: r for r in rows if r.get("record_type") == "post"}

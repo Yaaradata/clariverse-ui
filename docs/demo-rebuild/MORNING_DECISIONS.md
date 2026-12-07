@@ -1732,3 +1732,14 @@ Numbered from NW-D45: NW-D40 to NW-D44 were already used by Pass 2 (§8–11 and
     - Map 1: a cell is Breaking only from F1, F3 or F7 items, and only for those findings that stand on the human marks
       (at least 15 correct, 85% or more). Otherwise it shows Under strain. breaking_min_flagged is 1. Baselines are
       rounded to one decimal. Before the marks: 7 holding, 6 under strain, 0 breaking, 27 no signal.
+
+- **IV-84 · IND-B8 step 1 closed: redaction, hand marks, precision (7 Dec).**
+    - Redaction (B8 only, in `b8_ingest.redact`; the shared `normalise.py` is unchanged): staff names in any case after
+      "especially (the)", "named"/"name is", a staff word, or before "banker"; after "with" only a capitalised name. A word counts as a
+      name only if it is rare in the pull (fewer than 5 uses in any case) and not CamelCase. Card digits ("ending (with) 1234",
+      "last 4 …", "xx1234", "card no 1234") become [card digits]. The new rules write [named person], so no tag moved: the rebuild
+      changed 93 texts and 0 tags.
+    - Hand marks imported from the workbook (lowercase accepted; a blank fields mark is "–" only on direction, business, journey).
+      F1 17/18 and F2 33/35 stand; F3 30/37 and F5 24/36 do not; F6 50/50 stands, the only finding whose fields are shown.
+      Precision in `qa/public_findings_precision.md` (counts only, not committed).
+    - Map 1: 7 holding, 2 under strain, 4 breaking, 27 no signal. Breaking comes from F1 alone: 2 to 6 F1 posts per cell.

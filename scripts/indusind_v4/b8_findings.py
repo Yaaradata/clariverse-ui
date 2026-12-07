@@ -202,7 +202,8 @@ def map_states(use: list[dict], standing: set) -> tuple[dict, dict]:
             brk = sum(r["direction"] == "breaks" for r in rs)
             hold = sum(r["direction"] == "holds" for r in rs)
             flagged = sum(1 for r in rs if flag(r))
-            cells[(b, j)] = {"n": n, "breaks": brk, "holds": hold, "share": round(100 * brk / n, 1) if n else None, "flagged": flagged}
+            cells[(b, j)] = {"n": n, "breaks": brk, "holds": hold, "share": round(100 * brk / n, 1) if n else None, "flagged": flagged,
+                             **{f: sum(1 for r in rs if r[f] and (f != "F3" or r["F3"]["intent"] != "added_product")) for f in BREAKING_FINDINGS}}
     qualifying = [c["share"] for c in cells.values() if c["n"] >= MIN_ITEMS]
     map_median = round(median(qualifying), 1)
     baselines = {}
@@ -403,7 +404,9 @@ def main():
     add("|---|" + "---|" * len(JOURNEY))
     for b in BUSINESSES:
         add(f"| {BLABEL[b]} | " + " | ".join(
-            f"{cells[(b, j)]['state']}{' (on the line)' if on_line(cells[(b, j)]) else ''} · {cells[(b, j)]['n']}"
+            f"{cells[(b, j)]['state']}{' (on the line)' if on_line(cells[(b, j)]) else ''}"
+            + (f" ({'; '.join(f'{f}: {cells[(b, j)][f]}' for f in sorted(standing) if cells[(b, j)][f])})" if cells[(b, j)]["state"] == "Breaking" else "")
+            + f" · {cells[(b, j)]['n']}"
             + (f" (before backfill: {cells0[(b, j)]['n']}" + (f", {cells0[(b, j)]['state']}" if cells0[(b, j)]['state'] != cells[(b, j)]['state'] else "") + ")"
                if cells0[(b, j)]["n"] != cells[(b, j)]["n"] else "")
             for j in JOURNEY) + " |")
