@@ -1650,3 +1650,8 @@ Numbered from NW-D45: NW-D40 to NW-D44 were already used by Pass 2 (§8–11 and
     - Lead 2 (One standard by channel) is therefore not supported from public data.
   - **Cross-business (lead 1):** the rule needs two different parts of the bank named in one post. The count is low
     because few posts name any team, not because of the rule, which was not widened.
+- **IV-79 · X parent tweets missing from the pull (7 Dec).**
+  - The bank's 2,709 X replies point at 2,656 distinct tweets; 1,841 of those are not in `x.jsonl`.
+  - 1,837 of the missing tweets fall inside 1 Nov – 4 Dec, dated from the time X encodes in the tweet id; 4 are earlier.
+  - Their ids alone are in `data/raw/indusind/x_missing_parent_ids.txt` (gitignored).
+  - Tweets fetched from that list cannot be used for the bank's reply rate: every one of them already has a reply.
