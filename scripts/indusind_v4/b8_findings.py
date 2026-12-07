@@ -74,7 +74,12 @@ def prescore(tag: str):
             n += 1
             y += mark == "Y"
     rows_in_file = sum(1 for line in p.read_text(encoding="utf-8").splitlines() if re.match(r"^\| \d+ \|", line))
+    PRESCORE_Y[tag] = y
     return (round(100 * y / n) if n else None), (n or rows_in_file)
+
+
+PRESCORE_Y: dict[str, int] = {}
+MIN_CORRECT = 15  # a finding stands only with at least 15 items confirmed correct and 85% precision
 
 
 def mix(rs: list[dict]) -> tuple[str, bool]:
@@ -188,6 +193,7 @@ def main():
     ex = json.loads(EXAMPLES.read_text(encoding="utf-8")) if EXAMPLES.exists() else {}
     byid = {r["id"]: r for r in rows}
     cells, base = map_states(use)
+    cells0, base0 = map_states([r for r in use if not r.get("fetched_by_id")])  # the map before the X backfill
     write_params(base)
     L = []
     add = L.append
@@ -237,7 +243,11 @@ def main():
         add(f"- **Source mix:** {m}." + (" **One source is above 60%:** read this finding as mostly that source's voice." if flag else ""))
         add(f"- **Test:** {test}.")
         add(f"- **Precision:** pending hand-check ({scored} rows in qa/samples/{fid}.md{'; every remaining item' if scored < HANDCHECK_ALL else ', random'})"
-            + (f"; independent pre-score {pre}% of {scored} rows." if pre is not None else "; pre-score not yet run."))
+            + (f"; independent pre-score {pre}% of {scored} rows ({PRESCORE_Y.get(fid, 0)} correct)." if pre is not None else "; pre-score not yet run."))
+        if n < HANDCHECK_ALL:
+            ok = pre is not None and PRESCORE_Y.get(fid, 0) >= MIN_CORRECT and pre >= PRECISION_BAR
+            add(f"- **Stands only if** at least {MIN_CORRECT} items are correct and precision is {PRECISION_BAR}% or more on the hand-check. "
+                + ("On the pre-score it would " + ("stand." if ok else "not stand.") if pre is not None else "Not yet checked."))
         if fid == "F2":
             rp = reply_facts(rows)
             add("- **The bank's reply** (from the reply data, not from what customers say):")
@@ -301,7 +311,11 @@ def main():
     add("| Business | " + " | ".join(JLABEL[j] for j in JOURNEY) + " |")
     add("|---|" + "---|" * len(JOURNEY))
     for b in BUSINESSES:
-        add(f"| {BLABEL[b]} | " + " | ".join(f"{cells[(b, j)]['state']} · {cells[(b, j)]['n']}" for j in JOURNEY) + " |")
+        add(f"| {BLABEL[b]} | " + " | ".join(
+            f"{cells[(b, j)]['state']} · {cells[(b, j)]['n']}"
+            + (f" (before backfill: {cells0[(b, j)]['n']}" + (f", {cells0[(b, j)]['state']}" if cells0[(b, j)]['state'] != cells[(b, j)]['state'] else "") + ")"
+               if cells0[(b, j)]["n"] != cells[(b, j)]["n"] else "")
+            for j in JOURNEY) + " |")
     add("")
     add(f"Each cell: its state and its count of public items. A cell needs {MIN_ITEMS} items or it reads \"No signal\"; thin cells are "
         "never padded. Baseline: the median share of \"breaks\" across the row's cells with enough items (the map's median for a row "
@@ -309,6 +323,31 @@ def main():
         "with customers repeating, escalating or closing. Parameters in `config/map_params.yaml`.")
     nob = sum(1 for r in use if not r["business"] or not r["journey"])
     add(f"{nob} items about the bank name no business or no journey step and sit outside the map.")
+    fetched = [r for r in use if r.get("fetched_by_id")]
+    on_map = [r for r in fetched if r["business"] and r["journey"]]
+    changed = [(b, j) for (b, j) in cells if cells[(b, j)]["state"] != cells0[(b, j)]["state"]]
+    where = collections.Counter((r["business"], r["journey"]) for r in on_map)
+    top_cells = ", ".join(f"{BLABEL[b]} · {JLABEL[j]} {n}" for (b, j), n in where.most_common(4))
+    add("")
+    qual = [k for k in cells if cells[k]["n"] >= MIN_ITEMS and cells0[k]["n"] >= MIN_ITEMS]
+    rose = sum(1 for k in qual if cells[k]["share"] > cells0[k]["share"])
+    crossed = [k for k in cells if (cells[k]["n"] >= MIN_ITEMS) != (cells0[k]["n"] >= MIN_ITEMS)]
+    edge = [k for k in qual if cells[k]["share"] == cells[k]["baseline"]]
+    rows_shift = "; ".join(f"{BLABEL[b]} {base0['baselines'][b]:.0f}% → {base['baselines'][b]:.0f}%" for b in ("deposits_branch", "cards", "app_digital"))
+    add(f"**The backfill on the map.** {len(fetched):,} X parents fetched by id are in the findings and went through the same tagging. "
+        f"{len(on_map):,} name a business and a journey step and reach the map (most in {top_cells}); "
+        f"{len(fetched) - len(on_map):,} name the bank only in general and sit outside it.")
+    add("")
+    add(("**States that changed:** " + ", ".join(f"{BLABEL[b]} · {JLABEL[j]} ({cells0[(b, j)]['state']} → {cells[(b, j)]['state']})" for b, j in changed) + ".")
+        if changed else
+        f"**Why no state changed.** The backfill raised the share of breaks in {rose} of the {len(qual)} cells with enough items: they are tweets the "
+        "bank replied to, so they lean toward problems. But each row's baseline is that row's own median, so it rose with them "
+        f"(breaks share baseline, before → after: {rows_shift}), and every cell stayed on the same side of its row's baseline. "
+        + (f"No thin cell reached the minimum of {MIN_ITEMS}." if not crossed else f"Cells that crossed the minimum: {len(crossed)}.")
+        + (" " + ", ".join(f"{BLABEL[b]} · {JLABEL[j]}" for b, j in edge) + " now sits exactly on its baseline, so it holds only on the "
+           "\"at or below\" rule." if edge else ""))
+    add("The row-median baseline compares a cell with the rest of its row, not with a fixed level; a backfill that adds problems everywhere "
+        "moves the baseline too. A fixed threshold would read this differently and is a parameter to decide, not changed here.")
     add("")
     # ---------------------------------------------------------------- map 2
     add("## The seams (Map 2): passed from one part of the bank to another")

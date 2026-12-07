@@ -91,7 +91,10 @@ def main():
             continue
         tagged = [r for r in use if (r[tag] if tag in FINDINGS else r[tag] is not None)]
         # Items read while tuning the rules are left out (tuning leakage); F4 is checked in full on request, marked.
-        pool = tagged if tag in FULL else [r for r in tagged if r["id"] not in seen]
+        # A finding under 50 items is checked in full, tuning-read rows included and marked, so every item is counted
+        # (a finding stands only with at least 15 correct items and 85% precision).
+        full = tag in FULL or (tag in FINDINGS and len(tagged) < N)
+        pool = tagged if full else [r for r in tagged if r["id"] not in seen]
         left_out = len(tagged) - len(pool)
         rng = random.Random(f"{SEED}:{tag}")
         pick = pool if len(pool) <= N else rng.sample(pool, N)
@@ -99,7 +102,7 @@ def main():
         L = [f"# Hand-check sample: {tag}", "",
              f"**Tag:** {desc}.  ",
              f"**Window:** 1 Nov – 4 Dec 2026 (freeze 4 Dec 2026 23:59:59 IST). **Tagged:** {len(tagged)}. "
-             + (f"**Read while tuning:** {sum(1 for r in tagged if r['id'] in seen)} (kept in, marked \"tuning\" in the note column). " if tag in FULL
+             + (f"**Read while tuning:** {sum(1 for r in tagged if r['id'] in seen)} (kept in, marked \"tuning\" in the note column). " if full
                 else f"**Left out, read while tuning:** {left_out}. ") + f"**Pool:** {len(pool)}. "
              f"**Sample:** {len(pick)} ({'all of them' if len(pick) == len(pool) else f'random, seed {SEED}'}).", "",
              "Mark **correct (Y/N)**: Y if the tag and its fields are right for this item. **Pre-score** is filled by an "
