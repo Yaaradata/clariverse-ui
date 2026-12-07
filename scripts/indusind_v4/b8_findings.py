@@ -199,7 +199,7 @@ def main():
             add(f"- **Close to the minimum:** {n} items against a minimum of {MIN_ITEMS}; every item is hand-checked, and a few wrong tags would drop it below.")
         add(f"- **Source mix:** {m}." + (" **One source is above 60%:** read this finding as mostly that source's voice." if flag else ""))
         add(f"- **Test:** {test}.")
-        add(f"- **Precision:** pending hand-check ({'all ' + str(n) + ' items' if n < HANDCHECK_ALL else 'random 50'})"
+        add(f"- **Precision:** pending hand-check ({str(scored) + ' sample rows: every item not read while tuning' if n < HANDCHECK_ALL + 10 and scored < HANDCHECK_ALL else 'random ' + str(scored)})"
             + (f"; independent pre-score {pre}% of {scored} rows." if pre is not None else "; pre-score not yet run."))
         if fid == "F2":
             add("- **The bank's reply, by source** (from the reply data, not from what customers say; public items used for findings):")
