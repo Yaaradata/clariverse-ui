@@ -1,0 +1,310 @@
+"""IND-B8 step 1 · Draft findings file (B8 §2 "Deliver first", B8a §5): out/public_findings_indusind.md.
+
+Reads the tagged public items (data/raw/indusind/public_tagged.jsonl), the hand-check samples' pre-score column
+(qa/samples/*.md) and our own paraphrased examples (data/raw/indusind/b8_examples.json, id → paraphrase; written by hand,
+never copied from a post). Writes config/map_params.yaml (minimum items, baseline rule, state thresholds) and the
+findings file. Everything here is public and real; nothing is illustrative.
+
+out/ and qa/samples/ stay local while the repo is public (.git/info/exclude).
+"""
+
+from __future__ import annotations
+
+import collections
+import json
+import re
+import statistics
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+RAW = ROOT / "data" / "raw" / "indusind"
+TAGGED = RAW / "public_tagged.jsonl"
+EXAMPLES = RAW / "b8_examples.json"
+SAMPLES = ROOT / "qa" / "samples"
+OUT = ROOT / "out" / "public_findings_indusind.md"
+PARAMS = ROOT / "config" / "map_params.yaml"
+
+WINDOW = "1 Nov – 4 Dec 2026"
+FREEZE = "4 Dec 2026 23:59:59 IST"
+MIN_ITEMS = 15        # B8 §5B.3: minimum public items for a finding or a map cell
+HANDCHECK_ALL = 50    # below this, every tagged item is hand-checked
+PRECISION_BAR = 85
+SOURCE = {"play": "Play Store", "appstore": "App Store", "x": "X", "youtube": "YouTube", "reddit": "Reddit", "gmaps": "Google Maps"}
+BUSINESSES = ["deposits_branch", "cards", "vehicle_finance", "personal_loans", "home_loans", "micro_loans", "app_digital", "wealth"]
+BLABEL = {"deposits_branch": "Deposits and branch", "cards": "Cards", "vehicle_finance": "Vehicle finance", "personal_loans": "Personal loans",
+          "home_loans": "Home loans", "micro_loans": "Micro loans", "app_digital": "App and digital", "wealth": "Wealth"}
+JOURNEY = ["join", "use", "get_help", "grow", "leave"]
+JLABEL = {"join": "Join", "use": "Use", "get_help": "Get help", "grow": "Grow", "leave": "Leave"}
+PART = {**BLABEL, "contact_centre": "Contact centre"}
+
+FINDINGS = [
+    ("F1", "Passed between businesses", "Known",
+     "Customers say they are sent from one part of the bank to another, or have to explain the same problem again."),
+    ("F2", "One standard or not", "One standard",
+     "Customers say a promised timeline passed, a bot stood in for a person, or the bank did not reply."),
+    ("F3", "Leaving or staying", "More (the outcome)",
+     "Customers say they are closing an account or card, or moving to another bank, and why; a few say they added a product."),
+    ("F4", "What is missing", "What is missing",
+     "Customers ask for a feature, option or service they cannot find at IndusInd."),
+    ("F5", "New customers", "New customers (Join)",
+     "New customers describe applying, verifying, waiting for delivery or activating, and where it stalls."),
+    ("F6", "Where it holds", "Where it holds",
+     "Customers describe the bank working for them: an app that works, a request settled, a branch that helped."),
+    ("F7", "Escalation", "What is at stake",
+     "Customers name the RBI, the Ombudsman or a court about something the bank has not settled."),
+    ("F8", "Opportunity signals", "More (the outcome)",
+     "Customers state a need, a plan or a comparison the bank could serve."),
+]
+
+
+def prescore(tag: str):
+    """Share of rows the independent pre-scorer marked Y, from qa/samples/<tag>.md (column 'pre-score')."""
+    p = SAMPLES / f"{tag}.md"
+    if not p.exists():
+        return None, 0
+    y = n = 0
+    for line in p.read_text(encoding="utf-8").splitlines():
+        if not re.match(r"^\| \d+ \|", line):
+            continue
+        cols = [c.strip() for c in line.strip().strip("|").split("|")]
+        if len(cols) < 9:
+            continue
+        mark = cols[6].upper()[:1]
+        if mark in ("Y", "N"):
+            n += 1
+            y += mark == "Y"
+    return (round(100 * y / n) if n else None), n
+
+
+def mix(rs: list[dict]) -> tuple[str, bool]:
+    c = collections.Counter(r["source"] for r in rs)
+    tot = sum(c.values()) or 1
+    top = c.most_common(1)[0] if c else (None, 0)
+    flag = top[1] / tot > 0.6
+    return ", ".join(f"{SOURCE[s]} {round(100 * n / tot)}%" for s, n in c.most_common()), flag
+
+
+def pct(a, b):
+    return round(100 * a / b) if b else 0
+
+
+def median(xs):
+    xs = [x for x in xs if x is not None]
+    return statistics.median(xs) if xs else None
+
+
+def hours(h):
+    if h is None:
+        return "—"
+    return f"{round(h * 60)} minutes" if h < 1 else f"{h:.1f} hours" if h < 48 else f"{h / 24:.1f} days"
+
+
+def map_states(use: list[dict]) -> tuple[dict, dict]:
+    """Map 1 (B8 §5B.3): Holding · Under strain · Breaking · No signal, from public items only."""
+    cells = {}
+    for b in BUSINESSES:
+        for j in JOURNEY:
+            rs = [r for r in use if r["business"] == b and r["journey"] == j]
+            n = len(rs)
+            brk = sum(r["direction"] == "breaks" for r in rs)
+            hold = sum(r["direction"] == "holds" for r in rs)
+            flagged = sum(1 for r in rs if r["F1"] or r["F7"] or (r["F3"] and r["F3"]["intent"] != "added_product"))
+            cells[(b, j)] = {"n": n, "breaks": brk, "holds": hold, "share": round(100 * brk / n, 1) if n else None, "flagged": flagged}
+    qualifying = [c["share"] for c in cells.values() if c["n"] >= MIN_ITEMS]
+    map_median = median(qualifying)
+    baselines = {}
+    for b in BUSINESSES:
+        row = [cells[(b, j)]["share"] for j in JOURNEY if cells[(b, j)]["n"] >= MIN_ITEMS]
+        baselines[b] = median(row) if len(row) >= 2 else map_median  # a row with one qualifying cell uses the map median
+    for (b, j), c in cells.items():
+        if c["n"] < MIN_ITEMS:
+            c["state"] = "No signal"
+        elif c["share"] <= baselines[b] and c["holds"] > 0:
+            c["state"] = "Holding"
+        elif c["flagged"] >= 1:
+            c["state"] = "Breaking"
+        else:
+            c["state"] = "Under strain"
+        c["baseline"] = baselines[b]
+    return cells, {"map_median": map_median, "baselines": baselines}
+
+
+def write_params(base: dict):
+    lines = [
+        "# IND-B8 promise map parameters (B8 §5B.3). Written by scripts/indusind_v4/b8_findings.py.",
+        f"# Window {WINDOW}; freeze {FREEZE}.",
+        "minimum_items:",
+        f"  public: {MIN_ITEMS}        # below this a cell reads 'No signal'; never padded",
+        "  illustrative: 30",
+        "baseline:",
+        "  rule: row_median        # median share of 'breaks' across the row's cells with at least the minimum",
+        "  fallback: map_median    # a row with fewer than two qualifying cells uses the median of all qualifying cells",
+        "  trailing_average: not_used   # the window (34 days) is too short for a trailing series",
+        f"  map_median_breaks_share_pct: {base['map_median']}",
+        "  row_baselines_breaks_share_pct:",
+        *[f"    {b}: {base['baselines'][b]}" for b in BUSINESSES],
+        "states:",
+        "  holding: breaks share at or below the baseline, with at least one 'holds' item",
+        "  under_strain: breaks share above the baseline",
+        "  breaking: under strain, and at least breaking_min_flagged items with repeat (F1), escalation (F7) or closure (F3)",
+        "  breaking_min_flagged: 1",
+        "  rising_two_periods: not_used   # one 34-day window; no earlier period in this pull",
+    ]
+    PARAMS.parent.mkdir(parents=True, exist_ok=True)
+    PARAMS.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+
+
+def main():
+    rows = [json.loads(line) for line in open(TAGGED, encoding="utf-8")]
+    use = [r for r in rows if not r["excluded_from_findings"]]
+    total = len(use)
+    ex = json.loads(EXAMPLES.read_text(encoding="utf-8")) if EXAMPLES.exists() else {}
+    byid = {r["id"]: r for r in rows}
+    cells, base = map_states(use)
+    write_params(base)
+    L = []
+    add = L.append
+    add("# What IndusInd's customers say in public: findings, 1 Nov – 4 Dec 2026")
+    add("")
+    add(f"Draft for the hand-check. Public items only: Play Store, App Store, X, Reddit, YouTube and a Google Maps branch sample. "
+        f"Window {WINDOW} (34 days); data frozen {FREEZE}. {total:,} public items about the bank, after removing the bank's own "
+        "replies and posts, items not about the bank, duplicates, deal posts, investor chatter and governance items.")
+    add("")
+    add("Counts, not incidence. People who post are not all customers.")
+    add("")
+    # ---------------------------------------------------------------- findings
+    add("## The findings, F1 to F8")
+    add("")
+    for fid, name, test, problem in FINDINGS:
+        rs = [r for r in use if r[fid]]
+        n = len(rs)
+        pre, scored = prescore(fid)
+        add(f"### {fid} · {name}")
+        add("")
+        add(f"{problem}")
+        add("")
+        if n < MIN_ITEMS:
+            add(f"- **Too few public items in the window ({WINDOW}):** {n} tagged, below the minimum of {MIN_ITEMS}. Not reported as a finding.")
+            add("")
+            continue
+        m, flag = mix(rs)
+        add(f"- **Count:** {n:,} of {total:,} public items ({100 * n / total:.1f}%), {WINDOW}.")
+        add(f"- **Source mix:** {m}." + (" **One source is above 60%:** read this finding as mostly that source's voice." if flag else ""))
+        authors = collections.Counter(r["author_hash"] for r in rs if r["author_hash"])
+        top = authors.most_common(1)[0][1] if authors else 0
+        add(f"- **Voices:** {len(authors):,} distinct authors (Maps reviews carry no author)"
+            + (f"; the most active wrote {top} of the {n} items." if top >= max(3, n * 0.1) else "."))
+        add(f"- **Test:** {test}.")
+        add(f"- **Precision:** pending hand-check ({'all ' + str(n) + ' items' if n < HANDCHECK_ALL else 'random 50'})"
+            + (f"; independent pre-score {pre}% of {scored} rows." if pre is not None else "; pre-score not yet run."))
+        if fid == "F2":
+            add("- **The bank's reply, by source** (from the reply data, not from what customers say; public items used for findings):")
+            for src in ("play", "x", "appstore", "gmaps"):
+                cs = [r for r in use if r["source"] == src]
+                rep = [r for r in cs if r["bank_reply"]["replied"]]
+                br = [r for r in cs if r["direction"] == "breaks"]
+                brr = [r for r in br if r["bank_reply"]["replied"]]
+                if src == "gmaps":
+                    add(f"  - {SOURCE[src]}: replied {len(rep)} of {len(cs)} reviews with text, stock wording; no reply time in the data. A stock reply is not counted as the promise kept.")
+                elif src == "appstore":
+                    add(f"  - {SOURCE[src]}: replied {len(rep)} of {len(cs)}.")
+                else:
+                    add(f"  - {SOURCE[src]}: replied to {len(rep):,} of {len(cs):,} ({pct(len(rep), len(cs))}%), median {hours(median([r['bank_reply']['hours_to_reply'] for r in rep]))}; "
+                        f"where the customer describes a failure: {len(brr):,} of {len(br):,} ({pct(len(brr), len(br))}%), median {hours(median([r['bank_reply']['hours_to_reply'] for r in brr]))}.")
+            add("  - Reddit and YouTube: the data carries no reply from the bank.")
+            add("  - X coverage: the pull holds 2,709 of the bank's replies but fewer customer posts, so many customers the bank answered are not in it. "
+                "X's share is a share of the customer posts collected, not the bank's reply rate.")
+        picks = [i for i in ex.get(fid, []) if i in byid][:3]
+        if picks:
+            add("- **Examples** (paraphrased; no handle; nobody identifiable):")
+            for i in picks:
+                r = byid[i]
+                add(f"  - {ex['_text'][i]} ({SOURCE[r['source']]}, {r['created_at'][:10]})")
+        else:
+            add("- **Examples:** to be written.")
+        add("")
+    # ---------------------------------------------------------------- what we found
+    add("## What we found: the three lead candidates")
+    add("")
+    add("In the order of preference in IND-B8a §5. Each must pass the hand-check before it is shown.")
+    add("")
+    f1x = [r for r in use if r["F1"] and r["F1"].get("from_part") and r["F1"].get("to_part") and r["F1"]["from_part"] != r["F1"]["to_part"]]
+    add("**1. A break that crosses businesses (Known): the customer explains again to another part of the bank.**")
+    if len(f1x) >= MIN_ITEMS:
+        add(f"{len(f1x)} items name a hand-off between two parts of the bank. See F1 and the seams below.")
+    else:
+        f1 = [r for r in use if r["F1"]]
+        add(f"Public data cannot support this as a cross-business finding yet. {len(f1)} items describe being passed around or repeating "
+            f"themselves (F1), but only {len(f1x)} name the two parts of the bank involved, below the minimum of {MIN_ITEMS}. "
+            "Most posts say \"I have raised this again and again\" without saying which teams. Choose again, or read F1 as a repeat-contact finding.")
+    add("")
+    add("**2. A break in standard between businesses or channels (One standard).**")
+    pb = [r for r in use if r["source"] == "play" and r["direction"] == "breaks"]
+    xb = [r for r in use if r["source"] == "x" and r["direction"] == "breaks"]
+    pbr = [r for r in pb if r["bank_reply"]["replied"]]
+    xbr = [r for r in xb if r["bank_reply"]["replied"]]
+    add(f"Customers who say something failed meet two standards, depending on where they say it. On the Play Store the bank replied to "
+        f"{len(pbr):,} of {len(pb):,} such reviews ({pct(len(pbr), len(pb))}%), median {hours(median([r['bank_reply']['hours_to_reply'] for r in pbr]))}. "
+        f"On X its reply is in the pull for {len(xbr):,} of {len(xb):,} such posts ({pct(len(xbr), len(xb))}%), median "
+        f"{hours(median([r['bank_reply']['hours_to_reply'] for r in xbr]))}. Branch reviews on Maps all carry one of five stock replies, with no time.")
+    add("**Partly supported.** The difference is in whether the bank replies, not how fast. Two limits: the X pull misses many customer "
+        "posts the bank answered (it holds 2,709 bank replies), so X's share may be low; and a reply is not a resolution, which needs the bank's data. "
+        "A cleaner test of One standard (the same request in cards against loans, or in the branch against the bot) has too few public items.")
+    add("")
+    f4 = [r for r in use if r["F4"]]
+    add("**3. An unmet need (What is missing).**")
+    if len(f4) >= MIN_ITEMS:
+        add(f"{len(f4)} items ask for something IndusInd does not offer or does not make easy. See F4.")
+    else:
+        add(f"Public data cannot support this yet: {len(f4)} items, below the minimum of {MIN_ITEMS}. Choose again.")
+    add("")
+    # ---------------------------------------------------------------- map 1
+    add("## The promise map, public only (Map 1): businesses against journey steps")
+    add("")
+    st = collections.Counter(c["state"] for c in cells.values())
+    add(f"{st['Holding']} processes holding · {st['Under strain']} under strain · {st['Breaking']} breaking · {st['No signal']} with no signal.")
+    add("")
+    add("| Business | " + " | ".join(JLABEL[j] for j in JOURNEY) + " |")
+    add("|---|" + "---|" * len(JOURNEY))
+    for b in BUSINESSES:
+        add(f"| {BLABEL[b]} | " + " | ".join(f"{cells[(b, j)]['state']} · {cells[(b, j)]['n']}" for j in JOURNEY) + " |")
+    add("")
+    add(f"Each cell: its state and its count of public items. A cell needs {MIN_ITEMS} items or it reads \"No signal\"; thin cells are "
+        "never padded. Baseline: the median share of \"breaks\" across the row's cells with enough items (the map's median for a row "
+        "with fewer than two such cells). Holding: at or below the baseline, with holds present. Under strain: above it. Breaking: above it, "
+        "with customers repeating, escalating or closing. Parameters in `config/map_params.yaml`.")
+    nob = sum(1 for r in use if not r["business"] or not r["journey"])
+    add(f"{nob} items about the bank name no business or no journey step and sit outside the map.")
+    add("")
+    # ---------------------------------------------------------------- map 2
+    add("## The seams (Map 2): passed from one part of the bank to another")
+    add("")
+    seams = collections.Counter((r["F1"]["from_part"], r["F1"]["to_part"]) for r in f1x)
+    if seams and max(seams.values()) >= MIN_ITEMS:
+        add("| From → to | Items |")
+        add("|---|--:|")
+        for (a, b), n in seams.most_common():
+            add(f"| {PART.get(a, a)} → {PART.get(b, b)} | {n} |")
+    else:
+        add(f"No hand-off reaches {MIN_ITEMS} items in the window ({len(f1x)} items name both parts), so Map 2 has no signal from public data.")
+    add("")
+    # ---------------------------------------------------------------- the four words
+    add("## The four labels, in order")
+    add("")
+    holds = sum(1 for r in use if r["F6"])
+    brk = sum(1 for r in use if r["direction"] == "breaks")
+    add(f"- **Where it holds:** {holds:,} items describe the bank working (F6).")
+    add(f"- **Where it breaks:** {brk:,} items describe something that failed.")
+    add(f"- **What is missing:** {len(f4)} items (F4).")
+    add(f"- **What is at stake:** public voice shows escalation only ({sum(1 for r in use if r['F7'])} items name the RBI, the Ombudsman or a court, F7). "
+        "Balances and products at stake need the bank's data.")
+    add("")
+    add("Allegations in these items are public and unverified. Separate businesses are named as the customer names them. "
+        "Counts, not incidence. People who post are not all customers.")
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    OUT.write_text("\n".join(L) + "\n", encoding="utf-8", newline="\n")
+    print(f"wrote {OUT.relative_to(ROOT)}; map {dict(st)}")
+
+
+if __name__ == "__main__":
+    main()
