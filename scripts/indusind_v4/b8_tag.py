@@ -227,8 +227,14 @@ F1_PART = [
     ("app_digital", rx(r"\bapp\b", r"digital (team|banking)", r"net ?banking")),
     ("wealth", rx(r"wealth (team|desk)", r"\brm\b", r"relationship manager")),
 ]
-NOT_REPLIED = rx(r"no (response|reply|answer)", r"(not|never) (responded|replied|answered|got back|called back)", r"(nobody|no one|none) (responds|replies|answered|called|is responding)",
+NOT_REPLIED = rx(r"no (response|reply|answer|revert|call ?back|update)", r"(not|never) (responded|replied|answered|got back|called back|reverted|heard back)",
+                 r"(nobody|no one|none|noone|no body)( from [\w ]{2,20})? (responds|responded|replies|replied|answered|called|calls|got back|is responding|picks|picked|contacted)",
+                 r"(haven'?t|have not|hasn'?t|has not|did not|didn'?t|never) (received|got|gotten|heard)( any| a)? (reply|response|call|update|answer)",
+                 r"(not|nobody|no one) (picking|answering|attending)", r"zero (response|reply)", r"\bunanswered\b", r"no one bothered",
                  r"ignor(ed|ing)", r"(only|just) (automated|generic|copy[- ]paste|template) (reply|response|message)", r"auto[- ]?reply")
+# F2 days: what the bank promised (a commitment) and what the customer has waited (a duration) are read separately
+PROMISED_DAYS = re.compile(r"(?:promised|assured|told|committed|said)[^.?!]{0,40}?within (\d{1,3}) (working )?(days?|hours?|hrs|weeks?)", re.I)
+WAITED_DAYS = re.compile(r"(?:since|for|from|past|last|over|it'?s been|been)\s+(\d{1,3})\s*(days?|weeks?|months?)|(\d{1,3})\s*(days?|weeks?|months?)\s+(?:ago|back|now|and still|have passed|passed)", re.I)
 PERSON_BOT = rx(r"chat ?bot", r"\bbot\b", r"\bivr\b", r"(real|actual|live) (person|human|agent)", r"talk to (a )?(human|person|agent)",
                 r"automated (reply|response|call)", r"press \d", r"no option to (talk|speak)")
 ADDED = rx(r"(got|took|opened|applied for|received|bought|added|taking) (a |an |my |another |second |new )?(indusind )?(fd|fixed deposit|credit card|card|loan|account|insurance|policy|sip|demat)",
@@ -324,17 +330,31 @@ CAMPAIGN_OR_ADVICE = rx(r"\bjoin (this|the|our)\b", r"share your (own )?(factual
 BODY_IN_TEXT = rx(r"\brbi\b", r"ombuds", r"consumer (court|forum|commission)", r"\bcourt\b", r"legal (notice|action)")
 # F2: who handled it. "none" when the customer says nobody replied; a person only when one was actually reached.
 HANDLED_BOT = rx(r"\b(chat ?bot|bot|ivr|automated (reply|response|call|message)|auto[- ]?reply|press \d)\b")
-HANDLED_PERSON = rx(r"\b(spoke|talked|speaking|talking) (to|with) (an? |the )?(agent|executive|person|representative|manager|officer|staff|rm|someone)",
-                    r"\b(agent|executive|representative|manager|officer|staff|rm)\b.{0,15}\b(said|told|assured|promised|asked|informed|replied)\b",
-                    r"\bconnected (me )?(to|with) (an? )?(agent|executive|person|representative)")
+HANDLED_PERSON = rx(r"\b(spoke|talked|speaking|talking|spoken) (to|with) (an? |the |your |their )?(agent|executive|person|representative|manager|officer|staff|rm|someone|team|customer care|branch|cc)",
+                    r"\b(agent|executive|representative|manager|officer|staff|rm|customer care|cc|branch|they|he|she)\b.{0,20}\b(said|says|told|tells|assured|promised|asked|informed|replied|confirmed)\b",
+                    r"\bconnected (me )?(to|with) (an? )?(agent|executive|person|representative)", r"\b(i was|we were) (told|informed|assured|promised)\b",
+                    r"\bcalled\b.{0,30}\b(and|but) (they|he|she|the (agent|executive))\b")
 # Third-party disputes: the merchant or airline is the counterpart and the bank appears only as the card used.
 THIRD_PARTY = rx(r"\b(spicejet|indigo|air ?india|vistara|akasa|agoda|makemytrip|mmt|goibibo|cleartrip|yatra|booking\.com|flipkart|amazon|myntra|ajio|meesho|irctc|swiggy|zomato|blinkit|zepto|uber|ola|apple|samsung|airline|merchant|seller)\b")
 BANK_ACTOR = rx(r"indus ?ind (bank )?(team|care|support|customer care|staff|branch|executive)", r"\bthe bank (said|did|didn'?t|refused|denied|rejected|blocked|charged|is not|isn'?t|hasn'?t)",
                 r"\bchargeback\b", r"\bdispute (raised )?(with|to) (the )?(bank|indusind)", r"indus ?ind (bank )?(said|did|didn'?t|refused|denied|rejected|blocked|charged|has not|hasn'?t|is not|isn'?t)")
 # F5: existing customers and other banks are not new customers of IndusInd
-EXISTING_CUSTOMER = rx(r"\balready (have|hold|using|use|an?) (an? )?(indusind )?(account|card|customer)", r"\bexisting (customer|account|card ?holder)",
-                       r"\b(i|we) (have|hold) (an? |my )?indusind (account|savings|card|credit card)", r"\b(been|was) (using|with) indusind",
-                       r"\bmy (indusind )?(salary|savings) account\b")
+EXISTING_CUSTOMER = rx(r"\balready (have|hold|using|use|an?) (an? )?(indusind )?(account|card|customer)", r"\bexisting (customer|account|card ?holder|relationship)",
+                       r"\b(i|we) (have|hold|had) (an? |my )?(indusind )?(account|savings|card|credit card|loan|fd)s? (with|from|at) indusind",
+                       r"\b(i|we) (have|hold) (an? |my )?indusind (account|savings|card|credit card)", r"\b(been|was) (using|with|banking with) indusind",
+                       r"\bmy (indusind )?(salary|savings|current) account\b", r"\b(replacement|reissued?|renewal|renewed|upgraded|second|another|add-?on) card\b",
+                       r"\bmy (old|existing|current|previous) (card|account)\b", r"\b(years?|months?) (with|of using) indusind\b", r"\bsince \d{4}\b.{0,20}indusind")
+# F3: a move to another IndusInd card or variant stays with the bank
+IN_HOUSE_SWAP = rx(r"\b(convert\w*|swap\w*|switch\w*|port\w*|upgrad\w*|downgrad\w*|chang\w*|mov\w*|migrat\w*)\b.{0,40}\b(to|into|for) (an? |the |my )?(indusind |ib )?(legend|pinnacle|tiger|eazy ?diner|avios|celesta|platinum|iconia|aura|nexxt|crest|pioneer|ltf|lifetime free|rupay|signature|another indusind|other indusind)",
+                   r"\b(another|second|other) indusind card\b")
+# F5: the joining step itself
+JOIN_STEP = [("first_funding", rx(r"first (deposit|funding|transaction|credit)", r"fund(ed|ing)? (my |the )?(new )?account", r"initial (deposit|funding)")),
+             ("first_login", rx(r"first (login|time log ?in)", r"\bregist(er|ration)\b.{0,20}(new|first)", r"set (up )?(my )?(mpin|password|net ?banking)")),
+             ("activation", rx(r"\bactivat\w*")),
+             ("delivery", rx(r"\bdeliver\w*", r"\bdispatch\w*", r"\bcourier\b", r"welcome kit", r"(card|kit) (not )?(yet )?(received|arrived)")),
+             ("verification", rx(r"\bvkyc\b", r"video ?kyc", r"\bkyc\b", r"\bverif\w*", r"physical verification", r"\bdocuments?\b")),
+             ("apply", rx(r"\bappl(y|ied|ying|ication)\b", r"\bsign ?up\b", r"\bopen(ed|ing)? (an? |my |new )?(\w+ )?account", r"should i (get|apply|take)", r"\b(approv|reject|declin|sanction)\w*"))]
+LONG_WAIT = re.compile(r"(\d{1,3})\s*(days?|weeks?|months?)", re.I)
 CREDIT_CHECK_ONLY = rx(r"\b(cibil|credit score|credit report|hard (inquiry|enquiry))\b.{0,60}\b(without (my )?(permission|consent)|didn'?t apply|never applied|not applied)")
 NOT_STALLED = rx(r"\bnever (declined|rejected|failed)", r"\bnot (declined|rejected)", r"\bwithout (any )?(issue|problem|hassle|delay)")
 # F8: a card-portfolio or card-stack post is not an IndusInd need unless the ask is about an IndusInd product
@@ -357,9 +377,17 @@ def need_of(text: str) -> str | None:
         if m:
             words = re.split(r"[.,;!?\n]| and | but | so | because | which | that ", m.group(1).strip())[0].split()
             words = [w for w in words if w.lower() not in ("the", "a", "an")][:6]
-            if len(words) >= 1 and not re.fullmatch(r"(it|this|that|them|me|us|you|any|one|some)", " ".join(words), re.I):
-                return " ".join(words).lower()
+            # trailing function words make a garbled need ("pay my bill in the"): drop them
+            while words and words[-1].lower() in ("in", "on", "at", "to", "for", "of", "with", "from", "my", "your", "the", "a", "an", "is", "be", "this", "that"):
+                words.pop()
+            phrase = " ".join(words).lower()
+            # a need names a thing: two words or more, not a pronoun, not a complaint about a case or a merchant
+            if len(words) >= 2 and not re.match(r"(it|this|that|them|me|us|you|any|one|some|there|which|what)\b", phrase) and not VAGUE_NEED.search(phrase):
+                return phrase
     return None
+
+
+VAGUE_NEED = re.compile(r"\b(complaint|pending|refund|arn|dispute|reference|ticket|status|linked|link my|update my|my number|resolve|issue|problem|error)\b", re.I)
 
 
 def tag(rec: dict) -> dict:
@@ -396,11 +424,15 @@ def tag(rec: dict) -> dict:
     promise = bool(PROMISE_RX.search(low))
     contact = bool(re.search(CONTACT, low)) or bool(re.search(r"customer (care|service|support)|helpline|\bbranch\b|\bivr\b|\bemail", low))
     if ((promise and c["promise_break"]) or (no_reply and contact) or person_bot) and direction == "breaks" and bank_service:
-        promised = None
-        m = re.search(r"(within|in) (\d{1,3}) (working )?(days|hours|hrs|weeks)", low)
-        if m:
-            promised = f"{m.group(2)} {m.group(4)}"
-        # who handled it: a person only if one was reached; the bot or IVR if that is all they got; nobody if no reply
+        # promised: only a stated commitment ("told within 7 days"); waited: only a stated duration ("for 20 days")
+        pm = PROMISED_DAYS.search(low)
+        promised = f"{pm.group(1)} {pm.group(3)}" if pm else None
+        wm = WAITED_DAYS.search(low)
+        waited = None
+        if wm:
+            n_, unit = (wm.group(1), wm.group(2)) if wm.group(1) else (wm.group(3), wm.group(4))
+            waited = int(n_) * (30 if unit.lower().startswith("month") else 7 if unit.lower().startswith("week") else 1)
+        # who handled it: a person if one was reached (even if nothing came of it); else the bot or IVR; else nobody
         if HANDLED_PERSON.search(low):
             handled = "person"
         elif HANDLED_BOT.search(low):
@@ -410,15 +442,20 @@ def tag(rec: dict) -> dict:
         else:
             handled = None
         f2 = {"business": business, "channel": channels[0] if channels else None, "promised": promised,
-              "experienced_days": c["days_elapsed"], "handled_by": handled, "says_no_reply": no_reply, "missed_timeline": bool(promise and c["promise_break"])}
+              "waited_days": waited, "handled_by": handled, "says_no_reply": no_reply, "missed_timeline": bool(promise and c["promise_break"])}
     # F3: leaving or staying (closure intent, switching) and adding a product
     f3 = None
     own_close = bool(OWN_CLOSE.search(low)) and not ADVICE_TO_OTHERS.search(low) and bool(BANK_RE.search(text) or rec["source"] in ("play", "appstore", "gmaps"))
-    if about and own_close and (c["closure_intent"] or c["switching"] or (journey == "leave" and LEAVE.search(low))):
+    # moving to another IndusInd card or variant (a swap, port, conversion, upgrade or downgrade) is staying, not leaving
+    in_house = bool(IN_HOUSE_SWAP.search(low)) and not re.search(r"close (my |the )?(account|relationship)|leave indusind|switch(ed|ing)? (bank|to (hdfc|icici|axis|sbi|kotak|idfc))", low)
+    if about and own_close and not in_house and (c["closure_intent"] or c["switching"] or (journey == "leave" and LEAVE.search(low))):
         sw = c["switching"]
-        reason = next((label for label, r in CLOSE_REASON if r.search(low)), None)
+        # the reason: the first stated one; "loan foreclosure" only when a loan is named
+        reason = next((label for label, r in CLOSE_REASON if r.search(low) and (label != "loan foreclosure" or re.search(r"\bloan", low))), None)
+        stage = "considering" if re.search(r"\b(should i|thinking (of|about)|planning to|considering|might|want to|wanted to|will|going to)\b", low) else \
+                "closed" if re.search(r"\b(closed|surrendered|cancelled|canceled|foreclosed|ported|switched|moved)\b", low) else "closing"
         f3 = {"intent": "switching" if sw and sw["direction"] == "to" else "joined_from_rival" if sw else "closing",
-              "reason": reason, "peer_named": sw["bank"] if sw else (RIVAL.search(low).group(1).lower() if RIVAL.search(low) else None)}
+              "stage": stage, "reason": reason, "peer_named": sw["bank"] if sw else None}
     elif about and ADDED_NEW.search(low) and direction != "breaks":
         f3 = {"intent": "added_product", "reason": None, "peer_named": RIVAL.search(low).group(1).lower() if RIVAL.search(low) else None}
     # F4: what is missing (classify's feature request, plus asks and rivals' features)
@@ -436,8 +473,12 @@ def tag(rec: dict) -> dict:
     join_here = rec["source"] in ("play", "appstore", "gmaps") or bool(join_m and any(
         abs(m.start() - join_m.start()) <= 100 for m in re.finditer(r"indus ?ind|\bindie\b|tiger|legend|pinnacle|eazy ?diner|avios|celesta|pioneer", low)))
     if journey == "join" and about and join_here and not EXISTING_CUSTOMER.search(low) and not CREDIT_CHECK_ONLY.search(low) and not RIVAL_ONLY(low):
-        stalled = (bool(STALL.search(low)) or direction == "breaks") and not NOT_STALLED.search(low)
-        f5 = {"journey_step": "join", "stalled": stalled}
+        step = next((name for name, r in JOIN_STEP if r.search(low)), "apply")
+        lw = LONG_WAIT.search(low)
+        long_wait = bool(lw) and int(lw.group(1)) * (30 if lw.group(2).lower().startswith("month") else 7 if lw.group(2).lower().startswith("week") else 1) >= 7
+        silence = bool(NOT_REPLIED.search(low))
+        stalled = (bool(STALL.search(low)) or direction == "breaks" or long_wait or silence) and not NOT_STALLED.search(low)
+        f5 = {"journey_step": step, "stalled": stalled}
     # F6: where it holds
     f6 = {"businesses": [business] if business else [], "journey_step": journey} if direction == "holds" and about else None
     # F7: escalation, a body named (RBI, Ombudsman, court)
@@ -452,13 +493,15 @@ def tag(rec: dict) -> dict:
     sig = None
     # signal type: an ask (including an upgrade or limit ask) first; a plan only when the post is not a complaint;
     # a comparison only when IndusInd sits inside the comparison itself
-    if ASK_PRODUCT.search(low) or (UPGRADE_ASK.search(low) and re.search(r"\?|want|need|looking|how|can i|eligible|apply|request", low)):
+    # a complaint is not a need: a stated need in a post that describes a failure counts only when the ask is explicit
+    explicit_ask = bool(re.search(r"\b(i (want|need|would like|am looking for|wish to)|looking for|interested in|apply(ing)? for|how (can|do) i (get|apply)|eligible for)\b", low))
+    if (ASK_PRODUCT.search(low) or (UPGRADE_ASK.search(low) and re.search(r"\?|want|need|looking|how|can i|eligible|apply|request", low))) and (direction != "breaks" or explicit_ask):
         sig = "stated_need"
     elif PLAN.search(low) and direction != "breaks":
         sig = "plan_or_life_event"
     elif re.search(r"indus ?ind.{0,60}\b(vs\.?|versus|or|better than|compared)\b|\b(vs\.?|versus|or|better than|compared (to|with))\b.{0,60}indus ?ind", low) and re.search(r"\?|should i|which|better|vs", low):
         sig = "comparison"
-    elif direction == "holds" and re.search(r"resolved|sorted|fixed|got (it|my \w+) back|refund(ed)? (received|credited)", low):
+    elif direction == "holds" and re.search(r"resolved|sorted|fixed|got (it|my \w+) back|refund(ed)? (received|credited)", low) and not CAMPAIGN_OR_ADVICE.search(low):
         sig = "satisfied_and_settled"
     near = False
     if sig:
@@ -476,7 +519,9 @@ def tag(rec: dict) -> dict:
         if rec["source"] in ("play", "appstore", "gmaps"):
             near = True  # a review of the bank's own app or branch is about IndusInd throughout
     fam = business
-    if sig and re.search(r"credit card|\bcard\b|lounge|reward|avios|tiger|legend|pinnacle|eazy ?diner", low):
+    if sig and re.search(r"insurance|policy|mutual fund|\bsip\b|demat|investment", low) and not re.search(r"credit card", low):
+        fam = "wealth"
+    elif sig and re.search(r"credit card|\bcard\b|lounge|reward|avios|tiger|legend|pinnacle|eazy ?diner", low) and not re.search(r"bank mitra|\bbc agent\b", low):
         fam = "cards"
     # a card-portfolio post is an IndusInd signal only when the ask is about an IndusInd product (the title, or the
     # sentence with the question, names it)

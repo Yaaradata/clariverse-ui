@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parents[2]
 TAGGED = ROOT / "data" / "raw" / "indusind" / "public_tagged.jsonl"
 GLOSS = ROOT / "data" / "raw" / "indusind" / "b8_gloss.json"  # id → English gloss (written for non-English rows)
 OUT = ROOT / "qa" / "samples"
-SEED = 20261209  # third draw, with the X backfill (earlier draws used 20261207 and 20261208)
+SEED = 20261210  # fourth draw, split marks (earlier draws used 20261207, 20261208, 20261209)
 FULL = {"F4"}  # checked in full (close to the minimum)
 N = 50
 
@@ -51,7 +51,9 @@ def has_hand_marks(path: Path) -> bool:
     for line in path.read_text(encoding="utf-8").splitlines():
         if line.startswith("| ") and line.split("|")[1].strip().isdigit():
             cols = [c.strip() for c in line.strip().strip("|").split("|")]
-            if len(cols) >= 9 and cols[7]:
+            if len(cols) >= 11 and (cols[8] or cols[9]):  # split marks: tag correct, fields correct
+                return True
+            if len(cols) == 9 and cols[7]:  # older single-mark files (business, F6, journey)
                 return True
     return False
 
@@ -105,10 +107,13 @@ def main():
              + (f"**Read while tuning:** {sum(1 for r in tagged if r['id'] in seen)} (kept in, marked \"tuning\" in the note column). " if full
                 else f"**Left out, read while tuning:** {left_out}. ") + f"**Pool:** {len(pool)}. "
              f"**Sample:** {len(pick)} ({'all of them' if len(pick) == len(pool) else f'random, seed {SEED}'}).", "",
-             "Mark **correct (Y/N)**: Y if the tag and its fields are right for this item. **Pre-score** is filled by an "
-             "independent reviewer, not by the rules' author. Text is redacted; handles and names are replaced.", "",
-             "| # | id | text (redacted) | English gloss | source · date | tag and fields | pre-score | correct (Y/N) | note |",
-             "|--:|---|---|---|---|---|---|---|---|"]
+             "Mark two things. **Tag correct (Y/N)**: Y if this item belongs under this tag. **Fields correct (Y/N)**: Y if "
+             "every field shown is right (leave blank if the tag is wrong). The finding stands on the tag; a field is shown "
+             "only if its own accuracy is 85% or more. **Pre-score** columns are filled by an independent reviewer, not by "
+             "the rules' author. Text is redacted; handles and names are replaced.", "",
+             "| # | id | text (redacted) | English gloss | source · date | tag and fields | pre-score tag | pre-score fields "
+             "| tag correct (Y/N) | fields correct (Y/N) | note |",
+             "|--:|---|---|---|---|---|---|---|---|---|---|"]
         for i, r in enumerate(pick, 1):
             text = f"{r.get('title') + ' — ' if r.get('title') else ''}{r['text']}"
             text = text if len(text) <= 600 else text[:600] + "…"
@@ -117,7 +122,7 @@ def main():
             if lang not in ("en", None) and not g:
                 need_gloss.append({"id": r["id"], "language": r["language"], "text": text})
             L.append(f"| {i} | {r['id']} | {cell(text)} | {cell(g) if lang not in ('en', None) else ''} | "
-                     f"{SOURCE[r['source']]} · {r['created_at'][:10]} | {cell(fields(r, tag))} |  |  | {'tuning' if r['id'] in seen else ''} |")
+                     f"{SOURCE[r['source']]} · {r['created_at'][:10]} | {cell(fields(r, tag))} |  |  |  |  | {'tuning' if r['id'] in seen else ''} |")
         target = OUT / f"{tag}.md"
         if has_hand_marks(target):
             # the hand-check has started on this file: never overwrite it
