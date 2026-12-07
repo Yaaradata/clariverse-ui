@@ -63,7 +63,9 @@ TRUST_RE = re.compile(
 # Not this bank: indie games and music, Indus Valley, other "Bharat" lenders and the like.
 HOMONYM_RE = re.compile(
     r"\bindie (game|games|dev|developer|film|films|music|band|artist|rock|pop|studio|author|publisher|horror)\b|"
-    r"indus valley|indus river|indus towers|indus motor|\bindus (school|university|hospital)\b",
+    r"indus valley|indus river|indus towers?|indus motor|\bindus (school|university|hospital)\b|"
+    r"indie (app|apps) (space|fair|dev|developers?|makers?|hackers?|founders?|builders?|launch|could|scene|world|community)|indie ?hack|"
+    r"\bmrr\b|\bsaas\b|\bxrp\b|bitcoin|\bcrypto|\bbrics\b|balu forge|glassdash",
     re.I,
 )
 # IndusInd's general-insurance arm (formerly Reliance General): a separate company, not the bank, whatever else is named.
@@ -81,6 +83,27 @@ MARKET_RE = re.compile(
     re.I,
 )
 RIVAL_RE = re.compile(r"\b(hdfc|icici|axis|sbi|kotak|idfc|amex|american express|onecard|scapia|federal bank|au (small|bank)|yes bank|hsbc|standard chartered|rbl|bob|bank of baroda|flipkart|swiggy|tata neu|infinia|magnus|atlas)\b", re.I)
+# Creators, card-news threads, listicles and bank news: about the bank, but not a customer's own experience.
+CREATOR_RE = re.compile(
+    r"like and subscribe|card ?insider|complete roster|\U0001F9F5|here'?s (what|where|the)|check ?out these|underrated|"
+    r"new milestone|milestone (added|introduced)|discontinued for new sourcing|official (credit[- ]card )?page|#ccgeeks?\b|"
+    r"\bcompiled\b|\bi'?ve checked\b|\bissuers\b|alternatives?\b.{0,20}(atlas|magnus|regalia)|devaluation|"
+    r"organis(ing|es) a (session|webinar)|in (a )?conversation with|press release|\bannounce[sd]?\b|partners? with|tie[- ]?up|"
+    r"returns? in \d+ years|\btp (rs|₹)|\bcfo meeting\b|\btakeaways\b|"
+    r"indusind (bank )?(is adding|has added|adds|has introduced|introduces|now offers|has revamped|revamps|has launched|launches)|"
+    r"(two|three|\d) important updates|confirmed working:|(zero|no|almost zero|poor) returns|\bsponsor\b",
+    re.I,
+)
+# A post that opens with an emoji and carries several more is a creator's listicle, unless it tells the writer's own case.
+EMOJI = re.compile("[\U0001F300-\U0001FAFF\u2600-\u27BF\u2B50\u2705\u274C]")
+
+
+def listicle(text: str) -> bool:
+    t = text.strip()
+    return bool(t) and bool(EMOJI.match(t)) and len(EMOJI.findall(t)) >= 2
+
+
+OWN_EXPERIENCE_RE = re.compile(r"\bmy (indusind |bank |savings |salary |credit )?(account|card|loan|money|fd|fds|complaint|request|application|emi|refund|statement)\b|\bi (applied|was charged|raised a|called (the )?(bank|customer care))\b", re.I)
 BOT_RE = re.compile(r"your post is now live|i am a bot|automoderator|this action was performed automatically|post has been removed", re.I)
 
 
@@ -98,6 +121,19 @@ HINGLISH = re.compile(
 SCRIPTS = [("hi", r"[ऀ-ॿ]"), ("bn", r"[ঀ-৿]"), ("pa", r"[਀-੿]"), ("gu", r"[઀-૿]"),
            ("ta", r"[஀-௿]"), ("te", r"[ఀ-౿]"), ("kn", r"[ಀ-೿]"), ("ml", r"[ഀ-ൿ]")]
 LANG_METHOD = "detected: Unicode script range, then a Hinglish word list (2+ hits = hi-Latn), else en"
+
+
+HOMONYM_PRONE = re.compile(r"\bindie\b|\bbfil\b", re.I)
+BANK_CONTEXT = re.compile(r"\bbank|\bupi\b|account|log ?in|\bcard\b|net ?banking|\bmpin\b|\botp\b|\bemi\b|\bloan|branch", re.I)
+
+
+def homonym(full: str) -> bool:
+    """Not this bank: an explicit homonym, or a post that names the bank only through "indie" or "BFIL" with nothing
+    about banking around it (indie apps and games, a forge company's ticker)."""
+    stripped = HOMONYM_PRONE.sub(" ", full)
+    if HOMONYM_RE.search(full) and not BANK_RE.search(stripped):
+        return True
+    return bool(HOMONYM_PRONE.search(full)) and not BANK_RE.search(stripped) and not BANK_CONTEXT.search(full)
 
 
 def detect_language(text: str) -> str | None:
@@ -230,9 +266,11 @@ def main():
                 "has_text": bool(raw_text.strip()),
                 "relevance": rel,
                 "group_insurer": (bool(GROUP_RE.search(full)) and not BANK_PRODUCT_RE.search(full)) or bool(INSURER_RE.search(full)),
-                "homonym": bool(HOMONYM_RE.search(full)) and not BANK_RE.search(full.replace("indie", "")),
+                "homonym": homonym(full),
                 "investor": (bool(STOCK_RE.search(full)) and not CX_RE.search(full)) or (s in ("x", "reddit", "youtube") and bool(MARKET_RE.search(full)) and not re.search(r"\b(my|i)\b.{0,40}(account|card|loan|app|branch)", full, re.I)),
                 "promo": s in ("x", "reddit", "youtube") and bool(PROMO_RE.search(full)),
+                "creator_or_news": s in ("x", "reddit", "youtube") and (bool(CREATOR_RE.search(full)) or listicle(raw_text)) and not OWN_EXPERIENCE_RE.search(full),
+                "other_language": lang not in (None, "en", "hi", "hi-Latn", "und", "in", "mr", "bn", "ta", "te", "kn", "ml", "gu", "pa"),
                 "bot_message": bool(BOT_RE.search(full)),
                 "content_words": content_words(f"{title} {text}"),
                 "trust_governance": bool(TRUST_RE.search(full)),
@@ -272,6 +310,10 @@ def main():
             why = "bot message"
         elif r["promo"]:
             why = "deal or coupon post"
+        elif r["other_language"]:
+            why = "not English or an Indian language"
+        elif r["creator_or_news"]:
+            why = "creator, card-news or bank-news post"
         elif r["content_words"] < 4 and r["source"] in ("x", "reddit", "youtube"):
             why = "too little text (mostly handles or links)"
         elif r["dup_of"]:

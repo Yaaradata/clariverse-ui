@@ -251,7 +251,7 @@ OWN_NEED = rx(r"\bno (option|facility|feature|way) (of|for|to)\b", r"(option|fac
               r"(doesn'?t|does not|don'?t) (allow|support|let) (me |us |you )?(to )?\w+", r"(offers?|feature|option) not available",
               r"should be (an? |any )?(one )?option", r"either (don'?t|do not) give (that|this) option",
 r"(no|not an?|there is no|there'?s no|doesn'?t have|does not have|lacks?|missing) (an? )?(option|feature|facility|way|support)( to| for)",
-              r"(should|must|please|pls|kindly|need to) (add|introduce|launch|offer|provide|bring back|allow|enable|start)\b",
+              r"(should|must|please|pls|kindly) (add|introduce|launch|offer|provide|bring back|allow|enable)\b",
               r"\bwish (there was|there were|they|indusind|the app|you)", r"(would|will) be (nice|great|good|helpful|better) if",
               r"other banks (have|offer|give|provide|allow)", r"unlike (other banks|hdfc|icici|axis|sbi|kotak|idfc)", r"bring back", r"(add|need) (an? )?option")
 ADDED_NEW = rx(r"(got|took|opened|applied for|received|bought|added|taking) (a |an )?(another|second|additional|new|one more) (indusind )?(fd|fixed deposit|credit card|card|loan|account|insurance|policy|sip|demat)",
@@ -345,37 +345,45 @@ def tag(rec: dict) -> dict:
 
 # ------------------------------------------------------------------ the bank's replies (F2 reply and time to reply)
 def attach_replies(rows: list[dict]) -> None:
-    """Play: the reply on the review. X: the bank's reply tweet joined by replied_to_id (else the conversation). Maps:
-    stock wording, no time, never counted as the promise kept. Reddit and YouTube: no bank reply in the data."""
-    bank_x = {}
+    """Play: the reply on the review, with its time. X: answered when the bank replied to the tweet itself or anywhere
+    later in the same conversation; time to the first such reply. Maps: stock wording, no time, never counted as the
+    promise kept. Reddit and YouTube: no bank reply in the data.
+
+    Coverage note for X: the pull holds 2,709 bank replies and far fewer customer posts, so many customers the bank
+    answered are not in the pull. X's share answered is a share of the customer posts collected, not the bank's
+    reply rate."""
+    import datetime as dt
+
+    by_target, by_conv = {}, {}
     for r in rows:
         if r["source"] == "x" and r["role"] == "bank_reply":
-            key = r.get("replied_to_id") or r.get("conversation_id")
-            if key:
-                bank_x.setdefault(key.split(":")[-1], []).append(r["created_at"])
+            t = dt.datetime.fromisoformat(r["created_at"])
+            if r.get("replied_to_id"):
+                by_target.setdefault(str(r["replied_to_id"]).split(":")[-1], []).append(t)
+            if r.get("conversation_id"):
+                by_conv.setdefault(str(r["conversation_id"]), []).append(t)
     for r in rows:
-        rep = {"replied": None, "hours_to_reply": None, "stock": False}
+        rep = {"replied": None, "hours_to_reply": None, "stock": False, "how": None}
         if r["source"] == "play":
-            if r.get("reply"):
-                rep["replied"] = True
-                import datetime as dt
-                a, b = dt.datetime.fromisoformat(r["created_at"]), dt.datetime.fromisoformat(r["reply"]["at"]) if r["reply"]["at"] else None
-                rep["hours_to_reply"] = round((b - a).total_seconds() / 3600, 1) if b else None
-            else:
-                rep["replied"] = False
-        elif r["source"] == "appstore":
             rep["replied"] = bool(r.get("reply"))
+            if r.get("reply") and r["reply"]["at"]:
+                d = dt.datetime.fromisoformat(r["reply"]["at"]) - dt.datetime.fromisoformat(r["created_at"])
+                rep["hours_to_reply"] = round(d.total_seconds() / 3600, 2)
+            rep["how"] = "reply on the review"
+        elif r["source"] == "appstore":
+            rep["replied"], rep["how"] = bool(r.get("reply")), "reply on the review"
         elif r["source"] == "x" and r["role"] == "customer":
+            t0 = dt.datetime.fromisoformat(r["created_at"])
             tid = r["id"].split(":", 1)[1]
-            times = bank_x.get(tid)
-            if times:
-                import datetime as dt
-                rep["replied"] = True
-                rep["hours_to_reply"] = round((dt.datetime.fromisoformat(min(times)) - dt.datetime.fromisoformat(r["created_at"])).total_seconds() / 3600, 1)
-            else:
-                rep["replied"] = False
+            direct = [t for t in by_target.get(tid, []) if t >= t0]
+            later = [t for t in by_conv.get(str(r.get("conversation_id")), []) if t >= t0]
+            hit = direct or later
+            rep["replied"] = bool(hit)
+            rep["how"] = "reply to the tweet" if direct else "reply later in the conversation" if later else None
+            if hit:
+                rep["hours_to_reply"] = round((min(hit) - t0).total_seconds() / 3600, 2)
         elif r["source"] == "gmaps":
-            rep = {"replied": True, "hours_to_reply": None, "stock": True}
+            rep = {"replied": True, "hours_to_reply": None, "stock": True, "how": "stock template, no time"}
         r["bank_reply"] = rep
 
 

@@ -1589,3 +1589,19 @@ Numbered from NW-D45: NW-D40 to NW-D44 were already used by Pass 2 (§8–11 and
     - Method recorded per item: `rules` or `rules+batch`.
   - **Result:** 3,898 public items for findings.
     - 128 name IndusInd in general but no business; 10 name no journey step. Those items sit outside the map.
+- **IV-76 · IND-B8 step 1, samples and customer voice.**
+  - **Customer voice:** X, Reddit and YouTube items must be someone's own voice about the bank. Also excluded at ingest,
+    with the reason recorded:
+    - creator, card-news and bank-news posts: listicles that open with an emoji, "IndusInd is adding / has introduced",
+      milestone and update threads, "confirmed working" lists, sponsors, event announcements. Kept when the post tells
+      the writer's own case ("my card / account / loan / complaint");
+    - homonyms: indie apps and games, BFIL as a stock ticker, crypto posts. "indie" or "BFIL" alone with no banking
+      word is not the bank;
+    - posts not in English or an Indian language;
+    - lists of stock returns.
+  - **Samples:** `scripts/indusind_v4/b8_samples.py`.
+    - 11 samples of 50, seed 20261207. A tag with fewer than 50 items is sampled in full.
+    - English gloss written by hand for the non-English rows; Play marks Hinglish as English, so every row's text is
+      checked.
+    - The samples go to `qa/samples/` (local only while the repo is public).
+    - A separate agent in a fresh context fills the pre-score column; it never sees the rules.

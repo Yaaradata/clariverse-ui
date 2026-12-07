@@ -1,0 +1,99 @@
+"""IND-B8 step 1 · Hand-check samples (B8 §2 rule 1).
+
+Eleven samples of 50 random items each, fixed seed: F1–F8 (drawn from items tagged with that finding), plus business,
+journey step and direction (drawn from all items used for findings). A tag with fewer than 50 items is sampled in full.
+
+Writes qa/samples/<tag>.md (local only: qa/samples/ is in .git/info/exclude while the repo is public). Each row: id,
+redacted text, English gloss where the text is not English, source and date, the tag and its fields, a column for an
+independent pre-score, "correct (Y/N)" and "note" for the hand-check.
+"""
+
+from __future__ import annotations
+
+import json
+import random
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from b8_ingest import detect_language  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[2]
+TAGGED = ROOT / "data" / "raw" / "indusind" / "public_tagged.jsonl"
+GLOSS = ROOT / "data" / "raw" / "indusind" / "b8_gloss.json"  # id → English gloss (written for non-English rows)
+OUT = ROOT / "qa" / "samples"
+SEED = 20261207
+N = 50
+
+SOURCE = {"play": "Play Store", "appstore": "App Store", "x": "X", "youtube": "YouTube", "reddit": "Reddit", "gmaps": "Google Maps"}
+FINDINGS = {
+    "F1": "Passed between businesses, or having to repeat themselves",
+    "F2": "One standard or not: promised timeline against what happened; person against bot; reply or no reply",
+    "F3": "Leaving or staying: closure intent, switching, or adding a product",
+    "F4": "What is missing: a product, feature or service asked for and not found",
+    "F5": "New customers: applying, verification, delivery, activation, first login or funding, and where they stall",
+    "F6": "Where it holds: the customer describes the bank working well",
+    "F7": "Escalation: names the RBI, the Ombudsman or a court",
+    "F8": "Opportunity signal: a need, plan or interest the bank could serve",
+}
+TAGS = {
+    "business": "Business (one of eight)",
+    "journey": "Journey step (Join, Use, Get help, Grow, Leave)",
+    "direction": "Direction (holds, breaks, neutral)",
+}
+
+
+def cell(s) -> str:
+    return str(s if s is not None else "—").replace("|", "/").replace("\n", " ").replace("\r", " ").strip() or "—"
+
+
+def fields(r: dict, tag: str) -> str:
+    if tag in FINDINGS:
+        return "; ".join(f"{k}: {v}" for k, v in (r[tag] or {}).items() if v not in (None, [], ""))
+    if tag == "business":
+        return f"business: {r['business']} ({r['business_how']})"
+    if tag == "journey":
+        return f"journey: {r['journey']} ({r['journey_how']})"
+    return f"direction: {r['direction']}"
+
+
+def main():
+    rows = [json.loads(line) for line in open(TAGGED, encoding="utf-8")]
+    use = [r for r in rows if not r["excluded_from_findings"]]
+    gloss = json.loads(GLOSS.read_text(encoding="utf-8")) if GLOSS.exists() else {}
+    OUT.mkdir(parents=True, exist_ok=True)
+    need_gloss = []
+    summary = []
+    for tag, desc in {**FINDINGS, **TAGS}.items():
+        pool = [r for r in use if (r[tag] if tag in FINDINGS else r[tag] is not None)]
+        rng = random.Random(f"{SEED}:{tag}")
+        pick = pool if len(pool) <= N else rng.sample(pool, N)
+        pick.sort(key=lambda r: r["id"])
+        L = [f"# Hand-check sample: {tag}", "",
+             f"**Tag:** {desc}.  ",
+             f"**Window:** 1 Nov – 4 Dec 2026 (freeze 4 Dec 2026 23:59:59 IST). **Pool:** {len(pool)} items tagged. "
+             f"**Sample:** {len(pick)} ({'all of them' if len(pick) == len(pool) else f'random, seed {SEED}'}).", "",
+             "Mark **correct (Y/N)**: Y if the tag and its fields are right for this item. **Pre-score** is filled by an "
+             "independent reviewer, not by the rules' author. Text is redacted; handles and names are replaced.", "",
+             "| # | id | text (redacted) | English gloss | source · date | tag and fields | pre-score | correct (Y/N) | note |",
+             "|--:|---|---|---|---|---|---|---|---|"]
+        for i, r in enumerate(pick, 1):
+            text = f"{r.get('title') + ' — ' if r.get('title') else ''}{r['text']}"
+            text = text if len(text) <= 600 else text[:600] + "…"
+            g = gloss.get(r["id"])
+            lang = r["language"] if r["language"] not in ("en", None) else detect_language(text)  # Play marks Hinglish as en
+            if lang not in ("en", None) and not g:
+                need_gloss.append({"id": r["id"], "language": r["language"], "text": text})
+            L.append(f"| {i} | {r['id']} | {cell(text)} | {cell(g) if lang not in ('en', None) else ''} | "
+                     f"{SOURCE[r['source']]} · {r['created_at'][:10]} | {cell(fields(r, tag))} |  |  |  |")
+        (OUT / f"{tag}.md").write_text("\n".join(L) + "\n", encoding="utf-8", newline="\n")
+        summary.append((tag, len(pool), len(pick)))
+    # rows still needing an English gloss, for the gloss pass
+    (ROOT / "data" / "raw" / "indusind" / "b8_gloss_todo.json").write_text(json.dumps({x["id"]: x for x in need_gloss}, ensure_ascii=False, indent=1), encoding="utf-8")
+    for tag, pool, n in summary:
+        print(f"  {tag:10} pool {pool:5}  sample {n}")
+    print("rows needing a gloss:", len({x['id'] for x in need_gloss}))
+
+
+if __name__ == "__main__":
+    main()
