@@ -1605,3 +1605,20 @@ Numbered from NW-D45: NW-D40 to NW-D44 were already used by Pass 2 (§8–11 and
       checked.
     - The samples go to `qa/samples/` (local only while the repo is public).
     - A separate agent in a fresh context fills the pre-score column; it never sees the rules.
+- **IV-77 · IND-B8 step 1, checks before the report (7 Dec).**
+  - **No post text in git.**
+    - `b8_gloss.json`, `b8_examples.json`, `b8_tuning_fragments.json`, the tagged files and the labelled batches all sit
+      in `data/raw/indusind/` (gitignored). `git ls-files` shows none of them, nor `out/`, `qa/samples/` or the briefs.
+    - The committed scripts carry no URLs or customer handles; the only "@" is `@RBI`, the regulator.
+    - A few phrases copied from specific posts were in the ingest rules ("important updates", "confirmed working",
+      "complete roster", two product and company names). They were replaced with general rules.
+  - **Tuning leakage.** `b8_tuning_seen.py` matches every fragment read while tuning back to its item: 181 items, 0
+    fragments unmatched. The hand-check samples leave them out:
+    - left out: F1 10, F2 18, F3 16, F5 11, F6 15, F7 12, F8 23; business 102, journey 111, direction 111;
+    - F4 is sampled in full (17 items, 10 of them read while tuning, marked "tuning").
+  - **Backspace guard.** Every B8 script fails the run if any script holds a `\x08` character; tested with a planted
+    file. The tagged files and the pull check were rebuilt from clean scripts, and the check's totals (8,264 rows,
+    4,009 used) match the rebuild.
+  - **Labels joined by id.** All 1,015 batch labels joined their post by item id, with none unmatched; 932 changed a
+    business or journey step.
+  - **Authors.** Every finding shows its count of different authors, and flags one author above 15% of its posts.

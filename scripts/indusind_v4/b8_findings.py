@@ -155,6 +155,9 @@ def write_params(base: dict):
 
 
 def main():
+    from b8_ingest import assert_clean_scripts
+
+    assert_clean_scripts()
     rows = [json.loads(line) for line in open(TAGGED, encoding="utf-8")]
     use = [r for r in rows if not r["excluded_from_findings"]]
     total = len(use)
@@ -188,12 +191,13 @@ def main():
             add("")
             continue
         m, flag = mix(rs)
-        add(f"- **Count:** {n:,} of {total:,} public items ({100 * n / total:.1f}%), {WINDOW}.")
-        add(f"- **Source mix:** {m}." + (" **One source is above 60%:** read this finding as mostly that source's voice." if flag else ""))
         authors = collections.Counter(r["author_hash"] for r in rs if r["author_hash"])
         top = authors.most_common(1)[0][1] if authors else 0
-        add(f"- **Voices:** {len(authors):,} distinct authors (Maps reviews carry no author)"
-            + (f"; the most active wrote {top} of the {n} items." if top >= max(3, n * 0.1) else "."))
+        add(f"- **Count:** {n:,} posts from {len(authors):,} different authors (Maps reviews carry no author), {100 * n / total:.1f}% of "
+            f"{total:,} public items, {WINDOW}." + (f" **One author wrote {top} of the {n} ({round(100 * top / n)}%), above 15%:** read it as partly one voice." if n and top / n > 0.15 else ""))
+        if fid == "F4" or n < MIN_ITEMS + 5:
+            add(f"- **Close to the minimum:** {n} items against a minimum of {MIN_ITEMS}; every item is hand-checked, and a few wrong tags would drop it below.")
+        add(f"- **Source mix:** {m}." + (" **One source is above 60%:** read this finding as mostly that source's voice." if flag else ""))
         add(f"- **Test:** {test}.")
         add(f"- **Precision:** pending hand-check ({'all ' + str(n) + ' items' if n < HANDCHECK_ALL else 'random 50'})"
             + (f"; independent pre-score {pre}% of {scored} rows." if pre is not None else "; pre-score not yet run."))

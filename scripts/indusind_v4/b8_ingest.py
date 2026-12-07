@@ -65,7 +65,7 @@ HOMONYM_RE = re.compile(
     r"\bindie (game|games|dev|developer|film|films|music|band|artist|rock|pop|studio|author|publisher|horror)\b|"
     r"indus valley|indus river|indus towers?|indus motor|\bindus (school|university|hospital)\b|"
     r"indie (app|apps) (space|fair|dev|developers?|makers?|hackers?|founders?|builders?|launch|could|scene|world|community)|indie ?hack|"
-    r"\bmrr\b|\bsaas\b|\bxrp\b|bitcoin|\bcrypto|\bbrics\b|balu forge|glassdash",
+    r"\bmrr\b|\bsaas\b|\bxrp\b|bitcoin|\bcrypto|\bbrics\b",
     re.I,
 )
 # IndusInd's general-insurance arm (formerly Reliance General): a separate company, not the bank, whatever else is named.
@@ -85,13 +85,13 @@ MARKET_RE = re.compile(
 RIVAL_RE = re.compile(r"\b(hdfc|icici|axis|sbi|kotak|idfc|amex|american express|onecard|scapia|federal bank|au (small|bank)|yes bank|hsbc|standard chartered|rbl|bob|bank of baroda|flipkart|swiggy|tata neu|infinia|magnus|atlas)\b", re.I)
 # Creators, card-news threads, listicles and bank news: about the bank, but not a customer's own experience.
 CREATOR_RE = re.compile(
-    r"like and subscribe|card ?insider|complete roster|\U0001F9F5|here'?s (what|where|the)|check ?out these|underrated|"
+    r"like and subscribe|card ?insider|\U0001F9F5|here'?s (what|where|the)|check ?out these|underrated|"
     r"new milestone|milestone (added|introduced)|discontinued for new sourcing|official (credit[- ]card )?page|#ccgeeks?\b|"
     r"\bcompiled\b|\bi'?ve checked\b|\bissuers\b|alternatives?\b.{0,20}(atlas|magnus|regalia)|devaluation|"
     r"organis(ing|es) a (session|webinar)|in (a )?conversation with|press release|\bannounce[sd]?\b|partners? with|tie[- ]?up|"
     r"returns? in \d+ years|\btp (rs|₹)|\bcfo meeting\b|\btakeaways\b|"
     r"indusind (bank )?(is adding|has added|adds|has introduced|introduces|now offers|has revamped|revamps|has launched|launches)|"
-    r"(two|three|\d) important updates|confirmed working:|(zero|no|almost zero|poor) returns|\bsponsor\b",
+    r"(zero|no|almost zero|poor) returns|\bsponsor(ed)?\b",
     re.I,
 )
 # A post that opens with an emoji and carries several more is a creator's listicle, unless it tells the writer's own case.
@@ -134,6 +134,15 @@ def homonym(full: str) -> bool:
     if HOMONYM_RE.search(full) and not BANK_RE.search(stripped):
         return True
     return bool(HOMONYM_PRONE.search(full)) and not BANK_RE.search(stripped) and not BANK_CONTEXT.search(full)
+
+
+def assert_clean_scripts() -> None:
+    """Fail the run if any B8 script holds a backspace character (\\x08): a heredoc once turned the regex word
+    boundary into one, silently changing what the rules matched."""
+    here = Path(__file__).resolve().parent
+    bad = [p.name for p in sorted(here.glob("*.py")) + [here.parent / "lint_b8_words.py"] if p.exists() and "\x08" in p.read_text(encoding="utf-8")]
+    if bad:
+        raise SystemExit(f"Backspace character (\\x08) found in: {', '.join(bad)}. Fix the regexes before running.")
 
 
 def detect_language(text: str) -> str | None:
@@ -200,6 +209,7 @@ def relevance(source: str, text: str, title: str, thread_title: str, author: str
 
 
 def main():
+    assert_clean_scripts()
     out, counts, seen_ids = [], collections.Counter(), set()
     raw_counts = {}
     reddit_posts = {}

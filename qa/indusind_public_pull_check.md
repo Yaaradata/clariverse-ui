@@ -73,11 +73,11 @@ Rows delivered per file: Play Store 2,691, App Store 93, X 3,991, YouTube 742, R
 |---|--:|--:|---|
 | Play Store | 2,691 | 2,685 | non-bank homonym 5; duplicate text 1 |
 | App Store | 93 | 92 | non-bank homonym 1 |
-| X | 3,991 | 699 | bank reply or post (F2 only) 2719; non-bank homonym 217; creator, card-news or bank-news post 112; not about the bank 55; investor chatter (kept, excluded) 44; trust and governance (kept, excluded) 35; not English or an Indian language 31; group-company insurer 28; too little text (mostly handles or links) 26; deal or coupon post 18; duplicate text 7 |
+| X | 3,991 | 700 | bank reply or post (F2 only) 2719; non-bank homonym 217; creator, card-news or bank-news post 111; not about the bank 55; investor chatter (kept, excluded) 44; trust and governance (kept, excluded) 35; not English or an Indian language 31; group-company insurer 28; too little text (mostly handles or links) 26; deal or coupon post 18; duplicate text 7 |
 | YouTube | 742 | 199 | not about the bank 531; too little text (mostly handles or links) 3; non-bank homonym 3; duplicate text 2; creator, card-news or bank-news post 2; bank reply or post (F2 only) 1; no text 1 |
 | Reddit | 698 | 309 | not about the bank 258; no text 60; duplicate text 22; bot message 20; creator, card-news or bank-news post 8; deal or coupon post 8; group-company insurer 8; investor chatter (kept, excluded) 4; too little text (mostly handles or links) 1 |
 | Google Maps (branches) | 49 | 24 | rating only (star mix and branch counts only) 25 |
-| **All** | **8,264** | **4,008** | |
+| **All** | **8,264** | **4,009** | |
 
 - Out of window: 0 rows. Group-company insurer: 37 rows (insurer apps were excluded at collection; these are mentions in posts). Non-bank homonym: 236. Investor chatter: 123. Trust and governance: 63 (both stay in the data, excluded from findings).
 

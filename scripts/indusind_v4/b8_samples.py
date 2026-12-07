@@ -23,6 +23,7 @@ TAGGED = ROOT / "data" / "raw" / "indusind" / "public_tagged.jsonl"
 GLOSS = ROOT / "data" / "raw" / "indusind" / "b8_gloss.json"  # id → English gloss (written for non-English rows)
 OUT = ROOT / "qa" / "samples"
 SEED = 20261207
+FULL = {"F4"}  # checked in full (close to the minimum)
 N = 50
 
 SOURCE = {"play": "Play Store", "appstore": "App Store", "x": "X", "youtube": "YouTube", "reddit": "Reddit", "gmaps": "Google Maps"}
@@ -58,20 +59,30 @@ def fields(r: dict, tag: str) -> str:
 
 
 def main():
+    from b8_ingest import assert_clean_scripts
+
+    assert_clean_scripts()
     rows = [json.loads(line) for line in open(TAGGED, encoding="utf-8")]
     use = [r for r in rows if not r["excluded_from_findings"]]
     gloss = json.loads(GLOSS.read_text(encoding="utf-8")) if GLOSS.exists() else {}
+    seen_path = ROOT / "data" / "raw" / "indusind" / "b8_tuning_seen.json"
+    seen = set(json.loads(seen_path.read_text(encoding="utf-8"))) if seen_path.exists() else set()
     OUT.mkdir(parents=True, exist_ok=True)
     need_gloss = []
     summary = []
     for tag, desc in {**FINDINGS, **TAGS}.items():
-        pool = [r for r in use if (r[tag] if tag in FINDINGS else r[tag] is not None)]
+        tagged = [r for r in use if (r[tag] if tag in FINDINGS else r[tag] is not None)]
+        # Items read while tuning the rules are left out (tuning leakage); F4 is checked in full on request, marked.
+        pool = tagged if tag in FULL else [r for r in tagged if r["id"] not in seen]
+        left_out = len(tagged) - len(pool)
         rng = random.Random(f"{SEED}:{tag}")
         pick = pool if len(pool) <= N else rng.sample(pool, N)
         pick.sort(key=lambda r: r["id"])
         L = [f"# Hand-check sample: {tag}", "",
              f"**Tag:** {desc}.  ",
-             f"**Window:** 1 Nov – 4 Dec 2026 (freeze 4 Dec 2026 23:59:59 IST). **Pool:** {len(pool)} items tagged. "
+             f"**Window:** 1 Nov – 4 Dec 2026 (freeze 4 Dec 2026 23:59:59 IST). **Tagged:** {len(tagged)}. "
+             + (f"**Read while tuning:** {sum(1 for r in tagged if r['id'] in seen)} (kept in, marked \"tuning\" in the note column). " if tag in FULL
+                else f"**Left out, read while tuning:** {left_out}. ") + f"**Pool:** {len(pool)}. "
              f"**Sample:** {len(pick)} ({'all of them' if len(pick) == len(pool) else f'random, seed {SEED}'}).", "",
              "Mark **correct (Y/N)**: Y if the tag and its fields are right for this item. **Pre-score** is filled by an "
              "independent reviewer, not by the rules' author. Text is redacted; handles and names are replaced.", "",
@@ -85,13 +96,13 @@ def main():
             if lang not in ("en", None) and not g:
                 need_gloss.append({"id": r["id"], "language": r["language"], "text": text})
             L.append(f"| {i} | {r['id']} | {cell(text)} | {cell(g) if lang not in ('en', None) else ''} | "
-                     f"{SOURCE[r['source']]} · {r['created_at'][:10]} | {cell(fields(r, tag))} |  |  |  |")
+                     f"{SOURCE[r['source']]} · {r['created_at'][:10]} | {cell(fields(r, tag))} |  |  | {'tuning' if r['id'] in seen else ''} |")
         (OUT / f"{tag}.md").write_text("\n".join(L) + "\n", encoding="utf-8", newline="\n")
-        summary.append((tag, len(pool), len(pick)))
+        summary.append((tag, len(tagged), left_out, len(pool), len(pick)))
     # rows still needing an English gloss, for the gloss pass
     (ROOT / "data" / "raw" / "indusind" / "b8_gloss_todo.json").write_text(json.dumps({x["id"]: x for x in need_gloss}, ensure_ascii=False, indent=1), encoding="utf-8")
-    for tag, pool, n in summary:
-        print(f"  {tag:10} pool {pool:5}  sample {n}")
+    for tag, tagged, left, pool, n in summary:
+        print(f"  {tag:10} tagged {tagged:5}  left out (tuning) {left:3}  pool {pool:5}  sample {n}")
     print("rows needing a gloss:", len({x['id'] for x in need_gloss}))
 
 

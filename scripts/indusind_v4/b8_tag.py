@@ -445,6 +445,9 @@ def write_batches(rows: list[dict], size: int = 100) -> int:
 
 
 def main():
+    from b8_ingest import assert_clean_scripts
+
+    assert_clean_scripts()
     rows = [json.loads(line) for line in open(IN, encoding="utf-8")]
     tagged = [tag(r) for r in rows]
     attach_replies(tagged)
