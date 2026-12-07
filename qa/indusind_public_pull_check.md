@@ -73,13 +73,13 @@ Rows delivered per file: Play Store 2,691, App Store 93, X 3,991, YouTube 742, R
 |---|--:|--:|---|
 | Play Store | 2,691 | 2,690 | duplicate text 1 |
 | App Store | 93 | 93 |  |
-| X | 3,991 | 1,073 | bank reply or post (F2 only) 2719; not about the bank 55; trust and governance (kept, excluded) 44; investor chatter (kept, excluded) 41; duplicate text 29; group-company insurer 28; non-bank homonym 2 |
-| YouTube | 742 | 207 | not about the bank 531; duplicate text 2; bank reply or post (F2 only) 1; no text 1 |
-| Reddit | 698 | 420 | not about the bank 174; no text 60; duplicate text 32; group-company insurer 7; investor chatter (kept, excluded) 3; trust and governance (kept, excluded) 2 |
+| X | 3,991 | 1,006 | bank reply or post (F2 only) 2719; not about the bank 55; investor chatter (kept, excluded) 54; trust and governance (kept, excluded) 43; too little text (mostly handles or links) 37; duplicate text 29; group-company insurer 28; deal or coupon post 18; non-bank homonym 2 |
+| YouTube | 742 | 203 | not about the bank 531; too little text (mostly handles or links) 3; duplicate text 2; bank reply or post (F2 only) 1; investor chatter (kept, excluded) 1; no text 1 |
+| Reddit | 698 | 316 | not about the bank 258; no text 60; duplicate text 22; bot message 20; deal or coupon post 8; group-company insurer 8; investor chatter (kept, excluded) 5; too little text (mostly handles or links) 1 |
 | Google Maps (branches) | 49 | 24 | rating only (star mix and branch counts only) 25 |
-| **All** | **8,264** | **4,507** | |
+| **All** | **8,264** | **4,332** | |
 
-- Out of window: 0 rows. Group-company insurer: 36 rows (insurer apps were excluded at collection; these are mentions in posts). Non-bank homonym: 2. Investor chatter: 104. Trust and governance: 63 (both stay in the data, excluded from findings).
+- Out of window: 0 rows. Group-company insurer: 37 rows (insurer apps were excluded at collection; these are mentions in posts). Non-bank homonym: 2. Investor chatter: 123. Trust and governance: 63 (both stay in the data, excluded from findings).
 
 ## 6. Verdict
 

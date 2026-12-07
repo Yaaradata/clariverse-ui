@@ -66,6 +66,30 @@ HOMONYM_RE = re.compile(
     r"indus valley|indus river|indus towers|indus motor|\bindus (school|university|hospital)\b",
     re.I,
 )
+# IndusInd's general-insurance arm (formerly Reliance General): a separate company, not the bank, whatever else is named.
+INSURER_RE = re.compile(r"general insurance|motor insurance|(car|vehicle|bike|two[- ]wheeler|health|crop( loss)?) insurance (claim|policy|company)|reliance general|\bpmfby\b|crop (loss )?insurance", re.I)
+# Not customer voice: deal and coupon posts, market commentary the V2 STOCK_RE misses, and bot messages.
+PROMO_RE = re.compile(
+    r"(₹|rs\.?|inr)\s?[\d,]+\s?(off|cashback|instant discount)|(off|discount|cashback) (with|on|using) (indusind|.{0,20}credit cards?)|"
+    r"\bbank offers?\b|\bcoupon\b|\bdeal of the day\b|\bgrab (the|this) deal|\bloot\b|price drop|effective price",
+    re.I,
+)
+MARKET_RE = re.compile(
+    r"elliott|\bwave \d|monthly chart|weekly chart|daily chart|breakout|resistance|support (at|zone|level)|target (price|of|₹)|"
+    r"\bnifty\b|bank ?nifty|\bstoploss\b|\bsl\b \d|swing trad|\bintraday\b|\bpicks?\b.{0,30}(stock|share|bank)|long[- ]term view|"
+    r"\bshares? (of|in)\b|\bstock\b|portfolio (of|stocks)|\bbuy (on dips|call)|accumulat",
+    re.I,
+)
+RIVAL_RE = re.compile(r"\b(hdfc|icici|axis|sbi|kotak|idfc|amex|american express|onecard|scapia|federal bank|au (small|bank)|yes bank|hsbc|standard chartered|rbl|bob|bank of baroda|flipkart|swiggy|tata neu|infinia|magnus|atlas)\b", re.I)
+BOT_RE = re.compile(r"your post is now live|i am a bot|automoderator|this action was performed automatically|post has been removed", re.I)
+
+
+def content_words(text: str) -> int:
+    t = re.sub(r"\[(handle|number|named person|public official|public office|public figure|staff member|named third party|bank executive)\]", " ", text)
+    t = re.sub(r"https?://\S+|@\w+|#\w+", " ", t)
+    return len(re.findall(r"[^\W\d_]{2,}", t))
+
+
 HINGLISH = re.compile(
     r"\b(hai|nahi|nahin|kya|kyu|kyun|kar|karo|kiya|kiye|raha|rahe|rahi|mera|meri|mere|mujhe|aap|aapka|bhai|paisa|"
     r"paise|wapas|abhi|tak|bhi|hua|hui|gaya|gayi|kab|kaise|kuch|bahut|bilkul|yaar|bata|batao|ho|hota|hoti|wala|wali)\b",
@@ -129,6 +153,8 @@ def relevance(source: str, text: str, title: str, thread_title: str, author: str
     if source == "reddit":
         if BANK_RE.search(full):
             return "on_topic"
+        if RIVAL_RE.search(full):
+            return "mention_only"  # a comment in an IndusInd thread that talks only about other banks
         # a substantive comment in a thread whose post names the bank
         return "on_topic" if BANK_RE.search(thread_title) and len(text.split()) >= 8 else "mention_only"
     if source == "youtube":
@@ -203,9 +229,12 @@ def main():
                 "branch": {"place_id": r.get("place_id"), "city": r.get("city"), "name": r.get("branch_name")} if s == "gmaps" else None,
                 "has_text": bool(raw_text.strip()),
                 "relevance": rel,
-                "group_insurer": bool(GROUP_RE.search(full)) and not BANK_PRODUCT_RE.search(full),
+                "group_insurer": (bool(GROUP_RE.search(full)) and not BANK_PRODUCT_RE.search(full)) or bool(INSURER_RE.search(full)),
                 "homonym": bool(HOMONYM_RE.search(full)) and not BANK_RE.search(full.replace("indie", "")),
-                "investor": bool(STOCK_RE.search(full)) and not CX_RE.search(full),
+                "investor": (bool(STOCK_RE.search(full)) and not CX_RE.search(full)) or (s in ("x", "reddit", "youtube") and bool(MARKET_RE.search(full)) and not re.search(r"\b(my|i)\b.{0,40}(account|card|loan|app|branch)", full, re.I)),
+                "promo": s in ("x", "reddit", "youtube") and bool(PROMO_RE.search(full)),
+                "bot_message": bool(BOT_RE.search(full)),
+                "content_words": content_words(f"{title} {text}"),
                 "trust_governance": bool(TRUST_RE.search(full)),
                 "text_hash": norm_hash(raw_text),
             }
@@ -239,6 +268,12 @@ def main():
             why = "non-bank homonym"
         elif r["group_insurer"]:
             why = "group-company insurer"
+        elif r["bot_message"]:
+            why = "bot message"
+        elif r["promo"]:
+            why = "deal or coupon post"
+        elif r["content_words"] < 4 and r["source"] in ("x", "reddit", "youtube"):
+            why = "too little text (mostly handles or links)"
         elif r["dup_of"]:
             why = "duplicate text"
         elif r["investor"]:

@@ -1,0 +1,455 @@
+"""IND-B8 step 1 · Tag every public item (B8 §2): business, journey step, direction, channel and F1–F8.
+
+Starts from classify.py (no new classifier): every item first goes through classify.classify(), and its flags are mapped:
+  repeat contact → F1 · missed timeline (promise_break) and the bank's reply → F2 · closure intent and switching → F3
+  · feature request → F4 · escalation intent → F7.
+Then the B8 tags are added with deterministic rules (English and Hinglish). Items the rules cannot place on business or
+journey step are written to labelled batches (data/raw/indusind/b8_llm/batch_NNN.jsonl); their labels come back as
+batch_NNN.out.jsonl and are accepted chunk by chunk through llm_gate.good_prefix (the same gate as the V2 pipeline).
+The method is recorded per item: "rules" or "rules+batch".
+
+Input:  data/raw/indusind/public_ingested.jsonl (b8_ingest.py)
+Output: data/raw/indusind/public_tagged.jsonl (gitignored; holds redacted text)
+"""
+
+from __future__ import annotations
+
+import collections
+import json
+import re
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import classify as C  # noqa: E402  (the existing classifier: themes, sentiment and flags)
+from normalise import BANK_RE  # noqa: E402
+from llm_gate import good_prefix  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[2]
+RAW = ROOT / "data" / "raw" / "indusind"
+IN = RAW / "public_ingested.jsonl"
+OUT = RAW / "public_tagged.jsonl"
+LLM = RAW / "b8_llm"
+
+
+def rx(*parts: str) -> re.Pattern:
+    return re.compile("|".join(parts), re.I)
+
+
+# ------------------------------------------------------------------ business (B8 §2, eight businesses)
+BUSINESSES = ["deposits_branch", "cards", "vehicle_finance", "personal_loans", "home_loans", "micro_loans", "app_digital", "wealth"]
+BUSINESS_LABEL = {
+    "deposits_branch": "Deposits and branch", "cards": "Cards", "vehicle_finance": "Vehicle finance",
+    "personal_loans": "Personal loans", "home_loans": "Home loans", "micro_loans": "Micro loans",
+    "app_digital": "App and digital", "wealth": "Wealth",
+}
+# Specific products first; the order decides when a post names two.
+BUSINESS_RULES = [
+    ("micro_loans", rx(r"bharat financial", r"\bbfil\b", r"micro ?financ", r"micro ?loan", r"\bjlg\b", r"group loan", r"self[- ]help group", r"\bshg\b", r"भारत फाइन")),
+    ("vehicle_finance", rx(r"vehicle loan", r"car loan", r"auto loan", r"two[- ]?wheeler", r"bike loan", r"tractor", r"truck loan",
+                           r"commercial vehicle", r"\bcv loan", r"repossess", r"(seiz|tow)(ed|ing)? (my |the )?(car|vehicle|bike|truck|tractor)",
+                           r"vehicle (finance|was seized|seized)", r"\brc\b.{0,20}(release|transfer|noc)", r"hypothecation")),
+    ("home_loans", rx(r"home loan", r"housing loan", r"\blap\b", r"loan against property", r"mortgage")),
+    ("personal_loans", rx(r"personal loan", r"\bpl\b", r"instant loan", r"pre-?approved loan", r"loan on (credit )?card", r"top[- ]?up loan", r"consumer (durable )?loan")),
+    ("wealth", rx(r"mutual fund", r"\bsip\b", r"demat", r"\bpms\b", r"wealth", r"portfolio", r"\bbond", r"insurance (policy|plan)", r"\bulip\b",
+                  r"investment (plan|product|advis)", r"pioneer private", r"\bnps\b")),
+    ("cards", rx(r"credit card", r"\bcc\b", r"\bcard (limit|bill|statement|payment|fee|upgrade|block|reward)", r"credit limit", r"reward points?",
+                 r"\blounge", r"pioneer heritage", r"pioneer legacy", r"\blegend\b", r"eazydiner", r"\bavios\b", r"jio-?bp", r"\btiger\b",
+                 r"pinnacle", r"celesta", r"crest", r"iconia", r"aura edge", r"nexxt", r"indulge", r"platinum (card|plus)", r"\bltf\b",
+                 r"lifetime free", r"annual fee", r"joining fee", r"\bindus ?moments", r"forex markup")),
+    ("deposits_branch", rx(r"savings account", r"saving account", r"current account", r"salary account", r"\bfd\b", r"fixed deposit", r"\brd\b",
+                           r"recurring deposit", r"\bbranch", r"debit card", r"\batm\b", r"cheque", r"passbook", r"minimum balance", r"\bamb\b",
+                           r"account (opening|opened|closed|closure|frozen|freeze|blocked)", r"\bkyc\b", r"nominee", r"interest rate on (fd|savings)",
+                           r"deposit", r"\bnri\b", r"\bnre\b", r"\bnro\b", r"locker", r"indusdelite", r"exclusive (account|banking)")),
+    ("app_digital", rx(r"\bapp\b", r"\bindie\b", r"mobile banking", r"net ?banking", r"internet banking", r"\blog ?in\b", r"\bmpin\b", r"\botp\b",
+                       r"\bupi\b", r"bhim", r"induspay", r"website", r"\bui\b", r"update", r"version", r"crash", r"server", r"video kyc", r"\bvkyc\b")),
+]
+APP_THEMES = {"app_praise", "app_speed_crash", "app_usability", "login_mpin", "new_app_release", "device_security_block", "netbanking", "upi_failures"}
+THEME_BUSINESS = {
+    "card_eligibility_upgrade": "cards", "card_variant_migration": "cards", "rewards_value": "cards", "card_application": "cards",
+    "card_fees_charges": "cards", "reward_redemption": "cards", "card_limit": "cards", "card_dispatch": "cards", "dispute_chargeback": "cards",
+    "unauthorised_txn": "cards", "offers_deals": "cards", "account_opening": "deposits_branch", "account_freeze": "deposits_branch",
+    "kyc_updates": "deposits_branch", "branch_service": "deposits_branch", "fees_charges_bank": "deposits_branch", "atm_debit_card": "deposits_branch",
+    "deposits_rates": "deposits_branch", "nri_forex": "deposits_branch", "statements_documents": "deposits_branch", "rm_service": "deposits_branch",
+    "investments_wealth": "wealth", "merchant_pos": "app_digital", "failed_txn_reversal": "app_digital", "refund_delay": "app_digital",
+    **{t: "app_digital" for t in APP_THEMES},
+}
+
+
+def business_of(rec: dict, c: dict, low: str) -> tuple[str | None, str]:
+    """Business and how it was set. Store reviews of the bank's apps are App and digital unless they name a product."""
+    for b, r in BUSINESS_RULES:
+        if b == "app_digital":
+            continue
+        if r.search(low):
+            # a store review that names a product only in passing ("pay my card bill in the app") stays with the app
+            if rec["source"] in ("play", "appstore") and b in ("cards", "deposits_branch") and c["themes"][0] in APP_THEMES:
+                return "app_digital", "rules"
+            return b, "rules"
+    if rec["source"] in ("play", "appstore"):
+        return "app_digital", "rules"
+    if rec["source"] == "gmaps":
+        return "deposits_branch", "rules"
+    t = THEME_BUSINESS.get(c["themes"][0])
+    if t:
+        return t, "rules"
+    if BUSINESS_RULES[-1][1].search(low):
+        return "app_digital", "rules"
+    if re.search(r"\bloans?\b|\bemi\b", low):
+        return None, "unplaced (a loan, type not named)"
+    return None, "unplaced"
+
+
+# ------------------------------------------------------------------ journey step (B8 §2, the same five for every business)
+JOURNEY = ["join", "use", "get_help", "grow", "leave"]
+JOURNEY_LABEL = {"join": "Join", "use": "Use", "get_help": "Get help", "grow": "Grow", "leave": "Leave"}
+LEAVE = rx(r"\bclos(e|ed|ing|ure)\b.{0,25}(account|card|a/c|loan|relationship|fd)", r"(account|card|a/c|loan).{0,25}\bclos(e|ed|ing|ure)\b",
+           r"foreclos", r"pre-?clos", r"surrender", r"switch(ed|ing)? (to|bank)", r"\bport(ed|ing)?\b.{0,15}(salary|account|to)",
+           r"moving (my )?(account|salary|money|funds)", r"(will|going to|want to|planning to) (close|leave|quit)", r"never (use|bank)",
+           r"leaving indusind", r"goodbye indusind", r"\bnoc\b", r"no dues", r"account band", r"\bdelete (my )?account")
+GET_HELP = rx(r"customer (care|service|support)", r"complain", r"complaint", r"ticket", r"\bsr\b", r"service request", r"grievance", r"escalat",
+              r"dispute", r"chargeback", r"refund", r"revers", r"\bno (response|reply|resolution|update)", r"not (resolved|responded)",
+              r"unauthori[sz]ed", r"fraud(ulent)? (transaction|debit)", r"(raised|filed|lodged|logged) (a |the )?(request|complaint|ticket|issue)",
+              r"call(ed|ing)? (the )?(bank|care|helpline|customer)", r"helpline", r"phone ?banking", r"\bivr\b", r"chat ?bot", r"\bdm\b",
+              r"please (help|resolve|look into)", r"kindly (help|resolve|look)", r"ombuds", r"\brbi\b", r"consumer (court|forum)",
+              r"(visited|went to|go to) (the )?branch.{0,40}(issue|problem|complain|resolve|help|update)")
+JOIN = rx(r"(appl(y|ied|ying)|application) (for|to) (a |an |the |this |your )?(new )?(\w+ )?(card|loan|account|fd)", r"account opening",
+          r"open(ed|ing)? (a |an |my |new )(\w+ )?account", r"new (account|customer|user)", r"just (opened|got|received) (my |the |a )?(\w+ )?(card|account)",
+          r"video ?kyc", r"\bvkyc\b", r"onboard", r"welcome kit", r"(card|kit) (not )?(yet )?(received|delivered|dispatched|arrived)", r"card delivery",
+          r"dispatch", r"activat(e|ed|ion|ing) (my |the |new )?(card|account)", r"first (login|transaction|deposit|time (user|login|using))",
+          r"(loan|card|application) (is |was |got )?(approv|sanction|reject|declin)", r"disburs", r"(card|loan) application",
+          r"apply(ing)? (for )?(a |the )?(credit )?(card|loan|account)", r"should i (get|apply|take)", r"(applied|applying) (online|through|via|at)")
+GROW = rx(r"upgrade", r"limit (increase|enhance|upgrade|hike)", r"(increase|enhance)(d)? (my |the )?(credit )?limit", r"second card",
+          r"another card", r"add-?on card", r"top[- ]?up", r"next (card|product)", r"\bltf\b.{0,20}(upgrade|convert)", r"convert(ed)? to",
+          r"better card", r"move (up )?to (a )?(higher|premium)", r"premium (card|account|banking)", r"pioneer", r"wealth (manager|banking)")
+THEME_JOURNEY = {
+    "card_application": "join", "account_opening": "join", "card_dispatch": "join", "loan_processing": "join", "kyc_updates": "use",
+    "card_eligibility_upgrade": "grow", "card_limit": "grow", "closure_requests": "leave", "loan_closure_documents": "leave",
+    "complaint_handling": "get_help", "care_unreachable": "get_help", "dispute_chargeback": "get_help", "refund_delay": "get_help",
+    "unauthorised_txn": "get_help", "failed_txn_reversal": "get_help", "fraud_scam": "get_help",
+}
+
+
+def journey_of(rec: dict, c: dict, low: str) -> tuple[str | None, str]:
+    if LEAVE.search(low) or c["closure_intent"] or c["switching"]:
+        return "leave", "rules"
+    if GET_HELP.search(low) or c["escalation_intent"]:
+        return "get_help", "rules"
+    if JOIN.search(low):
+        return "join", "rules"
+    if GROW.search(low):
+        return "grow", "rules"
+    t = THEME_JOURNEY.get(c["themes"][0])
+    if t:
+        return t, "rules"
+    if re.search(r"should i (get|apply|take)|which (card|one) (should|to)|thinking of (getting|applying)|worth (getting|applying)|(apply|get) (for )?(this|the|a) card", low):
+        return "join", "rules"
+    # what is left is using the product or the app: a store review, a fee, a transaction, a statement, a login
+    if rec["source"] in ("play", "appstore", "gmaps") or c["themes"][0] not in ("other", "product_advice", "market_news", "general_dissatisfaction"):
+        return "use", "rules"
+    return None, "unplaced"
+
+
+# ------------------------------------------------------------------ direction, channel
+HOLDS_RX = rx(r"resolved", r"sorted", r"fixed (it|my|the)", r"got (it|my \w+) (back|done|resolved|refunded|reversed)", r"refund(ed)? (received|credited|came)",
+              r"(smooth|seamless|hassle[- ]free|quick|fast|easy|instant)(ly)?", r"works? (well|fine|great|perfectly|smoothly)", r"working (fine|well|perfectly)",
+              r"helpful", r"thank(s| you)", r"great (service|experience|app|support|card)", r"good (service|experience|app|support|card|bank)",
+              r"excellent", r"happy with", r"satisf(ied|ying)", r"recommend", r"best (bank|card|app)", r"love (the|this|it)", r"impressed")
+BREAKS_RX = C.NEG
+
+
+def direction_of(rec: dict, c: dict, low: str) -> str:
+    if rec["rating"] is not None:
+        if rec["rating"] <= 2:
+            return "breaks"
+        if rec["rating"] >= 4 and not re.search(r"\bbut\b.{0,60}(not|no|issue|problem|fail|error|slow)", low):
+            return "holds"
+        return "neutral"
+    if c["sentiment"] == "negative":
+        return "breaks"
+    if c["sentiment"] == "positive" and HOLDS_RX.search(low):
+        return "holds"
+    return "neutral"
+
+
+CHANNELS = ["branch", "contact_centre", "app", "bot", "email", "social", "relationship_manager"]
+CHANNEL_LABEL = {"branch": "Branch", "contact_centre": "Contact centre", "app": "App", "bot": "Bot", "email": "Email", "social": "Social",
+                 "relationship_manager": "Relationship manager"}
+CHANNEL_RULES = [
+    ("branch", rx(r"\bbranch", r"\bvisited (the )?bank", r"went to (the )?bank", r"bank (staff|manager|officer)", r"branch manager", r"\bbm\b")),
+    ("contact_centre", rx(r"customer (care|service|support)", r"call ?cent(er|re)", r"helpline", r"phone ?banking", r"toll[- ]free", r"\bivr\b",
+                          r"(called|calling|call) (the )?(bank|care|customer|helpline)", r"on hold", r"\bagent\b", r"executive (said|told)")),
+    ("bot", rx(r"chat ?bot", r"\bbot\b", r"\beva\b", r"virtual assistant", r"whatsapp banking", r"indus ?assist", r"automated (reply|response)")),
+    ("email", rx(r"\bemail", r"\be-?mail", r"\bmail(ed)?\b", r"reachus", r"nodal")),
+    ("relationship_manager", rx(r"\brm\b", r"relationship manager", r"relationship officer", r"wealth manager")),
+    ("app", rx(r"\bapp\b", r"\bindie\b", r"mobile banking", r"net ?banking", r"internet banking", r"website")),
+]
+
+
+def channels_of(rec: dict, low: str) -> list[str]:
+    out = [ch for ch, r in CHANNEL_RULES if r.search(low)]
+    if rec["source"] in ("play", "appstore") and "app" not in out:
+        out.append("app")
+    if rec["source"] == "gmaps" and "branch" not in out:
+        out.insert(0, "branch")
+    if rec["source"] == "x" and re.search(r"@?indusind|\bdm\b|\btagg", low) and "social" not in out:
+        out.append("social")  # the customer is writing to the bank on X
+    return out
+
+
+# ------------------------------------------------------------------ findings F1–F8
+PASSED = rx(r"(asked|told|directed|redirected|referred|sent|transferred|bounced|forwarded)( me)? to (contact |visit |go to |call |speak to |write to )?(the )?(\w+ )?(branch|customer care|team|department|helpline|rm|card team|loan team|another|other)",
+            r"(branch|customer care|care|helpline|rm|team) (says|said|told|asked)( me)? to (contact|visit|go|call|check|approach|reach)",
+            r"pillar to post", r"ping[- ]?pong", r"(from|between) (one )?(team|department|branch) to (another|other)", r"no one (takes|owns) (ownership|responsibility)",
+            r"not (our|my) (department|team|concern)", r"each (team|department) (blames|says)", r"(explain|tell|repeat)(ed|ing)? (my |the |same )?(issue|problem|story|details)? ?again",
+            r"(same|whole) (story|thing|issue) again", r"(start|started) (all over|from scratch) again", r"every time (i|we) call", r"(re-?)?share (the )?(same )?(details|documents) again",
+            r"shuttl", r"run(ning)? around")
+F1_PART = [
+    ("cards", rx(r"card (team|department|division)", r"credit card (team|department|side)")),
+    ("vehicle_finance", rx(r"vehicle (loan|finance) (team|department)", r"car loan (team|department)")),
+    ("personal_loans", rx(r"loan (team|department)", r"personal loan (team|department)")),
+    ("deposits_branch", rx(r"\bbranch\b")),
+    ("contact_centre", rx(r"customer care", r"call cent", r"helpline", r"phone banking")),
+    ("app_digital", rx(r"\bapp\b", r"digital (team|banking)", r"net ?banking")),
+    ("wealth", rx(r"wealth (team|desk)", r"\brm\b", r"relationship manager")),
+]
+NOT_REPLIED = rx(r"no (response|reply|answer)", r"(not|never) (responded|replied|answered|got back|called back)", r"(nobody|no one|none) (responds|replies|answered|called|is responding)",
+                 r"ignor(ed|ing)", r"(only|just) (automated|generic|copy[- ]paste|template) (reply|response|message)", r"auto[- ]?reply")
+PERSON_BOT = rx(r"chat ?bot", r"\bbot\b", r"\bivr\b", r"(real|actual|live) (person|human|agent)", r"talk to (a )?(human|person|agent)",
+                r"automated (reply|response|call)", r"press \d", r"no option to (talk|speak)")
+ADDED = rx(r"(got|took|opened|applied for|received|bought|added|taking) (a |an |my |another |second |new )?(indusind )?(fd|fixed deposit|credit card|card|loan|account|insurance|policy|sip|demat)",
+           r"(upgraded|converted) (to|my)", r"moved (my )?(salary|account|money|funds) to indusind", r"switched to indusind", r"(from|left) (hdfc|icici|axis|sbi|kotak).{0,30}to indusind")
+NEED = rx(r"(no|not an?|there is no|doesn'?t have|does not have|don'?t have|lacks?|missing) (option|feature|facility|way|support)( to| for)?",
+          r"\bwish (there|they|indusind|the app)", r"(should|must|please|pls|kindly) (add|introduce|launch|offer|provide|bring|allow|enable|give|start)",
+          r"(would|will) be (nice|great|good|helpful) (if|to)", r"(why|when) (is there no|can'?t i|doesn'?t indusind|will (you|indusind) (add|launch|offer))",
+          r"(hdfc|icici|axis|sbi|kotak|idfc|amex|onecard|scapia|federal|au bank|yes bank)\w* (has|have|offers?|gives?|provides?|allows?)",
+          r"unlike (hdfc|icici|axis|sbi|kotak|idfc|other banks)", r"other banks (have|offer|give|provide|allow)", r"bring back")
+RIVAL = re.compile(rf"\b({C.BANKS})\b", re.I)
+ESCALATE_RX = rx(r"complain", r"complaint", r"escalat", r"ombuds", r"file (a |an )?(case|complaint|fir)", r"approach(ing)? (the )?(rbi|court|forum)",
+                 r"consumer (court|forum)", r"legal (action|notice)", r"\bcms\b", r"grievance", r"no (response|reply|resolution|help)", r"refund", r"harass")
+F7_BODY = {"rbi_ombudsman": "RBI Ombudsman", "rbi": "RBI", "consumer_court": "Consumer court", "legal": "Legal action or court"}
+STALL = rx(r"pending", r"stuck", r"not (yet )?(received|delivered|activated|approved|done|completed|credited|working)", r"still (not|waiting|no)",
+           r"(rejected|declined)", r"(failed|failing|fails)", r"(unable|can'?t|cannot|could not) (to )?(complete|open|activate|login|register|verify|apply|proceed)",
+           r"(waiting|wait) (for|since)", r"no update", r"delay", r"again and again", r"error", r"hold")
+PLAN = rx(r"(planning|plan|want|looking|thinking) (to|of) (buy|purchase|get|take|start|open|invest)", r"(buying|purchasing|bought) (a |my )?(new )?(home|house|flat|car|bike|vehicle|property)",
+          r"(starting|start|started) (a |my )?(business|shop|venture)", r"(travel|trip|travelling) (abroad|to|international)", r"(child'?s?|kid'?s?|son'?s?|daughter'?s?) (education|school|college)",
+          r"new job", r"(got|joined) (a )?(new )?job", r"wedding", r"study abroad", r"relocat")
+ASK_PRODUCT = rx(r"(want|need|looking for|interested in|apply for|get) (a |an )?(new )?(credit card|card|home loan|car loan|personal loan|loan|fd|fixed deposit|account|insurance|demat|sip)",
+                 r"(how|can i|eligible) (to )?(get|apply for|upgrade to) (a |an |the )?(\w+ )?(card|loan|account|limit)",
+                 r"(limit|credit limit) (increase|enhancement)", r"(which|best) (card|fd|account|loan) (should|to|for)", r"upgrade (my )?(card|to)")
+COMPARE = rx(r"(hdfc|icici|axis|sbi|kotak|idfc|amex|onecard|scapia|federal|au bank|yes bank)\w*.{0,60}(rate|offer|cashback|reward|fee|interest|lounge|better|vs|versus|or)",
+             r"\bvs\.?\b.{0,40}indusind|indusind.{0,40}\bvs\.?\b", r"(match|compared? to|compared with|better than) (hdfc|icici|axis|sbi|kotak|idfc|other banks?)")
+INVESTOR_TOPIC = {"market_news"}
+REPEAT_EXPLAIN = rx(r"already (raised|complained|called|mailed|emailed|informed|shared|told|explained|submitted|visited)",
+                    r"(multiple|several|many|countless|so many) (times|calls|emails|mails|complaints|visits)", r"(called|mailed|emailed|visited|complained|raised|followed up).{0,25}(times|again and again|repeatedly)",
+                    r"(third|3rd|fourth|4th|fifth|5th|tenth|10th) (time|call|mail|email|complaint|visit)", r"baar baar (call|complaint|bata|visit)",
+                    r"(explain|tell|repeat)(ed|ing)? .{0,25}again", r"again and again (call|mail|complain|visit|tell|explain)", r"follow(ed)?[- ]?ups?\b.{0,20}(no|nothing|still)",
+                    r"\d+ (times|calls|emails|mails|complaints|tickets|follow[- ]?ups)", r"(new|another|fresh) (ticket|complaint|request) (every|each) time")
+OWN_NEED = rx(r"\bno (option|facility|feature|way) (of|for|to)\b", r"(option|facility|feature) (is )?(not|isn'?t|nahi|nhi) (available|there|provided|coming|aa)",
+              r"not (yet )?provided (an? )?(\w+ )?(facility|option|feature)", r"(asking|asked|requesting|requested) for (an? )?(\w+ )?(option|facility|feature)",
+              r"(doesn'?t|does not|don'?t) (allow|support|let) (me |us |you )?(to )?\w+", r"(offers?|feature|option) not available",
+              r"should be (an? |any )?(one )?option", r"either (don'?t|do not) give (that|this) option",
+r"(no|not an?|there is no|there'?s no|doesn'?t have|does not have|lacks?|missing) (an? )?(option|feature|facility|way|support)( to| for)",
+              r"(should|must|please|pls|kindly|need to) (add|introduce|launch|offer|provide|bring back|allow|enable|start)\b",
+              r"\bwish (there was|there were|they|indusind|the app|you)", r"(would|will) be (nice|great|good|helpful|better) if",
+              r"other banks (have|offer|give|provide|allow)", r"unlike (other banks|hdfc|icici|axis|sbi|kotak|idfc)", r"bring back", r"(add|need) (an? )?option")
+ADDED_NEW = rx(r"(got|took|opened|applied for|received|bought|added|taking) (a |an )?(another|second|additional|new|one more) (indusind )?(fd|fixed deposit|credit card|card|loan|account|insurance|policy|sip|demat)",
+               r"(upgraded|converted) (to|my)", r"moved (my )?(salary|account|money|funds|fd) to indusind", r"switched to indusind",
+               r"(from|left) (hdfc|icici|axis|sbi|kotak).{0,30}to indusind", r"(also|now) (hold|have) (an? )?(indusind )?(fd|card|account|loan)")
+
+
+def tag(rec: dict) -> dict:
+    src_map = {"play": "playstore", "appstore": "appstore", "x": "x", "reddit": "reddit", "youtube": "youtube", "gmaps": "forum"}
+    biz_hint = {"INDIE For Business": "sme_merchant", "BHIM IndusPay": "payments", "IndusDIRECT Corporate": "corporate"}.get(rec.get("app_name") or "", "retail_banking")
+    cin = {"id": rec["id"], "source": src_map[rec["source"]], "title": rec.get("title"), "text": rec.get("text") or "", "rating": rec.get("rating"),
+           "entity": "indusind_bank", "business_hint": biz_hint if rec["source"] in ("play", "appstore") else None}
+    c = C.classify(cin)
+    text = f"{rec.get('title') or ''} {rec.get('text') or ''}".strip()
+    low = text.lower()
+    business, b_how = business_of(rec, c, low)
+    journey, j_how = journey_of(rec, c, low)
+    direction = direction_of(rec, c, low)
+    channels = channels_of(rec, low)
+    # F1: passed between parts of the bank, or repeating themselves (classify's repeat flag)
+    passed = bool(PASSED.search(low))
+    parts = [p for p, r in F1_PART if r.search(low)]
+    about = rec["source"] in ("play", "appstore", "gmaps") or bool(BANK_RE.search(text))
+    repeat = bool(REPEAT_EXPLAIN.search(low))
+    f1 = None
+    if (passed or repeat) and about:
+        f1 = {"passed": passed, "repeat": repeat,
+              "from_part": parts[0] if len(parts) >= 2 else (business if parts else None),
+              "to_part": parts[1] if len(parts) >= 2 else (parts[0] if parts and parts[0] != business else None)}
+        if direction != "breaks":
+            f1 = None  # being passed around is a break; a neutral "already told you" is not this finding
+    # F2: one standard or not: a promised timeline against what happened, person against bot, or no reply
+    no_reply = bool(NOT_REPLIED.search(low))
+    person_bot = bool(PERSON_BOT.search(low))
+    f2 = None
+    if (c["promise_break"] or no_reply or person_bot) and direction == "breaks" and about:
+        promised = None
+        m = re.search(r"(within|in) (\d{1,3}) (working )?(days|hours|hrs|weeks)", low)
+        if m:
+            promised = f"{m.group(2)} {m.group(4)}"
+        handled = "bot" if re.search(r"chat ?bot|\bbot\b|\bivr\b|automated", low) else "person" if re.search(r"executive|agent|staff|manager|\brm\b|officer|person", low) else None
+        f2 = {"business": business, "channel": channels[0] if channels else None, "promised": promised,
+              "experienced_days": c["days_elapsed"], "handled_by": handled, "says_no_reply": no_reply, "missed_timeline": bool(c["promise_break"])}
+    # F3: leaving or staying (closure intent, switching) and adding a product
+    f3 = None
+    if about and (c["closure_intent"] or c["switching"] or (journey == "leave" and direction == "breaks" and LEAVE.search(low))):
+        sw = c["switching"]
+        f3 = {"intent": "switching" if sw and sw["direction"] == "to" else "joined_from_rival" if sw else "closing",
+              "reason": C.T[c["themes"][0]]["label"] if c["themes"][0] in C.T else None, "peer_named": sw["bank"] if sw else (RIVAL.search(low).group(1).lower() if RIVAL.search(low) else None)}
+    elif about and ADDED_NEW.search(low) and direction != "breaks":
+        f3 = {"intent": "added_product", "reason": None, "peer_named": RIVAL.search(low).group(1).lower() if RIVAL.search(low) else None}
+    # F4: what is missing (classify's feature request, plus asks and rivals' features)
+    f4 = None
+    if about and (c["feature_request"] or OWN_NEED.search(low)):
+        rv = RIVAL.search(low)
+        f4 = {"need": c["feature_request"] or (OWN_NEED.search(low).group(0)[:60]), "rival_named": rv.group(1).lower() if rv else None}
+    # F5: new customers: the Join step, and whether they stalled
+    f5 = None
+    if journey == "join" and about:
+        f5 = {"journey_step": "join", "stalled": bool(STALL.search(low)) or direction == "breaks"}
+    # F6: where it holds
+    f6 = {"businesses": [business] if business else [], "journey_step": journey} if direction == "holds" and about else None
+    # F7: escalation, a body named (RBI, Ombudsman, court)
+    # F7: a body named (RBI, Ombudsman, court) in a post that escalates or complains; tagging @RBI in a list of
+    # handles with nothing to say is not escalation.
+    f7 = None
+    if about and c["escalation_intent"] and c["escalation_target"] in F7_BODY and (ESCALATE_RX.search(low) or (direction == "breaks" and rec.get("content_words", 99) >= 8)):
+        f7 = {"body_named": F7_BODY[c["escalation_target"]]}
+    # F8: opportunity signals (B8 §5B.5 types)
+    sig = None
+    if ASK_PRODUCT.search(low):
+        sig = "stated_need"
+    elif PLAN.search(low):
+        sig = "plan_or_life_event"
+    elif COMPARE.search(low) and re.search(r"\?|should i|which|better|vs", low):
+        sig = "comparison"
+    elif direction == "holds" and re.search(r"resolved|sorted|fixed|got (it|my \w+) back|refund(ed)? (received|credited)", low):
+        sig = "satisfied_and_settled"
+    f8 = {"signal_type": sig, "product_family": business, "context": direction} if sig and about else None
+    excluded = rec["trust_governance"] or rec["investor"] or c["themes"][0] in INVESTOR_TOPIC
+    method = "rules" if business and journey else "rules (unplaced)"
+    return {
+        **rec,
+        "themes": c["themes"], "sentiment_rule": c["sentiment"],
+        "business": business, "business_how": b_how, "journey": journey, "journey_how": j_how, "direction": direction, "channels": channels,
+        "F1": f1, "F2": f2, "F3": f3, "F4": f4, "F5": f5, "F6": f6, "F7": f7, "F8": f8,
+        "excluded_from_findings": excluded or not rec["use"],
+        "method": method,
+    }
+
+
+# ------------------------------------------------------------------ the bank's replies (F2 reply and time to reply)
+def attach_replies(rows: list[dict]) -> None:
+    """Play: the reply on the review. X: the bank's reply tweet joined by replied_to_id (else the conversation). Maps:
+    stock wording, no time, never counted as the promise kept. Reddit and YouTube: no bank reply in the data."""
+    bank_x = {}
+    for r in rows:
+        if r["source"] == "x" and r["role"] == "bank_reply":
+            key = r.get("replied_to_id") or r.get("conversation_id")
+            if key:
+                bank_x.setdefault(key.split(":")[-1], []).append(r["created_at"])
+    for r in rows:
+        rep = {"replied": None, "hours_to_reply": None, "stock": False}
+        if r["source"] == "play":
+            if r.get("reply"):
+                rep["replied"] = True
+                import datetime as dt
+                a, b = dt.datetime.fromisoformat(r["created_at"]), dt.datetime.fromisoformat(r["reply"]["at"]) if r["reply"]["at"] else None
+                rep["hours_to_reply"] = round((b - a).total_seconds() / 3600, 1) if b else None
+            else:
+                rep["replied"] = False
+        elif r["source"] == "appstore":
+            rep["replied"] = bool(r.get("reply"))
+        elif r["source"] == "x" and r["role"] == "customer":
+            tid = r["id"].split(":", 1)[1]
+            times = bank_x.get(tid)
+            if times:
+                import datetime as dt
+                rep["replied"] = True
+                rep["hours_to_reply"] = round((dt.datetime.fromisoformat(min(times)) - dt.datetime.fromisoformat(r["created_at"])).total_seconds() / 3600, 1)
+            else:
+                rep["replied"] = False
+        elif r["source"] == "gmaps":
+            rep = {"replied": True, "hours_to_reply": None, "stock": True}
+        r["bank_reply"] = rep
+
+
+# ------------------------------------------------------------------ labelled batches for what the rules cannot place
+def apply_batches(rows: list[dict]) -> int:
+    """Accept labels from data/raw/indusind/b8_llm/batch_*.out.jsonl through llm_gate.good_prefix. The gate is run
+    against every ingested item (matched by id), so a label is checked against the post it describes even if the
+    batch file it came from was cut from an earlier run."""
+    if not LLM.exists():
+        return 0
+    ref = LLM / "_all_items.jsonl"
+    with open(ref, "w", encoding="utf-8") as f:
+        for r in rows:
+            f.write(json.dumps({"id": r["id"], "title": r.get("title"), "text": r.get("text") or ""}, ensure_ascii=False) + "\n")
+    labels = {}
+    for out in sorted(LLM.glob("batch_*.out.jsonl")):
+        acc, n = good_prefix(ref, out)
+        total = sum(1 for line in open(out, encoding="utf-8") if line.strip())
+        print(f"  batch {out.name}: accepted {n} of {total}")
+        for a in acc:
+            labels[a["id"]] = a
+    used = 0
+    for r in rows:
+        lab = labels.get(r["id"])
+        if not lab:
+            continue
+        if not r["business"] and lab.get("business") in BUSINESSES:
+            r["business"], r["business_how"] = lab["business"], "batch"
+        if not r["journey"] and lab.get("journey") in JOURNEY:
+            r["journey"], r["journey_how"] = lab["journey"], "batch"
+        if lab.get("off_topic"):
+            r["excluded_from_findings"], r["batch_off_topic"] = True, True
+        r["method"] = "rules+batch"
+        used += 1
+    return used
+
+
+def write_batches(rows: list[dict], size: int = 100) -> int:
+    """Items the rules cannot place and no batch has labelled, in new sub-batches of 100 (eng-qa). Existing batch
+    files are never overwritten: a batch may be out for labelling."""
+    LLM.mkdir(parents=True, exist_ok=True)
+    sent = set()
+    for p in LLM.glob("batch_*.jsonl"):
+        for line in open(p, encoding="utf-8"):
+            if line.strip():
+                sent.add(json.loads(line)["id"])
+    todo = [r for r in rows if not r["excluded_from_findings"] and (not r["business"] or not r["journey"]) and r["method"] != "rules+batch" and r["id"] not in sent]
+    nums = [int(re.search(r"batch_(\d+)", p.name).group(1)) for p in LLM.glob("batch_*.jsonl")]
+    nxt = max(nums, default=0) + 1
+    for i in range(0, len(todo), size):
+        with open(LLM / f"batch_{nxt:03d}.jsonl", "w", encoding="utf-8") as f:
+            for r in todo[i : i + size]:
+                f.write(json.dumps({"id": r["id"], "source": r["source"], "title": r.get("title"), "text": r["text"][:1200],
+                                    "thread_title": (r.get("thread_title") or "")[:300], "need": [k for k in ("business", "journey") if not r[k]]},
+                                   ensure_ascii=False) + "\n")
+        nxt += 1
+    unplaced = [r for r in rows if not r["excluded_from_findings"] and (not r["business"] or not r["journey"])]
+    return len(unplaced)
+
+
+def main():
+    rows = [json.loads(line) for line in open(IN, encoding="utf-8")]
+    tagged = [tag(r) for r in rows]
+    attach_replies(tagged)
+    used = apply_batches(tagged)
+    left = write_batches(tagged)
+    OUT.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in tagged), encoding="utf-8")
+    use = [r for r in tagged if not r["excluded_from_findings"]]
+    print(f"tagged {len(tagged)}; for findings {len(use)}; batch labels applied {used}; still unplaced {left}")
+    for k in ("business", "journey", "direction"):
+        print(" ", k, collections.Counter(r[k] for r in use).most_common())
+    for f in ("F1", "F2", "F3", "F4", "F5", "F6", "F7", "F8"):
+        print(" ", f, sum(1 for r in use if r[f]))
+
+
+if __name__ == "__main__":
+    main()

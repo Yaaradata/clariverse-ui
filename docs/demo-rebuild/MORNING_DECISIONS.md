@@ -1536,6 +1536,15 @@ Numbered from NW-D45: NW-D40 to NW-D44 were already used by Pass 2 (§8–11 and
     - Staff and customer names are redacted.
     - **Delete all Maps text on this machine (raw and redacted) by 4 Jan 2027**, the same date as Ranjith BK's copy.
       After that, only counts and our own paraphrases remain. Deleted on: _pending_.
+      - The raw file: `data/raw/indusind/google_maps_2026-11-01_to_2026-12-04/gmaps.jsonl`.
+      - The delivery zip, kept in Downloads: `Indusind-V2-data-nov1st-dec4th-2026-20261207T061243Z-1-001.zip`. It holds
+        the same Maps file.
+      - Derived files that carry redacted Maps text:
+        - `data/raw/indusind/public_ingested.jsonl` and `public_tagged.jsonl`: drop the `gmaps:` rows, or rebuild
+          both without them.
+        - Any `qa/samples/*.md` rows from Maps.
+  - **This run uses only the six `*_2026-11-01_to_2026-12-04/` subfolders** in `data/raw/indusind/`. No V1–V3 file is
+    read; `b8_ingest.py` names each file by path.
   - **Out on their terms (checked by Ranjith BK, 5 Dec 2026):**
     - consumercomplaints.in: its terms allow personal use only.
     - MouthShut: its terms sit behind a bot check and could not be confirmed; robots.txt says ai-train=no.
@@ -1553,3 +1562,30 @@ Numbered from NW-D45: NW-D40 to NW-D44 were already used by Pass 2 (§8–11 and
     items, investor chatter and trust and governance items. All of them stay in the data.
   - Insurer-only means GROUP_RE with no bank product named, so IndusInd-sold insurance stays in.
   - Code: `scripts/indusind_v4/b8_ingest.py`. Check: `qa/indusind_public_pull_check.md`.
+- **IV-75 · IND-B8 step 1, tagging (B8 §2).** `scripts/indusind_v4/b8_tag.py` puts every item through `classify.py`'s
+  `classify()` unchanged, then adds the B8 tags.
+  - **Mapped from classify's flags:** missed timeline and the bank's reply → F2; closure intent and switching → F3;
+    feature request → F4; escalation intent → F7.
+  - **Repeat contact → F1, narrowed.** classify's `repeat_contact` also fires on "every time I log in" and
+    "no response". F1 needs being passed between parts of the bank, or saying they had to raise or explain it again.
+  - **About the bank:**
+    - On X, Reddit and YouTube, F1–F8 need the item itself to name IndusInd or one of its products (`normalise.BANK_RE`).
+    - A Reddit comment in an IndusInd thread that names only other banks is not about the bank.
+  - **F7** needs escalation or complaint language as well as the body named. Tagging @RBI in a list of handles is not
+    escalation.
+  - **Join (F5)** needs onboarding words. Re-registering on the app as an existing customer is Use, not Join.
+  - **Noise excluded at ingest, with the reason recorded:**
+    - deal and coupon posts;
+    - market commentary that V2's STOCK_RE misses;
+    - Reddit bot messages;
+    - posts with fewer than 4 words once handles and links are removed;
+    - IndusInd's general-insurance arm: motor, health and crop claims (a separate insurer).
+  - **Labelled batches:**
+    - Items the rules could not place were labelled in 12 sub-batches of up to 100, by in-session agents. The labels
+      were business, journey step, off-topic and an own-words summary.
+    - Every batch passed `llm_gate.good_prefix`: 1,015 labels, none rejected. The gate is run against all ingested
+      items by id.
+    - 932 labels applied. The rest are off topic, or name the bank only in general.
+    - Method recorded per item: `rules` or `rules+batch`.
+  - **Result:** 3,898 public items for findings.
+    - 128 name IndusInd in general but no business; 10 name no journey step. Those items sit outside the map.
