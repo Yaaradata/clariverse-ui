@@ -10,7 +10,6 @@ import {
   LayoutDashboard,
   MessageSquareText,
   Moon,
-  Presentation,
   Sun,
   Wrench,
 } from "lucide-react";
@@ -313,63 +312,6 @@ function RoleSwitch() {
   );
 }
 
-const PRESENTER_KEY = "lisn-presenter";
-
-/** B11 item 9: presenter mode. A fixed data snapshot (the build's data, never refreshed) with motion switched off. */
-function PresenterToggle() {
-  const [on, setOn] = useState(false);
-  useEffect(() => {
-    let v = false;
-    try {
-      v =
-        localStorage.getItem(PRESENTER_KEY) === "on" ||
-        new URLSearchParams(window.location.search).get("presenter") === "1";
-    } catch {
-      // private mode
-    }
-    setOn(v);
-    document.documentElement.setAttribute("data-presenter", v ? "on" : "off");
-  }, []);
-  const flip = () => {
-    const v = !on;
-    setOn(v);
-    document.documentElement.setAttribute("data-presenter", v ? "on" : "off");
-    try {
-      localStorage.setItem(PRESENTER_KEY, v ? "on" : "off");
-    } catch {
-      // private mode
-    }
-  };
-  return (
-    <button
-      type="button"
-      data-testid="presenter-toggle"
-      aria-pressed={on}
-      onClick={flip}
-      title={
-        on
-          ? "Presenter mode on: fixed snapshot, no motion. Click to switch off."
-          : "Presenter mode: fixed snapshot, no motion, for screen-share."
-      }
-      style={{
-        display: "inline-flex",
-        alignItems: "center",
-        gap: 6,
-        background: on ? tint(C.brand, 0.16) : C.cardAlt,
-        border: `1px solid ${on ? C.brand : C.borderLight}`,
-        color: C.text,
-        borderRadius: 999,
-        padding: "5px 12px",
-        fontSize: 14,
-        cursor: "pointer",
-      }}
-    >
-      <Presentation size={14} />
-      {on ? "Presenting · snapshot" : "Presenter"}
-    </button>
-  );
-}
-
 function ShellInner({
   meta,
   ask,
@@ -558,7 +500,6 @@ function ShellInner({
             </div>
             <RoleSwitch />
             {periods ? <HeaderPeriodFilter file={periods} /> : null}
-            <PresenterToggle />
             <ThemeToggle />
             <div style={{ flexBasis: "100%" }}>
               <AskBar
@@ -658,10 +599,6 @@ function ShellInner({
         @media (max-width: 720px) {
           .lisn-sidebar, .lisn-sidebar-slot { display: none !important; }
         }
-        /* Presenter mode (B11 item 9): no motion, no smooth scroll, no scroll anchoring. */
-        html[data-presenter="on"] *, html[data-presenter="on"] *::before, html[data-presenter="on"] *::after {
-          transition: none !important; animation: none !important; scroll-behavior: auto !important; }
-        html[data-presenter="on"] { overflow-anchor: none; }
       `}</style>
     </div>
   );

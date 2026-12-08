@@ -15,17 +15,16 @@ import type {
   Period,
 } from "@/lib/hdfc-v3/periods";
 import { Delta, Dial, titled } from "./Pulse";
-import { C, cols, MONO, MutedNote, Tile, tint } from "./primitives";
+import { C, cols, MONO, MutedNote, Reveal, Tile, tint } from "./primitives";
 import { ExportButton } from "./V4";
 
 const pct = (a: number, b: number) => (b ? (100 * a) / b : null);
 
-/** A dial's one-line share, "252 of 1,114 open · 23%"; its definition sits behind the ⓘ (reviewer, 2 Dec). */
-function ShareOf({ n, open, def }: { n: number; open: number; def: string }) {
-  const p = pct(n, open);
+/** A dial's base, "of 22,803 open complaints": the figure and its share are already on the dial (UX audit, 8 Dec). */
+function ShareOf({ open, def }: { n: number; open: number; def: string }) {
   return (
     <span style={{ whiteSpace: "nowrap" }}>
-      {fmt(n)} of {fmt(open)} open · {p == null ? "—" : `${Math.round(p)}%`}{" "}
+      of {fmt(open)} open complaints{" "}
       <span
         role="img"
         aria-label={def}
@@ -294,11 +293,21 @@ export function OmbudsmanWatch({
         </div>
       </div>
       {/* Only the full table per business (2 Dec): the "At risk, by business" bars repeated it. */}
-      <OmbudsmanTable
-        rows={split}
-        scope={scope}
-        info={`On the brink: no reply yet and 10 days or fewer to the 30-day limit. Already eligible: past day 30 with no reply, within the 90 days to file. Unhappy with the reply: after the reply the customer reopened the complaint or contacted the bank again about the issue. At risk counts each complaint once. ${o.rules}`}
-      />
+      {scope === "bank" ? (
+        <Reveal label="by business">
+          <OmbudsmanTable
+            rows={split}
+            scope={scope}
+            info={`On the brink: no reply yet and 10 days or fewer to the 30-day limit. Already eligible: past day 30 with no reply, within the 90 days to file. Unhappy with the reply: after the reply the customer reopened the complaint or contacted the bank again about the issue. At risk counts each complaint once. ${o.rules}`}
+          />
+        </Reveal>
+      ) : (
+        <OmbudsmanTable
+          rows={split}
+          scope={scope}
+          info={`On the brink: no reply yet and 10 days or fewer to the 30-day limit. Already eligible: past day 30 with no reply, within the 90 days to file. Unhappy with the reply: after the reply the customer reopened the complaint or contacted the bank again about the issue. At risk counts each complaint once. ${o.rules}`}
+        />
+      )}
     </Tile>
   );
 }
@@ -388,7 +397,25 @@ export function SaveList({ o, p }: { o: CardsOmbudsman; p: Period }) {
     <Tile
       id="save-list"
       title={titled("Save list: call today", p)}
-      sub={`The ${o.save_list.length} Cards complaints most at risk as of ${fmtDateTime(o.as_of)}, each with why and who owns it. Sample rows: these are from the rows kept for drill-down, and the counts above are bank scale. LisN recommends; people call.`}
+      sub={
+        <>
+          The {o.save_list.length} Cards complaints most at risk as of{" "}
+          {fmtDateTime(o.as_of)}, each with why and who owns it. LisN
+          recommends; people call.{" "}
+          <span
+            role="img"
+            aria-label="Sample rows: these are from the rows kept for drill-down, and the counts above are bank scale."
+            title="Sample rows: these are from the rows kept for drill-down, and the counts above are bank scale."
+            style={{
+              display: "inline-flex",
+              cursor: "help",
+              verticalAlign: "-2px",
+            }}
+          >
+            <Info size={12} />
+          </span>
+        </>
+      }
       prov="internal"
       tone="red"
     >
