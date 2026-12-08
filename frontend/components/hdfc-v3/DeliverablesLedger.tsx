@@ -49,10 +49,10 @@ const SHORT: Record<string, string> = {
   cards: "Cards",
   payzapp: "PayZapp",
   accounts: "Accounts",
-  personal_loans: "PL",
-  home_loans: "HL",
-  auto_loans: "Auto",
-  insurance: "Ins.",
+  personal_loans: "Personal loans",
+  home_loans: "Home loans",
+  auto_loans: "Vehicle finance",
+  insurance: "Insurance",
   digital: "Digital",
 };
 
@@ -71,21 +71,19 @@ function rowAction(r: {
 
 type LedgerRow = Bundle["v3"]["deliverables"][number];
 
+const LEDGER_NOTE =
+  'RBI rows use published RBI timelines. Where RBI sets none, the time limit is the bank\'s confirmed SLA; hover the ⓘ beside it for the source document. Any row still reading "Bank TAT: confirm in discovery" is unconfirmed; on those rows, met, late and open too long come from the illustrative sample, measured against a placeholder that is not a bank figure. Met = closed within the time limit (for the first-response row: answered within it). Late or past limit = settled late, or open and already past the time limit. Working days skip Sundays; bank holidays are not modelled yet. Public posts describing a delay are matched to a deliverable by request type; "—" where public voice has no matching type. Action: set a new date when a quarter or more of the open items are past the time limit; route with evidence when under 80% is met; update and close when a few items are past the time limit; otherwise monitor.';
+
 function TatCell({ row }: { row: LedgerRow }) {
   switch (row.source) {
     case "rbi":
     case "bank_confirmed":
       return (
-        <span>
-          {row.tat_label}
-          <div
-            style={{
-              fontSize: 12,
-              color: row.source === "rbi" ? C.cyan : C.textMut,
-            }}
-          >
-            {row.source_note}
-          </div>
+        <span title={row.source_note ?? undefined} style={{ cursor: "help" }}>
+          {row.tat_label}{" "}
+          <span style={{ color: row.source === "rbi" ? C.cyan : C.textMut }}>
+            ⓘ
+          </span>
         </span>
       );
     case "bank":
@@ -129,10 +127,10 @@ export function DeliverablesLedger({ b }: { b: Bundle }) {
         <Table
           head={[
             "Deliverable",
-            "TAT",
+            "Time limit (TAT)",
             "Compensation",
             "Met",
-            "Outside",
+            "Late or past limit",
             "Open too long",
             "Public posts describing a delay",
             "Owner",
@@ -178,19 +176,10 @@ export function DeliverablesLedger({ b }: { b: Bundle }) {
           ])}
         />
         <MutedNote>
-          RBI rows use published RBI timelines. Where RBI sets none, the TAT is
-          the bank&apos;s confirmed SLA, with its source document under the TAT.
-          Any row still reading &ldquo;Bank TAT: confirm in discovery&rdquo; is
-          unconfirmed; on those rows, met, outside and open too long come from
-          the illustrative sample, measured against a placeholder that is not a
-          bank figure. Met = closed within the TAT (for the first-response row:
-          answered within it). Outside = settled late, or open and already past
-          the TAT. Working days skip Sundays; bank holidays are not modelled
-          yet. Public posts describing a delay are matched to a deliverable by
-          request type; &ldquo;—&rdquo; where public voice has no matching type.
-          Action: set a new date when a quarter or more of the open items are
-          past the TAT; route with evidence when under 80% is met; update and
-          close when a few items are past the TAT; otherwise monitor.
+          <span title={LEDGER_NOTE} style={{ cursor: "help" }}>
+            Met = closed within the time limit; RBI rows use RBI timelines. How
+            each column is counted ⓘ
+          </span>
         </MutedNote>
       </Tile>
       <Tile

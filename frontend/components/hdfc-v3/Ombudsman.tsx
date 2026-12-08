@@ -20,6 +20,28 @@ import { ExportButton } from "./V4";
 
 const pct = (a: number, b: number) => (b ? (100 * a) / b : null);
 
+/** A dial's one-line share, "252 of 1,114 open · 23%"; its definition sits behind the ⓘ (reviewer, 2 Dec). */
+function ShareOf({ n, open, def }: { n: number; open: number; def: string }) {
+  const p = pct(n, open);
+  return (
+    <span style={{ whiteSpace: "nowrap" }}>
+      {fmt(n)} of {fmt(open)} open · {p == null ? "—" : `${Math.round(p)}%`}{" "}
+      <span
+        role="img"
+        aria-label={def}
+        title={def}
+        style={{
+          display: "inline-flex",
+          cursor: "help",
+          verticalAlign: "-2px",
+        }}
+      >
+        <Info size={12} />
+      </span>
+    </span>
+  );
+}
+
 /** A small stacked bar: on the brink, eligible (no reply) and unhappy with the reply. */
 function RiskBar({ r, max }: { r: OmbudsmanRisk; max: number }) {
   const w = (n: number) => `${(100 * n) / (max || 1)}%`;
@@ -68,7 +90,7 @@ function RiskLegend() {
 }
 
 /** Split by business (MD view) or by category (Cards view): where the at-risk complaints come from. */
-function Split({
+function _Split({
   title,
   info,
   rows,
@@ -176,10 +198,10 @@ export function OmbudsmanWatch({
       prov="internal"
       tone="red"
     >
-      <div style={{ display: "flex", gap: 16, flexWrap: "wrap" }}>
+      {/* Top layer: the four dials across the full width; the full table per business below (2 Dec). */}
+      <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
         <div
           style={{
-            flex: "4 1 380px",
             minWidth: 0,
             background: C.cardAlt,
             border: `1px solid ${C.border}`,
@@ -188,13 +210,15 @@ export function OmbudsmanWatch({
             display: "flex",
             flexDirection: "column",
             justifyContent: "center",
+            gap: 10,
           }}
         >
           <div
             style={{
               display: "grid",
-              gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
-              gap: "16px 8px",
+              gridTemplateColumns:
+                "repeat(auto-fit, minmax(min(100%, 200px), 1fr))",
+              gap: "16px 12px",
               alignItems: "start",
             }}
           >
@@ -205,7 +229,11 @@ export function OmbudsmanWatch({
               label="On the brink"
               sub={
                 <>
-                  10 days or fewer left
+                  <ShareOf
+                    n={n.brink}
+                    open={n.open}
+                    def="10 days or fewer left."
+                  />
                   <br />
                   <Delta n={o.delta.brink} label={since} goodDown />
                 </>
@@ -218,7 +246,11 @@ export function OmbudsmanWatch({
               label="Already eligible"
               sub={
                 <>
-                  past day 30, no reply
+                  <ShareOf
+                    n={n.eligible}
+                    open={n.open}
+                    def="Past day 30, no reply."
+                  />
                   <br />
                   <Delta n={o.delta.eligible} label={since} goodDown />
                 </>
@@ -231,7 +263,11 @@ export function OmbudsmanWatch({
               label="Unhappy with the reply"
               sub={
                 <>
-                  eligible at any point
+                  <ShareOf
+                    n={n.unhappy}
+                    open={n.open}
+                    def="Eligible at any point."
+                  />
                   <br />
                   <Delta n={o.delta.unhappy} label={since} goodDown />
                 </>
@@ -241,10 +277,14 @@ export function OmbudsmanWatch({
               value={pct(n.awaiting_io, n.open)}
               color={C.cyan}
               big={fmt(n.awaiting_io)}
-              label="Awaiting IO review"
+              label="Awaiting internal ombudsman review"
               sub={
                 <>
-                  rejection held for review
+                  <ShareOf
+                    n={n.awaiting_io}
+                    open={n.open}
+                    def="Rejection held for review."
+                  />
                   <br />
                   <Delta n={o.delta.awaiting_io} label={since} goodDown />
                 </>
@@ -252,25 +292,13 @@ export function OmbudsmanWatch({
             />
           </div>
         </div>
-        <div
-          style={{
-            flex: "5 1 420px",
-            minWidth: 0,
-            display: "flex",
-            flexDirection: "column",
-            gap: 10,
-          }}
-        >
-          <Split
-            title={
-              scope === "bank" ? "At risk, by business" : "At risk, by category"
-            }
-            info={`On the brink: no reply yet and 10 days or fewer to the 30-day limit. Already eligible: past day 30 with no reply, within the 90 days to file. Unhappy with the reply: after the reply the customer reopened the complaint or contacted the bank again about the issue. At risk counts each complaint once; rings show the share of open complaints. ${o.rules}`}
-            rows={split}
-          />
-        </div>
       </div>
-      <OmbudsmanTable rows={split} scope={scope} />
+      {/* Only the full table per business (2 Dec): the "At risk, by business" bars repeated it. */}
+      <OmbudsmanTable
+        rows={split}
+        scope={scope}
+        info={`On the brink: no reply yet and 10 days or fewer to the 30-day limit. Already eligible: past day 30 with no reply, within the 90 days to file. Unhappy with the reply: after the reply the customer reopened the complaint or contacted the bank again about the issue. At risk counts each complaint once. ${o.rules}`}
+      />
     </Tile>
   );
 }
@@ -279,16 +307,18 @@ export function OmbudsmanWatch({
 function OmbudsmanTable({
   rows,
   scope,
+  info,
 }: {
   rows: { id: string; label: string; r: OmbudsmanRisk }[];
   scope: "bank" | "cards";
+  info: string;
 }) {
   const head = [
     scope === "bank" ? "Business" : "Category",
     "On the brink",
     "Already eligible",
     "Unhappy with the reply",
-    "Awaiting IO review",
+    "Awaiting internal ombudsman review",
     "At risk",
   ];
   const keys = [
@@ -300,10 +330,10 @@ function OmbudsmanTable({
   ] as const;
   const cell = { padding: "6px 8px", textAlign: "right" as const };
   return (
-    <details data-testid="ombudsman-table">
-      <summary style={{ cursor: "pointer", fontSize: 13.5, color: C.brandInk }}>
-        Per {scope === "bank" ? "business" : "category"}: the full table
-      </summary>
+    <div data-testid="ombudsman-table">
+      <strong style={{ fontSize: 14.5 }} title={info}>
+        Per {scope === "bank" ? "business" : "category"} ⓘ
+      </strong>
       <div style={{ overflowX: "auto", marginTop: 8 }}>
         <table
           style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}
@@ -348,7 +378,7 @@ function OmbudsmanTable({
           rows={rows.map((x) => [x.label, ...keys.map((k) => String(x.r[k]))])}
         />
       </div>
-    </details>
+    </div>
   );
 }
 
@@ -376,6 +406,7 @@ export function SaveList({ o, p }: { o: CardsOmbudsman; p: Period }) {
           return (
             <li
               key={r.id}
+              title={r.id}
               data-testid="save-row"
               style={{
                 background: C.cardAlt,
@@ -398,8 +429,8 @@ export function SaveList({ o, p }: { o: CardsOmbudsman; p: Period }) {
                   alignItems: "baseline",
                 }}
               >
-                <span style={{ fontFamily: MONO, fontSize: 13 }}>
-                  {i + 1}. {r.id}{" "}
+                <span style={{ fontSize: 13 }}>
+                  Case {i + 1}{" "}
                   <span style={{ color: C.textMut }}>· {r.customer}</span>
                 </span>
                 <strong style={{ color, whiteSpace: "nowrap", fontSize: 13.5 }}>
@@ -441,7 +472,8 @@ export function SaveList({ o, p }: { o: CardsOmbudsman; p: Period }) {
         limit or eligibility, an unhappy reply, repeat contacts, channels used,
         escalation language, the bank&apos;s lists and a public post that
         reached the social inbox. The score orders the list; it is not a
-        probability. Owners are roles. IO timeline: confirm with the bank.
+        probability. Owners are roles. Internal ombudsman timeline: confirm with
+        the bank.
       </MutedNote>
     </Tile>
   );
@@ -460,7 +492,7 @@ export function RiskPill({ r }: { r?: OmbudsmanRisk }) {
         display: "inline-flex",
         alignItems: "center",
         gap: 4,
-        fontSize: 11.5,
+        fontSize: 12.5,
         fontWeight: 700,
         color,
         background: tint(color, 0.1),

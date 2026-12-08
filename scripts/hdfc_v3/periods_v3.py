@@ -520,6 +520,80 @@ def social_pulse(pub, w, W) -> dict:
     }
 
 
+def full_post(r, cap: int = 700) -> str:
+    """The whole post as the customer wrote it (already redacted and link-free), not the one-line summary. Title first
+    for Reddit and forum threads. Cut at a word only past `cap` characters. (Ported from the IndusInd readability pass.)"""
+    title, body = (r.get("title") or "").strip(), (r.get("text") or "").strip()
+    t = f"{title}{'' if title[-1] in '.?:' else '.'} {body}" if title and body and not body.startswith(title) else (body or title or r["summary"])
+    t = re.sub(r"\*{1,3}([^*]+?)\*{1,3}", r"\1", t)  # Reddit markdown bold and italics
+    t = re.sub(r"\s+", " ", t).replace("!", ".").strip()  # no exclamation marks on screen (lint_terms)
+    if len(t) > cap:
+        t = t[:cap].rsplit(" ", 1)[0].rstrip(",;:-") + "…"
+    return t
+
+
+def english(r) -> bool:
+    """English or Hinglish (Latin script): a post mostly in another script cannot be read on the screen."""
+    s = f"{r.get('title') or ''} {r.get('text') or ''}"
+    letters = [c for c in s if c.isalpha()]
+    return bool(letters) and sum(1 for c in letters if c.isascii()) / len(letters) >= 0.8
+
+
+# A customer's own experience with HDFC Bank (the IndusInd pass's rule, with HDFC's names): no market or corporate
+# news, no other company's promotion, no "which card should I get" threads that only mention an HDFC card in passing.
+MARKET_RE = re.compile(
+    r"\bnifty|sensex|\bcall(s)? up ?to\b|\bstock|share price|\bshares?\b|target price|\bnse\b|\bbse\b|breakout|chart|"
+    r"\bnclt\b|q[1-4] ?(fy)?\d*\s*results?|quarterly results|\bceo\b|\bmd\b|\bboard\b|\bauditor|derivative|"
+    r"\bmutual funds?\b|\bportfolio\b",
+    re.I,
+)
+PROMO_RE = re.compile(
+    r"\bwe (decided|built|launched|are (excited|thrilled|proud))|\bintroducing\b|\bour (new )?(app|product|platform|team)\b|"
+    r"\bpartner(ed|ship) with\b|\bsign up\b|\buse code\b|\breferral (code|link)\b",
+)
+ADVICE_RE = re.compile(
+    r"\b(best|which|suggest|recommend\w*|good)\b.{0,40}\b(credit )?cards?\b.{0,40}\?|\bwhich card\b|"
+    r"\bcard suggestions?\b|\bshould i (get|apply)\b|\bcard (stack|setup|lineup|collection)\b",
+    re.I,
+)
+BANK_NAME_RE = re.compile(r"\bhdfc\b|payzapp", re.I)
+FIRST_PERSON_RE = re.compile(r"\b(i|i'm|im|i've|i'd|my|me|mine|myself|mera|meri|mere|mujhe|maine|humne|hamara)\b", re.I)
+
+
+def customer_post(r) -> bool:
+    """A customer's own experience with HDFC Bank. Store reviews of the bank's apps always are; on X, Reddit and the
+    forums the post must name the bank near the start, speak in the first person, and not be news, promotion or advice."""
+    if r["source"] in ("playstore", "appstore"):
+        return r.get("entity") == "hdfc_bank"
+    s = f"{r.get('title') or ''} {r.get('text') or ''}"
+    return (
+        bool(BANK_NAME_RE.search(f"{r.get('title') or ''} {(r.get('text') or '')[:250]}"))
+        and bool(FIRST_PERSON_RE.search(s))
+        and not MARKET_RE.search(s)
+        and not PROMO_RE.search(s)
+        and not ADVICE_RE.search(s)
+    )
+
+
+THREAD_RE = re.compile(r"^\s*\d+\s*/|\[[^\]]+\]")
+
+
+def card_quote(r) -> str | None:
+    """One readable complaint for a business card (UX review, 2 Dec): 8 to 30 words that end a sentence. Thread
+    fragments ("8/ Third: …") and placeholders ("[public office]") are never used. When the summary is too short to say
+    what went wrong ("I deposited cash in Kalina Branch."), the first two sentences of the post are tried instead."""
+    def ok(t: str) -> bool:
+        n = len(t.split())
+        return 8 <= n <= 30 and t.rstrip().endswith((".", "?")) and not THREAD_RE.search(t)
+
+    first = (r.get("summary") or "").strip()
+    if ok(first):
+        return first
+    parts = re.split(r"(?<=[.?])\s+", full_post(r))
+    two = " ".join(parts[:2]).strip()
+    return two if ok(two) else None
+
+
 def anecdote(rs, theme):
     # A card's anecdote is the business's voice in one line: never a quote naming a person, and never an allegation
     # (fraud, corruption, lying…) even against an unnamed role, which on an exec screen reads as the bank's view.
@@ -527,6 +601,7 @@ def anecdote(rs, theme):
         r for r in rs
         if quotable(r) and r["summary"] and r["sentiment"] == "negative"
         and not ALLEGATION.search(f"{r['summary']} {r.get('text') or ''}")
+        and english(r) and customer_post(r) and card_quote(r)
     ]
     pick = [r for r in cands if theme in r["themes"]] or cands
     if not pick:
@@ -537,14 +612,19 @@ def anecdote(rs, theme):
         return sum(v for v in e.values() if isinstance(v, (int, float)))
 
     r = sorted(pick, key=lambda r: (eng(r), r["created_at"]), reverse=True)[0]
-    return {"summary": r["summary"], "source_label": SOURCE_LABEL[r["source"]], "date": r["created_at"][:10]}
+    return {"summary": card_quote(r), "source_label": SOURCE_LABEL[r["source"]], "date": r["created_at"][:10]}
 
 
 def theme_labels():
-    return {t["id"]: t["label"] for t in load(OUT_APP / "themes.json")["themes"]}
+    # Plain words on screen (UX review, 2 Dec): "LTF" reads as "lifetime-free". V4 only; the V3 themes file is unchanged.
+    return {t["id"]: re.sub(r"\bLTF\b", "lifetime-free", t["label"]) for t in load(OUT_APP / "themes.json")["themes"]}
 
 
 # ------------------------------------------------------------------ businesses, brief
+
+# Fewest public posts a business card needs before it shows a negative share, per period.
+THIN_PUBLIC = {"brief": 3, "7d": 8, "30d": 20, "all": 30}
+
 
 def businesses(inter, pub, w, W, labels) -> list[dict]:
     out = []
@@ -561,6 +641,8 @@ def businesses(inter, pub, w, W, labels) -> list[dict]:
             top_issue = {"id": it[0][0], "label": labels.get(it[0][0], it[0][0]), "count": it[0][1], "source": "internal"} if it else None
         else:
             top_issue = {"id": top[0], "label": labels.get(top[0], top[0]), "count": top[1], "source": "public"}
+        if pb["volume"] < THIN_PUBLIC[w["period_id"]]:
+            pb = {**pb, "negative_share": None, "positive_share": None, "thin": True}
         out.append({
             "id": pid,
             "label": PRODUCT_LABEL[pid],
@@ -621,8 +703,8 @@ def brief(biz: list[dict], pub, w, W, labels, p) -> dict:
         prv = [r for r in pub if r["_product"] == x["id"] and pa <= r["_c"] < pb]
         if len(cur) < min_n or len(prv) < min_n:
             continue
-        n_now = weighted_share(cur, lambda r: r["sentiment"] == "negative", W, 1)
-        n_prev = weighted_share(prv, lambda r: r["sentiment"] == "negative", W, 1)
+        n_now = weighted_share(cur, lambda r: r["sentiment"] == "negative", W)
+        n_prev = weighted_share(prv, lambda r: r["sentiment"] == "negative", W)
         if n_now is None or n_prev is None or not n_prev:
             continue
         d = (n_now - n_prev) / n_prev
@@ -647,7 +729,7 @@ def brief(biz: list[dict], pub, w, W, labels, p) -> dict:
                 continue
             extra.append((s_now / s_prev, {
                 "business": pid, "business_label": x["label"], "issue": None, "status": "watch",
-                "text": f"{len(cur)} public items; share of voice {'up' if s_now >= s_prev else 'down'} {abs(round(100 * (s_now - s_prev) / s_prev))}% {w['compare']}, below the 30% rule.",
+                "text": f"{len(cur)} public items; share of voice {'up' if s_now >= s_prev else 'down'} {abs(round(100 * (s_now - s_prev) / s_prev))}% {w['compare']}, below the alert level.",
             }))
         for _, v in sorted(extra, key=lambda z: -z[0]):
             if len(building) >= 3:
@@ -661,15 +743,19 @@ def brief(biz: list[dict], pub, w, W, labels, p) -> dict:
                 continue
             cur = [r for r in pub if r["_product"] == x["id"] and ta <= r["_c"] < tb]
             prv = [r for r in pub if r["_product"] == x["id"] and pa <= r["_c"] < pb]
-            n_now = weighted_share(cur, lambda r: r["sentiment"] == "negative", W, 1) if cur else None
-            n_prev = weighted_share(prv, lambda r: r["sentiment"] == "negative", W, 1) if prv else None
+            if len(cur) < min_n:
+                continue  # too few public posts to say anything about this business
+            n_now = weighted_share(cur, lambda r: r["sentiment"] == "negative", W) if cur else None
+            n_prev = weighted_share(prv, lambda r: r["sentiment"] == "negative", W) if prv else None
             if n_now is None or not n_prev:
                 extra.append((9, {"business": x["id"], "business_label": x["label"], "status": "watch",
                                   "text": f"Too few public items to compare ({len(cur)} now, {len(prv)} before); negative share {n_now:.0f}%." if n_now is not None else f"Too few public items to compare ({len(cur)} now, {len(prv)} before)."}))
                 continue
             d = (n_now - n_prev) / n_prev
+            moved = f"{n_prev:.0f}" != f"{n_now:.0f}"
             extra.append((abs(d), {"business": x["id"], "business_label": x["label"], "status": "watch",
-                                   "text": f"Negative share {'up' if d > 0 else 'down'} from {n_prev:.0f}% to {n_now:.0f}% {w['compare']}; outside the improving and stable bands."}))
+                                   "text": (f"Negative share {'up' if d > 0 else 'down'} from {n_prev:.0f}% to {n_now:.0f}% {w['compare']}; below the alert level."
+                                            if moved else f"Negative share steady at {n_now:.0f}% {w['compare']}.")}))
         for _, v in sorted(extra, key=lambda z: z[0]):
             if len(improving) >= 3:
                 break
@@ -841,12 +927,48 @@ REQUEST_LABEL = {
 RUNG_LABEL = [("grievance", "Grievance"), ("md_office", "MD's office"), ("io", "Internal Ombudsman"), ("rbi_ombudsman", "RBI Ombudsman")]
 
 
-def quote_of(rs):
-    """One anonymised, non-alleging quote summary from rs, the most engaged first; None when there is none."""
-    cands = [
-        r for r in rs
-        if quotable(r) and r["summary"] and not ALLEGATION.search(f"{r['summary']} {r.get('text') or ''}")
-    ]
+LEAD_THREAD_RE = re.compile(r"^\s*\d+\s*/\s*")
+FRAGMENT_RE = re.compile(r"^(\d|(first|second|third|fourth|problem|step|part|update|edit)\b[^.?]{0,15}:)", re.I)
+# A service reference, ticket or complaint number: never on screen, and a quote that is only a number says nothing.
+REF_RE = re.compile(r"\b(reference|ref|ticket|complaint|request|sr|srn|case|docket)\b\W{0,3}(no\.?|number|id|#)?\W{0,3}[A-Z0-9-]*\d{4,}|\b[A-Z]{0,4}\d{6,}\b", re.I)
+CLOSE_RE = re.compile(r"\b(close|closed|closing|closure|cancel|cancell?ed|cancell?ing|cancellation)\b", re.I)
+
+
+def quote_text(r) -> str | None:
+    """The quote as it shows on a tile (UX review, 2 Dec): no leading thread number ("4/ "), a whole sentence (not
+    cut off, no ellipsis, no trailing emoji) and no reference or ticket number. The summary first, then the first two
+    sentences of the post."""
+    def clean(t: str) -> str | None:
+        t = re.sub(r"\[handle\]\s*", "", re.sub(r"\s+", " ", t or ""))
+        t = LEAD_THREAD_RE.sub("", t).strip()
+        n = len(t.split())
+        if not t or n < 6 or n > 40 or REF_RE.search(t) or "[" in t:
+            return None
+        if not (t[0].isupper() or t[0] in "\"'“") or FRAGMENT_RE.match(t):
+            return None  # a fragment: "6 how many …", "Third: …", "Problem one: …"
+        if any(ord(c) >= 0x2600 for c in t):
+            return None  # emoji and pictographs read as noise on an exec screen
+        if t.endswith(("...", "…")) or not t.endswith((".", "?", "!", '."', '?"', ".”", "?”")):
+            return None
+        return t
+
+    first = clean(r.get("summary") or "")
+    if first:
+        return first
+    parts = re.split(r"(?<=[.?])\s+", full_post(r))
+    return clean(" ".join(parts[:2]))
+
+
+def quote_of(rs, theme=None, need=None):
+    """One anonymised, non-alleging quote from rs, the most engaged first; None when there is none. Quotes whose
+    theme matches `theme` come first; `need` is a pattern the quote must contain (a closure quote is about closing)."""
+    cands = []
+    for r in rs:
+        if not (quotable(r) and r["summary"] and not ALLEGATION.search(f"{r['summary']} {r.get('text') or ''}")):
+            continue
+        q = quote_text(r)
+        if q and (need is None or need.search(q)):
+            cands.append((r, q))
     if not cands:
         return None
 
@@ -854,8 +976,16 @@ def quote_of(rs):
         e = r.get("engagement") or {}
         return sum(v for v in e.values() if isinstance(v, (int, float)))
 
-    r = sorted(cands, key=lambda r: (eng(r), r["created_at"]), reverse=True)[0]
-    return {"summary": r["summary"], "source_label": SOURCE_LABEL[r["source"]], "date": r["created_at"][:10]}
+    def on_theme(r):
+        return bool(theme) and theme in (r.get("themes") or [r.get("theme")])
+
+    r, q = sorted(cands, key=lambda x: (on_theme(x[0]), customer_post(x[0]), english(x[0]), eng(x[0]), x[0]["created_at"]), reverse=True)[0]
+    return {"summary": q, "source_label": SOURCE_LABEL[r["source"]], "date": r["created_at"][:10], "_id": r["id"]}
+
+
+def _q(q):
+    """The quote without its row id (the id is only used to avoid showing one post twice)."""
+    return None if q is None else {k: v for k, v in q.items() if k != "_id"}
 
 
 def cards_drilldowns(inter, customers, pub, w, W, labels, ivol, prs, prs_all, irs) -> dict:
@@ -897,10 +1027,10 @@ def cards_drilldowns(inter, customers, pub, w, W, labels, ivol, prs, prs_all, ir
     saying = []
     for th in top_themes:
         xs = [r for r in prs if r["themes"][0] == th and r["sentiment"] == "negative" and r["id"] not in seen]
-        q = quote_of(xs)
+        q = quote_of(xs, theme=th)
         if q:
-            seen.add(next(r["id"] for r in xs if r["summary"] == q["summary"]))
-            saying.append({"id": th, "label": labels.get(th, th), "count": len([r for r in prs if r["themes"][0] == th]), **q})
+            seen.add(q["_id"])
+            saying.append({"id": th, "label": labels.get(th, th), "count": len([r for r in prs if r["themes"][0] == th]), **_q(q)})
     repeat_by_cat = []
     for c in [*CARDS_CATEGORIES, CARDS_OTHER]:
         ir = [r for r in ivol if cat_of(r["theme"])["id"] == c["id"]]
@@ -974,6 +1104,7 @@ def cards_drilldowns(inter, customers, pub, w, W, labels, ivol, prs, prs_all, ir
     closure_int = [r for r in ivol if r["theme"] == "closure_requests"]
     closure_pub = [r for r in prs if r["closure_intent"]]
     cure = [r for r in prs if r["cure_watch"]]
+    cure_top = (collections.Counter(r["themes"][0] for r in cure).most_common(1) or [(None, 0)])[0][0]
     status = [r for r in prs if r["status_seeking"]]
     disp = [r for r in ivol if r["deliverable"] == "dispute"]
     funnel = [
@@ -989,11 +1120,11 @@ def cards_drilldowns(inter, customers, pub, w, W, labels, ivol, prs, prs_all, ir
     service_full = {
         "ladder": ladder, "public_escalation": len(pub_esc), "targets": targets,
         "closure": {"internal_requests": wn(closure_int), "internal_open": sum(r["w"] for r in closure_int if is_open(r, b)),
-                    "public_intent": len(closure_pub), "quote": quote_of(closure_pub)},
+                    "public_intent": len(closure_pub), "quote": _q(quote_of(closure_pub, theme="closure_requests", need=CLOSE_RE))},
         "cure": {"count": len(cure), "top": [{"id": k, "label": labels.get(k, k), "count": v} for k, v in collections.Counter(r["themes"][0] for r in cure).most_common(3)],
-                 "quote": quote_of(cure)},
+                 "quote": _q(quote_of(cure, theme=cure_top))},
         "transparency": {"count": len(status), "share": weighted_share(prs, lambda r: r["status_seeking"], W) if prs else None,
-                         "quote": quote_of(status)},
+                         "quote": _q(quote_of(status))},
         "disputes": funnel,
         "missed_timelines": {"total": sum(missed.values()), "rows": missed_rows},
         "tat_related": {"contacts": wn(tat_int), "share": pct(wn(tat_int), wn(ivol)), "open": sum(r["w"] for r in tat_int if is_open(r, b))},

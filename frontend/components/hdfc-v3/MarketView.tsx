@@ -11,7 +11,13 @@ import {
   halfLabel,
   rangeLong,
 } from "@/lib/hdfc-v3/format";
-import { signalHref, themeMap, trendWords } from "@/lib/hdfc-v3/selectors";
+import {
+  signalHref,
+  themeMap,
+  trendReason,
+  trendShort,
+  trendWords,
+} from "@/lib/hdfc-v3/selectors";
 import type { AppPulse, Bundle, Theme, View } from "@/lib/hdfc-v3/types";
 import {
   AnswerLine,
@@ -24,7 +30,6 @@ import {
   negColor,
   OwnerChip,
   PAIRS,
-  RungChip,
   Status,
   statusColor,
   Table,
@@ -33,6 +38,7 @@ import {
   WeeklyBars,
 } from "./primitives";
 import { useFrom } from "./Shell";
+import { EscalationChip } from "./V3Blocks";
 
 /** HDFC's stated promises, framed on the four trust pillars the bank uses publicly (availability, experience, data intimacy, security). */
 const PROMISES: { promise: string; pillar: string; themes: string[] }[] = [
@@ -120,6 +126,30 @@ const STAR_COLOR: Record<number, string> = {
   2: C.red,
   1: C.red,
 };
+
+/** Voices arrive as scraped text: decode HTML entities and fold styled Unicode letters (𝐛𝐨𝐥𝐝, 𝘪𝘵𝘢𝘭𝘪𝘤) to plain text. */
+const ENTITIES: Record<string, string> = {
+  amp: "&",
+  lt: "<",
+  gt: ">",
+  quot: '"',
+  apos: "'",
+  nbsp: " ",
+};
+function plainText(s: string | undefined): string {
+  if (!s) return "";
+  return s
+    .replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, e: string) => {
+      if (e[0] === "#")
+        return String.fromCodePoint(
+          e[1] === "x" || e[1] === "X"
+            ? Number.parseInt(e.slice(2), 16)
+            : Number(e.slice(1)),
+        );
+      return ENTITIES[e.toLowerCase()] ?? m;
+    })
+    .normalize("NFKC");
+}
 
 const ratingColor = (r: number) =>
   r >= 4 ? C.green : r >= 3 ? C.amber : C.red;
@@ -233,38 +263,41 @@ function AppCard({ a, from, b }: { a: AppPulse; from: View; b: Bundle }) {
       <BaselineCaption>
         {`Trend within window (${a.streams.map((s) => `${s.stream.split(":")[0] === "playstore" ? "Play Store" : "App Store"} from ${fmtDate(s.window_first ?? s.earliest)}`).join("; ")}). No baseline claim.`}
       </BaselineCaption>
-      <div>
-        <div
-          style={{
-            fontSize: 12.5,
-            color: C.textMut,
-            textTransform: "uppercase",
-            letterSpacing: "0.04em",
-            marginBottom: 4,
-          }}
-        >
-          Top issues
-        </div>
-        {a.top_issues.slice(0, 3).map((i) => (
-          <Link
-            key={i.id}
-            href={signalHref(i.id, from)}
+      {/* With a fix list, its first rows are the top issues: show one, not both. */}
+      {a.fix_list.length ? null : (
+        <div>
+          <div
             style={{
-              display: "flex",
-              justifyContent: "space-between",
-              fontSize: 13.5,
-              color: C.textSec,
-              textDecoration: "none",
-              padding: "2px 0",
+              fontSize: 12.5,
+              color: C.textMut,
+              textTransform: "uppercase",
+              letterSpacing: "0.04em",
+              marginBottom: 4,
             }}
           >
-            <span>{i.label}</span>
-            <span style={{ fontFamily: MONO, color: C.red, fontWeight: 700 }}>
-              {fmt(i.count)}
-            </span>
-          </Link>
-        ))}
-      </div>
+            Top issues
+          </div>
+          {a.top_issues.slice(0, 3).map((i) => (
+            <Link
+              key={i.id}
+              href={signalHref(i.id, from)}
+              style={{
+                display: "flex",
+                justifyContent: "space-between",
+                fontSize: 13.5,
+                color: C.textSec,
+                textDecoration: "none",
+                padding: "2px 0",
+              }}
+            >
+              <span>{i.label}</span>
+              <span style={{ fontFamily: MONO, color: C.red, fontWeight: 700 }}>
+                {fmt(i.count)}
+              </span>
+            </Link>
+          ))}
+        </div>
+      )}
       {a.fix_list.length ? (
         <div>
           <div
@@ -411,7 +444,7 @@ export function MarketView({ b }: { b: Bundle }) {
             "What we say",
             "Negative items",
             "Where it breaks most",
-            "Trend",
+            "Trend, 2nd half vs 1st",
             "Owner",
           ]}
           align={["left", "right", "left", "left", "left"]}
@@ -433,13 +466,20 @@ export function MarketView({ b }: { b: Bundle }) {
             ) : (
               "—"
             ),
-            p.worst ? trendWords(p.worst) : "—",
+            p.worst ? (
+              <span key="t" title={trendReason(p.worst)}>
+                {trendShort(p.worst)}
+              </span>
+            ) : (
+              "—"
+            ),
             p.worst ? p.worst.owner_label : "—",
           ])}
         />
         <MutedNote>
-          These paraphrase the bank&apos;s public trust pillars: availability,
-          experience, data intimacy and security.
+          Counts are negative posts only. The promises paraphrase the
+          bank&apos;s public trust pillars: availability, experience, data
+          intimacy and security.
         </MutedNote>
       </Tile>
 
@@ -489,7 +529,7 @@ export function MarketView({ b }: { b: Bundle }) {
                 <span style={{ color: C.cyan, fontWeight: 700 }}>
                   {fmt(t.count)}
                 </span>{" "}
-                items · {trendWords(t)} ·{" "}
+                posts · <span title={trendReason(t)}>{trendShort(t)}</span> ·{" "}
                 <span style={{ color: negColor(t.share_negative) }}>
                   {fmtPct(t.share_negative)} negative
                 </span>
@@ -527,18 +567,15 @@ export function MarketView({ b }: { b: Bundle }) {
                 }}
               >
                 <div style={{ fontSize: 13, color: C.textMut }}>
-                  {v.who} · {fmtDate(v.created_at)}
+                  {plainText(v.who)} · {fmtDate(v.created_at)}
                 </div>
                 <div
                   style={{ fontSize: 14, color: C.textSec, lineHeight: 1.45 }}
                 >
-                  {e?.summary}
+                  {plainText(e?.summary)}
                 </div>
-                <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
-                  <OwnerChip owner={v.owner} />
-                  <span style={{ fontSize: 12.5, color: C.textMut }}>
-                    {v.theme_label}
-                  </span>
+                <div style={{ fontSize: 12.5, color: C.textMut }}>
+                  {v.theme_label}
                 </div>
               </Link>
             );
@@ -549,7 +586,7 @@ export function MarketView({ b }: { b: Bundle }) {
       <Tile
         id="app-pulse"
         title="App pulse"
-        sub="Per app, one store at a time (Play Store where the app has it): rating distribution, share positive, top issues and, for the HDFC Bank app and PayZapp, the fix list customers have written."
+        sub="Per app, one store at a time (Play Store where the app has it): rating distribution, share positive, and top issues (for the HDFC Bank app and PayZapp, the fix list customers have written)."
         prov="public"
         right={
           <label
@@ -616,7 +653,7 @@ export function MarketView({ b }: { b: Bundle }) {
               />
               <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
                 <OwnerChip owner={t.owner} />
-                <RungChip rung={t.rung} />
+                <EscalationChip rung={t.rung} />
               </div>
             </div>
           ))}

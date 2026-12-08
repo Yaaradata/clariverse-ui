@@ -60,6 +60,8 @@ const REQUEST_DELIVERABLE: Record<string, string> = {
   credit_report: "credit_report",
   kyc: "service_request",
 };
+/** Ladder rung names spelled out for the exec. */
+const RUNG_LABEL: Record<string, string> = { IO: "Internal Ombudsman" };
 const SERVICE_GROUPS = new Set(["Service", "Payments", "Loans", "Cards"]);
 
 export function ServicePromiseView({ b }: { b: Bundle }) {
@@ -122,21 +124,21 @@ export function ServicePromiseView({ b }: { b: Bundle }) {
             <Kpi
               label="Missed timelines heard"
               value={fmt(pb.count)}
-              sub={`${fmtSigned(pb.trend.change_pct)} 2nd half vs 1st`}
+              sub={`${fmtSigned(pb.trend.change_pct)} since mid-Sep`}
               href="#ledger-table"
               tone="red"
             />
             <Kpi
               label="Asking where it is"
               value={fmt(st.count)}
-              sub={`${fmtPct(tg.share)} of posts`}
+              sub={`${fmtPct(tg.share)} of on-topic public posts`}
               href="#transparency"
               tone="amber"
             />
             <Kpi
               label="Escalation language"
               value={fmt(esc.count)}
-              sub="posts with escalation language"
+              sub="public posts"
               href="#ladder"
               tone="red"
             />
@@ -151,17 +153,19 @@ export function ServicePromiseView({ b }: { b: Bundle }) {
             <Table
               head={[
                 "Request type",
-                "TAT",
+                "Time limit (TAT)",
                 "Breaches heard",
                 "Asking status",
                 "Repeat",
-                "Open · beyond TAT",
+                "Open",
+                "Past limit",
                 "Owner",
                 "Action",
               ]}
               align={[
                 "left",
                 "left",
+                "right",
                 "right",
                 "right",
                 "right",
@@ -194,7 +198,8 @@ export function ServicePromiseView({ b }: { b: Bundle }) {
                     {fmt(p.status_seeking)}
                   </span>,
                   fmtPct(p.repeat_share),
-                  a ? `${fmt(a.open_cases)} · ${fmt(a.beyond_tat)}` : "—",
+                  a ? fmt(a.open_cases) : "—",
+                  a ? fmt(a.beyond_tat) : "—",
                   OWNER_LABEL[p.owner] ?? p.owner,
                   ACTION_FOR[p.request_type] ?? "Route with evidence",
                 ];
@@ -205,7 +210,7 @@ export function ServicePromiseView({ b }: { b: Bundle }) {
             TATs as in the deliverables ledger above: RBI where published;
             otherwise the bank&apos;s own TAT, not shown until it is confirmed
             in discovery. Breaches, status-seeking and repeat are public voice;
-            open cases and beyond-TAT are illustrative, from the same demo
+            open and past-limit cases are illustrative, from the same demo
             sample as the ledger.
           </MutedNote>
         </Tile>
@@ -214,23 +219,19 @@ export function ServicePromiseView({ b }: { b: Bundle }) {
       <Tile
         id="ladder"
         title="Escalation ladder"
-        sub={`Hear it on the first rung. Voice → Repeat → Grievance → MD's office → IO → RBI Ombudsman → Public. ${it.ladder_rule}`}
+        sub={`Hear it on the first rung. Voice → Repeat → Grievance → MD's office → Internal Ombudsman → RBI Ombudsman → Public. ${it.ladder_rule}`}
         prov={["public", "internal"]}
         tone="red"
       >
         <div style={SPLIT3}>
           <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+            <div style={{ color: C.textMut, fontSize: 12.5 }}>
+              Inside the bank · internal, illustrative
+            </div>
             {it.ladder.map((r) => (
               <BarRow
                 key={r.rung}
-                label={
-                  <span>
-                    {r.rung}{" "}
-                    <span style={{ color: C.textMut, fontSize: 12 }}>
-                      · internal, illustrative
-                    </span>
-                  </span>
-                }
+                label={RUNG_LABEL[r.rung] ?? r.rung}
                 value={r.count}
                 max={it.ladder[0].count}
                 color={rungColor(r.rung)}
@@ -248,8 +249,8 @@ export function ServicePromiseView({ b }: { b: Bundle }) {
             >
               <span>
                 Public{" "}
-                <span style={{ color: C.textMut, fontSize: 12 }}>
-                  · public posts with escalation language, live
+                <span style={{ color: C.textMut, fontSize: 12.5 }}>
+                  · X, Reddit and forums only, live
                 </span>
               </span>
               <span style={{ fontFamily: MONO, fontWeight: 700, color: C.red }}>
@@ -266,10 +267,10 @@ export function ServicePromiseView({ b }: { b: Bundle }) {
                 letterSpacing: "0.04em",
               }}
             >
-              Escalation language in public voice, by target
+              Escalation language by target · every source
             </div>
             <Table
-              head={["Target", "Rung", "Posts"]}
+              head={["Target", "Escalation", "Posts"]}
               align={["left", "left", "right"]}
               rows={[...sig.escalation_by_target]
                 // Posts with escalation language but no named target read as such, last.
@@ -358,7 +359,7 @@ export function ServicePromiseView({ b }: { b: Bundle }) {
             <Kpi
               label="Save rate (internal)"
               value={fmtPct(it.closure.save_rate)}
-              sub={`${fmt(it.closure.saved)} of ${fmt(it.closure.closed)} closed requests · illustrative`}
+              sub={`${fmt(it.closure.saved)} of ${fmt(it.closure.closed)} closure requests saved · ${fmtPct(it.closure.save_rate)}`}
               tone="green"
             />
           </div>
@@ -417,7 +418,7 @@ export function ServicePromiseView({ b }: { b: Bundle }) {
           tone="amber"
         >
           <Kpi
-            label="Cure did not land"
+            label="Proactive fix missed"
             value={fmt(cure.count)}
             sub="customers still had to chase"
             tone="amber"
@@ -466,12 +467,6 @@ export function ServicePromiseView({ b }: { b: Bundle }) {
       >
         <div style={SPLIT}>
           <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-            <Kpi
-              label="Status-seeking posts"
-              value={fmt(tg.count)}
-              sub={`${fmtPct(tg.share)} of on-topic posts`}
-              tone="amber"
-            />
             {tg.by_request_type.slice(0, 6).map((r) => (
               <BarRow
                 key={r.request_type}
@@ -500,7 +495,7 @@ export function ServicePromiseView({ b }: { b: Bundle }) {
 
       <Tile
         id="disputes"
-        title="Why disputes breach SLA"
+        title="Why disputes run past their time limit"
         sub={`${fmt(disputes.beyond_sla_total)} of ${fmt(disputes.raised)} disputes in the demo sample went beyond SLA, by driver and by age. Public voice: ${fmt(publicDisputeItems)} posts about disputes this window.`}
         prov="internal"
       >
@@ -573,7 +568,7 @@ export function ServicePromiseView({ b }: { b: Bundle }) {
               max={topFailures[0]?.sentiment.negative ?? 1}
               href={signalHref(t.id, from)}
               color={C.red}
-              sub={`${t.owner_label} · ${fmt(t.repeat_count)} repeat · ${fmt(t.escalation_count)} escalation`}
+              sub={`${t.owner_label} · ${fmt(t.repeat_count)} repeat contacts · ${fmt(t.escalation_count)} escalating`}
             />
           ))}
         </Tile>

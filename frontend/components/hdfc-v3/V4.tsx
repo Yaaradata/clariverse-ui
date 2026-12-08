@@ -12,7 +12,7 @@
 
 import { ChevronDown, ChevronRight, Download, Info, Mail } from "lucide-react";
 import { type ReactNode, useState } from "react";
-
+import { DEFS } from "@/lib/hdfc-v3/defs";
 import { fmt, fmtPct } from "@/lib/hdfc-v3/format";
 import {
   type ActionStatus,
@@ -31,9 +31,26 @@ import {
 } from "@/lib/hdfc-v3/v4";
 import { C, cols, MONO, MutedNote, Tile, tint } from "./primitives";
 
+export { DEFS };
+
 const pct = (a: number, b: number) => (b ? (100 * a) / b : null);
+/** A table header that stays visible while its table scrolls. */
+const STICKY_TH = {
+  position: "sticky" as const,
+  top: 0,
+  background: C.cardAlt,
+  zIndex: 1,
+};
+/** "of 9,280 interactions · 98%": base first, then the share (figure-first rule, 2 Dec). */
+/** "6 minutes" under an hour, else "4.2 hours". */
+const medianText = (h: number | null | undefined) =>
+  h == null
+    ? "—"
+    : h < 1
+      ? `${Math.round(h * 60)} minute${Math.round(h * 60) === 1 ? "" : "s"}`
+      : `${h} hour${h === 1 ? "" : "s"}`;
 const ofN = (a: number, b: number, what: string) =>
-  `${fmtPct(pct(a, b))} of ${fmt(b)} ${what}`;
+  `of ${fmt(b)} ${what} · ${fmtPct(pct(a, b))}`;
 
 /* ---------------------------------------------------------------- small parts */
 
@@ -95,7 +112,7 @@ function Fig({
       <div
         style={{
           fontFamily: MONO,
-          fontSize: 22,
+          fontSize: 26,
           fontWeight: 800,
           color: tone ?? C.text,
         }}
@@ -112,27 +129,6 @@ const Arrow = () => (
 );
 
 /* ---------------------------------------------------------------- 1 · hierarchy */
-
-export const DEFS = {
-  total:
-    "Total customer interactions: every contact on the bank's own channels plus every public post or review about it, in the period.",
-  inside:
-    "Inside the bank: contacts on the bank's own channels (calls, email, chat, WhatsApp, social inbox, branch). Internal · illustrative.",
-  public:
-    "Public: posts and reviews about the bank on app stores, X, Reddit and forums. Public · live.",
-  complaint:
-    "Complaint: the customer reports something went wrong and wants it put right (including disputes, refunds and reversals).",
-  query: "Query: the customer asks for information; nothing needs fixing.",
-  request:
-    "Request: the customer asks the bank to do something (a service request, closure, upgrade, dispatch).",
-  resolved: "Resolved: closed by the period end.",
-  open: "Open: still with the bank at the period end (not waiting on the customer).",
-  waiting:
-    "Waiting on customer: the bank has sent a resolution and is waiting for the customer.",
-  otl: "Open too long: open past its limit. 5 hours for Ultra-sensitive customers, 24 hours for Ultra-HNI, the RBI timeline where one applies, else 48 hours (bank TAT to confirm in discovery).",
-  responded:
-    "Responded: the bank's handle or the store developer replied. Play Store replies are collected; on other sources replies are simulated.",
-};
 
 export function InteractionHierarchy({
   h,
@@ -216,7 +212,7 @@ export function InteractionHierarchy({
                 </div>
               </div>
             ))}
-            <span style={{ fontSize: 11.5, color: C.textMut }}>
+            <span style={{ fontSize: 12.5, color: C.textMut }}>
               Shares of {fmt(h.total)} interactions.
             </span>
           </div>
@@ -268,13 +264,14 @@ export function InteractionHierarchy({
                       <td style={{ ...cell, textAlign: "left" }}>
                         <strong>{x.label}</strong> <InfoTip text={DEFS[x.k]} />
                       </td>
-                      <td style={cell}>
+                      <td style={{ ...cell, whiteSpace: "nowrap" }}>
                         <span style={{ fontFamily: MONO }}>
                           {fmt(x.volume)}
                         </span>
-                        <div style={{ fontSize: 11.5, color: C.textMut }}>
-                          {fmtPct(pct(x.volume, i.volume))} of {fmt(i.volume)}
-                        </div>
+                        <span style={{ fontSize: 12.5, color: C.textMut }}>
+                          {" "}
+                          of {fmt(i.volume)} · {fmtPct(pct(x.volume, i.volume))}
+                        </span>
                       </td>
                       {(
                         [
@@ -288,11 +285,13 @@ export function InteractionHierarchy({
                           <span style={{ fontFamily: MONO, color: tone }}>
                             {fmt(x[key])}
                           </span>
-                          <div style={{ fontSize: 11.5, color: C.textMut }}>
+                          {/* One line (reviewer, 2 Dec): the base is in the row's Volume cell or, for too long, its Open cell. */}
+                          <span style={{ fontSize: 12.5, color: C.textMut }}>
+                            {" · "}
                             {key === "open_too_long"
-                              ? `${fmtPct(pct(x[key], x.open))} of ${fmt(x.open)} open`
-                              : `${fmtPct(pct(x[key], x.volume))} of ${fmt(x.volume)}`}
-                          </div>
+                              ? fmtPct(pct(x[key], x.open))
+                              : fmtPct(pct(x[key], x.volume))}
+                          </span>
                         </td>
                       ))}
                     </tr>
@@ -328,12 +327,20 @@ export function InteractionHierarchy({
                     }}
                   >
                     <div style={{ fontSize: 13, color: tone, fontWeight: 700 }}>
-                      {s[0].toUpperCase() + s.slice(1)}{" "}
-                      <span style={{ fontFamily: MONO }}>{fmt(x.volume)}</span>
+                      {s[0].toUpperCase() + s.slice(1)}
                     </div>
-                    <div style={{ fontSize: 11.5, color: C.textMut }}>
-                      {fmtPct(pct(x.volume, pu.volume))} of {fmt(pu.volume)}{" "}
-                      public
+                    <div style={{ fontSize: 12.5, color: C.textMut }}>
+                      <span
+                        style={{
+                          fontFamily: MONO,
+                          fontWeight: 700,
+                          color: tone,
+                        }}
+                      >
+                        {fmt(x.volume)}
+                      </span>{" "}
+                      of {fmt(pu.volume)} public ·{" "}
+                      {fmtPct(pct(x.volume, pu.volume))}
                     </div>
                     <div style={{ fontSize: 12.5, color: C.textSec }}>
                       Responded {fmt(x.responded)} · not {fmt(x.not_responded)}{" "}
@@ -601,6 +608,7 @@ export function ActionList({
             {shown.map((r) => (
               <tr
                 key={r.id}
+                title={r.id}
                 data-testid="v4-row"
                 style={{ borderTop: `1px solid ${C.border}` }}
               >
@@ -700,7 +708,7 @@ export function OpenTooLongTile({
             <Fig
               label="Open too long"
               value={o.count}
-              of={`${fmtPct(o.share_of_open)} of ${fmt(o.open)} open`}
+              of={`of ${fmt(o.open)} open · ${fmtPct(o.share_of_open)}`}
               tone={C.red}
               def={DEFS.otl}
             />
@@ -708,14 +716,16 @@ export function OpenTooLongTile({
           {open ? <ChevronDown size={18} /> : <ChevronRight size={18} />}
         </button>
         <div style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
-          {o.by_limit.map((x) => (
-            <div key={x.id} style={{ fontSize: 13, color: C.textSec }}>
-              <span style={{ fontFamily: MONO, color: C.text }}>
-                {fmt(x.count)}
-              </span>{" "}
-              {x.label}
-            </div>
-          ))}
+          {o.by_limit
+            .filter((x) => x.count > 0)
+            .map((x) => (
+              <div key={x.id} style={{ fontSize: 13, color: C.textSec }}>
+                <span style={{ fontFamily: MONO, color: C.text }}>
+                  {fmt(x.count)}
+                </span>{" "}
+                {x.label}
+              </div>
+            ))}
         </div>
       </div>
       {businesses ? (
@@ -723,11 +733,28 @@ export function OpenTooLongTile({
           {businesses.map((b) => (
             <div key={b.id} data-testid="otl-business" style={box}>
               <div style={{ fontSize: 13, fontWeight: 700 }}>{b.label}</div>
-              <div style={{ fontFamily: MONO, color: C.red, fontSize: 18 }}>
-                {fmt(b.count)}
-              </div>
-              <div style={{ fontSize: 12, color: C.textMut }}>
-                {fmtPct(b.share_of_open)} of {fmt(b.open)} open
+              {/* One line (reviewer, 2 Dec): "910 of 2,525 open · 38%". */}
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "baseline",
+                  gap: 6,
+                  flexWrap: "wrap",
+                }}
+              >
+                <span
+                  style={{
+                    fontFamily: MONO,
+                    color: C.red,
+                    fontSize: 20,
+                    fontWeight: 750,
+                  }}
+                >
+                  {fmt(b.count)}
+                </span>
+                <span style={{ fontSize: 12.5, color: C.textMut }}>
+                  of {fmt(b.open)} open · {fmtPct(b.share_of_open)}
+                </span>
               </div>
             </div>
           ))}
@@ -746,11 +773,11 @@ export function OpenTooLongTile({
             "Over by",
             "Limit",
           ]}
-          rows={o.list.map((r) => ({
+          rows={o.list.map((r, i) => ({
             id: r.id,
             overdue: true,
             cells: [
-              r.id,
+              `Case ${i + 1}`,
               r.product,
               r.theme,
               r.kind,
@@ -804,25 +831,23 @@ export function PrioritySlice({
               <Fig
                 label="Open"
                 value={b.open}
-                of={`of ${fmt(b.volume)}`}
+                of={`of ${fmt(b.volume)} contacts · ${fmtPct(pct(b.open, b.volume))}`}
                 tone={C.amber}
                 def={DEFS.open}
               />
               <Fig
                 label="Too long"
                 value={b.open_too_long}
-                of={`of ${fmt(b.open)} open`}
+                of={`of ${fmt(b.open)} open · ${fmtPct(pct(b.open_too_long, b.open))}`}
                 tone={C.red}
                 def={DEFS.otl}
               />
               <Fig
                 label="Negative mentions"
                 value={b.negative_mentions}
+                of="public posts in the social inbox"
                 def="Negative posts in the social inbox, linked to the customer by the bank's own records. LisN never matches people from public data."
               />
-            </div>
-            <div style={{ fontSize: 12.5, color: C.textSec, marginTop: 6 }}>
-              Channels touched: {b.channels.join(", ") || "none"}
             </div>
           </div>
         ))}
@@ -853,11 +878,11 @@ export function TodaysToClose({ rows }: { rows: CloseRow[] }) {
           "Limit",
           "Suggested owner",
         ]}
-        rows={rows.map((r) => ({
+        rows={rows.map((r, i) => ({
           id: r.id,
           overdue: r.overdue,
           cells: [
-            r.id,
+            `Case ${i + 1}`,
             r.theme,
             r.kind,
             r.channel,
@@ -958,13 +983,13 @@ export function SocialOversight({ s, scope }: { s: Social; scope: string }) {
                 key={b.label}
                 style={{
                   display: "grid",
-                  gridTemplateColumns: "90px 1fr 40px",
+                  gridTemplateColumns: "110px 1fr 40px",
                   gap: 8,
                   alignItems: "center",
                   fontSize: 13,
                 }}
               >
-                <span>{b.label}</span>
+                <span>{b.label.replace(/(\d) h\b/g, (_, d: string) => `${d} hours`)}</span>
                 <span
                   style={{
                     height: 8,
@@ -980,8 +1005,8 @@ export function SocialOversight({ s, scope }: { s: Social; scope: string }) {
             ))}
           </div>
           <MutedNote>
-            Median {s.response_time.median_hours ?? "—"} h, Play Store replies
-            only (the one source with reply times).
+            Median {medianText(s.response_time.median_hours)}, Play Store
+            replies only (the one source with reply times).
           </MutedNote>
         </div>
       </div>
@@ -1043,10 +1068,16 @@ export function SocialOversight({ s, scope }: { s: Social; scope: string }) {
           name="unanswered-negatives.csv"
           max={8}
           head={["Post", "Source", "Issue", "Age", "Reach"]}
-          rows={s.unanswered_negatives.list.map((r) => ({
+          rows={s.unanswered_negatives.list.map((r, i) => ({
             id: r.id,
             overdue: true,
-            cells: [r.id, r.source, r.theme, r.age, r.reach ? "High" : "—"],
+            cells: [
+              `Post ${i + 1}`,
+              r.source,
+              r.theme,
+              r.age,
+              r.reach ? "High" : "—",
+            ],
             csv: [r.id, r.source, r.theme, r.age, r.reach ? "High" : ""],
           }))}
         />
@@ -1061,6 +1092,8 @@ export function SocialOversight({ s, scope }: { s: Social; scope: string }) {
 export function TopComplaints({ rows }: { rows: TopComplaint[] }) {
   const [openId, setOpenId] = useState<string | null>(null);
   const cell = { padding: "6px 8px", textAlign: "left" as const };
+  // One product in every row (a Cards page): the column says nothing, so it is dropped. Kept in the CSV.
+  const showProduct = new Set(rows.map((r) => r.product)).size > 1;
   return (
     <Tile
       id="top-complaints"
@@ -1077,7 +1110,7 @@ export function TopComplaints({ rows }: { rows: TopComplaint[] }) {
             <tr style={{ color: C.textMut, fontSize: 12 }}>
               {[
                 "Theme",
-                "Product",
+                ...(showProduct ? ["Product"] : []),
                 "Complaints",
                 "Oldest open",
                 "Escalation language",
@@ -1095,6 +1128,7 @@ export function TopComplaints({ rows }: { rows: TopComplaint[] }) {
               <TopRow
                 key={r.id}
                 r={r}
+                showProduct={showProduct}
                 open={openId === r.id}
                 toggle={() => setOpenId(openId === r.id ? null : r.id)}
               />
@@ -1129,10 +1163,12 @@ export function TopComplaints({ rows }: { rows: TopComplaint[] }) {
 
 function TopRow({
   r,
+  showProduct,
   open,
   toggle,
 }: {
   r: TopComplaint;
+  showProduct: boolean;
   open: boolean;
   toggle: () => void;
 }) {
@@ -1161,7 +1197,7 @@ function TopRow({
             {r.theme}
           </button>
         </td>
-        <td style={cell}>{r.product}</td>
+        {showProduct ? <td style={cell}>{r.product}</td> : null}
         <td style={{ ...cell, fontFamily: MONO }}>{fmt(r.count)}</td>
         <td style={cell}>{r.oldest_open}</td>
         <td
@@ -1181,7 +1217,7 @@ function TopRow({
       </tr>
       {open ? (
         <tr>
-          <td colSpan={7} style={{ padding: "4px 8px 10px" }}>
+          <td colSpan={showProduct ? 7 : 6} style={{ padding: "4px 8px 10px" }}>
             <div style={{ ...box, fontSize: 13 }}>
               <strong>Evidence (redacted): earliest cases in the period</strong>
               {r.evidence.map((e) => (
@@ -1243,58 +1279,47 @@ export function ServiceMetrics({
       prov="internal"
       tone="cyan"
     >
-      <span
-        style={{
-          alignSelf: "flex-start",
-          fontSize: 12,
-          color: C.amber,
-          border: `1px solid ${tint(C.amber, 0.4)}`,
-          borderRadius: 999,
-          padding: "2px 10px",
-        }}
-      >
-        {s.tag}
-      </span>
-      <div style={cols(3, 180, 10)}>
+      <div style={cols(2, 180, 10)}>
         <div style={box}>
           <Fig
-            label="SDR · same-day resolution"
+            label="Same-day resolution"
             value={s.sdr}
-            of={`${fmtPct(s.sdr_pct)} of ${fmt(s.volume)} interactions`}
+            of={`of ${fmt(s.volume)} interactions · ${fmtPct(s.sdr_pct)}`}
             tone={C.green}
             def="Same-day resolution: of the period's interactions, those closed on the calendar day they came in."
           />
         </div>
         <div style={box}>
           <Fig
-            label="FTR · first-time resolution"
+            label="Resolved first time"
             value={s.ftr}
-            of={`${fmtPct(s.ftr_pct)} of ${fmt(s.resolved)} resolved`}
+            of={`of ${fmt(s.resolved)} resolved · ${fmtPct(s.ftr_pct)}`}
             tone={C.green}
             def="First-time resolution: of the resolved, those closed with no repeat contact on the issue."
           />
         </div>
-        <div style={box}>
-          <Fig
-            label="FTNR · first-time not resolved"
-            value={s.ftnr}
-            of={`${fmtPct(s.ftnr_pct)} of ${fmt(s.resolved)} resolved`}
-            tone={C.amber}
-            def="First-time not resolved: of the resolved, those that needed a further contact first. FTR + FTNR = resolved."
-          />
-        </div>
       </div>
       {businesses?.length ? (
-        <div style={{ overflowX: "auto" }}>
+        // Scrolls inside the tile (2 Dec): about five businesses show, the header stays in place.
+        <div
+          data-testid="service-business-table"
+          style={{
+            overflow: "auto",
+            maxHeight: 232,
+            border: `1px solid ${C.border}`,
+            borderRadius: 10,
+          }}
+        >
           <table
             style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}
           >
             <thead>
               <tr style={{ color: C.textMut, fontSize: 12 }}>
-                <th style={{ ...cell, textAlign: "left" }}>Business</th>
-                <th style={cell}>SDR</th>
-                <th style={cell}>FTR</th>
-                <th style={cell}>FTNR</th>
+                <th style={{ ...cell, ...STICKY_TH, textAlign: "left" }}>
+                  Business
+                </th>
+                <th style={{ ...cell, ...STICKY_TH }}>Same-day resolution</th>
+                <th style={{ ...cell, ...STICKY_TH }}>Resolved first time</th>
               </tr>
             </thead>
             <tbody>
@@ -1310,9 +1335,6 @@ export function ServiceMetrics({
                   </td>
                   <td style={{ ...cell, fontFamily: MONO }}>
                     {fmtPct(b.service.ftr_pct)}
-                  </td>
-                  <td style={{ ...cell, fontFamily: MONO }}>
-                    {fmtPct(b.service.ftnr_pct)}
                   </td>
                 </tr>
               ))}

@@ -47,9 +47,7 @@ function EmailCard({ e }: { e: EscalationEmail }) {
           color: C.textMut,
         }}
       >
-        <span style={{ fontFamily: MONO }}>
-          {e.id} · {fmtDateTime(e.received_at)}
-        </span>
+        <span style={{ fontFamily: MONO }}>{fmtDateTime(e.received_at)}</span>
         <span>
           {e.product_label} · {e.language}
           {e.sender === "proxy" ? " · from the customer's assistant" : ""}
@@ -131,7 +129,7 @@ function EmailCard({ e }: { e: EscalationEmail }) {
                 >
                   Approve and send (agent)
                 </button>
-                <span style={{ fontSize: 12, color: C.textMut }}>
+                <span style={{ fontSize: 12.5, color: C.textMut }}>
                   Draft only: a person approves, edits and sends. LisN never
                   sends.
                 </span>
@@ -162,8 +160,8 @@ export function ActionQueue({ b }: { b: Bundle }) {
     <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
       <Tile prov="internal" accent tone="red">
         <AnswerLine sub="Each email is read against its backend status and the deliverable clock, then sorted into one of six buckets. LisN recommends; people send. It never executes.">
-          {fmt(t.total)} escalation emails in the L2 queue (received{" "}
-          {receivedRange(emails)}):{" "}
+          {fmt(t.total)} escalation emails in the second-level escalation queue
+          (received {receivedRange(emails)}):{" "}
           {t.buckets
             .filter((x) => x.id === "call_today" || x.id === "escalate")
             .map(
@@ -185,7 +183,7 @@ export function ActionQueue({ b }: { b: Bundle }) {
             gap: 8,
           }}
         >
-          {t.buckets.map((x, i) => (
+          {t.buckets.map((x) => (
             <a
               key={x.id}
               href={`#${x.id}`}
@@ -197,9 +195,6 @@ export function ActionQueue({ b }: { b: Bundle }) {
                 padding: "10px 12px",
               }}
             >
-              <div style={{ fontSize: 12.5, color: C.textMut }}>
-                Bucket {i + 1}
-              </div>
               <div
                 style={{
                   fontSize: 14,

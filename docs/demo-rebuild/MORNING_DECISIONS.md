@@ -1743,3 +1743,18 @@ Numbered from NW-D45: NW-D40 to NW-D44 were already used by Pass 2 (§8–11 and
       F1 17/18 and F2 33/35 stand; F3 30/37 and F5 24/36 do not; F6 50/50 stands, the only finding whose fields are shown.
       Precision in `qa/public_findings_precision.md` (counts only, not committed).
     - Map 1: 7 holding, 2 under strain, 4 breaking, 27 no signal. Breaking comes from F1 alone: 2 to 6 F1 posts per cell.
+
+## D34 · HDFC V4: the IndusInd 2 Dec readability pass, ported (user request, 8 Dec)
+
+- The IndusInd V4 pass (IV-72, IV-73; FB-021 to FB-027) was a copy of IndusInd V3, which forks the HDFC pulse code.
+  Its V3 → V4 changes were taken as patches (names normalised: indusind-v3/v4 → hdfc-v3, routes → /hdfc-pulse/v2) and
+  applied to `components/hdfc-v3`, `lib/hdfc-v3` (askAnswers, selectors, a new `defs.ts`) and the HDFC builder
+  (`periods_v3.py`, `v4_blocks.py`). Applied in place on HDFC V4, as asked; the 13 Oct copy and V1 are unchanged.
+- Hand-merged where HDFC's own wording differs: the app-pulse caption (HDFC Bank app and PayZapp), the Digital module's
+  "Where" and "How high" lines, the priority-view cohort names (Ultra sensitive, RBI & Government, Ultra-HNI, Several
+  products), the definitions (Ultra-HNI, not IndusInd's "Pioneer").
+- Data side: the quote cleaner (whole sentences, no thread numbers, ticket numbers or emoji), the thin-slice rule for
+  business negative shares, plain wording ("below the alert level", "48 hours (default)", "lifetime-free" for LTF).
+  `customer_post` is HDFC's own (names HDFC or PayZapp near the start, first person, no news, promotion or advice).
+  HDFC keeps writing `data/out/app_jul_sep/periods.json` (IndusInd's own V4 output folder is not used).
+- Same figures: every reconcile check passes unchanged.

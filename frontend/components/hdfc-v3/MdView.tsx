@@ -20,18 +20,29 @@ export function MdView({ b }: { b: Bundle }) {
       <CustomerPulse p={p} />
       <CxPulse p={p} />
       {/* B11 item 2: open too long at bank level and for each business; the list is one click away. */}
-      <OpenTooLongTile
-        o={p.v4.bank.open_too_long}
-        title="Open too long: the bank and each business"
-        businesses={p.v4.bank.open_too_long.by_business}
-      />
+      {/* Side by side (2 Dec): open too long and the service metrics, bank and each business. */}
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns:
+            "repeat(auto-fit, minmax(min(100%, 640px), 1fr))",
+          gap: 16,
+          alignItems: "stretch",
+        }}
+      >
+        <OpenTooLongTile
+          o={p.v4.bank.open_too_long}
+          title="Open too long: the bank and each business"
+          businesses={p.v4.bank.open_too_long.by_business}
+        />
+        {/* P1: the service-metrics teaser, bank and each business. */}
+        <ServiceMetrics
+          s={p.v4.bank.service}
+          scope="the bank"
+          businesses={p.v4.bank.open_too_long.by_business}
+        />
+      </div>
       <OmbudsmanWatch o={p.ombudsman} p={p} scope="bank" />
-      {/* P1: the service-metrics teaser, bank and each business. */}
-      <ServiceMetrics
-        s={p.v4.bank.service}
-        scope="the bank"
-        businesses={p.v4.bank.open_too_long.by_business}
-      />
       <MorningBrief p={p} />
     </div>
   );

@@ -29,14 +29,20 @@ import {
   tint,
 } from "./primitives";
 import { useFrom } from "./Shell";
-import { hoursLabel } from "./V3Blocks";
+import { channelWords, hoursLabel } from "./V3Blocks";
 
 const COHORT_LABEL: Record<string, string> = {
-  priority_a: "Priority list A",
-  priority_b: "Priority list B",
+  priority_a: "Ultra sensitive",
+  priority_b: "RBI & Government",
   uhni: "Ultra-HNI",
   hni: "HNI",
+  multi: "Several products",
 };
+
+/** Channel as a label on its own: "IVR bot" gains its plain meaning. */
+function channelLabel(label: string): string {
+  return /^ivr bot$/i.test(label) ? "IVR bot (phone menu)" : label;
+}
 const PRODUCT_LABEL: Record<string, string> = {
   cards: "Cards",
   payzapp: "PayZapp and UPI",
@@ -62,14 +68,21 @@ function ageHours(iso: string, now: string): number {
   return (new Date(now).getTime() - new Date(iso).getTime()) / 3.6e6;
 }
 
-function CohortChips({ cohorts }: { cohorts: string[] }) {
+function CohortChips({
+  cohorts,
+  products,
+}: {
+  cohorts: string[];
+  /** How many products the customer holds, so "multi" reads "5 products". */
+  products?: number;
+}) {
   return (
     <span style={{ display: "inline-flex", gap: 4, flexWrap: "wrap" }}>
       {cohorts.map((c) => (
         <span
           key={c}
           style={{
-            fontSize: 12,
+            fontSize: 12.5,
             color: c.startsWith("priority") ? C.red : C.violet,
             border: `1px solid ${tint(c.startsWith("priority") ? C.red : C.violet, 0.35)}`,
             background: tint(c.startsWith("priority") ? C.red : C.violet, 0.08),
@@ -78,7 +91,9 @@ function CohortChips({ cohorts }: { cohorts: string[] }) {
             whiteSpace: "nowrap",
           }}
         >
-          {COHORT_LABEL[c] ?? c}
+          {c === "multi" && products
+            ? `${products} products`
+            : (COHORT_LABEL[c] ?? c)}
         </span>
       ))}
     </span>
@@ -106,7 +121,8 @@ export function PriorityView({ b }: { b: Bundle }) {
     (s, c) => s + c.customers_with_open_issue,
     0,
   );
-  const over24 = all.find((c) => c.id === "priority_a")?.open_over_24h ?? 0;
+  const listA = all.find((c) => c.id === "priority_a");
+  const over24 = listA?.open_over_24h ?? 0;
   const rmShould = lists.reduce((s, c) => s + c.rm_should_know, 0);
   const rmDid = lists.reduce((s, c) => s + c.rm_notified_today, 0);
   const hi = v.high_impact;
@@ -125,9 +141,10 @@ export function PriorityView({ b }: { b: Bundle }) {
           }
         >
           {fmt(openCustomers)} customers on the bank&apos;s priority lists have
-          an issue open this morning; {fmt(over24)} issues on list A have been
-          open for more than 24 hours. RMs have been told about {fmt(rmDid)} of
-          the {fmt(rmShould)} customers with an RM alert due.
+          an issue open this morning; {fmt(over24)} issues on the{" "}
+          {listA?.label ?? COHORT_LABEL.priority_a} list have been open for more
+          than 24 hours. RMs have been told about {fmt(rmDid)} of the{" "}
+          {fmt(rmShould)} customers with an RM alert due.
         </AnswerLine>
       </Tile>
 
@@ -164,25 +181,25 @@ export function PriorityView({ b }: { b: Bundle }) {
             >
               <Stat label="Open issues" value={fmt(c.open)} color={C.amber} />
               <Stat
-                label="Over 5 h"
+                label="Open over 5 hours"
                 value={fmt(c.open_over_5h)}
                 color={C.amber}
               />
               <Stat
-                label="Over 24 h"
+                label="Open over 24 hours"
                 value={fmt(c.open_over_24h)}
                 color={C.red}
               />
             </div>
             <div
               data-testid="waiting"
+              title="Illustrative: a resolution was sent, so these are not counted as open."
               style={{ fontSize: 13, color: C.textSec }}
             >
               Waiting on customer:{" "}
               <strong style={{ color: C.text }}>
                 {fmt(c.waiting_on_customer)}
-              </strong>{" "}
-              (illustrative; a resolution was sent, so not counted as open)
+              </strong>
             </div>
             <Table
               head={["Negative contacts by channel, since 1 Jul", ""]}
@@ -267,18 +284,27 @@ export function PriorityView({ b }: { b: Bundle }) {
                     fontWeight: 650,
                   }}
                 >
-                  {p.persona}
+                  {p.persona.replace(/^Persona\s+/, "")}
                   <div
-                    style={{ fontSize: 12, color: C.textMut, fontFamily: MONO }}
+                    style={{
+                      fontSize: 12.5,
+                      color: C.textMut,
+                      fontFamily: MONO,
+                    }}
                   >
                     {p.masked_id}
                   </div>
                 </Link>,
-                <CohortChips key="k" cohorts={p.cohorts} />,
+                <CohortChips
+                  key="k"
+                  cohorts={p.cohorts}
+                  products={p.products.length}
+                />,
                 p.products.map((x) => PRODUCT_LABEL[x] ?? x).join(", "),
                 <span key="l">
                   <span style={{ color: C.textMut }}>
-                    {fmtDateTime(p.latest.at)} · {latestStep.channel_label}
+                    {fmtDateTime(p.latest.at)} ·{" "}
+                    {channelLabel(latestStep.channel_label)}
                     {latestStep.sender === "proxy" ? " · assistant" : ""}
                   </span>
                   <div>{p.latest.summary}</div>
@@ -300,11 +326,8 @@ export function PriorityView({ b }: { b: Bundle }) {
                     : hoursLabel(p.oldest_open_hours)}
                 </span>,
                 latestStep.team,
-                <span key="rm">
-                  {p.rm_id}
-                  <div style={{ fontSize: 12, color: rmColor(p) }}>
-                    {rmStatus(p)}
-                  </div>
+                <span key="rm" style={{ color: rmColor(p) }}>
+                  {rmStatus(p)}
                 </span>,
                 <Link key="go" href={href} aria-label={`Open ${p.persona}`}>
                   <ChevronRight size={16} color={C.textMut} />
@@ -380,10 +403,9 @@ export function PriorityView({ b }: { b: Bundle }) {
               <strong style={{ color: C.text }}>
                 The bank&apos;s priority lists
               </strong>{" "}
-              (lists A and B here, until the bank&apos;s own name for them is
-              confirmed): maintained by the bank, for whatever reason the bank
-              chooses. LisN reads the list; it does not store why a customer is
-              on it.
+              (Ultra sensitive and RBI &amp; Government here): maintained by the
+              bank, for whatever reason the bank chooses. LisN reads the list;
+              it does not store why a customer is on it.
             </li>
             <li>
               <strong style={{ color: C.text }}>Linked contacts</strong>: an
@@ -559,7 +581,7 @@ function StepRow({
           </span>
           <span>·</span>
           <span style={{ color: C.text, fontWeight: 650 }}>
-            {s.channel_label}
+            {channelLabel(s.channel_label)}
           </span>
           <span>·</span>
           <span>
@@ -628,7 +650,6 @@ export function CustomerTrail({ b, id }: { b: Bundle; id: string }) {
   const openSteps = p.trail.filter((s) => s.status === "open");
   const oldest = openSteps[0];
   const events = p.trail.filter((s) => s.event).length;
-  const contactId = p.trail.find((s) => s.contact_id)?.contact_id;
   // Callback owner: the product owner of the oldest open item (review finding #36).
   const callbackOwner = oldest
     ? (b.products.rows.find((r) => r.id === oldest.product)?.owner ?? "cx")
@@ -669,15 +690,24 @@ export function CustomerTrail({ b, id }: { b: Bundle; id: string }) {
             )
           }
         >
-          {p.persona} ({p.masked_id}): {openSteps.length} open{" "}
-          {openSteps.length === 1 ? "item" : "items"}
-          {oldest
-            ? `, the oldest open for ${hoursLabel(ageHours(oldest.at, now))}`
-            : ""}
-          .
-          {onList && openSteps.length
-            ? " Working priority target, to confirm with the bank: first response in 5 hours, closure in 24."
-            : ""}
+          {p.persona} ({p.masked_id}):{" "}
+          {openSteps.length === 1 && oldest
+            ? `one open item, open ${hoursLabel(ageHours(oldest.at, now))}${
+                onList
+                  ? ageHours(oldest.at, now) > 24
+                    ? ", past the 24-hour closure target"
+                    : ", inside the 24-hour closure target"
+                  : ""
+              }.`
+            : `${openSteps.length} open items${
+                oldest
+                  ? `, the oldest open for ${hoursLabel(ageHours(oldest.at, now))}`
+                  : ""
+              }.${
+                onList && openSteps.length
+                  ? " Working priority target, to confirm with the bank: first response in 5 hours, closure in 24."
+                  : ""
+              }`}
         </AnswerLine>
       </Tile>
 
@@ -706,13 +736,13 @@ export function CustomerTrail({ b, id }: { b: Bundle; id: string }) {
           <Field label="Products">
             {p.products.map((x) => PRODUCT_LABEL[x] ?? x).join(", ")}
           </Field>
-          <Field label="RM">
-            <span style={{ fontFamily: MONO }}>{p.rm_id}</span> ·{" "}
+          <Field label="RM alert">
+            Relationship manager ·{" "}
             <span style={{ color: rmColor(p) }}>{rmStatus(p)}</span>
           </Field>
           <Field label="Linked contacts">
             {p.proxy_contacts
-              ? `An assistant${contactId ? ` (contact ${contactId})` : ""}, linked through the bank's own contact records`
+              ? "An assistant, linked via the bank's contact records"
               : "None"}
           </Field>
         </div>
@@ -777,7 +807,7 @@ export function CustomerTrail({ b, id }: { b: Bundle; id: string }) {
           <ActionBox
             icon={<BellRing size={16} />}
             title="Alert the RM"
-            body={`CRM task for ${p.rm_id}: ${openSteps.length} open ${openSteps.length === 1 ? "item" : "items"} across ${[...new Set(openSteps.map((s) => s.team))].join(" and ") || "no team"}. Call the customer today with the full history.`}
+            body={`Task for the relationship manager: ${openSteps.length} open ${openSteps.length === 1 ? "item" : "items"} across ${[...new Set(openSteps.map((s) => s.team))].join(" and ") || "no team"}. Call the customer today with the full history.`}
             owner="rm"
           />
           <ActionBox
@@ -790,12 +820,14 @@ export function CustomerTrail({ b, id }: { b: Bundle; id: string }) {
             }
             owner={callbackOwner}
           />
-          <ActionBox
-            icon={<Route size={16} />}
-            title="Route to the account owner"
-            body={`One owner for the customer across ${teams.size} ${teams.size === 1 ? "team" : "teams"}: the relationship manager holds it; the others see the history and hand off, rather than start again.`}
-            owner="rm"
-          />
+          {teams.size > 1 ? (
+            <ActionBox
+              icon={<Route size={16} />}
+              title="Route to the account owner"
+              body={`One owner for the customer across ${teams.size} teams: the relationship manager holds it; the others see the history and hand off, rather than start again.`}
+              owner="rm"
+            />
+          ) : null}
         </div>
         {p.rm_id ? (
           <div
@@ -820,17 +852,17 @@ export function CustomerTrail({ b, id }: { b: Bundle; id: string }) {
                 marginBottom: 4,
               }}
             >
-              Mock: CRM task (not sent)
+              Draft task for the relationship manager (not sent)
             </div>
-            <strong style={{ color: C.text }}>To:</strong> {p.rm_id} ·{" "}
-            <strong style={{ color: C.text }}>Customer:</strong> {p.masked_id} ·{" "}
-            <strong style={{ color: C.text }}>Due:</strong> today, 10:45
+            <strong style={{ color: C.text }}>To:</strong> relationship manager
+            · <strong style={{ color: C.text }}>Customer:</strong> {p.masked_id}{" "}
+            · <strong style={{ color: C.text }}>Due:</strong> today, 10:45
             <br />
             {openSteps.length} open {openSteps.length === 1 ? "item" : "items"}:{" "}
             {openSteps
               .map(
                 (s) =>
-                  `${s.theme_label.toLowerCase()} (${s.channel_label.toLowerCase()})`,
+                  `${s.theme_label.toLowerCase()} (${channelWords(s.channel_label)})`,
               )
               .join("; ") || "none"}
             . Suggested: call the customer, confirm what has been done, and

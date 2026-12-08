@@ -22,13 +22,7 @@ import {
 import Link from "next/link";
 import { type ReactNode, useState } from "react";
 import type { DrillDownId } from "@/lib/hdfc-v3/drilldowns";
-import {
-  fmt,
-  fmtCompact,
-  fmtDate,
-  fmtPct,
-  fmtSigned,
-} from "@/lib/hdfc-v3/format";
+import { fmt, fmtDate, fmtPct, fmtSigned } from "@/lib/hdfc-v3/format";
 import type {
   Category,
   CategoryFigures,
@@ -68,6 +62,7 @@ import {
   WeeklyBars,
 } from "./primitives";
 import {
+  InfoTip,
   InteractionHierarchy,
   OpenTooLongTile,
   Phase2Note,
@@ -75,23 +70,31 @@ import {
   ServiceMetrics,
   SocialOversight,
   setOwnerRoles,
-  TeamRolesUpload,
   TodaysToClose,
   TopComplaints,
 } from "./V4";
+
+/** "all 4 on X" when one source has them all, else "X 3 · Reddit 1". */
+const bySourceLine = (by: Record<string, number>, total: number) => {
+  const xs = Object.entries(by);
+  if (!xs.length) return "none";
+  if (xs.length === 1) return `all ${fmt(total)} on ${xs[0][0]}`;
+  return xs.map(([k, v]) => `${k} ${fmt(v)}`).join(" · ");
+};
 
 const pct = (a: number | null | undefined, b: number) =>
   a === null || a === undefined || !b ? null : (100 * a) / b;
 
 const CARDS = "/hdfc-pulse/v2/business/cards";
 
-/** A short quote, or a matching-height placeholder so tiles in a row end at the same line. */
+/** A short quote; nothing when the period has none. */
 function QuoteLine({ q }: { q: Quote | null }) {
+  if (!q) return null;
   return (
     <div
       style={{
         fontSize: 13,
-        color: q ? C.textSec : C.textMut,
+        color: C.textSec,
         borderLeft: `2px solid ${C.border}`,
         paddingLeft: 8,
         lineHeight: 1.45,
@@ -101,17 +104,11 @@ function QuoteLine({ q }: { q: Quote | null }) {
         overflow: "hidden",
       }}
     >
-      {q ? (
-        <>
-          &ldquo;{q.summary}&rdquo;
-          <span style={{ color: C.textMut }}>
-            {" "}
-            · {q.source_label}, {fmtDate(q.date)}
-          </span>
-        </>
-      ) : (
-        "No quote in this period."
-      )}
+      &ldquo;{q.summary}&rdquo;
+      <span style={{ color: C.textMut }}>
+        {" "}
+        · {q.source_label}, {fmtDate(q.date)}
+      </span>
     </div>
   );
 }
@@ -163,9 +160,9 @@ export function IssuePulse({ p }: { p: Period }) {
             style={{ ...box, gridTemplateColumns: "repeat(4, minmax(0, 1fr))" }}
           >
             <Dial
-              value={100}
+              ring={false}
+              value={null}
               color={C.violet}
-              centre={fmtCompact(i.volume)}
               big={fmt(i.volume)}
               label="Volume"
               sub={<TrendChip pct={i.change_pct} label={p.compare} />}
@@ -186,7 +183,7 @@ export function IssuePulse({ p }: { p: Period }) {
               value={pct(i.not_responded_48h, i.volume)}
               color={C.red}
               big={na ? "—" : fmt(i.not_responded_48h)}
-              label="Not responded to in 48h+"
+              label="No reply after 48 hours"
               sub={na ? "needs 48 hours" : undefined}
             />
           </div>
@@ -216,9 +213,9 @@ export function IssuePulse({ p }: { p: Period }) {
               tone="amber"
             />
             <Kpi
-              label="TAT-related"
+              label="Has a delivery timeline"
               value={tileFigure(p.cards.service_full.tat_related.contacts)}
-              sub={`${fmtPct(p.cards.service_full.tat_related.share)} carry a delivery timeline`}
+              sub={`of ${fmt(i.volume)} contacts · ${fmtPct(p.cards.service_full.tat_related.share)}`}
             />
           </div>
         </div>
@@ -228,38 +225,39 @@ export function IssuePulse({ p }: { p: Period }) {
             style={{ ...box, gridTemplateColumns: "repeat(3, minmax(0, 1fr))" }}
           >
             <Dial
-              value={100}
+              ring={false}
+              value={null}
               color={C.cyan}
-              centre={fmtCompact(e.volume)}
               big={fmt(e.volume)}
               label="Volume"
               sub={<TrendChip pct={e.change_pct} label="stores and forums" />}
             />
             <Dial
-              value={e.positive_share}
-              color={C.green}
-              big={`${fmt(e.positive)} / ${fmt(e.negative)}`}
-              label="Positive / negative"
-              sub={`${fmtPct(e.negative_share)} negative`}
+              value={e.negative_share}
+              color={C.red}
+              big={fmt(e.negative)}
+              label="Public negatives"
+              sub={`negative of ${fmt(e.volume)} · ${fmtPct(e.negative_share)} source-weighted`}
             />
             <Dial
               value={pct(e.responded.responded, e.responded.reviews)}
               color={C.violet}
-              big={
-                e.responded.reviews
-                  ? `${fmt(e.responded.responded)} of ${fmt(e.responded.reviews)}`
-                  : "—"
-              }
+              big={e.responded.reviews ? fmt(e.responded.responded) : "—"}
               label="Responded"
+              sub={
+                e.responded.reviews
+                  ? `of ${fmt(e.responded.reviews)} Play Store reviews`
+                  : undefined
+              }
             />
           </div>
           <div
             style={{ ...box, gridTemplateColumns: "repeat(3, minmax(0, 1fr))" }}
           >
             <Dial
-              value={100}
+              ring={false}
+              value={null}
               color={C.amber}
-              centre={fmtCompact(hi.volume)}
               big={fmt(hi.volume)}
               label="High impact"
             />
@@ -267,7 +265,7 @@ export function IssuePulse({ p }: { p: Period }) {
               value={hi.positive_share}
               color={C.green}
               big={`${fmt(hi.positive)} / ${fmt(hi.negative)}`}
-              label="High impact + / −"
+              label="High impact, positive / negative"
             />
             <Dial
               value={pct(hi.escalation, hi.volume)}
@@ -410,7 +408,7 @@ function CategoryRow({
             }}
           >
             {c.owner}
-            {c.tat_related ? " · TAT-related" : ""}
+            {c.tat_related ? " · has a delivery timeline" : ""}
             <RiskPill r={risk} />
           </span>
         </span>
@@ -462,10 +460,10 @@ const HEAD: [string, string, string][] = [
   ["ires", "Resolved", IN],
   ["iopen", "Open", IN],
   ["iwait", "Waiting on customer", IN],
-  ["i48", "Not responded to in 48h+", IN],
+  ["i48", "No reply after 48 hours", IN],
   ["iesc", "Escalations", IN],
   ["evol", "Volume", EX],
-  ["epn", "+ / −", EX],
+  ["epn", "Positive / negative", EX],
   ["eresp", "Responded", EX],
   ["ehi", "High impact", EX],
   ["eesc", "Escalations", EX],
@@ -874,7 +872,7 @@ function QuestionCards({ p }: { p: Period }) {
         icon={<Shield size={18} />}
         title="What is the market saying about us?"
         micro="Themes · Rising · App pulse"
-        answer={`${riser ? `${riser.label} is rising fastest (share of voice ${fmtSigned(riser.share_change_pct)} ${p.compare}).` : "No Cards theme is rising by the 30% rule in this period."} ${mk.reach.volume ? `${fmt(mk.reach.volume)} posts with reach.` : "No posts with reach."}`}
+        answer={`${riser ? `${riser.label} is rising fastest (share of voice ${fmtSigned(riser.share_change_pct)} ${p.compare}).` : "No Cards theme is rising past the alert level in this period."} ${mk.reach.volume ? `${fmt(mk.reach.volume)} posts with reach.` : "No posts with reach."}`}
         headlineLabel="Public posts and reviews"
         headline={fmt(c.external.volume)}
         caption={`About Cards, in the period: X, Reddit, forums, Play Store, App Store. ${fmt(c.external.escalation)} use escalation language.`}
@@ -920,7 +918,7 @@ function QuestionCards({ p }: { p: Period }) {
         answer={`${fmt(sv.missed_timelines.total)} public Cards posts describe a missed timeline; ${fmt(sv.transparency.count)} ask where something is; ${fmt(sv.public_escalation)} use escalation language.`}
         headlineLabel="Missed timelines heard"
         headline={fmt(sv.missed_timelines.total)}
-        caption={`Public posts in the period, by request type on the drill-down. Inside the bank: ${late === null ? "the 48-hour figure needs 48 hours" : `${fmt(late)} Cards contacts not responded to in 48h+`}.`}
+        caption={`Public posts in the period, by request type on the drill-down. Inside the bank: ${late === null ? "the 48-hour figure needs 48 hours" : `${fmt(late)} Cards contacts with no reply after 48 hours`}.`}
         gauges={[
           {
             label: "Repeat contact",
@@ -945,7 +943,7 @@ function QuestionCards({ p }: { p: Period }) {
             color: C.red,
           },
           {
-            label: "TAT-related contacts",
+            label: "Contacts with a delivery timeline",
             value: fmt(sv.tat_related.contacts),
             sub: `${fmtPct(sv.tat_related.share)} of Cards contacts · ${fmt(sv.tat_related.open)} open`,
             color: C.amber,
@@ -1023,7 +1021,11 @@ export function RepeatPanel({ p }: { p: Period }) {
               ),
             )}
             color={C.amber}
-            sub={`${fmt(r.internal_repeat)} internal repeats of ${fmt(r.contacts)} contacts · ${fmt(r.public_repeat)} public`}
+            sub={
+              <span style={{ fontSize: 12.5 }}>
+                {`${fmt(r.internal_repeat)} of ${fmt(r.contacts)} contacts · ${r.contacts ? Math.round((100 * r.internal_repeat) / r.contacts) : 0}%${r.public_repeat ? ` · ${fmt(r.public_repeat)} public` : ""}`}
+              </span>
+            }
           />
         ))}
       </div>
@@ -1032,6 +1034,8 @@ export function RepeatPanel({ p }: { p: Period }) {
 }
 
 export function StoresPanel({ p }: { p: Period }) {
+  // A store with fewer than five Cards reviews says too little to show.
+  const stores = p.cards.stores.filter((st) => st.reviews >= 5);
   return (
     <Tile
       id="market-stores"
@@ -1039,8 +1043,13 @@ export function StoresPanel({ p }: { p: Period }) {
       sub="Cards reviews, one store at a time: top complaints, feature requests and the existing features customers praise."
       prov="public"
     >
+      {stores.length === 0 ? (
+        <MutedNote>
+          Too few Cards reviews on any store in this period to read much into.
+        </MutedNote>
+      ) : null}
       <div style={SPLIT}>
-        {p.cards.stores.map((st) => (
+        {stores.map((st) => (
           <div
             key={st.store}
             style={{
@@ -1051,10 +1060,11 @@ export function StoresPanel({ p }: { p: Period }) {
             }}
           >
             <strong>
-              {st.label}: {fmt(st.reviews)} Cards reviews
+              {st.label}: {fmt(st.reviews)} Cards review
+              {st.reviews === 1 ? "" : "s"}
               {st.avg_rating === null
                 ? ""
-                : ` · ${st.avg_rating.toFixed(1)}★ · ${fmtPct(st.share_positive)} 4–5★`}
+                : ` · ${st.avg_rating.toFixed(1)}★ · ${fmtPct(st.share_positive)} rated 4–5★`}
             </strong>
             <Table
               head={["", "Top three"]}
@@ -1080,16 +1090,9 @@ export function StoresPanel({ p }: { p: Period }) {
                 ],
               ]}
             />
-            {st.reviews < 5 ? (
-              <MutedNote>
-                Too few Cards reviews on this store in this period to read much
-                into.
-              </MutedNote>
-            ) : (
-              <MutedNote>
-                Reviews tagged to Cards on this store in the period.
-              </MutedNote>
-            )}
+            <MutedNote>
+              Reviews tagged to Cards on this store in the period.
+            </MutedNote>
           </div>
         ))}
       </div>
@@ -1176,11 +1179,6 @@ export function Happy({ p }: { p: Period }) {
             sub="source-weighted"
             tone="amber"
           />
-          <Kpi
-            label="Sources"
-            value={String(h.by_source.length)}
-            sub={h.by_source.map((s) => s.label).join(", ")}
-          />
         </div>
         <Table
           head={[
@@ -1228,30 +1226,17 @@ export function Happy({ p }: { p: Period }) {
         sub={`Net sentiment of Cards public voice per ${p.id === "all" ? "week" : "period of the same length"}, source-weighted. Dashed line: the average of the points shown.`}
         prov="public"
       >
-        <div style={SPLIT}>
-          <TrendLine
-            data={trend}
-            xKey="w"
-            yKey="net"
-            reference={Math.round(reference)}
-            referenceLabel="Average"
-            height={TREND_HEIGHT}
-            yLabel="Net sentiment"
-            xLabel="Period ending"
-            domain={[-100, 100]}
-          />
-          <div style={{ maxHeight: TREND_HEIGHT, overflowY: "auto" }}>
-            <Table
-              head={["Period ending", "Items", "Net"]}
-              align={["left", "right", "right"]}
-              rows={h.weekly_net.map((x) => [
-                fmtDate(x.end),
-                fmt(x.items),
-                fmtSigned(x.net, "", 0),
-              ])}
-            />
-          </div>
-        </div>
+        <TrendLine
+          data={trend}
+          xKey="w"
+          yKey="net"
+          reference={Math.round(reference)}
+          referenceLabel="Average"
+          height={TREND_HEIGHT}
+          yLabel="Net sentiment"
+          xLabel="Period ending"
+          domain={[-100, 100]}
+        />
       </Tile>
 
       <Tile
@@ -1354,7 +1339,7 @@ export function Market({ p }: { p: Period }) {
             "Negative",
             "Negative share",
             "Escalation language",
-            "Share of voice",
+            "Change in share of voice",
           ]}
           align={["left", "right", "right", "right", "right", "right"]}
           rows={mk.themes
@@ -1484,7 +1469,7 @@ export function Market({ p }: { p: Period }) {
             <Kpi
               label="With reach"
               value={fmt(s.high_impact)}
-              sub="high-impact public posts"
+              sub="posts"
               tone="amber"
             />
             <Kpi
@@ -1523,17 +1508,13 @@ export function Market({ p }: { p: Period }) {
           <Kpi
             label="Posts with reach"
             value={fmt(r.volume)}
-            sub={
-              Object.entries(r.by_source)
-                .map(([k, v]) => `${k} ${fmt(v)}`)
-                .join(" · ") || "none"
-            }
+            sub={bySourceLine(r.by_source, r.volume)}
             tone="amber"
           />
           <Kpi
             label="Positive / negative"
             value={`${fmt(r.positive)} / ${fmt(r.negative)}`}
-            sub="of the posts with reach"
+            sub="posts"
           />
           <Kpi
             label="Escalation language"
@@ -1580,8 +1561,8 @@ export function Service({ p }: { p: Period }) {
       <Tile
         id="service-handling"
         title={titled("How Cards contacts were handled", p)}
-        sub="The bank's own Cards contacts in the period."
-        prov="internal"
+        sub="The bank's own Cards contacts in the period, and service complaints in public."
+        prov={["internal", "public"]}
       >
         <div
           style={{
@@ -1592,12 +1573,12 @@ export function Service({ p }: { p: Period }) {
         >
           <Kpi
             label="Resolved"
-            value={fmtPct(pct(sr.resolved, sr.volume))}
-            sub={`${fmt(sr.resolved)} of ${fmt(sr.volume)} contacts`}
+            value={fmt(sr.resolved)}
+            sub={`of ${fmt(sr.volume)} contacts · ${fmtPct(pct(sr.resolved, sr.volume))}`}
             tone="green"
           />
           <Kpi
-            label="Open over 48 h"
+            label="Open over 48 hours"
             value={sr.open_too_long === null ? "—" : fmt(sr.open_too_long)}
             sub={sr.open_too_long === null ? "needs 48 hours" : "still open"}
             tone="red"
@@ -1607,14 +1588,19 @@ export function Service({ p }: { p: Period }) {
             value={
               sr.median_first_response_hours_written === null
                 ? "—"
-                : `${sr.median_first_response_hours_written} h`
+                : `${sr.median_first_response_hours_written} hours`
             }
-            sub="median, email / WhatsApp / social"
+            sub="median, email, WhatsApp and social"
           />
           <Kpi
-            label="TAT-related contacts"
+            label="Contacts with a delivery timeline"
             value={fmt(sv.tat_related.contacts)}
-            sub={`${fmtPct(sv.tat_related.share)} of contacts · ${fmt(sv.tat_related.open)} open`}
+            sub={
+              <>
+                of {fmt(sr.volume)} contacts · {fmtPct(sv.tat_related.share)}{" "}
+                <InfoTip text={`${fmt(sv.tat_related.open)} still open`} />
+              </>
+            }
             tone="amber"
           />
           <Kpi
@@ -1746,7 +1732,7 @@ export function Service({ p }: { p: Period }) {
             <Kpi
               label="Public posts"
               value={fmt(sv.transparency.count)}
-              sub={`${fmtPct(sv.transparency.share)} of Cards posts, source-weighted`}
+              sub={`of ${fmt(p.cards.external.volume)} Cards posts · ${fmtPct(pct(sv.transparency.count, p.cards.external.volume))}`}
               tone="amber"
             />
             <div style={{ fontSize: 13.5, color: C.textSec }}>
@@ -1807,25 +1793,12 @@ export function Service({ p }: { p: Period }) {
         prov="public"
       >
         <div style={SPLIT}>
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
-              gap: 8,
-            }}
-          >
-            <Kpi
-              label="Posts"
-              value={fmt(sv.missed_timelines.total)}
-              sub="describe a missed timeline"
-              tone="red"
-            />
-            <Kpi
-              label="Request types"
-              value={String(sv.missed_timelines.rows.length)}
-              sub="named in those posts"
-            />
-          </div>
+          <Kpi
+            label="Posts"
+            value={fmt(sv.missed_timelines.total)}
+            sub="describe a missed timeline"
+            tone="red"
+          />
           <Table
             head={["Request type", "Posts"]}
             align={["left", "right"]}
@@ -1893,7 +1866,6 @@ export function ServiceDeliveryView({ b }: { b: Bundle }) {
         <ServiceMetrics s={p.v4.cards.service} scope="Cards" />
       ) : null}
       {/* P1: load the team's roles; Assign offers them everywhere. */}
-      <TeamRolesUpload />
       <Phase2Note />
     </div>
   );
@@ -1913,10 +1885,10 @@ export function CardsDrillDown({ b, id }: { b: Bundle; id: DrillDownId }) {
 /** Every other product: its business view is not built yet (30 Sep review scope: Cards only). */
 export function ComingSoon({ label }: { label: string }) {
   return (
-    <Tile title={`${label}: business view`} prov="internal">
+    <Tile title={`${label}: business view`} prov={[]} tone="violet">
       <MutedNote>
-        Coming soon. The Cards business view is the first; the others follow the
-        same layout once it is agreed.
+        The Cards business view is the first; the others follow the same layout
+        once it is agreed.
       </MutedNote>
       <Link href={CARDS} style={{ color: C.brandInk, fontSize: 14 }}>
         Open the Cards business view

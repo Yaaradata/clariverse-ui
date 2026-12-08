@@ -21,7 +21,6 @@ import {
   MutedNote,
   OwnerChip,
   ProvenanceTag,
-  RungChip,
   STATUS_TONE,
   Status,
   Table,
@@ -29,13 +28,19 @@ import {
   tint,
   WeeklyBars,
 } from "./primitives";
+import { EscalationChip, escalationWords } from "./V3Blocks";
 
-const PILLAR: Record<string, string> = {
-  availability: "Availability",
-  experience: "Experience",
-  data_intimacy: "Data intimacy",
-  security: "Security",
-};
+/** True when the full quote already opens with the summary, so showing both would say it twice. */
+function quoteStartsWith(quote: string | undefined, summary: string): boolean {
+  if (!quote || !summary) return false;
+  const norm = (x: string) =>
+    x
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, " ")
+      .trim();
+  const s = norm(summary);
+  return s.length > 0 && norm(quote).startsWith(s);
+}
 const BUSINESS: Record<string, string> = {
   retail_banking: "Retail banking",
   cards: "Cards",
@@ -152,16 +157,18 @@ export function EvidenceList({ items }: { items: Evidence[] }) {
               {e.rating ? ` · ${e.rating}★` : ""} · {fmtDate(e.created_at)}
             </span>
           </div>
-          <div
-            style={{
-              fontSize: 14.5,
-              color: C.text,
-              fontWeight: 600,
-              lineHeight: 1.45,
-            }}
-          >
-            {e.summary}
-          </div>
+          {quoteStartsWith(e.redacted_text, e.summary) ? null : (
+            <div
+              style={{
+                fontSize: 14.5,
+                color: C.text,
+                fontWeight: 600,
+                lineHeight: 1.45,
+              }}
+            >
+              {e.summary}
+            </div>
+          )}
           <div style={{ fontSize: 13.5, color: C.textSec, lineHeight: 1.55 }}>
             {e.title ? <strong>{e.title} · </strong> : null}
             {e.redacted_text}
@@ -198,7 +205,7 @@ function ThemeSignal({ b, t }: { b: Bundle; t: Theme }) {
         <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
           <Status value={status} />
           <OwnerChip owner={t.owner} />
-          <RungChip rung={t.rung} />
+          <EscalationChip rung={t.rung} />
           <ActionChip action={status === "improving" ? "Monitor" : t.action} />
         </div>
         <Section n={1} title="What">
@@ -218,11 +225,15 @@ function ThemeSignal({ b, t }: { b: Bundle; t: Theme }) {
               gap: 8,
             }}
           >
-            <Kpi
-              label="First seen in window"
-              value={fmtDate(t.first_seen)}
-              sub={`latest ${fmtDate(t.latest)}`}
-            />
+            <div
+              title={`First seen in the window ${fmtDate(t.first_seen)}; latest ${fmtDate(t.latest)}.`}
+            >
+              <Kpi
+                label="Volume"
+                value={`${fmt(t.count)} posts`}
+                sub={`${fmtPct(t.share_negative)} negative`}
+              />
+            </div>
             <Kpi
               label="Trend"
               value={
@@ -233,7 +244,7 @@ function ThemeSignal({ b, t }: { b: Bundle; t: Theme }) {
               sub={
                 t.trend_mode === "vs_baseline"
                   ? "vs baseline"
-                  : "trend within window"
+                  : `${halfLabel(t.trend.second_half_dates)} vs ${halfLabel(t.trend.first_half_dates)}`
               }
               tone={
                 t.rise_pct === null
@@ -251,14 +262,21 @@ function ThemeSignal({ b, t }: { b: Bundle; t: Theme }) {
             />
           </div>
           <WeeklyBars data={t.weekly} height={170} />
-          <BaselineCaption>
-            {t.trend_mode === "vs_baseline" && t.vs_baseline
-              ? `vs baseline: ${t.vs_baseline.window_share}% of store reviews in the window against ${t.vs_baseline.baseline_share}% in the 26 weeks before the window.`
-              : t.trend_mode === "insufficient"
-                ? "Most items come from sources that start or change collection mid-window (store exports from late July, Reddit from 1 Sep), so no trend is claimed."
-                : `Trend within window: ${t.trend.second_half} items (${halfLabel(t.trend.second_half_dates)}) vs ${t.trend.first_half} (${halfLabel(t.trend.first_half_dates)}), compared as a source-weighted share of trend-basis posts in each half (each source by its share of the window; Reddit, whose collector changed on 1 Sep, is left out).`}{" "}
-            Seasonal check: in discovery, using your history.
-          </BaselineCaption>
+          <div
+            title={
+              t.trend_mode === "trend_within_window"
+                ? "Compared as a source-weighted share of trend-basis posts in each half: each source counts by its share of the window; Reddit, whose collector changed on 1 Sep, is left out. Seasonal check: in discovery, using your history."
+                : "Seasonal check: in discovery, using your history."
+            }
+          >
+            <BaselineCaption>
+              {t.trend_mode === "vs_baseline" && t.vs_baseline
+                ? `vs baseline: ${t.vs_baseline.window_share}% of store reviews in the window against ${t.vs_baseline.baseline_share}% in the 26 weeks before the window.`
+                : t.trend_mode === "insufficient"
+                  ? "Most items come from sources that start or change collection mid-window (store exports from late July, Reddit from 1 Sep), so no trend is claimed."
+                  : `${fmt(t.trend.second_half)} posts (${halfLabel(t.trend.second_half_dates)}) vs ${fmt(t.trend.first_half)} (${halfLabel(t.trend.first_half_dates)}).`}
+            </BaselineCaption>
+          </div>
           <MutedNote>
             One problem counted once: each post or review counts once for this
             theme, however many phrasings it uses. Reposts and near-duplicates
@@ -267,10 +285,6 @@ function ThemeSignal({ b, t }: { b: Bundle; t: Theme }) {
         </Section>
         <Section n={3} title="Where">
           <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
-            <span style={{ fontSize: 14 }}>
-              Pillar: {PILLAR[t.pillar] ?? t.pillar}
-            </span>
-            <span style={{ fontSize: 14, color: C.textMut }}>·</span>
             <span style={{ fontSize: 14 }}>
               Business:{" "}
               {Object.entries(t.by_business)
@@ -294,8 +308,8 @@ function ThemeSignal({ b, t }: { b: Bundle; t: Theme }) {
         </Section>
         <Section n={4} title="How high">
           <div style={{ fontSize: 15, color: C.textSec, lineHeight: 1.5 }}>
-            Highest rung heard: <strong>{t.rung}</strong>.{" "}
-            {fmt(t.escalation_count)} items ({fmtPct(t.share_escalation)})
+            Highest escalation heard: <strong>{escalationWords(t.rung)}</strong>
+            . {fmt(t.escalation_count)} items ({fmtPct(t.share_escalation)})
             mention the RBI, the ombudsman, a court or a complaint number;{" "}
             {fmt(t.repeat_count)} say they have raised it before.
           </div>

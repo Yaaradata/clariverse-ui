@@ -1163,11 +1163,7 @@
       "count": 2,
       "source": "public"
      },
-     "anecdote": {
-      "summary": "Asks for the status of a case and when they will get their money back.",
-      "source_label": "X",
-      "date": "2026-09-28"
-     }
+     "anecdote": null
     },
     {
      "id": "accounts",
@@ -1352,8 +1348,8 @@
       "positive": 0,
       "negative": 1,
       "neutral": 1,
-      "positive_share": 0.0,
-      "negative_share": 50.0,
+      "positive_share": null,
+      "negative_share": null,
       "share_method": "source_weighted",
       "change_pct": null,
       "trend_basis": {
@@ -1394,7 +1390,8 @@
       },
       "source_mix": {
        "x": 100.0
-      }
+      },
+      "thin": true
      },
      "top_issue": {
       "id": "loan_processing",
@@ -1402,11 +1399,7 @@
       "count": 1,
       "source": "public"
      },
-     "anecdote": {
-      "summary": "Sanctioned property loan pending over six weeks with no reason, causing a missed developer deadline and possible penalty.",
-      "source_label": "X",
-      "date": "2026-09-28"
-     }
+     "anecdote": null
     },
     {
      "id": "auto_loans",
@@ -1471,7 +1464,8 @@
         "negative_responded": 0
        }
       },
-      "source_mix": {}
+      "source_mix": {},
+      "thin": true
      },
      "top_issue": {
       "id": "complaint_handling",
@@ -1504,8 +1498,8 @@
       "positive": 0,
       "negative": 1,
       "neutral": 0,
-      "positive_share": 0.0,
-      "negative_share": 100.0,
+      "positive_share": null,
+      "negative_share": null,
       "share_method": "source_weighted",
       "change_pct": null,
       "trend_basis": {
@@ -1546,7 +1540,8 @@
       },
       "source_mix": {
        "x": 100.0
-      }
+      },
+      "thin": true
      },
      "top_issue": {
       "id": "mis_selling",
@@ -1554,11 +1549,7 @@
       "count": 1,
       "source": "public"
      },
-     "anecdote": {
-      "summary": "Bank sold a health policy and took commission but cannot help with surrender, and the care email address rejects requests.",
-      "source_label": "X",
-      "date": "2026-09-28"
-     }
+     "anecdote": null
     },
     {
      "id": "digital",
@@ -1633,11 +1624,7 @@
       "count": 2,
       "source": "public"
      },
-     "anecdote": {
-      "summary": "IPO application blocking page is down and they ask for a quick fix.",
-      "source_label": "X",
-      "date": "2026-09-28"
-     }
+     "anecdote": null
     }
    ],
    "brief": {
@@ -1690,16 +1677,16 @@
       "text": "Negative share down from 80% to 40% vs previous period."
      },
      {
+      "business": "personal_loans",
+      "business_label": "Personal loans",
+      "status": "improving",
+      "text": "Negative share down from 50% to 25% vs previous period."
+     },
+     {
       "business": "accounts",
       "business_label": "Accounts and deposits",
       "status": "improving",
       "text": "Negative share down from 57% to 38% vs previous period."
-     },
-     {
-      "business": "personal_loans",
-      "business_label": "Personal loans",
-      "status": "improving",
-      "text": "Negative share down from 70% to 54% vs previous period."
      }
     ],
     "rules": "What needs you: the businesses with the most internal cases open over 48 hours (still open, in the Morning brief) plus public posts with escalation language. Signals that are building: issues whose source-weighted share of public voice rose by 30% or more vs previous period (at least 3 items). Improving or stable: businesses whose negative share fell 15% or more, or held within 10%. Each column shows three: where fewer meet its rule, the next-closest businesses fill it, marked \"watch\". An Ombudsman watch item leads What needs you when any complaint has 3 days or fewer to the 30-day reply limit, or more complaints are already eligible than at the previous period end."
@@ -1867,7 +1854,7 @@
       "subcategories": [
        {
         "id": "card_eligibility_upgrade",
-        "label": "Card eligibility, upgrade and LTF requests",
+        "label": "Card eligibility, upgrade and lifetime-free requests",
         "internal": {
          "volume": 1390,
          "resolved": 250,
@@ -4782,7 +4769,7 @@
      },
      {
       "id": "card_eligibility_upgrade",
-      "label": "Card eligibility, upgrade and LTF requests",
+      "label": "Card eligibility, upgrade and lifetime-free requests",
       "count": 7,
       "negative": 0,
       "share_change_pct": 2.0
@@ -4946,7 +4933,7 @@
        },
        {
         "id": "card_eligibility_upgrade",
-        "label": "Card eligibility, upgrade and LTF requests",
+        "label": "Card eligibility, upgrade and lifetime-free requests",
         "count": 7
        }
       ]
@@ -5424,7 +5411,7 @@
       },
       {
        "id": "card_eligibility_upgrade",
-       "label": "Card eligibility, upgrade and LTF requests",
+       "label": "Card eligibility, upgrade and lifetime-free requests",
        "count": 7,
        "negative": 0,
        "negative_share": 0.0,
@@ -5973,8 +5960,8 @@
       "count": 18,
       "share": 20.3,
       "quote": {
-       "summary": "Premium credit card is worn from regular use; asks for a free replacement without a replacement fee.",
-       "source_label": "X",
+       "summary": "Asking about business card eligibility with FD and savings account.",
+       "source_label": "Reddit",
        "date": "2026-09-28"
       }
      },
@@ -6172,7 +6159,7 @@
         },
         {
          "id": "card_eligibility_upgrade",
-         "label": "Card eligibility, upgrade and LTF requests",
+         "label": "Card eligibility, upgrade and lifetime-free requests",
          "brink": 359,
          "eligible": 59,
          "unhappy": 1,
@@ -6567,7 +6554,7 @@
        "id": "CMP-16956",
        "customer": "XXXX2185",
        "category": "Upgrades, variants and eligibility",
-       "issue": "Card eligibility, upgrade and LTF requests",
+       "issue": "Card eligibility, upgrade and lifetime-free requests",
        "state": "eligible",
        "days_left": null,
        "score": 65,
@@ -6648,7 +6635,7 @@
        "id": "CMP-21583",
        "customer": "XXXX3240",
        "category": "Upgrades, variants and eligibility",
-       "issue": "Card eligibility, upgrade and LTF requests",
+       "issue": "Card eligibility, upgrade and lifetime-free requests",
        "state": "eligible",
        "days_left": null,
        "score": 60,
@@ -6914,7 +6901,7 @@
        },
        "responded": 6,
        "not_responded": 82,
-       "responded_live_only": "Play Store replies are collected; replies on other sources are simulated (D24)."
+       "responded_live_only": "Play Store replies are collected; replies on other sources are simulated."
       }
      },
      "open_too_long": {
@@ -6939,7 +6926,7 @@
        },
        {
         "id": "default",
-        "label": "Default: 48 hours (bank TAT to confirm in discovery)",
+        "label": "48 hours (default)",
         "count": 0
        }
       ],
@@ -7153,7 +7140,7 @@
       },
       {
        "id": "CASE-14143",
-       "theme": "Card eligibility, upgrade and LTF requests",
+       "theme": "Card eligibility, upgrade and lifetime-free requests",
        "kind": "request",
        "channel": "Calls",
        "age": "14 h",
@@ -7193,7 +7180,7 @@
       },
       {
        "id": "CASE-17538",
-       "theme": "Card eligibility, upgrade and LTF requests",
+       "theme": "Card eligibility, upgrade and lifetime-free requests",
        "kind": "request",
        "channel": "Calls",
        "age": "8 h",
@@ -7261,7 +7248,7 @@
         "responded": 2
        }
       ],
-      "note": "Responded: the bank's handle or the store developer replied. Play Store replies are collected; on other sources replies are simulated (D24). The bank's agency report is monthly; this is daily."
+      "note": "Responded: the bank's handle or the store developer replied. Play Store replies are collected; on other sources replies are simulated. The bank's agency report is monthly; this is daily."
      },
      "top_complaints": [
       {
@@ -7423,7 +7410,7 @@
        },
        "responded": 51,
        "not_responded": 149,
-       "responded_live_only": "Play Store replies are collected; replies on other sources are simulated (D24)."
+       "responded_live_only": "Play Store replies are collected; replies on other sources are simulated."
       }
      },
      "open_too_long": {
@@ -7448,7 +7435,7 @@
        },
        {
         "id": "default",
-        "label": "Default: 48 hours (bank TAT to confirm in discovery)",
+        "label": "48 hours (default)",
         "count": 0
        }
       ],
@@ -7861,7 +7848,7 @@
         "responded": 34
        }
       ],
-      "note": "Responded: the bank's handle or the store developer replied. Play Store replies are collected; on other sources replies are simulated (D24). The bank's agency report is monthly; this is daily."
+      "note": "Responded: the bank's handle or the store developer replied. Play Store replies are collected; on other sources replies are simulated. The bank's agency report is monthly; this is daily."
      },
      "service": {
       "volume": 28801,
@@ -9191,9 +9178,9 @@
       "source": "public"
      },
      "anecdote": {
-      "summary": "Hundred-thousand rupee transaction issue raised with grievance team.",
+      "summary": "Asks how long the bank will take to look at their case, complaining of outdated pace and software.",
       "source_label": "X",
-      "date": "2026-09-23"
+      "date": "2026-09-26"
      }
     },
     {
@@ -9273,9 +9260,9 @@
       "source": "public"
      },
      "anecdote": {
-      "summary": "Bank not promoting government subsidized lending scheme.",
+      "summary": "Loan processing fee was promised back after three months, that has passed, and the loan representative no longer replies.",
       "source_label": "X",
-      "date": "2026-09-24"
+      "date": "2026-09-25"
      }
     },
     {
@@ -9354,9 +9341,9 @@
       "source": "public"
      },
      "anecdote": {
-      "summary": "Sanctioned property loan pending over six weeks with no reason, causing a missed developer deadline and possible penalty.",
-      "source_label": "X",
-      "date": "2026-09-28"
+      "summary": "Told just before property registration that disbursal needed compulsory insurance, later cancelled within free-look; warns against borrowing from this bank.",
+      "source_label": "Reddit",
+      "date": "2026-09-26"
      }
     },
     {
@@ -9382,8 +9369,8 @@
       "positive": 0,
       "negative": 3,
       "neutral": 0,
-      "positive_share": 0.0,
-      "negative_share": 100.0,
+      "positive_share": null,
+      "negative_share": null,
       "share_method": "source_weighted",
       "change_pct": null,
       "trend_basis": {
@@ -9425,7 +9412,8 @@
       "source_mix": {
        "x": 66.7,
        "reddit": 33.3
-      }
+      },
+      "thin": true
      },
      "top_issue": {
       "id": "unsolicited_calls",
@@ -9462,8 +9450,8 @@
       "positive": 0,
       "negative": 6,
       "neutral": 0,
-      "positive_share": 0.0,
-      "negative_share": 100.0,
+      "positive_share": null,
+      "negative_share": null,
       "share_method": "source_weighted",
       "change_pct": null,
       "trend_basis": {
@@ -9505,7 +9493,8 @@
       "source_mix": {
        "x": 66.7,
        "reddit": 33.3
-      }
+      },
+      "thin": true
      },
      "top_issue": {
       "id": "mis_selling",
@@ -9514,9 +9503,9 @@
       "source": "public"
      },
      "anecdote": {
-      "summary": "Sarcastic Hindi remark that the private bank will add charges and sell insurance.",
-      "source_label": "X",
-      "date": "2026-09-24"
+      "summary": "Customer expressing frustration about being fooled by HDFC twice.",
+      "source_label": "Reddit",
+      "date": "2026-09-28"
      }
     },
     {
@@ -9596,7 +9585,7 @@
       "source": "public"
      },
      "anecdote": {
-      "summary": "Hindi post: new mobile app is very slow, takes over a minute to open, and a group of long-time customers may switch banks.",
+      "summary": "Says so-called improvements have made the app worse, with lag, login trouble and keyboard problems.",
       "source_label": "X",
       "date": "2026-09-26"
      }
@@ -9646,22 +9635,22 @@
     ],
     "improving": [
      {
+      "business": "payzapp",
+      "business_label": "PayZapp and UPI",
+      "status": "stable",
+      "text": "Negative share steady at 43% (43% before)."
+     },
+     {
       "business": "accounts",
       "business_label": "Accounts and deposits",
       "status": "stable",
       "text": "Negative share steady at 52% (50% before)."
      },
      {
-      "business": "insurance",
-      "business_label": "Insurance (bank-sold)",
-      "status": "watch",
-      "text": "Negative share down from 100% to 100% vs previous period; outside the improving and stable bands."
-     },
-     {
       "business": "cards",
       "business_label": "Cards",
       "status": "watch",
-      "text": "Negative share up from 66% to 77% vs previous period; outside the improving and stable bands."
+      "text": "Negative share up from 65% to 76% vs previous period; below the alert level."
      }
     ],
     "rules": "What needs you: the businesses with the most internal cases open over 48 hours (still open, in the Morning brief) plus public posts with escalation language. Signals that are building: issues whose source-weighted share of public voice rose by 30% or more vs previous period (at least 8 items). Improving or stable: businesses whose negative share fell 15% or more, or held within 10%. Each column shows three: where fewer meet its rule, the next-closest businesses fill it, marked \"watch\". An Ombudsman watch item leads What needs you when any complaint has 3 days or fewer to the 30-day reply limit, or more complaints are already eligible than at the previous period end."
@@ -9863,7 +9852,7 @@
       "subcategories": [
        {
         "id": "card_eligibility_upgrade",
-        "label": "Card eligibility, upgrade and LTF requests",
+        "label": "Card eligibility, upgrade and lifetime-free requests",
         "internal": {
          "volume": 11434,
          "resolved": 9124,
@@ -13490,7 +13479,7 @@
      },
      {
       "id": "card_eligibility_upgrade",
-      "label": "Card eligibility, upgrade and LTF requests",
+      "label": "Card eligibility, upgrade and lifetime-free requests",
       "count": 72,
       "negative": 11,
       "share_change_pct": -36.5
@@ -13664,7 +13653,7 @@
        },
        {
         "id": "card_eligibility_upgrade",
-        "label": "Card eligibility, upgrade and LTF requests",
+        "label": "Card eligibility, upgrade and lifetime-free requests",
         "count": 72
        }
       ]
@@ -13963,25 +13952,25 @@
        "id": "card_application",
        "label": "Card application, rejection and verification",
        "count": 45,
-       "summary": "Fourth copy of the complaint that a card application was declined for address verification, regulator tagged again.",
+       "summary": "Card application still pending after physical verification was done, and wants the exact status.",
        "source_label": "X",
-       "date": "2026-09-25"
+       "date": "2026-09-26"
       },
       {
        "id": "rewards_value",
        "label": "Rewards value, devaluation and caps",
        "count": 46,
-       "summary": "Airport lounge vouchers are refused at several major airports; wants coverage fixed or the misleading benefit withdrawn.",
-       "source_label": "X",
+       "summary": "Swiggy card holder earned only basic cashback on a games console purchase; support blamed merchant category coding.",
+       "source_label": "Reddit",
        "date": "2026-09-27"
       },
       {
        "id": "card_fees_charges",
        "label": "Card fees and charges",
        "count": 46,
-       "summary": "Paid the card as per the emailed statement but has received no payment confirmation, and is exasperated.",
-       "source_label": "X",
-       "date": "2026-09-25"
+       "summary": "HDFC charged high interest on partial payment without warning; refused reversal.",
+       "source_label": "Reddit",
+       "date": "2026-09-26"
       }
      ],
      "repeat_by_category": [
@@ -14224,7 +14213,7 @@
       },
       {
        "id": "card_eligibility_upgrade",
-       "label": "Card eligibility, upgrade and LTF requests",
+       "label": "Card eligibility, upgrade and lifetime-free requests",
        "count": 72,
        "negative": 11,
        "negative_share": 26.0,
@@ -14952,9 +14941,9 @@
       "internal_open": 531,
       "public_intent": 20,
       "quote": {
-       "summary": "Limit increase refused because of little use, yet refused too when asked for an upgrade so the card is used; will cut cards.",
+       "summary": "Long-term customer seeking closure due to poor service.",
        "source_label": "X",
-       "date": "2026-09-25"
+       "date": "2026-09-24"
       }
      },
      "cure": {
@@ -14977,16 +14966,16 @@
        }
       ],
       "quote": {
-       "summary": "Went to collect a debit card as per the bank's message on a Sunday but staff would not issue it.",
+       "summary": "Account remains inactive despite reactivation promise.",
        "source_label": "X",
-       "date": "2026-09-27"
+       "date": "2026-09-24"
       }
      },
      "transparency": {
       "count": 137,
       "share": 8.3,
       "quote": {
-       "summary": "Missed the deadline for a card change offer and the link no longer opens; asks whether it can still be obtained.",
+       "summary": "Card application still pending after physical verification was done, and wants the exact status.",
        "source_label": "X",
        "date": "2026-09-26"
       }
@@ -15215,7 +15204,7 @@
         },
         {
          "id": "card_eligibility_upgrade",
-         "label": "Card eligibility, upgrade and LTF requests",
+         "label": "Card eligibility, upgrade and lifetime-free requests",
          "brink": 359,
          "eligible": 59,
          "unhappy": 1,
@@ -15610,7 +15599,7 @@
        "id": "CMP-16956",
        "customer": "XXXX2185",
        "category": "Upgrades, variants and eligibility",
-       "issue": "Card eligibility, upgrade and LTF requests",
+       "issue": "Card eligibility, upgrade and lifetime-free requests",
        "state": "eligible",
        "days_left": null,
        "score": 65,
@@ -15691,7 +15680,7 @@
        "id": "CMP-21583",
        "customer": "XXXX3240",
        "category": "Upgrades, variants and eligibility",
-       "issue": "Card eligibility, upgrade and LTF requests",
+       "issue": "Card eligibility, upgrade and lifetime-free requests",
        "state": "eligible",
        "days_left": null,
        "score": 60,
@@ -15957,7 +15946,7 @@
        },
        "responded": 144,
        "not_responded": 524,
-       "responded_live_only": "Play Store replies are collected; replies on other sources are simulated (D24)."
+       "responded_live_only": "Play Store replies are collected; replies on other sources are simulated."
       }
      },
      "open_too_long": {
@@ -15982,7 +15971,7 @@
        },
        {
         "id": "default",
-        "label": "Default: 48 hours (bank TAT to confirm in discovery)",
+        "label": "48 hours (default)",
         "count": 2663
        }
       ],
@@ -16015,7 +16004,7 @@
         "channel": "Chat",
         "age": "7 days",
         "over_by": "5 days",
-        "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+        "limit": "48 hours (default)"
        },
        {
         "id": "CASE-13610",
@@ -16025,7 +16014,7 @@
         "channel": "Email",
         "age": "7 days",
         "over_by": "5 days",
-        "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+        "limit": "48 hours (default)"
        },
        {
         "id": "CASE-14809",
@@ -16075,7 +16064,7 @@
         "channel": "Calls",
         "age": "6 days",
         "over_by": "4 days",
-        "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+        "limit": "48 hours (default)"
        },
        {
         "id": "CASE-13320",
@@ -16085,7 +16074,7 @@
         "channel": "Calls",
         "age": "6 days",
         "over_by": "4 days",
-        "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+        "limit": "48 hours (default)"
        },
        {
         "id": "CASE-15888",
@@ -16095,17 +16084,17 @@
         "channel": "Chat",
         "age": "6 days",
         "over_by": "4 days",
-        "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+        "limit": "48 hours (default)"
        },
        {
         "id": "CASE-21856",
         "product": "Cards",
-        "theme": "Card eligibility, upgrade and LTF requests",
+        "theme": "Card eligibility, upgrade and lifetime-free requests",
         "kind": "request",
         "channel": "Branch",
         "age": "5 days",
         "over_by": "3 days",
-        "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+        "limit": "48 hours (default)"
        },
        {
         "id": "CASE-13764",
@@ -16125,17 +16114,17 @@
         "channel": "Calls",
         "age": "5 days",
         "over_by": "3 days",
-        "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+        "limit": "48 hours (default)"
        },
        {
         "id": "CASE-18742",
         "product": "Cards",
-        "theme": "Card eligibility, upgrade and LTF requests",
+        "theme": "Card eligibility, upgrade and lifetime-free requests",
         "kind": "request",
         "channel": "Email",
         "age": "5 days",
         "over_by": "3 days",
-        "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+        "limit": "48 hours (default)"
        },
        {
         "id": "CASE-18233",
@@ -16145,7 +16134,7 @@
         "channel": "Email",
         "age": "5 days",
         "over_by": "3 days",
-        "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+        "limit": "48 hours (default)"
        },
        {
         "id": "CASE-16907",
@@ -16165,7 +16154,7 @@
         "channel": "Email",
         "age": "5 days",
         "over_by": "3 days",
-        "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+        "limit": "48 hours (default)"
        },
        {
         "id": "CASE-15531",
@@ -16175,7 +16164,7 @@
         "channel": "Branch",
         "age": "5 days",
         "over_by": "3 days",
-        "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+        "limit": "48 hours (default)"
        },
        {
         "id": "CASE-18243",
@@ -16185,7 +16174,7 @@
         "channel": "Calls",
         "age": "5 days",
         "over_by": "3 days",
-        "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+        "limit": "48 hours (default)"
        },
        {
         "id": "CASE-14860",
@@ -16195,7 +16184,7 @@
         "channel": "Calls",
         "age": "4 days",
         "over_by": "2 days",
-        "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+        "limit": "48 hours (default)"
        },
        {
         "id": "CASE-12771",
@@ -16225,7 +16214,7 @@
         "channel": "Email",
         "age": "4 days",
         "over_by": "46 h",
-        "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+        "limit": "48 hours (default)"
        },
        {
         "id": "CASE-17984",
@@ -16250,12 +16239,12 @@
        {
         "id": "CASE-14245",
         "product": "Cards",
-        "theme": "Card eligibility, upgrade and LTF requests",
+        "theme": "Card eligibility, upgrade and lifetime-free requests",
         "kind": "request",
         "channel": "Chat",
         "age": "4 days",
         "over_by": "42 h",
-        "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+        "limit": "48 hours (default)"
        },
        {
         "id": "CASE-14938",
@@ -16265,7 +16254,7 @@
         "channel": "Calls",
         "age": "4 days",
         "over_by": "41 h",
-        "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+        "limit": "48 hours (default)"
        },
        {
         "id": "CASE-16977",
@@ -16285,17 +16274,17 @@
         "channel": "Calls",
         "age": "4 days",
         "over_by": "38 h",
-        "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+        "limit": "48 hours (default)"
        },
        {
         "id": "CASE-20653",
         "product": "Cards",
-        "theme": "Card eligibility, upgrade and LTF requests",
+        "theme": "Card eligibility, upgrade and lifetime-free requests",
         "kind": "request",
         "channel": "Calls",
         "age": "4 days",
         "over_by": "37 h",
-        "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+        "limit": "48 hours (default)"
        },
        {
         "id": "CASE-00002",
@@ -16315,17 +16304,17 @@
         "channel": "Calls",
         "age": "3 days",
         "over_by": "24 h",
-        "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+        "limit": "48 hours (default)"
        },
        {
         "id": "CASE-15238",
         "product": "Cards",
-        "theme": "Card eligibility, upgrade and LTF requests",
+        "theme": "Card eligibility, upgrade and lifetime-free requests",
         "kind": "request",
         "channel": "Chat",
         "age": "3 days",
         "over_by": "22 h",
-        "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+        "limit": "48 hours (default)"
        },
        {
         "id": "CASE-14567",
@@ -16335,17 +16324,17 @@
         "channel": "Chat",
         "age": "3 days",
         "over_by": "22 h",
-        "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+        "limit": "48 hours (default)"
        },
        {
         "id": "CASE-20847",
         "product": "Cards",
-        "theme": "Card eligibility, upgrade and LTF requests",
+        "theme": "Card eligibility, upgrade and lifetime-free requests",
         "kind": "request",
         "channel": "Calls",
         "age": "3 days",
         "over_by": "22 h",
-        "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+        "limit": "48 hours (default)"
        },
        {
         "id": "CASE-12839",
@@ -16385,7 +16374,7 @@
         "channel": "Chat",
         "age": "3 days",
         "over_by": "17 h",
-        "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+        "limit": "48 hours (default)"
        }
       ]
      },
@@ -16466,7 +16455,7 @@
        "channel": "Chat",
        "age": "7 days",
        "overdue": true,
-       "limit": "Default: 48 hours (bank TAT to confirm in discovery)",
+       "limit": "48 hours (default)",
        "suggested_owner": "Cards · CX lead"
       },
       {
@@ -16476,7 +16465,7 @@
        "channel": "Email",
        "age": "7 days",
        "overdue": true,
-       "limit": "Default: 48 hours (bank TAT to confirm in discovery)",
+       "limit": "48 hours (default)",
        "suggested_owner": "Cards · CX lead"
       },
       {
@@ -16526,7 +16515,7 @@
        "channel": "Calls",
        "age": "6 days",
        "overdue": true,
-       "limit": "Default: 48 hours (bank TAT to confirm in discovery)",
+       "limit": "48 hours (default)",
        "suggested_owner": "Cards · CX lead"
       },
       {
@@ -16536,7 +16525,7 @@
        "channel": "Calls",
        "age": "6 days",
        "overdue": true,
-       "limit": "Default: 48 hours (bank TAT to confirm in discovery)",
+       "limit": "48 hours (default)",
        "suggested_owner": "Cards · CX lead"
       },
       {
@@ -16546,17 +16535,17 @@
        "channel": "Chat",
        "age": "6 days",
        "overdue": true,
-       "limit": "Default: 48 hours (bank TAT to confirm in discovery)",
+       "limit": "48 hours (default)",
        "suggested_owner": "Cards · CX lead"
       },
       {
        "id": "CASE-21856",
-       "theme": "Card eligibility, upgrade and LTF requests",
+       "theme": "Card eligibility, upgrade and lifetime-free requests",
        "kind": "request",
        "channel": "Branch",
        "age": "5 days",
        "overdue": true,
-       "limit": "Default: 48 hours (bank TAT to confirm in discovery)",
+       "limit": "48 hours (default)",
        "suggested_owner": "Upgrades lead"
       },
       {
@@ -16576,17 +16565,17 @@
        "channel": "Calls",
        "age": "5 days",
        "overdue": true,
-       "limit": "Default: 48 hours (bank TAT to confirm in discovery)",
+       "limit": "48 hours (default)",
        "suggested_owner": "Cards · CX lead"
       },
       {
        "id": "CASE-18742",
-       "theme": "Card eligibility, upgrade and LTF requests",
+       "theme": "Card eligibility, upgrade and lifetime-free requests",
        "kind": "request",
        "channel": "Email",
        "age": "5 days",
        "overdue": true,
-       "limit": "Default: 48 hours (bank TAT to confirm in discovery)",
+       "limit": "48 hours (default)",
        "suggested_owner": "Upgrades lead"
       }
      ],
@@ -16655,7 +16644,7 @@
         {
          "id": "POST-8ECA49BF",
          "source": "Reddit",
-         "theme": "Card eligibility, upgrade and LTF requests",
+         "theme": "Card eligibility, upgrade and lifetime-free requests",
          "age": "7 days",
          "reach": false
         },
@@ -16844,7 +16833,7 @@
         {
          "id": "POST-DA7423B7",
          "source": "Reddit",
-         "theme": "Card eligibility, upgrade and LTF requests",
+         "theme": "Card eligibility, upgrade and lifetime-free requests",
          "age": "6 days",
          "reach": false
         },
@@ -16950,7 +16939,7 @@
         "responded": 4
        }
       ],
-      "note": "Responded: the bank's handle or the store developer replied. Play Store replies are collected; on other sources replies are simulated (D24). The bank's agency report is monthly; this is daily."
+      "note": "Responded: the bank's handle or the store developer replied. Play Store replies are collected; on other sources replies are simulated. The bank's agency report is monthly; this is daily."
      },
      "top_complaints": [
       {
@@ -16998,7 +16987,7 @@
       },
       {
        "id": "THEME-card_eligibility_upgrade",
-       "theme": "Card eligibility, upgrade and LTF requests",
+       "theme": "Card eligibility, upgrade and lifetime-free requests",
        "product": "Cards",
        "count": 515,
        "open": 196,
@@ -17389,7 +17378,7 @@
        },
        "responded": 1120,
        "not_responded": 936,
-       "responded_live_only": "Play Store replies are collected; replies on other sources are simulated (D24)."
+       "responded_live_only": "Play Store replies are collected; replies on other sources are simulated."
       }
      },
      "open_too_long": {
@@ -17414,7 +17403,7 @@
        },
        {
         "id": "default",
-        "label": "Default: 48 hours (bank TAT to confirm in discovery)",
+        "label": "48 hours (default)",
         "count": 4732
        }
       ],
@@ -17527,7 +17516,7 @@
         "channel": "Chat",
         "age": "7 days",
         "over_by": "5 days",
-        "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+        "limit": "48 hours (default)"
        },
        {
         "id": "CASE-13610",
@@ -17537,7 +17526,7 @@
         "channel": "Email",
         "age": "7 days",
         "over_by": "5 days",
-        "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+        "limit": "48 hours (default)"
        },
        {
         "id": "CASE-27115",
@@ -17547,7 +17536,7 @@
         "channel": "Calls",
         "age": "6 days",
         "over_by": "4 days",
-        "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+        "limit": "48 hours (default)"
        },
        {
         "id": "CASE-00406",
@@ -17557,7 +17546,7 @@
         "channel": "Calls",
         "age": "6 days",
         "over_by": "4 days",
-        "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+        "limit": "48 hours (default)"
        },
        {
         "id": "CASE-14809",
@@ -17587,7 +17576,7 @@
         "channel": "Chat",
         "age": "6 days",
         "over_by": "4 days",
-        "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+        "limit": "48 hours (default)"
        },
        {
         "id": "CASE-20204",
@@ -17627,7 +17616,7 @@
         "channel": "Email",
         "age": "6 days",
         "over_by": "4 days",
-        "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+        "limit": "48 hours (default)"
        },
        {
         "id": "CASE-09953",
@@ -17647,7 +17636,7 @@
         "channel": "Calls",
         "age": "6 days",
         "over_by": "4 days",
-        "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+        "limit": "48 hours (default)"
        },
        {
         "id": "CASE-13320",
@@ -17657,7 +17646,7 @@
         "channel": "Calls",
         "age": "6 days",
         "over_by": "4 days",
-        "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+        "limit": "48 hours (default)"
        },
        {
         "id": "CASE-01117",
@@ -17677,7 +17666,7 @@
         "channel": "Chat",
         "age": "6 days",
         "over_by": "4 days",
-        "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+        "limit": "48 hours (default)"
        },
        {
         "id": "CASE-00008",
@@ -17692,12 +17681,12 @@
        {
         "id": "CASE-21856",
         "product": "Cards",
-        "theme": "Card eligibility, upgrade and LTF requests",
+        "theme": "Card eligibility, upgrade and lifetime-free requests",
         "kind": "request",
         "channel": "Branch",
         "age": "5 days",
         "over_by": "3 days",
-        "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+        "limit": "48 hours (default)"
        },
        {
         "id": "CASE-00577",
@@ -17707,7 +17696,7 @@
         "channel": "Calls",
         "age": "5 days",
         "over_by": "3 days",
-        "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+        "limit": "48 hours (default)"
        },
        {
         "id": "CASE-13764",
@@ -17727,17 +17716,17 @@
         "channel": "Calls",
         "age": "5 days",
         "over_by": "3 days",
-        "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+        "limit": "48 hours (default)"
        },
        {
         "id": "CASE-18742",
         "product": "Cards",
-        "theme": "Card eligibility, upgrade and LTF requests",
+        "theme": "Card eligibility, upgrade and lifetime-free requests",
         "kind": "request",
         "channel": "Email",
         "age": "5 days",
         "over_by": "3 days",
-        "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+        "limit": "48 hours (default)"
        },
        {
         "id": "CASE-01683",
@@ -17757,7 +17746,7 @@
         "channel": "Email",
         "age": "5 days",
         "over_by": "3 days",
-        "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+        "limit": "48 hours (default)"
        },
        {
         "id": "CASE-04296",
@@ -17767,7 +17756,7 @@
         "channel": "Branch",
         "age": "5 days",
         "over_by": "3 days",
-        "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+        "limit": "48 hours (default)"
        },
        {
         "id": "CASE-02313",
@@ -17856,7 +17845,7 @@
           "channel": "Chat",
           "age": "7 days",
           "over_by": "5 days",
-          "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+          "limit": "48 hours (default)"
          },
          {
           "id": "CASE-13610",
@@ -17866,7 +17855,7 @@
           "channel": "Email",
           "age": "7 days",
           "over_by": "5 days",
-          "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+          "limit": "48 hours (default)"
          },
          {
           "id": "CASE-14809",
@@ -17916,7 +17905,7 @@
           "channel": "Calls",
           "age": "6 days",
           "over_by": "4 days",
-          "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+          "limit": "48 hours (default)"
          },
          {
           "id": "CASE-13320",
@@ -17926,7 +17915,7 @@
           "channel": "Calls",
           "age": "6 days",
           "over_by": "4 days",
-          "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+          "limit": "48 hours (default)"
          },
          {
           "id": "CASE-15888",
@@ -17936,17 +17925,17 @@
           "channel": "Chat",
           "age": "6 days",
           "over_by": "4 days",
-          "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+          "limit": "48 hours (default)"
          },
          {
           "id": "CASE-21856",
           "product": "Cards",
-          "theme": "Card eligibility, upgrade and LTF requests",
+          "theme": "Card eligibility, upgrade and lifetime-free requests",
           "kind": "request",
           "channel": "Branch",
           "age": "5 days",
           "over_by": "3 days",
-          "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+          "limit": "48 hours (default)"
          },
          {
           "id": "CASE-13764",
@@ -17966,17 +17955,17 @@
           "channel": "Calls",
           "age": "5 days",
           "over_by": "3 days",
-          "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+          "limit": "48 hours (default)"
          },
          {
           "id": "CASE-18742",
           "product": "Cards",
-          "theme": "Card eligibility, upgrade and LTF requests",
+          "theme": "Card eligibility, upgrade and lifetime-free requests",
           "kind": "request",
           "channel": "Email",
           "age": "5 days",
           "over_by": "3 days",
-          "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+          "limit": "48 hours (default)"
          }
         ],
         "service": {
@@ -18046,7 +18035,7 @@
           "channel": "Calls",
           "age": "3 days",
           "over_by": "31 h",
-          "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+          "limit": "48 hours (default)"
          },
          {
           "id": "CASE-11490",
@@ -18116,7 +18105,7 @@
           "channel": "Calls",
           "age": "6 days",
           "over_by": "4 days",
-          "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+          "limit": "48 hours (default)"
          },
          {
           "id": "CASE-06287",
@@ -18146,7 +18135,7 @@
           "channel": "Calls",
           "age": "5 days",
           "over_by": "3 days",
-          "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+          "limit": "48 hours (default)"
          },
          {
           "id": "CASE-01683",
@@ -18166,7 +18155,7 @@
           "channel": "Branch",
           "age": "5 days",
           "over_by": "3 days",
-          "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+          "limit": "48 hours (default)"
          },
          {
           "id": "CASE-02313",
@@ -18226,7 +18215,7 @@
           "channel": "Email",
           "age": "4 days",
           "over_by": "45 h",
-          "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+          "limit": "48 hours (default)"
          }
         ],
         "service": {
@@ -18266,7 +18255,7 @@
           "channel": "Branch",
           "age": "3 days",
           "over_by": "35 h",
-          "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+          "limit": "48 hours (default)"
          },
          {
           "id": "CASE-29539",
@@ -18336,7 +18325,7 @@
           "channel": "Calls",
           "age": "6 days",
           "over_by": "4 days",
-          "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+          "limit": "48 hours (default)"
          },
          {
           "id": "CASE-28400",
@@ -18346,7 +18335,7 @@
           "channel": "Branch",
           "age": "4 days",
           "over_by": "40 h",
-          "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+          "limit": "48 hours (default)"
          },
          {
           "id": "CASE-27279",
@@ -18356,7 +18345,7 @@
           "channel": "Calls",
           "age": "3 days",
           "over_by": "34 h",
-          "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+          "limit": "48 hours (default)"
          }
         ],
         "service": {
@@ -18466,7 +18455,7 @@
           "channel": "Chat",
           "age": "6 days",
           "over_by": "4 days",
-          "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+          "limit": "48 hours (default)"
          },
          {
           "id": "CASE-25650",
@@ -18476,7 +18465,7 @@
           "channel": "Email",
           "age": "6 days",
           "over_by": "4 days",
-          "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+          "limit": "48 hours (default)"
          },
          {
           "id": "CASE-25742",
@@ -18496,7 +18485,7 @@
           "channel": "Chat",
           "age": "4 days",
           "over_by": "2 days",
-          "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+          "limit": "48 hours (default)"
          }
         ],
         "service": {
@@ -18578,7 +18567,7 @@
         {
          "id": "POST-8ECA49BF",
          "source": "Reddit",
-         "theme": "Card eligibility, upgrade and LTF requests",
+         "theme": "Card eligibility, upgrade and lifetime-free requests",
          "age": "7 days",
          "reach": false
         },
@@ -18816,7 +18805,7 @@
         {
          "id": "POST-DA7423B7",
          "source": "Reddit",
-         "theme": "Card eligibility, upgrade and LTF requests",
+         "theme": "Card eligibility, upgrade and lifetime-free requests",
          "age": "6 days",
          "reach": false
         },
@@ -18873,7 +18862,7 @@
         "responded": 48
        }
       ],
-      "note": "Responded: the bank's handle or the store developer replied. Play Store replies are collected; on other sources replies are simulated (D24). The bank's agency report is monthly; this is daily."
+      "note": "Responded: the bank's handle or the store developer replied. Play Store replies are collected; on other sources replies are simulated. The bank's agency report is monthly; this is daily."
      },
      "service": {
       "volume": 194554,
@@ -19760,9 +19749,9 @@
       "source": "public"
      },
      "anecdote": {
-      "summary": "Bank plans to downgrade a premium card for low spend though spend was well above requirement; customer may switch to rivals.",
+      "summary": "Asked for a basic lifetime-free card after being told to move from a co-brand card; request declined, so they closed it.",
       "source_label": "X",
-      "date": "2026-09-02"
+      "date": "2026-09-25"
      }
     },
     {
@@ -19924,9 +19913,9 @@
       "source": "public"
      },
      "anecdote": {
-      "summary": "Still awaiting response from customer care.",
+      "summary": "@HDFC_Bank @HDFCBank_Cares 2 days passed since I've posted. Where is your apology?",
       "source_label": "X",
-      "date": "2026-09-18"
+      "date": "2026-09-17"
      }
     },
     {
@@ -20007,9 +19996,9 @@
       "source": "public"
      },
      "anecdote": {
-      "summary": "Crude Telugu mockery that the bank only offers a small loan, with an attached image.",
+      "summary": "Loan processing fee was promised back after three months, that has passed, and the loan representative no longer replies.",
       "source_label": "X",
-      "date": "2026-09-08"
+      "date": "2026-09-25"
      }
     },
     {
@@ -20090,7 +20079,7 @@
       "source": "public"
      },
      "anecdote": {
-      "summary": "Third class",
+      "summary": "Unable to open application on Motorola edge 70 fusion.",
       "source_label": "Play Store",
       "date": "2026-09-26"
      }
@@ -20118,8 +20107,8 @@
       "positive": 0,
       "negative": 3,
       "neutral": 1,
-      "positive_share": 0.0,
-      "negative_share": 75.0,
+      "positive_share": null,
+      "negative_share": null,
       "share_method": "source_weighted",
       "change_pct": null,
       "trend_basis": {
@@ -20161,7 +20150,8 @@
       "source_mix": {
        "x": 50.0,
        "reddit": 50.0
-      }
+      },
+      "thin": true
      },
      "top_issue": {
       "id": "unsolicited_calls",
@@ -20198,8 +20188,8 @@
       "positive": 0,
       "negative": 12,
       "neutral": 4,
-      "positive_share": 0.0,
-      "negative_share": 69.1,
+      "positive_share": null,
+      "negative_share": null,
       "share_method": "source_weighted",
       "change_pct": null,
       "trend_basis": {
@@ -20242,7 +20232,8 @@
        "x": 50.0,
        "reddit": 43.8,
        "playstore": 6.2
-      }
+      },
+      "thin": true
      },
      "top_issue": {
       "id": "mis_selling",
@@ -20251,9 +20242,9 @@
       "source": "public"
      },
      "anecdote": {
-      "summary": "Says investors are appealing to a higher court, disputes the bank's public claim about litigation costs and alleges staff altered documents.",
-      "source_label": "X",
-      "date": "2026-09-13"
+      "summary": "Extremely poor user experience. The app is filled with constant promotional spam and dedicated tabs advertising products that aren't even available.",
+      "source_label": "Play Store",
+      "date": "2026-09-09"
      }
     },
     {
@@ -20333,7 +20324,7 @@
       "source": "public"
      },
      "anecdote": {
-      "summary": "Hindi post: new mobile app is very slow, takes over a minute to open, and a group of long-time customers may switch banks.",
+      "summary": "Says so-called improvements have made the app worse, with lag, login trouble and keyboard problems.",
       "source_label": "X",
       "date": "2026-09-26"
      }
@@ -20383,22 +20374,22 @@
     ],
     "improving": [
      {
-      "business": "payzapp",
-      "business_label": "PayZapp and UPI",
-      "status": "stable",
-      "text": "Negative share steady at 45% (49% before)."
-     },
-     {
       "business": "accounts",
       "business_label": "Accounts and deposits",
       "status": "stable",
       "text": "Negative share steady at 50% (53% before)."
      },
      {
+      "business": "cards",
+      "business_label": "Cards",
+      "status": "stable",
+      "text": "Negative share steady at 70% (68% before)."
+     },
+     {
       "business": "home_loans",
       "business_label": "Home loans",
       "status": "stable",
-      "text": "Negative share steady at 80% (78% before)."
+      "text": "Negative share steady at 78% (76% before)."
      }
     ],
     "rules": "What needs you: the businesses with the most internal cases open over 48 hours (still open, in the Morning brief) plus public posts with escalation language. Signals that are building: issues whose source-weighted share of public voice rose by 30% or more vs previous period (at least 20 items). Improving or stable: businesses whose negative share fell 15% or more, or held within 10%. Each column shows three: where fewer meet its rule, the next-closest businesses fill it, marked \"watch\". An Ombudsman watch item leads What needs you when any complaint has 3 days or fewer to the 30-day reply limit, or more complaints are already eligible than at the previous period end."
@@ -20420,7 +20411,7 @@
      },
      {
       "theme": "card_eligibility_upgrade",
-      "label": "Card eligibility, upgrade and LTF requests",
+      "label": "Card eligibility, upgrade and lifetime-free requests",
       "mails": 359,
       "resolved": 359
      },
@@ -20575,7 +20566,7 @@
       "subcategories": [
        {
         "id": "card_eligibility_upgrade",
-        "label": "Card eligibility, upgrade and LTF requests",
+        "label": "Card eligibility, upgrade and lifetime-free requests",
         "internal": {
          "volume": 45240,
          "resolved": 42757,
@@ -23330,7 +23321,7 @@
      },
      {
       "id": "card_eligibility_upgrade",
-      "label": "Card eligibility, upgrade and LTF requests",
+      "label": "Card eligibility, upgrade and lifetime-free requests",
       "count": 178,
       "negative": 37,
       "share_change_pct": -43.1
@@ -23504,7 +23495,7 @@
        },
        {
         "id": "card_eligibility_upgrade",
-        "label": "Card eligibility, upgrade and LTF requests",
+        "label": "Card eligibility, upgrade and lifetime-free requests",
         "count": 178
        }
       ]
@@ -23794,25 +23785,25 @@
        "id": "card_application",
        "label": "Card application, rejection and verification",
        "count": 141,
-       "summary": "Several electronic verification attempts failed and a signed form was emailed as instructed, yet the credit card remains blocked.",
+       "summary": "Card application still pending after physical verification was done, and wants the exact status.",
        "source_label": "X",
-       "date": "2026-09-01"
+       "date": "2026-09-26"
       },
       {
        "id": "rewards_value",
        "label": "Rewards value, devaluation and caps",
        "count": 153,
-       "summary": "Denied promised cashback on an electronics purchase despite proofs; multiple complaints and escalation to the nodal officer brought no written resolution.",
-       "source_label": "X",
-       "date": "2026-08-31"
+       "summary": "Swiggy card holder earned only basic cashback on a games console purchase; support blamed merchant category coding.",
+       "source_label": "Reddit",
+       "date": "2026-09-27"
       },
       {
        "id": "card_eligibility_upgrade",
-       "label": "Card eligibility, upgrade and LTF requests",
+       "label": "Card eligibility, upgrade and lifetime-free requests",
        "count": 178,
-       "summary": "Credit card upgrade requires physical form instead of digital.",
-       "source_label": "X",
-       "date": "2026-09-19"
+       "summary": "Manager encouraged an upgrade application that was rejected within a day, so the holder closed the card.",
+       "source_label": "Reddit",
+       "date": "2026-09-02"
       }
      ],
      "repeat_by_category": [
@@ -24005,7 +23996,7 @@
       },
       {
        "id": "card_eligibility_upgrade",
-       "label": "Card eligibility, upgrade and LTF requests",
+       "label": "Card eligibility, upgrade and lifetime-free requests",
        "count": 178,
        "negative": 37,
        "negative_share": 35.5,
@@ -24745,9 +24736,9 @@
       "internal_open": 531,
       "public_intent": 58,
       "quote": {
-       "summary": "Limit increase refused because of little use, yet refused too when asked for an upgrade so the card is used; will cut cards.",
+       "summary": "Unsolicited card application led to unwanted charges and closure.",
        "source_label": "X",
-       "date": "2026-09-25"
+       "date": "2026-09-16"
       }
      },
      "cure": {
@@ -24770,9 +24761,9 @@
        }
       ],
       "quote": {
-       "summary": "Several electronic verification attempts failed and a signed form was emailed as instructed, yet the credit card remains blocked.",
+       "summary": "Current account put on hold for pending verification without warning, so card autopay failed and shows overdue; asks for urgent fix and fee waiver.",
        "source_label": "X",
-       "date": "2026-09-01"
+       "date": "2026-09-12"
       }
      },
      "transparency": {
@@ -24876,7 +24867,7 @@
       },
       {
        "id": "card_eligibility_upgrade",
-       "label": "Card eligibility, upgrade and LTF requests",
+       "label": "Card eligibility, upgrade and lifetime-free requests",
        "negative": 37,
        "count": 178,
        "escalation": 3
@@ -25013,7 +25004,7 @@
         },
         {
          "id": "card_eligibility_upgrade",
-         "label": "Card eligibility, upgrade and LTF requests",
+         "label": "Card eligibility, upgrade and lifetime-free requests",
          "brink": 359,
          "eligible": 59,
          "unhappy": 1,
@@ -25408,7 +25399,7 @@
        "id": "CMP-16956",
        "customer": "XXXX2185",
        "category": "Upgrades, variants and eligibility",
-       "issue": "Card eligibility, upgrade and LTF requests",
+       "issue": "Card eligibility, upgrade and lifetime-free requests",
        "state": "eligible",
        "days_left": null,
        "score": 65,
@@ -25489,7 +25480,7 @@
        "id": "CMP-21583",
        "customer": "XXXX3240",
        "category": "Upgrades, variants and eligibility",
-       "issue": "Card eligibility, upgrade and LTF requests",
+       "issue": "Card eligibility, upgrade and lifetime-free requests",
        "state": "eligible",
        "days_left": null,
        "score": 60,
@@ -25755,7 +25746,7 @@
        },
        "responded": 270,
        "not_responded": 1317,
-       "responded_live_only": "Play Store replies are collected; replies on other sources are simulated (D24)."
+       "responded_live_only": "Play Store replies are collected; replies on other sources are simulated."
       }
      },
      "open_too_long": {
@@ -25780,7 +25771,7 @@
        },
        {
         "id": "default",
-        "label": "Default: 48 hours (bank TAT to confirm in discovery)",
+        "label": "48 hours (default)",
         "count": 3832
        }
       ],
@@ -25803,7 +25794,7 @@
         "channel": "Email",
         "age": "29 days",
         "over_by": "27 days",
-        "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+        "limit": "48 hours (default)"
        },
        {
         "id": "CASE-19885",
@@ -25823,7 +25814,7 @@
         "channel": "Calls",
         "age": "21 days",
         "over_by": "19 days",
-        "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+        "limit": "48 hours (default)"
        },
        {
         "id": "CASE-16085",
@@ -25863,7 +25854,7 @@
         "channel": "Email",
         "age": "16 days",
         "over_by": "14 days",
-        "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+        "limit": "48 hours (default)"
        },
        {
         "id": "CASE-17861",
@@ -25883,7 +25874,7 @@
         "channel": "Social inbox",
         "age": "13 days",
         "over_by": "11 days",
-        "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+        "limit": "48 hours (default)"
        },
        {
         "id": "CASE-19254",
@@ -25893,7 +25884,7 @@
         "channel": "Calls",
         "age": "12 days",
         "over_by": "10 days",
-        "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+        "limit": "48 hours (default)"
        },
        {
         "id": "CASE-12906",
@@ -25903,7 +25894,7 @@
         "channel": "Calls",
         "age": "12 days",
         "over_by": "10 days",
-        "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+        "limit": "48 hours (default)"
        },
        {
         "id": "CASE-20840",
@@ -25913,7 +25904,7 @@
         "channel": "Calls",
         "age": "10 days",
         "over_by": "8 days",
-        "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+        "limit": "48 hours (default)"
        },
        {
         "id": "CASE-13611",
@@ -25923,7 +25914,7 @@
         "channel": "WhatsApp",
         "age": "9 days",
         "over_by": "7 days",
-        "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+        "limit": "48 hours (default)"
        },
        {
         "id": "CASE-19910",
@@ -25933,7 +25924,7 @@
         "channel": "Branch",
         "age": "9 days",
         "over_by": "7 days",
-        "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+        "limit": "48 hours (default)"
        },
        {
         "id": "CASE-19872",
@@ -25963,7 +25954,7 @@
         "channel": "Calls",
         "age": "8 days",
         "over_by": "6 days",
-        "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+        "limit": "48 hours (default)"
        },
        {
         "id": "CASE-19671",
@@ -25973,7 +25964,7 @@
         "channel": "Calls",
         "age": "7 days",
         "over_by": "5 days",
-        "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+        "limit": "48 hours (default)"
        },
        {
         "id": "CASE-17579",
@@ -25993,7 +25984,7 @@
         "channel": "Chat",
         "age": "7 days",
         "over_by": "5 days",
-        "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+        "limit": "48 hours (default)"
        },
        {
         "id": "CASE-13610",
@@ -26003,7 +25994,7 @@
         "channel": "Email",
         "age": "7 days",
         "over_by": "5 days",
-        "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+        "limit": "48 hours (default)"
        },
        {
         "id": "CASE-14809",
@@ -26053,7 +26044,7 @@
         "channel": "Calls",
         "age": "6 days",
         "over_by": "4 days",
-        "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+        "limit": "48 hours (default)"
        },
        {
         "id": "CASE-13320",
@@ -26063,7 +26054,7 @@
         "channel": "Calls",
         "age": "6 days",
         "over_by": "4 days",
-        "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+        "limit": "48 hours (default)"
        },
        {
         "id": "CASE-15888",
@@ -26073,17 +26064,17 @@
         "channel": "Chat",
         "age": "6 days",
         "over_by": "4 days",
-        "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+        "limit": "48 hours (default)"
        },
        {
         "id": "CASE-21856",
         "product": "Cards",
-        "theme": "Card eligibility, upgrade and LTF requests",
+        "theme": "Card eligibility, upgrade and lifetime-free requests",
         "kind": "request",
         "channel": "Branch",
         "age": "5 days",
         "over_by": "3 days",
-        "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+        "limit": "48 hours (default)"
        },
        {
         "id": "CASE-13764",
@@ -26103,17 +26094,17 @@
         "channel": "Calls",
         "age": "5 days",
         "over_by": "3 days",
-        "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+        "limit": "48 hours (default)"
        },
        {
         "id": "CASE-18742",
         "product": "Cards",
-        "theme": "Card eligibility, upgrade and LTF requests",
+        "theme": "Card eligibility, upgrade and lifetime-free requests",
         "kind": "request",
         "channel": "Email",
         "age": "5 days",
         "over_by": "3 days",
-        "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+        "limit": "48 hours (default)"
        },
        {
         "id": "CASE-18233",
@@ -26123,7 +26114,7 @@
         "channel": "Email",
         "age": "5 days",
         "over_by": "3 days",
-        "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+        "limit": "48 hours (default)"
        },
        {
         "id": "CASE-16907",
@@ -26143,7 +26134,7 @@
         "channel": "Email",
         "age": "5 days",
         "over_by": "3 days",
-        "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+        "limit": "48 hours (default)"
        },
        {
         "id": "CASE-15531",
@@ -26153,7 +26144,7 @@
         "channel": "Branch",
         "age": "5 days",
         "over_by": "3 days",
-        "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+        "limit": "48 hours (default)"
        },
        {
         "id": "CASE-18243",
@@ -26163,7 +26154,7 @@
         "channel": "Calls",
         "age": "5 days",
         "over_by": "3 days",
-        "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+        "limit": "48 hours (default)"
        },
        {
         "id": "CASE-14860",
@@ -26173,7 +26164,7 @@
         "channel": "Calls",
         "age": "4 days",
         "over_by": "2 days",
-        "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+        "limit": "48 hours (default)"
        },
        {
         "id": "CASE-12771",
@@ -26255,7 +26246,7 @@
        "channel": "Email",
        "age": "29 days",
        "overdue": true,
-       "limit": "Default: 48 hours (bank TAT to confirm in discovery)",
+       "limit": "48 hours (default)",
        "suggested_owner": "Upgrades lead"
       },
       {
@@ -26275,7 +26266,7 @@
        "channel": "Calls",
        "age": "21 days",
        "overdue": true,
-       "limit": "Default: 48 hours (bank TAT to confirm in discovery)",
+       "limit": "48 hours (default)",
        "suggested_owner": "Cards · CX lead"
       },
       {
@@ -26315,7 +26306,7 @@
        "channel": "Email",
        "age": "16 days",
        "overdue": true,
-       "limit": "Default: 48 hours (bank TAT to confirm in discovery)",
+       "limit": "48 hours (default)",
        "suggested_owner": "Cards · CX lead"
       },
       {
@@ -26335,7 +26326,7 @@
        "channel": "Social inbox",
        "age": "13 days",
        "overdue": true,
-       "limit": "Default: 48 hours (bank TAT to confirm in discovery)",
+       "limit": "48 hours (default)",
        "suggested_owner": "Cards · CX lead"
       },
       {
@@ -26345,7 +26336,7 @@
        "channel": "Calls",
        "age": "12 days",
        "overdue": true,
-       "limit": "Default: 48 hours (bank TAT to confirm in discovery)",
+       "limit": "48 hours (default)",
        "suggested_owner": "Cards · CX lead"
       },
       {
@@ -26355,7 +26346,7 @@
        "channel": "Calls",
        "age": "12 days",
        "overdue": true,
-       "limit": "Default: 48 hours (bank TAT to confirm in discovery)",
+       "limit": "48 hours (default)",
        "suggested_owner": "Cards · CX lead"
       },
       {
@@ -26365,7 +26356,7 @@
        "channel": "Calls",
        "age": "10 days",
        "overdue": true,
-       "limit": "Default: 48 hours (bank TAT to confirm in discovery)",
+       "limit": "48 hours (default)",
        "suggested_owner": "Cards · CX lead"
       },
       {
@@ -26375,7 +26366,7 @@
        "channel": "WhatsApp",
        "age": "9 days",
        "overdue": true,
-       "limit": "Default: 48 hours (bank TAT to confirm in discovery)",
+       "limit": "48 hours (default)",
        "suggested_owner": "Upgrades lead"
       },
       {
@@ -26385,7 +26376,7 @@
        "channel": "Branch",
        "age": "9 days",
        "overdue": true,
-       "limit": "Default: 48 hours (bank TAT to confirm in discovery)",
+       "limit": "48 hours (default)",
        "suggested_owner": "Upgrades lead"
       }
      ],
@@ -26559,7 +26550,7 @@
         {
          "id": "POST-9FD659FB",
          "source": "Forums",
-         "theme": "Card eligibility, upgrade and LTF requests",
+         "theme": "Card eligibility, upgrade and lifetime-free requests",
          "age": "27 days",
          "reach": false
         },
@@ -26594,7 +26585,7 @@
         {
          "id": "POST-3B7D5AA0",
          "source": "Reddit",
-         "theme": "Card eligibility, upgrade and LTF requests",
+         "theme": "Card eligibility, upgrade and lifetime-free requests",
          "age": "27 days",
          "reach": false
         },
@@ -26608,14 +26599,14 @@
         {
          "id": "POST-D90C9E5E",
          "source": "Reddit",
-         "theme": "Card eligibility, upgrade and LTF requests",
+         "theme": "Card eligibility, upgrade and lifetime-free requests",
          "age": "27 days",
          "reach": false
         },
         {
          "id": "POST-A24045B3",
          "source": "Reddit",
-         "theme": "Card eligibility, upgrade and LTF requests",
+         "theme": "Card eligibility, upgrade and lifetime-free requests",
          "age": "27 days",
          "reach": false
         },
@@ -26864,12 +26855,12 @@
         "responded": 4
        }
       ],
-      "note": "Responded: the bank's handle or the store developer replied. Play Store replies are collected; on other sources replies are simulated (D24). The bank's agency report is monthly; this is daily."
+      "note": "Responded: the bank's handle or the store developer replied. Play Store replies are collected; on other sources replies are simulated. The bank's agency report is monthly; this is daily."
      },
      "top_complaints": [
       {
        "id": "THEME-card_eligibility_upgrade",
-       "theme": "Card eligibility, upgrade and LTF requests",
+       "theme": "Card eligibility, upgrade and lifetime-free requests",
        "product": "Cards",
        "count": 1977,
        "open": 1251,
@@ -27512,7 +27503,7 @@
        },
        "responded": 4116,
        "not_responded": 2275,
-       "responded_live_only": "Play Store replies are collected; replies on other sources are simulated (D24)."
+       "responded_live_only": "Play Store replies are collected; replies on other sources are simulated."
       }
      },
      "open_too_long": {
@@ -27537,7 +27528,7 @@
        },
        {
         "id": "default",
-        "label": "Default: 48 hours (bank TAT to confirm in discovery)",
+        "label": "48 hours (default)",
         "count": 6743
        }
       ],
@@ -27580,7 +27571,7 @@
         "channel": "Calls",
         "age": "30 days",
         "over_by": "28 days",
-        "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+        "limit": "48 hours (default)"
        },
        {
         "id": "CASE-17284",
@@ -27590,7 +27581,7 @@
         "channel": "Email",
         "age": "29 days",
         "over_by": "27 days",
-        "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+        "limit": "48 hours (default)"
        },
        {
         "id": "CASE-31590",
@@ -27660,7 +27651,7 @@
         "channel": "Email",
         "age": "24 days",
         "over_by": "22 days",
-        "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+        "limit": "48 hours (default)"
        },
        {
         "id": "CASE-10892",
@@ -27690,7 +27681,7 @@
         "channel": "Calls",
         "age": "21 days",
         "over_by": "19 days",
-        "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+        "limit": "48 hours (default)"
        },
        {
         "id": "CASE-11049",
@@ -27700,7 +27691,7 @@
         "channel": "Chat",
         "age": "21 days",
         "over_by": "19 days",
-        "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+        "limit": "48 hours (default)"
        },
        {
         "id": "CASE-16085",
@@ -27820,7 +27811,7 @@
         "channel": "Calls",
         "age": "16 days",
         "over_by": "14 days",
-        "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+        "limit": "48 hours (default)"
        },
        {
         "id": "CASE-06335",
@@ -27840,7 +27831,7 @@
         "channel": "Email",
         "age": "16 days",
         "over_by": "14 days",
-        "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+        "limit": "48 hours (default)"
        },
        {
         "id": "CASE-29726",
@@ -27880,7 +27871,7 @@
         "channel": "WhatsApp",
         "age": "14 days",
         "over_by": "12 days",
-        "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+        "limit": "48 hours (default)"
        },
        {
         "id": "CASE-09320",
@@ -27920,7 +27911,7 @@
         "channel": "Branch",
         "age": "14 days",
         "over_by": "12 days",
-        "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+        "limit": "48 hours (default)"
        },
        {
         "id": "CASE-17861",
@@ -27940,7 +27931,7 @@
         "channel": "Social inbox",
         "age": "13 days",
         "over_by": "11 days",
-        "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+        "limit": "48 hours (default)"
        }
       ],
       "by_business": [
@@ -27969,7 +27960,7 @@
           "channel": "Email",
           "age": "29 days",
           "over_by": "27 days",
-          "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+          "limit": "48 hours (default)"
          },
          {
           "id": "CASE-19885",
@@ -27989,7 +27980,7 @@
           "channel": "Calls",
           "age": "21 days",
           "over_by": "19 days",
-          "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+          "limit": "48 hours (default)"
          },
          {
           "id": "CASE-16085",
@@ -28029,7 +28020,7 @@
           "channel": "Email",
           "age": "16 days",
           "over_by": "14 days",
-          "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+          "limit": "48 hours (default)"
          },
          {
           "id": "CASE-17861",
@@ -28049,7 +28040,7 @@
           "channel": "Social inbox",
           "age": "13 days",
           "over_by": "11 days",
-          "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+          "limit": "48 hours (default)"
          },
          {
           "id": "CASE-19254",
@@ -28059,7 +28050,7 @@
           "channel": "Calls",
           "age": "12 days",
           "over_by": "10 days",
-          "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+          "limit": "48 hours (default)"
          },
          {
           "id": "CASE-12906",
@@ -28069,7 +28060,7 @@
           "channel": "Calls",
           "age": "12 days",
           "over_by": "10 days",
-          "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+          "limit": "48 hours (default)"
          },
          {
           "id": "CASE-20840",
@@ -28079,7 +28070,7 @@
           "channel": "Calls",
           "age": "10 days",
           "over_by": "8 days",
-          "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+          "limit": "48 hours (default)"
          },
          {
           "id": "CASE-13611",
@@ -28089,7 +28080,7 @@
           "channel": "WhatsApp",
           "age": "9 days",
           "over_by": "7 days",
-          "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+          "limit": "48 hours (default)"
          },
          {
           "id": "CASE-19910",
@@ -28099,7 +28090,7 @@
           "channel": "Branch",
           "age": "9 days",
           "over_by": "7 days",
-          "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+          "limit": "48 hours (default)"
          }
         ],
         "service": {
@@ -28129,7 +28120,7 @@
           "channel": "Calls",
           "age": "30 days",
           "over_by": "28 days",
-          "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+          "limit": "48 hours (default)"
          },
          {
           "id": "CASE-10892",
@@ -28149,7 +28140,7 @@
           "channel": "Chat",
           "age": "21 days",
           "over_by": "19 days",
-          "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+          "limit": "48 hours (default)"
          },
          {
           "id": "CASE-12587",
@@ -28159,7 +28150,7 @@
           "channel": "WhatsApp",
           "age": "12 days",
           "over_by": "10 days",
-          "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+          "limit": "48 hours (default)"
          },
          {
           "id": "CASE-10995",
@@ -28229,7 +28220,7 @@
           "channel": "Calls",
           "age": "3 days",
           "over_by": "31 h",
-          "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+          "limit": "48 hours (default)"
          },
          {
           "id": "CASE-11490",
@@ -28379,7 +28370,7 @@
           "channel": "Calls",
           "age": "16 days",
           "over_by": "14 days",
-          "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+          "limit": "48 hours (default)"
          },
          {
           "id": "CASE-06335",
@@ -28449,7 +28440,7 @@
           "channel": "Email",
           "age": "24 days",
           "over_by": "22 days",
-          "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+          "limit": "48 hours (default)"
          },
          {
           "id": "CASE-29395",
@@ -28499,7 +28490,7 @@
           "channel": "Branch",
           "age": "3 days",
           "over_by": "35 h",
-          "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+          "limit": "48 hours (default)"
          },
          {
           "id": "CASE-29539",
@@ -28579,7 +28570,7 @@
           "channel": "Calls",
           "age": "6 days",
           "over_by": "4 days",
-          "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+          "limit": "48 hours (default)"
          },
          {
           "id": "CASE-28400",
@@ -28589,7 +28580,7 @@
           "channel": "Branch",
           "age": "4 days",
           "over_by": "40 h",
-          "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+          "limit": "48 hours (default)"
          },
          {
           "id": "CASE-27279",
@@ -28599,7 +28590,7 @@
           "channel": "Calls",
           "age": "3 days",
           "over_by": "34 h",
-          "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+          "limit": "48 hours (default)"
          }
         ],
         "service": {
@@ -28639,7 +28630,7 @@
           "channel": "Branch",
           "age": "14 days",
           "over_by": "12 days",
-          "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+          "limit": "48 hours (default)"
          },
          {
           "id": "CASE-28545",
@@ -28699,7 +28690,7 @@
           "channel": "WhatsApp",
           "age": "14 days",
           "over_by": "12 days",
-          "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+          "limit": "48 hours (default)"
          },
          {
           "id": "CASE-31421",
@@ -28799,7 +28790,7 @@
           "channel": "Chat",
           "age": "6 days",
           "over_by": "4 days",
-          "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+          "limit": "48 hours (default)"
          },
          {
           "id": "CASE-25650",
@@ -28809,7 +28800,7 @@
           "channel": "Email",
           "age": "6 days",
           "over_by": "4 days",
-          "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+          "limit": "48 hours (default)"
          },
          {
           "id": "CASE-25742",
@@ -28829,7 +28820,7 @@
           "channel": "Chat",
           "age": "4 days",
           "over_by": "2 days",
-          "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+          "limit": "48 hours (default)"
          }
         ],
         "service": {
@@ -29128,7 +29119,7 @@
         {
          "id": "POST-9FD659FB",
          "source": "Forums",
-         "theme": "Card eligibility, upgrade and LTF requests",
+         "theme": "Card eligibility, upgrade and lifetime-free requests",
          "age": "27 days",
          "reach": false
         },
@@ -29321,7 +29312,7 @@
         "responded": 48
        }
       ],
-      "note": "Responded: the bank's handle or the store developer replied. Play Store replies are collected; on other sources replies are simulated (D24). The bank's agency report is monthly; this is daily."
+      "note": "Responded: the bank's handle or the store developer replied. Play Store replies are collected; on other sources replies are simulated. The bank's agency report is monthly; this is daily."
      },
      "service": {
       "volume": 843920,
@@ -30720,9 +30711,9 @@
       "source": "public"
      },
      "anecdote": {
-      "summary": "Update: RM confirmed a large spend but part was instalments and excluded from the milestone, which was never communicated; decision pending.",
+      "summary": "Once valued the premium card, but repeated devaluations make the large annual spend target hard to justify.",
       "source_label": "X",
-      "date": "2026-07-29"
+      "date": "2026-07-01"
      }
     },
     {
@@ -30967,9 +30958,9 @@
       "source": "public"
      },
      "anecdote": {
-      "summary": "Hindi advice to demand reasons in writing, then file at the consumer forum; alleges lenders manipulate rates and levy illegal recoveries.",
+      "summary": "Repeated calls and messages from recovery agents are causing significant stress despite the author's difficult circumstances.",
       "source_label": "X",
-      "date": "2026-08-18"
+      "date": "2026-09-14"
      }
     },
     {
@@ -31078,8 +31069,8 @@
       "positive": 1,
       "negative": 6,
       "neutral": 5,
-      "positive_share": 11.1,
-      "negative_share": 33.3,
+      "positive_share": null,
+      "negative_share": null,
       "share_method": "source_weighted",
       "change_pct": -100.0,
       "trend_basis": {
@@ -31122,7 +31113,8 @@
        "reddit": 75.0,
        "x": 16.7,
        "playstore": 8.3
-      }
+      },
+      "thin": true
      },
      "top_issue": {
       "id": "loan_servicing",
@@ -31213,9 +31205,9 @@
       "source": "public"
      },
      "anecdote": {
-      "summary": "Says investors are appealing to a higher court, disputes the bank's public claim about litigation costs and alleges staff altered documents.",
+      "summary": "Sister's name change after marriage is stuck because staff want to sell a market-linked insurance plan first; says they will not back down.",
       "source_label": "X",
-      "date": "2026-09-13"
+      "date": "2026-07-22"
      }
     },
     {
@@ -31296,8 +31288,8 @@
       "source": "public"
      },
      "anecdote": {
-      "summary": "Mobile banking app technical problems unresolved; says they will end the relationship if not fixed today.",
-      "source_label": "X",
+      "summary": "I can Understand why HDFC BANK Share is not Performing, like there Application...",
+      "source_label": "Play Store",
       "date": "2026-09-25"
      }
     }
@@ -31395,7 +31387,7 @@
      },
      {
       "theme": "card_eligibility_upgrade",
-      "label": "Card eligibility, upgrade and LTF requests",
+      "label": "Card eligibility, upgrade and lifetime-free requests",
       "mails": 449,
       "resolved": 449
      }
@@ -31583,7 +31575,7 @@
       "subcategories": [
        {
         "id": "card_eligibility_upgrade",
-        "label": "Card eligibility, upgrade and LTF requests",
+        "label": "Card eligibility, upgrade and lifetime-free requests",
         "internal": {
          "volume": 131961,
          "resolved": 129478,
@@ -36214,7 +36206,7 @@
     "market": [
      {
       "id": "card_eligibility_upgrade",
-      "label": "Card eligibility, upgrade and LTF requests",
+      "label": "Card eligibility, upgrade and lifetime-free requests",
       "count": 510,
       "negative": 92,
       "share_change_pct": -45.5
@@ -36392,7 +36384,7 @@
       "top": [
        {
         "id": "card_eligibility_upgrade",
-        "label": "Card eligibility, upgrade and LTF requests",
+        "label": "Card eligibility, upgrade and lifetime-free requests",
         "count": 510
        },
        {
@@ -36738,25 +36730,25 @@
        "id": "rewards_value",
        "label": "Rewards value, devaluation and caps",
        "count": 469,
-       "summary": "Update: RM confirmed a large spend but part was instalments and excluded from the milestone, which was never communicated; decision pending.",
+       "summary": "Once valued the premium card, but repeated devaluations make the large annual spend target hard to justify.",
        "source_label": "X",
-       "date": "2026-07-29"
+       "date": "2026-07-01"
       },
       {
        "id": "card_variant_migration",
        "label": "Card variant migration and forced upgrade",
        "count": 308,
-       "summary": "Argues the bank cannot downgrade existing lifetime-free co-brand cardholders and should migrate them to the new premium variant.",
+       "summary": "Asked for a basic lifetime-free card after being told to move from a co-brand card; request declined, so they closed it.",
        "source_label": "X",
-       "date": "2026-08-26"
+       "date": "2026-09-25"
       },
       {
        "id": "card_application",
        "label": "Card application, rejection and verification",
        "count": 308,
-       "summary": "Prefers another lender's card since this bank and a state lender set strict rules for their payments-app credit cards.",
+       "summary": "Card application still pending after physical verification was done, and wants the exact status.",
        "source_label": "X",
-       "date": "2026-08-04"
+       "date": "2026-09-26"
       },
       {
        "id": "card_fees_charges",
@@ -36905,7 +36897,7 @@
      "themes": [
       {
        "id": "card_eligibility_upgrade",
-       "label": "Card eligibility, upgrade and LTF requests",
+       "label": "Card eligibility, upgrade and lifetime-free requests",
        "count": 510,
        "negative": 92,
        "negative_share": 76.1,
@@ -38046,9 +38038,9 @@
       "internal_open": 531,
       "public_intent": 139,
       "quote": {
-       "summary": "Gave up their credit card because of poor, patronising customer service staff; calls the bank the worst.",
+       "summary": "Card bill payments kept failing or erroring, so out of frustration the customer closed the card.",
        "source_label": "X",
-       "date": "2026-08-18"
+       "date": "2026-08-19"
       }
      },
      "cure": {
@@ -38071,18 +38063,18 @@
        }
       ],
       "quote": {
-       "summary": "Almost two hours booking a flight with reward points, only for the system to fail, use the points and ask for full payment again.",
-       "source_label": "X",
-       "date": "2026-08-05"
+       "summary": "Credit card application rejected for address mismatch, FD not refunded, seeking reconsideration.",
+       "source_label": "Reddit",
+       "date": "2026-07-01"
       }
      },
      "transparency": {
       "count": 611,
       "share": 7.7,
       "quote": {
-       "summary": "Card bill generated but every payment app says nothing is due, so they cannot pay it.",
+       "summary": "Asks the bank to let them keep the card on the strength of their relationship, since the remaining spend was small.",
        "source_label": "X",
-       "date": "2026-07-14"
+       "date": "2026-07-29"
       }
      },
      "disputes": [
@@ -38184,7 +38176,7 @@
       },
       {
        "id": "card_eligibility_upgrade",
-       "label": "Card eligibility, upgrade and LTF requests",
+       "label": "Card eligibility, upgrade and lifetime-free requests",
        "negative": 92,
        "count": 510,
        "escalation": 13
@@ -38314,7 +38306,7 @@
         },
         {
          "id": "card_eligibility_upgrade",
-         "label": "Card eligibility, upgrade and LTF requests",
+         "label": "Card eligibility, upgrade and lifetime-free requests",
          "brink": 359,
          "eligible": 59,
          "unhappy": 1,
@@ -38709,7 +38701,7 @@
        "id": "CMP-16956",
        "customer": "XXXX2185",
        "category": "Upgrades, variants and eligibility",
-       "issue": "Card eligibility, upgrade and LTF requests",
+       "issue": "Card eligibility, upgrade and lifetime-free requests",
        "state": "eligible",
        "days_left": null,
        "score": 65,
@@ -38790,7 +38782,7 @@
        "id": "CMP-21583",
        "customer": "XXXX3240",
        "category": "Upgrades, variants and eligibility",
-       "issue": "Card eligibility, upgrade and LTF requests",
+       "issue": "Card eligibility, upgrade and lifetime-free requests",
        "state": "eligible",
        "days_left": null,
        "score": 60,
@@ -39056,7 +39048,7 @@
        },
        "responded": 633,
        "not_responded": 2993,
-       "responded_live_only": "Play Store replies are collected; replies on other sources are simulated (D24)."
+       "responded_live_only": "Play Store replies are collected; replies on other sources are simulated."
       }
      },
      "open_too_long": {
@@ -39081,7 +39073,7 @@
        },
        {
         "id": "default",
-        "label": "Default: 48 hours (bank TAT to confirm in discovery)",
+        "label": "48 hours (default)",
         "count": 4459
        }
       ],
@@ -39094,7 +39086,7 @@
         "channel": "Email",
         "age": "64 days",
         "over_by": "62 days",
-        "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+        "limit": "48 hours (default)"
        },
        {
         "id": "CASE-16956",
@@ -39134,7 +39126,7 @@
         "channel": "Calls",
         "age": "42 days",
         "over_by": "40 days",
-        "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+        "limit": "48 hours (default)"
        },
        {
         "id": "CASE-15254",
@@ -39154,7 +39146,7 @@
         "channel": "Calls",
         "age": "35 days",
         "over_by": "33 days",
-        "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+        "limit": "48 hours (default)"
        },
        {
         "id": "CASE-15862",
@@ -39164,7 +39156,7 @@
         "channel": "Email",
         "age": "33 days",
         "over_by": "31 days",
-        "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+        "limit": "48 hours (default)"
        },
        {
         "id": "CASE-21536",
@@ -39174,7 +39166,7 @@
         "channel": "WhatsApp",
         "age": "33 days",
         "over_by": "31 days",
-        "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+        "limit": "48 hours (default)"
        },
        {
         "id": "CASE-13607",
@@ -39234,7 +39226,7 @@
         "channel": "Email",
         "age": "29 days",
         "over_by": "27 days",
-        "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+        "limit": "48 hours (default)"
        },
        {
         "id": "CASE-19885",
@@ -39254,7 +39246,7 @@
         "channel": "Calls",
         "age": "21 days",
         "over_by": "19 days",
-        "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+        "limit": "48 hours (default)"
        },
        {
         "id": "CASE-16085",
@@ -39304,7 +39296,7 @@
         "channel": "Email",
         "age": "16 days",
         "over_by": "14 days",
-        "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+        "limit": "48 hours (default)"
        },
        {
         "id": "CASE-17861",
@@ -39324,7 +39316,7 @@
         "channel": "Social inbox",
         "age": "13 days",
         "over_by": "11 days",
-        "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+        "limit": "48 hours (default)"
        },
        {
         "id": "CASE-13921",
@@ -39354,7 +39346,7 @@
         "channel": "Calls",
         "age": "12 days",
         "over_by": "10 days",
-        "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+        "limit": "48 hours (default)"
        },
        {
         "id": "CASE-12906",
@@ -39364,7 +39356,7 @@
         "channel": "Calls",
         "age": "12 days",
         "over_by": "10 days",
-        "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+        "limit": "48 hours (default)"
        },
        {
         "id": "CASE-16398",
@@ -39384,7 +39376,7 @@
         "channel": "Calls",
         "age": "10 days",
         "over_by": "8 days",
-        "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+        "limit": "48 hours (default)"
        },
        {
         "id": "CASE-13611",
@@ -39394,7 +39386,7 @@
         "channel": "WhatsApp",
         "age": "9 days",
         "over_by": "7 days",
-        "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+        "limit": "48 hours (default)"
        },
        {
         "id": "CASE-19910",
@@ -39404,7 +39396,7 @@
         "channel": "Branch",
         "age": "9 days",
         "over_by": "7 days",
-        "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+        "limit": "48 hours (default)"
        },
        {
         "id": "CASE-19872",
@@ -39434,7 +39426,7 @@
         "channel": "Calls",
         "age": "8 days",
         "over_by": "6 days",
-        "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+        "limit": "48 hours (default)"
        },
        {
         "id": "CASE-19671",
@@ -39444,7 +39436,7 @@
         "channel": "Calls",
         "age": "7 days",
         "over_by": "5 days",
-        "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+        "limit": "48 hours (default)"
        },
        {
         "id": "CASE-17579",
@@ -39464,7 +39456,7 @@
         "channel": "Chat",
         "age": "7 days",
         "over_by": "5 days",
-        "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+        "limit": "48 hours (default)"
        },
        {
         "id": "CASE-13610",
@@ -39474,7 +39466,7 @@
         "channel": "Email",
         "age": "7 days",
         "over_by": "5 days",
-        "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+        "limit": "48 hours (default)"
        },
        {
         "id": "CASE-13231",
@@ -39546,7 +39538,7 @@
        "channel": "Email",
        "age": "64 days",
        "overdue": true,
-       "limit": "Default: 48 hours (bank TAT to confirm in discovery)",
+       "limit": "48 hours (default)",
        "suggested_owner": "Cards · CX lead"
       },
       {
@@ -39586,7 +39578,7 @@
        "channel": "Calls",
        "age": "42 days",
        "overdue": true,
-       "limit": "Default: 48 hours (bank TAT to confirm in discovery)",
+       "limit": "48 hours (default)",
        "suggested_owner": "Cards · CX lead"
       },
       {
@@ -39606,7 +39598,7 @@
        "channel": "Calls",
        "age": "35 days",
        "overdue": true,
-       "limit": "Default: 48 hours (bank TAT to confirm in discovery)",
+       "limit": "48 hours (default)",
        "suggested_owner": "Cards · CX lead"
       },
       {
@@ -39616,7 +39608,7 @@
        "channel": "Email",
        "age": "33 days",
        "overdue": true,
-       "limit": "Default: 48 hours (bank TAT to confirm in discovery)",
+       "limit": "48 hours (default)",
        "suggested_owner": "Cards · CX lead"
       },
       {
@@ -39626,7 +39618,7 @@
        "channel": "WhatsApp",
        "age": "33 days",
        "overdue": true,
-       "limit": "Default: 48 hours (bank TAT to confirm in discovery)",
+       "limit": "48 hours (default)",
        "suggested_owner": "Cards · CX lead"
       },
       {
@@ -39686,7 +39678,7 @@
        "channel": "Email",
        "age": "29 days",
        "overdue": true,
-       "limit": "Default: 48 hours (bank TAT to confirm in discovery)",
+       "limit": "48 hours (default)",
        "suggested_owner": "Upgrades lead"
       }
      ],
@@ -40465,12 +40457,12 @@
         "responded": 4
        }
       ],
-      "note": "Responded: the bank's handle or the store developer replied. Play Store replies are collected; on other sources replies are simulated (D24). The bank's agency report is monthly; this is daily."
+      "note": "Responded: the bank's handle or the store developer replied. Play Store replies are collected; on other sources replies are simulated. The bank's agency report is monthly; this is daily."
      },
      "top_complaints": [
       {
        "id": "THEME-card_eligibility_upgrade",
-       "theme": "Card eligibility, upgrade and LTF requests",
+       "theme": "Card eligibility, upgrade and lifetime-free requests",
        "product": "Cards",
        "count": 4772,
        "open": 1311,
@@ -41183,7 +41175,7 @@
        },
        "responded": 11918,
        "not_responded": 5275,
-       "responded_live_only": "Play Store replies are collected; replies on other sources are simulated (D24)."
+       "responded_live_only": "Play Store replies are collected; replies on other sources are simulated."
       }
      },
      "open_too_long": {
@@ -41208,7 +41200,7 @@
        },
        {
         "id": "default",
-        "label": "Default: 48 hours (bank TAT to confirm in discovery)",
+        "label": "48 hours (default)",
         "count": 7387
        }
       ],
@@ -41271,7 +41263,7 @@
         "channel": "Email",
         "age": "64 days",
         "over_by": "62 days",
-        "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+        "limit": "48 hours (default)"
        },
        {
         "id": "CASE-05164",
@@ -41571,7 +41563,7 @@
         "channel": "Calls",
         "age": "42 days",
         "over_by": "40 days",
-        "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+        "limit": "48 hours (default)"
        },
        {
         "id": "CASE-15254",
@@ -41601,7 +41593,7 @@
         "channel": "Calls",
         "age": "41 days",
         "over_by": "39 days",
-        "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+        "limit": "48 hours (default)"
        },
        {
         "id": "CASE-04762",
@@ -41630,7 +41622,7 @@
           "channel": "Email",
           "age": "64 days",
           "over_by": "62 days",
-          "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+          "limit": "48 hours (default)"
          },
          {
           "id": "CASE-16956",
@@ -41670,7 +41662,7 @@
           "channel": "Calls",
           "age": "42 days",
           "over_by": "40 days",
-          "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+          "limit": "48 hours (default)"
          },
          {
           "id": "CASE-15254",
@@ -41690,7 +41682,7 @@
           "channel": "Calls",
           "age": "35 days",
           "over_by": "33 days",
-          "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+          "limit": "48 hours (default)"
          },
          {
           "id": "CASE-15862",
@@ -41700,7 +41692,7 @@
           "channel": "Email",
           "age": "33 days",
           "over_by": "31 days",
-          "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+          "limit": "48 hours (default)"
          },
          {
           "id": "CASE-21536",
@@ -41710,7 +41702,7 @@
           "channel": "WhatsApp",
           "age": "33 days",
           "over_by": "31 days",
-          "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+          "limit": "48 hours (default)"
          },
          {
           "id": "CASE-13607",
@@ -41770,7 +41762,7 @@
           "channel": "Email",
           "age": "29 days",
           "over_by": "27 days",
-          "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+          "limit": "48 hours (default)"
          }
         ],
         "service": {
@@ -41820,7 +41812,7 @@
           "channel": "Calls",
           "age": "41 days",
           "over_by": "39 days",
-          "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+          "limit": "48 hours (default)"
          },
          {
           "id": "CASE-10553",
@@ -41840,7 +41832,7 @@
           "channel": "Calls",
           "age": "30 days",
           "over_by": "28 days",
-          "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+          "limit": "48 hours (default)"
          },
          {
           "id": "CASE-10892",
@@ -41860,7 +41852,7 @@
           "channel": "Chat",
           "age": "21 days",
           "over_by": "19 days",
-          "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+          "limit": "48 hours (default)"
          },
          {
           "id": "CASE-10280",
@@ -41880,7 +41872,7 @@
           "channel": "WhatsApp",
           "age": "12 days",
           "over_by": "10 days",
-          "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+          "limit": "48 hours (default)"
          },
          {
           "id": "CASE-10995",
@@ -42220,7 +42212,7 @@
           "channel": "Email",
           "age": "24 days",
           "over_by": "22 days",
-          "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+          "limit": "48 hours (default)"
          },
          {
           "id": "CASE-29545",
@@ -42350,7 +42342,7 @@
           "channel": "Calls",
           "age": "6 days",
           "over_by": "4 days",
-          "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+          "limit": "48 hours (default)"
          },
          {
           "id": "CASE-28400",
@@ -42360,7 +42352,7 @@
           "channel": "Branch",
           "age": "4 days",
           "over_by": "40 h",
-          "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+          "limit": "48 hours (default)"
          },
          {
           "id": "CASE-27279",
@@ -42370,7 +42362,7 @@
           "channel": "Calls",
           "age": "3 days",
           "over_by": "34 h",
-          "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+          "limit": "48 hours (default)"
          }
         ],
         "service": {
@@ -42440,7 +42432,7 @@
           "channel": "Branch",
           "age": "14 days",
           "over_by": "12 days",
-          "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+          "limit": "48 hours (default)"
          },
          {
           "id": "CASE-28829",
@@ -42580,7 +42572,7 @@
           "channel": "WhatsApp",
           "age": "14 days",
           "over_by": "12 days",
-          "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+          "limit": "48 hours (default)"
          },
          {
           "id": "CASE-31639",
@@ -42720,7 +42712,7 @@
           "channel": "Chat",
           "age": "6 days",
           "over_by": "4 days",
-          "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+          "limit": "48 hours (default)"
          },
          {
           "id": "CASE-25650",
@@ -42730,7 +42722,7 @@
           "channel": "Email",
           "age": "6 days",
           "over_by": "4 days",
-          "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+          "limit": "48 hours (default)"
          },
          {
           "id": "CASE-25742",
@@ -42750,7 +42742,7 @@
           "channel": "Chat",
           "age": "4 days",
           "over_by": "2 days",
-          "limit": "Default: 48 hours (bank TAT to confirm in discovery)"
+          "limit": "48 hours (default)"
          },
          {
           "id": "CASE-26067",
@@ -43552,7 +43544,7 @@
         "responded": 48
        }
       ],
-      "note": "Responded: the bank's handle or the store developer replied. Play Store replies are collected; on other sources replies are simulated (D24). The bank's agency report is monthly; this is daily."
+      "note": "Responded: the bank's handle or the store developer replied. Play Store replies are collected; on other sources replies are simulated. The bank's agency report is monthly; this is daily."
      },
      "service": {
       "volume": 2401310,
@@ -43582,7 +43574,7 @@
    "priority_a": "Ultra-sensitive: 5 hours",
    "uhni": "Ultra-HNI: 24 hours",
    "rbi": "RBI timeline",
-   "default": "Default: 48 hours (bank TAT to confirm in discovery)"
+   "default": "48 hours (default)"
   },
   "owner_roles": [
    "Escalations lead",
@@ -43602,7 +43594,7 @@
     "list": [
      {
       "id": "CMP-16956",
-      "theme": "Card eligibility, upgrade and LTF requests",
+      "theme": "Card eligibility, upgrade and lifetime-free requests",
       "why": "no reply for 55 days: eligible; escalation language; on the bank's list"
      },
      {
@@ -43632,7 +43624,7 @@
      },
      {
       "id": "CMP-21583",
-      "theme": "Card eligibility, upgrade and LTF requests",
+      "theme": "Card eligibility, upgrade and lifetime-free requests",
       "why": "unhappy with the reply (reopened); escalation language; on the bank's list"
      },
      {
@@ -43687,17 +43679,17 @@
      },
      {
       "id": "CMP-19217",
-      "theme": "Card eligibility, upgrade and LTF requests",
+      "theme": "Card eligibility, upgrade and lifetime-free requests",
       "why": "no reply, 1 day to day 30"
      },
      {
       "id": "CMP-20279",
-      "theme": "Card eligibility, upgrade and LTF requests",
+      "theme": "Card eligibility, upgrade and lifetime-free requests",
       "why": "no reply, 2 days to day 30"
      },
      {
       "id": "CMP-20119",
-      "theme": "Card eligibility, upgrade and LTF requests",
+      "theme": "Card eligibility, upgrade and lifetime-free requests",
       "why": "no reply, 2 days to day 30"
      },
      {
@@ -43722,7 +43714,7 @@
      },
      {
       "id": "CMP-17870",
-      "theme": "Card eligibility, upgrade and LTF requests",
+      "theme": "Card eligibility, upgrade and lifetime-free requests",
       "why": "no reply for 56 days: eligible"
      }
     ]

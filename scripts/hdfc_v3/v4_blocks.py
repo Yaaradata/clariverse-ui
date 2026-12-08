@@ -38,7 +38,7 @@ LIMIT_LABEL = {
     "priority_a": "Ultra-sensitive: 5 hours",
     "uhni": "Ultra-HNI: 24 hours",
     "rbi": "RBI timeline",
-    "default": "Default: 48 hours (bank TAT to confirm in discovery)",
+    "default": "48 hours (default)",
 }
 
 # Bank words (B11 item 1): every interaction is a complaint, a query or a request.
@@ -139,7 +139,7 @@ def hierarchy(vol, prs, customers, b, is_open, open_at, waiting_at, responded) -
         "public": {"volume": p_tot, "sentiments": public,
                    "responded": sum(x["responded"] for x in public.values()),
                    "not_responded": sum(x["not_responded"] for x in public.values()),
-                   "responded_live_only": "Play Store replies are collected; replies on other sources are simulated (D24)."},
+                   "responded_live_only": "Play Store replies are collected; replies on other sources are simulated."},
     }
 
 
@@ -259,7 +259,7 @@ def social(prs, responded, public_end, labels, days=None) -> dict:
              "age": age_label(public_end - r["_c"]), "reach": bool(r.get("_reach"))} for r in late[:40]]},
         "daily": [{"date": d.isoformat(), **v} for d, v in daily.items()],
         "note": "Responded: the bank's handle or the store developer replied. Play Store replies are collected; on other "
-                "sources replies are simulated (D24). The bank's agency report is monthly; this is daily.",
+                "sources replies are simulated. The bank's agency report is monthly; this is daily.",
     }
 
 

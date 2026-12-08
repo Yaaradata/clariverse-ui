@@ -11,12 +11,15 @@
 
 import type { ReactNode } from "react";
 
-import { fmt, fmtDate, fmtPct, fmtSigned } from "@/lib/hdfc-v3/format";
 import {
-  RELEASE_LABEL,
-  releasePulse,
-  signalHref,
-} from "@/lib/hdfc-v3/selectors";
+  fmt,
+  fmtDate,
+  fmtPct,
+  fmtSigned,
+  halfLabel,
+  rangeLabel,
+} from "@/lib/hdfc-v3/format";
+import { releasePulse, signalHref } from "@/lib/hdfc-v3/selectors";
 import type { Bundle, StoreSeries } from "@/lib/hdfc-v3/types";
 import {
   ActionChip,
@@ -26,7 +29,6 @@ import {
   Kpi,
   MutedNote,
   OwnerChip,
-  RungChip,
   Status,
   Table,
   Tile,
@@ -35,7 +37,23 @@ import {
 } from "./primitives";
 import { useFrom } from "./Shell";
 import { EvidenceList } from "./SignalDetail";
-import { DialsRow } from "./V3Blocks";
+import { channelWords, DialsRow, EscalationChip } from "./V3Blocks";
+
+/** "App Store 2026-07-01 to 2026-11-30" → "App Store 1 Jul–30 Nov". */
+function plainDates(s: string): string {
+  return s.replace(
+    /(\d{4}-\d{2}-\d{2}) to (\d{4}-\d{2}-\d{2})/g,
+    (_m, a: string, z: string) => rangeLabel(a, z),
+  );
+}
+
+/** "15 Sep–30 Nov vs 1 Jul–14 Sep": the two halves of the window, from the data. */
+function halvesLabel(b: Bundle): string {
+  const t = b.themes.themes[0]?.trend;
+  if (!t?.first_half_dates || !t.second_half_dates)
+    return "second half vs first half";
+  return `${halfLabel(t.second_half_dates)} vs ${halfLabel(t.first_half_dates)}`;
+}
 
 function Section({
   n,
@@ -123,7 +141,7 @@ function VersionTable({ s, majors }: { s: StoreSeries; majors: string[] }) {
       return [
         `v${m}.x`,
         fmt(v.n),
-        `${v.avg_rating?.toFixed(2)}★`,
+        `${v.avg_rating?.toFixed(1)}★`,
         fmtPct(v.share_positive),
         fmtPct(v.share_negative),
       ];
@@ -181,7 +199,7 @@ export function DigitalModule({ b }: { b: Bundle }) {
         <AnswerLine
           sub={`Compared within each store only. Play Store: v11 averages ${p11?.avg_rating?.toFixed(1)}★ over ${fmt(p11?.n)} reviews against ${p9?.avg_rating?.toFixed(1)}★ for v9 (${fmt(p9?.n)}). App Store: v11 averages ${i11?.avg_rating?.toFixed(1)}★ (${fmt(i11?.n)}) against ${i10?.avg_rating?.toFixed(1)}★ for v10 (${fmt(i10?.n)}).`}
         >
-          {RELEASE_LABEL}: {fmt(rp.new_app_negative)} negative reviews of
+          New mobile app release: {fmt(rp.new_app_negative)} negative reviews of
           version 11, the new release ({fmt(rp.count)} across all versions), led
           by {(rp.fix_list[0]?.issue ?? "—").toLowerCase()}. The fix list below
           is what customers have written.
@@ -189,10 +207,12 @@ export function DigitalModule({ b }: { b: Bundle }) {
         <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
           <Status value="needs_you" />
           <OwnerChip owner="digital" />
-          <RungChip rung="Voice" />
+          <EscalationChip rung="Voice" />
           <ActionChip action="Route with evidence" />
         </div>
-
+      </Tile>
+      <DialsRow b={b} product="digital" />
+      <Tile prov="public">
         <Section n={1} title="What">
           <div style={{ fontSize: 15, color: C.textSec, lineHeight: 1.5 }}>
             Store reviews of the new HDFC Bank app (versions 11.x), read as a
@@ -240,16 +260,16 @@ export function DigitalModule({ b }: { b: Bundle }) {
 
         <Section n={4} title="Where">
           <div style={{ fontSize: 15, color: C.textSec }}>
-            Pillar: Availability · Product: Digital (app and NetBanking) ·
-            Sources: {rp.coverage.join("; ")}.
+            Product: Digital (app and NetBanking) · Sources:{" "}
+            {rp.coverage.map(plainDates).join("; ")}.
           </div>
         </Section>
 
         <Section n={5} title="How high">
           <div style={{ fontSize: 15, color: C.textSec }}>
-            Rung: Voice. {fmt(pub.escalation)} Digital items use escalation
-            language. Store reviews are public and visible to every prospective
-            customer on the store page.
+            Escalation: public review. {fmt(pub.escalation)} Digital items use
+            escalation language. Store reviews are public and visible to every
+            prospective customer on the store page.
           </div>
         </Section>
 
@@ -275,14 +295,17 @@ export function DigitalModule({ b }: { b: Bundle }) {
                   marginTop: 6,
                 }}
               >
-                Praise alongside
+                Feature asks
               </div>
-              <EvidenceList items={praise} />
+              {/* The anonymisation note already sits under the list above: hide the repeat. */}
+              <style>{".v4-ev-nonote > div > :last-child{display:none}"}</style>
+              <div className="v4-ev-nonote">
+                <EvidenceList items={praise} />
+              </div>
             </>
           ) : null}
         </Section>
       </Tile>
-      <DialsRow b={b} product="digital" />
       <MutedNote>
         Theme detail:{" "}
         <a
@@ -321,6 +344,12 @@ const CARD_ISSUES: { label: string; themes: string[]; note?: string }[] = [
     note: "7 working days (RBI); ₹500 per day of delay",
   },
 ];
+
+/** Deadline cell: a bank TAT still to confirm reads "to confirm", not the same sentence on every row. */
+function deadline(label: string | undefined): string {
+  if (!label) return "—";
+  return /confirm in discovery/i.test(label) ? "to confirm" : label;
+}
 
 export function CardsModule({ b }: { b: Bundle }) {
   const from = useFrom();
@@ -389,10 +418,12 @@ export function CardsModule({ b }: { b: Bundle }) {
         <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
           <Status value="needs_you" />
           <OwnerChip owner="cards" />
-          <RungChip rung="Grievance" />
+          <EscalationChip rung="Grievance" />
           <ActionChip action="Set a new date" />
         </div>
-
+      </Tile>
+      <DialsRow b={b} product="cards" />
+      <Tile prov={["public", "internal"]}>
         <Section n={1} title="What">
           <div style={{ fontSize: 15, color: C.textSec, lineHeight: 1.5 }}>
             Everything customers say about credit cards, in public and to the
@@ -415,12 +446,14 @@ export function CardsModule({ b }: { b: Bundle }) {
               sub={`${fmt(pub.negative)} negative`}
               tone="cyan"
             />
-            <Kpi
-              label="Share of voice"
-              value={trend === null ? "—" : fmtSigned(trend)}
-              sub="second half vs first half · source-weighted"
-              tone="amber"
-            />
+            <div title="Source-weighted: each source counts by its share of the window, so a source that starts or bursts mid-window cannot swing it.">
+              <Kpi
+                label="Share of voice"
+                value={trend === null ? "—" : fmtSigned(trend)}
+                sub={halvesLabel(b)}
+                tone="amber"
+              />
+            </div>
             <Kpi
               label="Inside: negative"
               value={fmt(inn.negative)}
@@ -461,7 +494,7 @@ export function CardsModule({ b }: { b: Bundle }) {
               "Inside: interactions",
               "Open / open too long",
               "Deliverable met",
-              "TAT",
+              "Deadline",
             ]}
             align={[
               "left",
@@ -489,7 +522,9 @@ export function CardsModule({ b }: { b: Bundle }) {
               r.inter ? fmt(r.inter) : "—",
               r.inter ? `${fmt(r.open)} / ${fmt(r.otl)}` : "—",
               fmtPct(r.met),
-              r.ci.note ?? (r.deliv ? ledger[r.deliv]?.tat_label : "—"),
+              deadline(
+                r.ci.note ?? (r.deliv ? ledger[r.deliv]?.tat_label : "—"),
+              ),
             ])}
           />
           <MutedNote>
@@ -506,7 +541,7 @@ export function CardsModule({ b }: { b: Bundle }) {
               .slice(0, 4)
               .map(
                 ([ch, n]) =>
-                  `${(b.v3.channel_labels[ch] ?? ch).toLowerCase()} (${fmt(n)})`,
+                  `${channelWords(b.v3.channel_labels[ch] ?? ch)} (${fmt(n)})`,
               )
               .join(", ")}
             . In public, on X, Reddit and card forums.
@@ -533,7 +568,6 @@ export function CardsModule({ b }: { b: Bundle }) {
           <EvidenceList items={ev} />
         </Section>
       </Tile>
-      <DialsRow b={b} product="cards" />
     </div>
   );
 }

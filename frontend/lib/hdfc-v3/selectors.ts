@@ -66,10 +66,34 @@ export function trendWords(t: Theme): string {
     return t.trend_mode === "insufficient"
       ? "no trend claimed (mostly from sources that start or change collection mid-window)"
       : "no earlier period to compare";
+  if (Math.round(r) === 0)
+    return t.trend_mode === "vs_baseline"
+      ? "flat vs baseline"
+      : "flat across the window";
   const dir = r >= 0 ? "up" : "down";
   if (t.trend_mode === "vs_baseline")
     return `${dir} ${Math.abs(Math.round(r))}% vs baseline`;
   return `${dir} ${Math.abs(Math.round(r))}% in the second half of the window`;
+}
+
+/** Table-cell trend: "up 90%", "flat" or "—". The column header names the comparison; trendReason explains a "—". */
+export function trendShort(t: Theme): string {
+  const r = t.rise_pct;
+  if (r === null || r === undefined) return "—";
+  if (Math.round(r) === 0) return "flat";
+  const dir = r >= 0 ? "up" : "down";
+  const base = t.trend_mode === "vs_baseline" ? " vs baseline" : "";
+  return `${dir} ${Math.abs(Math.round(r))}%${base}`;
+}
+
+/** Why a trend cell is "—" (for its title tooltip), or the full comparison when there is one. */
+export function trendReason(t: Theme): string {
+  const r = t.rise_pct;
+  if (r === null || r === undefined)
+    return t.trend_mode === "insufficient"
+      ? "No trend claimed: most posts come from sources that start or change collection mid-window."
+      : "No earlier period to compare.";
+  return trendWords(t);
 }
 
 export function signalFromTheme(
@@ -248,7 +272,7 @@ export function priorityAction(b: Bundle): SignalItem | null {
     action: "Alert the RM",
     status: "needs_you",
     count: over24,
-    why: `${fmt(over24)} issues for customers on the bank's priority lists have been open more than 24 hours${a ? ` (${fmt(a.open_over_24h)} on list A)` : ""}; RMs have been told about ${fmt(told)} of the ${fmt(due)} customers with an alert due.`,
+    why: `${fmt(over24)} issues for customers on the bank's priority lists have been open more than 24 hours${a ? ` (${fmt(a.open_over_24h)} on the ${a.label} list)` : ""}; RMs have been told about ${fmt(told)} of the ${fmt(due)} customers with an alert due.`,
     pillar: "experience",
     href: "/hdfc-pulse/v2/priority",
   };

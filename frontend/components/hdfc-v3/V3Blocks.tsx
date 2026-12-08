@@ -24,6 +24,7 @@ import {
   MutedNote,
   OwnerChip,
   ProvenanceTag,
+  rungColor,
   Table,
   Tile,
   tint,
@@ -44,6 +45,58 @@ export function hoursLabel(h: number | null | undefined): string {
   return `${(h / 24).toFixed(1)} days`;
 }
 
+/** Channel names inside a sentence: lower case, but acronyms stay ("IVR bot (phone menu)", not "ivr bot"). */
+export function channelWords(label: string): string {
+  if (/^ivr bot$/i.test(label)) return "IVR bot (phone menu)";
+  return label
+    .split(" ")
+    .map((w) => (w.length > 1 && w === w.toUpperCase() ? w : w.toLowerCase()))
+    .join(" ");
+}
+
+/* ---------------------------------------------------------------- escalation chip */
+
+/** How far a complaint has gone, in plain words ("Rung" is an internal term). */
+const ESCALATION_WORDS: Record<string, string> = {
+  Voice: "public review",
+  Repeat: "repeat contact",
+  Grievance: "grievance",
+  "MD's office": "MD's office",
+  IO: "internal ombudsman",
+  "RBI Ombudsman": "RBI Ombudsman",
+  Public: "public post",
+};
+
+export function escalationWords(rung: string): string {
+  return ESCALATION_WORDS[rung] ?? rung;
+}
+
+export function EscalationChip({ rung }: { rung: string }) {
+  const color = rungColor(rung);
+  return (
+    <span
+      title="How far it has gone: public review · repeat contact · grievance · MD's office · internal ombudsman · RBI Ombudsman · public post"
+      style={{
+        display: "inline-flex",
+        alignItems: "center",
+        gap: 5,
+        fontSize: 12.5,
+        color: C.textSec,
+        border: `1px solid ${tint(color, 0.3)}`,
+        borderRadius: 6,
+        padding: "2px 8px",
+        background: tint(color, 0.08),
+        whiteSpace: "nowrap",
+      }}
+    >
+      <span style={{ color: C.textDim }}>Escalation:</span>
+      <span style={{ fontWeight: 600, color }}>
+        {ESCALATION_WORDS[rung] ?? rung}
+      </span>
+    </span>
+  );
+}
+
 /* ---------------------------------------------------------------- dials */
 
 function replyTime(min: number | null | undefined): string {
@@ -58,16 +111,25 @@ function Ring({
   label,
   big,
   sub,
+  note,
+  tip,
   pending,
+  plain,
 }: {
   value: number | null;
   color: string;
   label: string;
   big: string;
   sub: string;
+  /** Optional second line: the one qualifier. */
+  note?: string;
+  /** Tooltip for the caption: the detail that does not fit on one line. */
+  tip?: string;
   pending?: boolean;
+  /** No ring: the figure is a total, so a ring would always be full. */
+  plain?: boolean;
 }) {
-  const r = 30;
+  const r = 44;
   const circ = 2 * Math.PI * r;
   const v = value === null ? 0 : Math.max(0, Math.min(100, value));
   return (
@@ -84,47 +146,49 @@ function Ring({
         minWidth: 0,
       }}
     >
-      <svg
-        width="72"
-        height="72"
-        viewBox="0 0 72 72"
-        role="img"
-        aria-label={`${label}: ${big}`}
-        style={{ flexShrink: 0 }}
-      >
-        <circle
-          cx="36"
-          cy="36"
-          r={r}
-          fill="none"
-          stroke={C.inner}
-          strokeWidth="7"
-        />
-        {pending ? null : (
+      {plain ? null : (
+        <svg
+          width="104"
+          height="104"
+          viewBox="0 0 104 104"
+          role="img"
+          aria-label={`${label}: ${big}`}
+          style={{ flexShrink: 0 }}
+        >
           <circle
-            cx="36"
-            cy="36"
+            cx="52"
+            cy="52"
             r={r}
             fill="none"
-            stroke={color}
-            strokeWidth="7"
-            strokeLinecap="round"
-            strokeDasharray={`${(circ * v) / 100} ${circ}`}
-            transform="rotate(-90 36 36)"
+            stroke={C.inner}
+            strokeWidth="9"
           />
-        )}
-        <text
-          x="36"
-          y="40"
-          textAnchor="middle"
-          fontSize="12.5"
-          fontWeight="700"
-          fill={pending ? C.textMut : color}
-          fontFamily="JetBrains Mono, monospace"
-        >
-          {pending ? "—" : value === null ? "" : `${Math.round(v)}%`}
-        </text>
-      </svg>
+          {pending ? null : (
+            <circle
+              cx="52"
+              cy="52"
+              r={r}
+              fill="none"
+              stroke={color}
+              strokeWidth="9"
+              strokeLinecap="round"
+              strokeDasharray={`${(circ * v) / 100} ${circ}`}
+              transform="rotate(-90 52 52)"
+            />
+          )}
+          <text
+            x="52"
+            y="58"
+            textAnchor="middle"
+            fontSize="16"
+            fontWeight="700"
+            fill={pending ? C.textMut : color}
+            fontFamily="JetBrains Mono, monospace"
+          >
+            {pending ? "—" : value === null ? "" : `${Math.round(v)}%`}
+          </text>
+        </svg>
+      )}
       <div style={{ minWidth: 0 }}>
         <div
           style={{
@@ -148,9 +212,17 @@ function Ring({
         >
           {big}
         </div>
-        <div style={{ fontSize: 12.5, color: C.textSec, marginTop: 2 }}>
+        <div
+          title={tip}
+          style={{ fontSize: 12.5, color: C.textSec, marginTop: 2 }}
+        >
           {sub}
         </div>
+        {note ? (
+          <div style={{ fontSize: 12.5, color: C.textMut, marginTop: 1 }}>
+            {note}
+          </div>
+        ) : null}
       </div>
     </div>
   );
@@ -158,7 +230,7 @@ function Ring({
 
 const DIAL_GRID = {
   display: "grid",
-  gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 210px), 1fr))",
+  gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 250px), 1fr))",
   gap: 8,
 } as const;
 
@@ -204,7 +276,8 @@ export function DialsRow({ b, product }: { b: Bundle; product?: ProductId }) {
       </div>
       <div style={DIAL_GRID}>
         <Ring
-          value={100}
+          plain
+          value={null}
           color={C.violet}
           label="Total signals"
           big={fmt(inside.total)}
@@ -215,21 +288,24 @@ export function DialsRow({ b, product }: { b: Bundle; product?: ProductId }) {
           color={C.green}
           label="Closed or responded"
           big={fmt(inside.closed_or_responded)}
-          sub={`${fmt(inside.closed)} closed (${fmtPct(inside.total ? (100 * inside.closed) / inside.total : null)}) · ${fmt(inside.closed_or_responded - inside.closed)} not closed but already answered`}
+          sub={`${fmt(inside.closed_or_responded)} of ${fmt(inside.total)} · ${fmtPct(inside.closed_or_responded_pct)}`}
+          note={`${fmt(inside.closed)} closed · ${fmt(inside.closed_or_responded - inside.closed)} answered, not closed`}
         />
         <Ring
           value={inside.open_pct}
           color={C.amber}
           label="Open"
           big={fmt(inside.open)}
-          sub={`${fmtPct(inside.open_pct, 1)} of total · ${fmt(inside.waiting_on_customer)} more waiting on customer (illustrative), not counted as open`}
+          sub={`${fmt(inside.open)} of ${fmt(inside.total)} · ${fmtPct(inside.open_pct)}`}
+          tip={`A further ${fmt(inside.waiting_on_customer)} are waiting on the customer (illustrative): a resolution was sent, so they are not counted as open.`}
         />
         <Ring
           value={inside.open_too_long_pct_of_open}
           color={C.red}
           label="Open too long"
           big={fmt(inside.open_too_long)}
-          sub={`${fmtPct(inside.open_too_long_pct_of_open)} of open · past the deliverable`}
+          sub={`${fmt(inside.open_too_long)} of ${fmt(inside.open)} open · ${fmtPct(inside.open_too_long_pct_of_open)}`}
+          note="past the deliverable"
         />
       </div>
       <div
@@ -250,7 +326,8 @@ export function DialsRow({ b, product }: { b: Bundle; product?: ProductId }) {
       </div>
       <div style={DIAL_GRID}>
         <Ring
-          value={100}
+          plain
+          value={null}
           color={C.cyan}
           label="Total signals"
           big={fmt(outsideTotal)}
@@ -263,21 +340,29 @@ export function DialsRow({ b, product }: { b: Bundle; product?: ProductId }) {
               color={C.green}
               label="Responded"
               big={fmt(rs.responded)}
-              sub={`${fmtPct(rs.responded_pct)} of ${fmt(rs.reviews)} Play Store reviews · median reply ${replyTime(rs.median_reply_minutes)}`}
+              sub={`${fmt(rs.responded)} of ${fmt(rs.reviews)} Play Store reviews replied · ${fmtPct(rs.responded_pct)}`}
+              note={`median reply ${replyTime(rs.median_reply_minutes)}`}
             />
             <Ring
               value={rs.open_pct}
               color={C.amber}
               label="Open"
               big={fmt(rs.open)}
-              sub={`${fmtPct(rs.open_pct, 1)} of ${fmt(rs.reviews)} Play Store reviews · no bank reply yet`}
+              sub={`${fmt(rs.open)} of ${fmt(rs.reviews)} Play Store reviews · ${fmtPct(rs.open_pct)}`}
+              note="no bank reply yet"
             />
             <Ring
               value={rs.open_too_long_pct_of_reviews}
               color={C.red}
               label="Open too long"
               big={fmt(rs.open_too_long)}
-              sub={`${fmtPct(rs.open_too_long_pct_of_reviews, 1)} of ${fmt(rs.reviews)} reviews · no reply after 48 hours${rs.open_too_long === rs.open ? " (every unanswered review is older than 48 hours)" : ""}`}
+              sub={`${fmt(rs.open_too_long)} of ${fmt(rs.reviews)} reviews · ${fmtPct(rs.open_too_long_pct_of_reviews)}`}
+              note="no reply after 48 hours"
+              tip={
+                rs.open_too_long === rs.open
+                  ? "Every unanswered review is older than 48 hours."
+                  : undefined
+              }
             />
           </>
         ) : (
@@ -319,28 +404,6 @@ export function DialsRow({ b, product }: { b: Bundle; product?: ProductId }) {
           than answering.
         </div>
       ) : null}
-      <Table
-        head={["", "Total", "Closed or responded", "Open", "Open too long"]}
-        align={["left", "right", "right", "right", "right"]}
-        rows={[
-          [
-            "Inside (illustrative)",
-            fmt(inside.total),
-            `${fmt(inside.closed)} closed + ${fmt(inside.closed_or_responded - inside.closed)} replied`,
-            `${fmt(inside.open)} (${fmtPct(inside.open_pct, 1)})`,
-            `${fmt(inside.open_too_long)} (${fmtPct(inside.open_too_long_pct_of_open)} of open)`,
-          ],
-          [
-            rs ? "Outside (Play Store replies)" : "Outside (public)",
-            rs ? fmt(rs.reviews) : fmt(outsideTotal),
-            rs ? `${fmt(rs.responded)} (${fmtPct(rs.responded_pct)})` : "—",
-            rs ? `${fmt(rs.open)} (${fmtPct(rs.open_pct)})` : "—",
-            rs
-              ? `${fmt(rs.open_too_long)} (${fmtPct(rs.open_too_long_pct_of_reviews, 1)})`
-              : "—",
-          ],
-        ]}
-      />
       <MutedNote>
         {r.definition} {r.scope_note} Open too long inside the bank means open
         past the deliverable (RBI TAT where published, otherwise the bank TAT to

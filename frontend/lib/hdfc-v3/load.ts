@@ -11,8 +11,15 @@ const ROOT = path.resolve(process.cwd(), "..", "data");
 /** V2 reads the Jul–Sep 2026 public data; V1 (lib/hdfc-pulse-v1) keeps data/out/app. */
 const PUBLIC = "app_jul_sep";
 
+/** Plain words on screen (readability pass, as on the IndusInd pulse): bank words for theme labels. */
+const RELABEL: [string, string][] = [
+  ["upgrade and LTF requests", "upgrade and lifetime-free requests"],
+];
+
 function read<T>(...parts: string[]): T {
-  return JSON.parse(fs.readFileSync(path.join(ROOT, ...parts), "utf-8")) as T;
+  let text = fs.readFileSync(path.join(ROOT, ...parts), "utf-8");
+  for (const [from, to] of RELABEL) text = text.split(from).join(to);
+  return JSON.parse(text) as T;
 }
 
 /**

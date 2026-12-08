@@ -11,7 +11,7 @@ import Link from "next/link";
 
 import { fmt, fmtDate, fmtPct } from "@/lib/hdfc-v3/format";
 import type { BriefItem, Business, Period } from "@/lib/hdfc-v3/periods";
-import { SmallRing, TrendChip, titled, withPeriod } from "./Pulse";
+import { SmallRing, titled, withPeriod } from "./Pulse";
 import { C, MONO, Tile, tint } from "./primitives";
 
 const CARDS_VIEW = "/hdfc-pulse/v2/business/cards";
@@ -23,6 +23,19 @@ const BRIEF_ORDER = [
   "home_loans",
   "insurance",
 ];
+
+const ROW = { display: "flex", gap: 12, alignItems: "center", minHeight: 92 };
+const LINE = { fontSize: 13.5, color: C.textSec, lineHeight: 1.45 };
+
+/** A change against the previous period, beside the figure it belongs to. */
+function Change({ pct }: { pct: number | null }) {
+  if (pct === null) return null;
+  return (
+    <span style={{ fontWeight: 700, color: C.textSec, whiteSpace: "nowrap" }}>
+      {pct > 0 ? "▲" : pct < 0 ? "▼" : "■"} {Math.abs(Math.round(pct))}%
+    </span>
+  );
+}
 
 /* ---------------------------------------------------------------- morning brief */
 
@@ -142,86 +155,79 @@ function BusinessCard({ x, p }: { x: Business; p: Period }) {
           </Link>
         ) : null}
       </div>
-      <div
-        style={{
-          display: "flex",
-          gap: 14,
-          alignItems: "center",
-          flexWrap: "wrap",
-        }}
-      >
-        <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
-          <SmallRing value={e.negative_share} color={C.red} size={58} />
-          <span style={{ fontSize: 12, color: C.textMut, lineHeight: 1.3 }}>
-            negative
-            <br />
-            public
-          </span>
-        </div>
-        <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
-          <SmallRing
-            value={i.volume ? (100 * i.open) / i.volume : null}
-            color={C.amber}
-            size={58}
-          />
-          <span style={{ fontSize: 12, color: C.textMut, lineHeight: 1.3 }}>
-            open
-            <br />
-            internal
-          </span>
-        </div>
-        <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
-          <span style={{ fontFamily: MONO, fontSize: 22, fontWeight: 750 }}>
+      {/* UX review, 2 Dec: each figure says what it is of, on one line; each ring sits beside its own sentence. */}
+      <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
+        <span style={{ display: "flex", alignItems: "baseline", gap: 8 }}>
+          <span style={{ fontFamily: MONO, fontSize: 26, fontWeight: 750 }}>
             {fmt(x.overall_volume)}
           </span>
-          <span style={{ fontSize: 12, color: C.textMut }}>
-            contacts: {fmt(i.volume)} internal · {fmt(e.volume)} public
-          </span>
-        </div>
+          <span style={{ fontSize: 13.5, color: C.textMut }}>contacts</span>
+        </span>
+        <span style={{ fontSize: 13, color: C.textSec }}>
+          {fmt(i.volume)} bank cases <Change pct={i.change_pct} /> ·{" "}
+          {fmt(e.volume)} public {e.volume === 1 ? "post" : "posts"}{" "}
+          <Change pct={e.change_pct} />
+        </span>
       </div>
-      <div style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
-        <TrendChip pct={i.change_pct} label="internal" />
-        <TrendChip pct={e.change_pct} label="public" />
+      <div style={ROW}>
+        {e.negative_share === null ? (
+          <span style={{ fontSize: 13, color: C.textMut }}>
+            {fmt(e.volume)} public {e.volume === 1 ? "post" : "posts"} · too few
+            for a share
+          </span>
+        ) : (
+          <>
+            <SmallRing value={e.negative_share} color={C.red} size={92} />
+            <span
+              style={LINE}
+              title="Source-weighted: each source counts by its share of the period, so a burst in one source cannot move the figure."
+            >
+              of {fmt(e.volume)} public posts are negative ⓘ
+            </span>
+          </>
+        )}
+      </div>
+      <div style={ROW}>
+        <SmallRing
+          value={i.volume ? (100 * i.open) / i.volume : null}
+          color={C.amber}
+          size={92}
+        />
+        <span style={LINE}>
+          <strong style={{ color: C.text }}>{fmt(i.open)}</strong> of{" "}
+          {fmt(i.volume)} cases open
+          <br />
+          <span style={{ color: C.textMut }}>
+            {fmt(i.waiting_on_customer)} waiting on customer ·{" "}
+            {fmtPct(i.volume ? (100 * i.negative) / i.volume : null)} of cases
+            negative
+          </span>
+        </span>
       </div>
       <div
         style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
-          gap: 6,
-          fontSize: 13,
-          color: C.textSec,
+          fontSize: 13.5,
+          display: "flex",
+          flexDirection: "column",
+          gap: 4,
         }}
       >
         <span>
-          Open / waiting:{" "}
-          <strong style={{ color: C.text }}>
-            {fmt(i.open)} / {fmt(i.waiting_on_customer)}
-          </strong>
+          <span style={{ color: C.textMut }}>Top issue: </span>
+          <strong>{x.top_issue?.label ?? "—"}</strong>
+          {x.top_issue?.source === "internal" ? (
+            <span style={{ color: C.textMut }}>
+              {" "}
+              · from bank cases; too few public posts
+            </span>
+          ) : null}
         </span>
-        <span>
-          Responded:{" "}
-          <strong style={{ color: C.text }}>
-            {r.reviews ? `${fmt(r.responded)} of ${fmt(r.reviews)}` : "—"}
-          </strong>
-        </span>
-        <span>
-          Negative public:{" "}
-          <strong style={{ color: C.text }}>{fmtPct(e.negative_share)}</strong>
-        </span>
-        <span>
-          Negative internal:{" "}
-          <strong style={{ color: C.text }}>
-            {fmtPct(i.volume ? (100 * i.negative) / i.volume : null)}
-          </strong>
-        </span>
-      </div>
-      <div style={{ fontSize: 13.5 }}>
-        <span style={{ color: C.textMut }}>Top issue: </span>
-        <strong>{x.top_issue?.label ?? "—"}</strong>
-        {x.top_issue?.source === "internal" ? (
-          <span style={{ color: C.textMut }}>
-            {" "}
-            (internal; thin public voice)
+        {r.reviews ? (
+          <span style={{ fontSize: 13, color: C.textSec }}>
+            Store reviews replied:{" "}
+            <strong style={{ color: C.text }}>
+              {fmt(r.responded)} of {fmt(r.reviews)}
+            </strong>
           </span>
         ) : null}
       </div>
@@ -248,7 +254,7 @@ function BusinessCard({ x, p }: { x: Business; p: Period }) {
             </span>
           </>
         ) : (
-          "No quotable public post in this period."
+          "No customer complaint to quote in this period."
         )}
       </div>
     </>

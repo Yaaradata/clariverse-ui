@@ -13,7 +13,6 @@ import {
   YAxis,
 } from "recharts";
 
-import { satisfactionAnswer } from "@/lib/hdfc-v3/copy";
 import {
   fmt,
   fmtDate,
@@ -70,6 +69,36 @@ const BUSINESS_LABEL: Record<string, string> = {
   group_company: "Group company",
 };
 const EXCLUDE = new Set(["other", "market_news", "offers_deals"]);
+
+/** Within this many points of negative share, tiers read as level: no tier is named as the leader. */
+const TIER_TIE_PTS = 2;
+
+/** The headline: best and worst trust pillar, then the tier with the highest negative share, unless it is a near-tie. */
+function headline(b: Bundle): string {
+  const ps = b.themes.pillars.filter(
+    (p) => p.count >= 30 && p.net_sentiment !== null,
+  );
+  const byNet = [...ps].sort(
+    (a, c) => (c.net_sentiment ?? 0) - (a.net_sentiment ?? 0),
+  );
+  const best = byNet[0];
+  const worst = byNet[byNet.length - 1];
+  const lead = `Customers are most positive on ${best?.label.toLowerCase()} and least positive on ${worst?.label.toLowerCase()}`;
+  const tiers = [...b.v3.satisfaction.tiers].sort(
+    (a, c) => c.share_negative - a.share_negative,
+  );
+  if (!tiers.length) return `${lead}.`;
+  const top = tiers[0];
+  const close = tiers.filter(
+    (t) => top.share_negative - t.share_negative < TIER_TIE_PTS,
+  );
+  if (close.length === 1)
+    return `${lead}; ${top.tier} relationships show the highest negative share (illustrative).`;
+  const low = tiers[tiers.length - 1];
+  if (close.length === tiers.length)
+    return `${lead}; negative share is level across relationship tiers, ${fmtPct(low.share_negative)} to ${fmtPct(top.share_negative)} (illustrative).`;
+  return `${lead}; ${close.map((t) => t.tier).join(" and ")} relationships share the highest negative share, within ${TIER_TIE_PTS} points (illustrative).`;
+}
 
 export function SatisfactionView({ b }: { b: Bundle }) {
   const from: View = useFrom();
@@ -142,7 +171,7 @@ export function SatisfactionView({ b }: { b: Bundle }) {
     <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
       <Tile prov={["public", "internal"]}>
         <AnswerLine sub="Trust pillars from public voice (live); relationship tiers and journey stages are illustrative until discovery.">
-          {satisfactionAnswer(b)}
+          {headline(b)}
         </AnswerLine>
       </Tile>
 
@@ -171,7 +200,14 @@ export function SatisfactionView({ b }: { b: Bundle }) {
               <Kpi key={k} label={SOURCE_LABEL[k] ?? k} value={fmt(v)} />
             ))}
         </div>
-        <MutedNote>{b.meta.coverage_notes.slice(0, 2).join(" ")}</MutedNote>
+        <MutedNote>
+          <span
+            title={b.meta.coverage_notes.slice(0, 2).join(" ")}
+            style={{ cursor: "help" }}
+          >
+            How each source is collected ⓘ
+          </span>
+        </MutedNote>
       </Tile>
 
       <Tile
@@ -217,7 +253,7 @@ export function SatisfactionView({ b }: { b: Bundle }) {
       </Tile>
 
       <Tile
-        title="Sentiment trend (conversation-inferred)"
+        title="Public mood, week by week"
         sub="Weekly net sentiment of public HDFC Bank voice, full-window sources, source-weighted"
         prov="public"
         id="trend"
@@ -260,12 +296,12 @@ export function SatisfactionView({ b }: { b: Bundle }) {
               ])}
             />
             <MutedNote>
-              Mood by source. Unweighted, the last 7 days would read{" "}
-              {fmtSigned(b.mood.unweighted.delta_pts, " pts")} against the
-              window average, because one source&apos;s share jumped;
-              source-weighted, the change is{" "}
-              {fmtSigned(b.mood.delta_pts, " pts")}. Reddit is left out: its
-              collector changed on 1 Sep.
+              <span
+                title={`Unweighted, the last 7 days would read ${fmtSigned(b.mood.unweighted.delta_pts, " pts")} against the window average, because one source's share jumped; source-weighted, the change is ${fmtSigned(b.mood.delta_pts, " pts")}. Reddit is left out: its collector changed on 1 Sep.`}
+                style={{ cursor: "help" }}
+              >
+                Mood by source, each weighted by its share of the window ⓘ
+              </span>
             </MutedNote>
           </div>
         </div>
@@ -362,9 +398,11 @@ export function SatisfactionView({ b }: { b: Bundle }) {
                   >
                     {fmtSigned(p.net_sentiment, "", 0)}
                   </div>
-                  <div style={{ fontSize: 12, color: C.textMut }}>
-                    net sentiment · {fmt(p.count)} items ·{" "}
-                    {fmtSigned(p.net_change_pts, " pts")} 2nd half vs 1st
+                  <div style={{ fontSize: 13, color: C.textMut }}>
+                    net sentiment · {fmt(p.count)} items
+                  </div>
+                  <div style={{ fontSize: 13, color: C.textMut }}>
+                    {fmtSigned(p.net_change_pts, " pts")} since mid-Sep
                   </div>
                 </div>
               ))}

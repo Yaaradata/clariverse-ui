@@ -171,9 +171,9 @@ export function titled(title: string, _p: Period): ReactNode {
 export function SmallRing({
   value,
   color,
-  size = 64,
+  size = 112,
   centre,
-  centreSize = 12,
+  centreSize = 17,
 }: {
   value: number | null;
   color: string;
@@ -337,7 +337,9 @@ export function TrendChip({
 }) {
   if (pct === null)
     return (
-      <span style={{ fontSize: 12, color: C.textMut }}>no earlier period</span>
+      <span style={{ fontSize: 12.5, color: C.textMut }}>
+        no earlier period
+      </span>
     );
   const up = pct > 0;
   return (
@@ -347,7 +349,7 @@ export function TrendChip({
         display: "inline-flex",
         flexDirection: "column",
         alignItems: "center",
-        fontSize: 12,
+        fontSize: 12.5,
         lineHeight: 1.3,
       }}
     >
@@ -355,7 +357,7 @@ export function TrendChip({
         {up ? "▲" : pct < 0 ? "▼" : "■"} {fmtSigned(pct)}
       </span>
       {compact ? null : (
-        <span style={{ fontSize: 11, color: C.textMut }}>{label}</span>
+        <span style={{ fontSize: 12, color: C.textMut }}>{label}</span>
       )}
     </span>
   );
@@ -369,6 +371,7 @@ export function Dial({
   label,
   sub,
   centre,
+  ring = true,
 }: {
   value: number | null;
   color: string;
@@ -376,6 +379,8 @@ export function Dial({
   label: string;
   sub?: ReactNode;
   centre?: string;
+  /** False shows the figure without its ring (for a ring that would always be full). */
+  ring?: boolean;
 }) {
   return (
     <div
@@ -384,24 +389,26 @@ export function Dial({
         display: "flex",
         flexDirection: "column",
         alignItems: "center",
+        justifyContent: ring ? undefined : "center",
+        alignSelf: ring ? undefined : "stretch",
         gap: 4,
         minWidth: 0,
         textAlign: "center",
       }}
     >
-      <SmallRing value={value} color={color} centre={centre} />
+      {ring ? <SmallRing value={value} color={color} centre={centre} /> : null}
       <div
         style={{
           fontFamily: MONO,
           // Bank-scale figures run to seven digits: a long figure steps down so it stays inside its column.
           fontSize:
             big.length > 9
-              ? 12.5
+              ? 14
               : big.length > 7
-                ? 13.5
+                ? 16
                 : big.length > 6
-                  ? 16.5
-                  : 20,
+                  ? 19
+                  : 24,
           fontWeight: 750,
           whiteSpace: "nowrap",
         }}
@@ -475,7 +482,7 @@ export function Delta({
  * no earlier period. Volumes (contacts, mentions) and the informational response rate are always neutral.
  */
 const TREND_BAND = 10;
-const NEUTRAL = C.textSec;
+const _NEUTRAL = C.textSec;
 
 function trendColor(change: number | null): string {
   if (change === null) return C.amber;
@@ -798,7 +805,7 @@ function ArcGauge({
       <svg
         viewBox="0 0 84 48"
         aria-hidden="true"
-        style={{ width: "100%", maxWidth: 92, display: "block" }}
+        style={{ width: "100%", maxWidth: 118, display: "block" }}
       >
         <path
           d={`M 8 44 A ${r} ${r} 0 0 1 76 44`}
@@ -833,11 +840,11 @@ function ArcGauge({
       </svg>
       <span
         style={{
-          fontSize: "clamp(8.5px, 0.62vw, 10.5px)",
+          fontSize: "clamp(10.5px, 0.68vw, 12px)",
           color: C.textMut,
           textTransform: "uppercase",
-          letterSpacing: "0.01em",
-          whiteSpace: "nowrap",
+          letterSpacing: "0.02em",
+          lineHeight: 1.2,
         }}
       >
         {label}
@@ -849,7 +856,7 @@ function ArcGauge({
             alignItems: "center",
             justifyContent: "center",
             height: 18,
-            fontSize: 12,
+            fontSize: 12.5,
             whiteSpace: "nowrap",
           }}
         >
@@ -861,7 +868,7 @@ function ArcGauge({
 }
 
 const STAT_LABEL = {
-  fontSize: "clamp(9px, 0.7vw, 10.5px)",
+  fontSize: "clamp(10.5px, 0.7vw, 12px)",
   color: C.textMut,
   textTransform: "uppercase" as const,
   letterSpacing: "0.04em",
@@ -869,8 +876,9 @@ const STAT_LABEL = {
 };
 
 /**
- * One customer list. Volume is a figure with its change (neutral: volume is not good or bad). The one chart is the
- * trend that matters, no reply in 48h+, coloured by the rule. Gauges for open and no reply; RMs alerted underneath.
+ * One customer list (reviewer, 2 Dec): the list size beside the name; volume with its change and the open gauge on
+ * one row; "no reply in 48h+" in one panel with its own trend, so the figure and the line read together; RMs alerted
+ * underneath as a plain sentence ("6 of 25 customers due an alert").
  */
 function ListCard({ l, p }: { l: PulseList; p: Period }) {
   const late = l.not_responded_48h;
@@ -882,7 +890,7 @@ function ListCard({ l, p }: { l: PulseList; p: Period }) {
         background: C.cardAlt,
         border: `1px solid ${C.border}`,
         borderRadius: 14,
-        padding: "14px 14px 12px",
+        padding: "14px 16px 12px",
         display: "grid",
         gridRow: "span 2",
         gridTemplateRows: "subgrid",
@@ -890,66 +898,128 @@ function ListCard({ l, p }: { l: PulseList; p: Period }) {
         minWidth: 0,
       }}
     >
-      <strong
+      <div
         style={{
-          fontSize: "clamp(13.5px, 1.02vw, 15.5px)",
-          lineHeight: 1.25,
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "baseline",
+          gap: 8,
+          flexWrap: "wrap",
           alignSelf: "start",
         }}
       >
-        {l.label}
-      </strong>
+        <strong
+          style={{ fontSize: "clamp(14px, 1.02vw, 16px)", lineHeight: 1.25 }}
+        >
+          {l.label}
+        </strong>
+        <span
+          title="Customers on this list"
+          style={{ fontSize: 12.5, color: C.textMut, whiteSpace: "nowrap" }}
+        >
+          {fmt(l.members)} on the list
+        </span>
+      </div>
       <div
         style={{
-          display: "grid",
-          gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1.15fr)",
-          gap: 14,
-          alignItems: "stretch",
+          display: "flex",
+          flexDirection: "column",
+          gap: 10,
+          minWidth: 0,
         }}
       >
         <div
           style={{
-            display: "flex",
-            flexDirection: "column",
-            gap: 4,
-            minWidth: 0,
+            display: "grid",
+            gridTemplateColumns: "minmax(0, 1fr) minmax(104px, 118px)",
+            gap: 10,
+            alignItems: "center",
           }}
         >
-          <span
+          <div
             style={{
               display: "flex",
-              alignItems: "baseline",
-              gap: 8,
-              flexWrap: "wrap",
+              flexDirection: "column",
+              gap: 4,
+              minWidth: 0,
             }}
           >
             <span
-              title="Volume: contacts on the bank's own channels in the period"
               style={{
-                fontFamily: MONO,
-                fontSize: l.volume >= 100000 ? 23 : l.volume >= 10000 ? 26 : 30,
-                fontWeight: 750,
-                lineHeight: 1,
+                display: "flex",
+                alignItems: "baseline",
+                gap: 8,
+                flexWrap: "wrap",
               }}
             >
-              {fmt(l.volume)}
-            </span>
-            <TrendChip pct={l.change_pct} label={p.compare_detail} compact />
-          </span>
-          <span
-            style={{ fontSize: 12, color: C.textMut, whiteSpace: "nowrap" }}
-          >
-            {fmt(l.members)} customers
-          </span>
-          <span style={{ ...STAT_LABEL, marginTop: 4 }}>
-            No reply 48h+ · trend
-          </span>
-          <div style={{ flex: 1, minHeight: 46, position: "relative" }}>
-            {late === null ? (
-              <span style={{ fontSize: 12, color: C.textMut }}>
-                Needs 48 hours of data
+              <span
+                title="Contacts on the bank's own channels in the period"
+                style={{
+                  fontFamily: MONO,
+                  fontSize:
+                    l.volume >= 100000 ? 26 : l.volume >= 10000 ? 30 : 34,
+                  fontWeight: 750,
+                  lineHeight: 1,
+                }}
+              >
+                {fmt(l.volume)}
               </span>
-            ) : (
+              <TrendChip pct={l.change_pct} label={p.compare_detail} compact />
+            </span>
+            <span style={{ fontSize: 12.5, color: C.textMut }}>
+              contacts this period
+            </span>
+          </div>
+          <ArcGauge
+            value={share(l.open, l.volume)}
+            color={deltaColor(l.open_delta)}
+            centre={fmtCompact(l.open)}
+            label="Open"
+          >
+            <Delta n={l.open_delta} label={p.compare_detail} goodDown compact />
+          </ArcGauge>
+        </div>
+        <div
+          data-testid="late-panel"
+          style={{
+            background: C.inner,
+            borderRadius: 10,
+            padding: "8px 10px",
+            display: "grid",
+            gridTemplateColumns: "auto minmax(0, 1fr)",
+            gap: "4px 12px",
+            alignItems: "center",
+          }}
+        >
+          <span style={{ ...STAT_LABEL, gridColumn: "1 / -1" }}>
+            No reply in 48h+ · trend
+          </span>
+          <span style={{ display: "flex", flexDirection: "column", gap: 2 }}>
+            <strong
+              style={{
+                fontFamily: MONO,
+                fontSize: 24,
+                lineHeight: 1,
+                color: late === null ? C.textMut : lateColor,
+              }}
+            >
+              {late === null ? "—" : fmt(late)}
+            </strong>
+            <span style={{ fontSize: 12 }}>
+              {late === null ? (
+                <span style={{ color: C.textMut }}>needs 48 h</span>
+              ) : (
+                <Delta
+                  n={l.not_responded_delta}
+                  label={p.compare_detail}
+                  goodDown
+                  compact
+                />
+              )}
+            </span>
+          </span>
+          <div style={{ height: 48, position: "relative", minWidth: 0 }}>
+            {late === null ? null : (
               <AreaChart
                 id={`trend-late-${l.id}`}
                 testid="late-trend"
@@ -967,77 +1037,31 @@ function ListCard({ l, p }: { l: PulseList; p: Period }) {
           </div>
         </div>
         <div
+          data-testid="rm-line"
+          title="Relationship managers alerted this morning, for the customers on this list with an open contact that is negative, high impact or more than 5 hours old"
           style={{
             display: "flex",
-            flexDirection: "column",
-            justifyContent: "space-between",
-            gap: 8,
-            minWidth: 0,
+            alignItems: "baseline",
+            gap: 6,
+            flexWrap: "wrap",
+            fontSize: 13,
+            color: C.textSec,
           }}
         >
-          <div
+          <span
             style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
-              gap: 6,
+              ...STAT_LABEL,
+              textTransform: "none",
+              letterSpacing: 0,
+              fontSize: 13,
             }}
           >
-            <ArcGauge
-              value={share(l.open, l.volume)}
-              color={deltaColor(l.open_delta)}
-              centre={fmtCompact(l.open)}
-              label="Open"
-            >
-              <Delta
-                n={l.open_delta}
-                label={p.compare_detail}
-                goodDown
-                compact
-              />
-            </ArcGauge>
-            <ArcGauge
-              value={share(late, l.volume)}
-              color={late === null ? C.textMut : lateColor}
-              centre={late === null ? "—" : fmt(late)}
-              label="No reply 48h+"
-            >
-              {late === null ? (
-                <span style={{ color: C.textMut }}>needs 48 h</span>
-              ) : (
-                <Delta
-                  n={l.not_responded_delta}
-                  label={p.compare_detail}
-                  goodDown
-                  compact
-                />
-              )}
-            </ArcGauge>
-          </div>
-          <div
-            data-testid="rm-line"
-            title="RMs alerted this morning, of the customers on this list due an alert"
-            style={{
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "baseline",
-              flexWrap: "wrap",
-              gap: "2px 8px",
-              borderTop: `1px solid ${C.border}`,
-              paddingTop: 8,
-            }}
-          >
-            <span style={STAT_LABEL}>RMs alerted</span>
-            <strong
-              style={{
-                fontFamily: MONO,
-                fontSize: 13.5,
-                color: C.text,
-                whiteSpace: "nowrap",
-              }}
-            >
-              {fmt(l.rm.alerted)} of {fmt(l.rm.of)}
-            </strong>
-          </div>
+            RMs alerted
+          </span>
+          <strong style={{ fontFamily: MONO, fontSize: 14.5, color: C.text }}>
+            {fmt(l.rm.alerted)} of {fmt(l.rm.of)}
+          </strong>
+          <span>customers due an alert</span>
         </div>
       </div>
     </div>
@@ -1070,8 +1094,7 @@ export function CustomerPulse({ p }: { p: Period }) {
       <div
         style={{
           display: "grid",
-          gridTemplateColumns:
-            "repeat(auto-fit, minmax(min(100%, max(280px, calc((100% - 30px) / 4))), 1fr))",
+          gridTemplateColumns: "var(--lisn-four, repeat(4, minmax(0, 1fr)))",
           gap: 10,
         }}
       >
@@ -1264,13 +1287,13 @@ function Headline({
 
 const SPLIT_ROW = {
   display: "grid",
-  gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1.15fr)",
+  gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1.4fr)",
   gap: 14,
   alignItems: "start",
 };
 
 /** The line under a card's gauges: a label, a figure and a bar. */
-function CardFoot({
+function _CardFoot({
   label,
   figure,
   value,
@@ -1399,8 +1422,7 @@ function ExternalBlock({ p }: { p: Period }) {
         <div
           style={{
             display: "grid",
-            gridTemplateColumns:
-              "repeat(auto-fit, minmax(min(100%, max(280px, calc((100% - 30px) / 4))), 1fr))",
+            gridTemplateColumns: "var(--lisn-four, repeat(4, minmax(0, 1fr)))",
             gap: 10,
             alignItems: "stretch",
           }}
@@ -1485,7 +1507,8 @@ function ExternalBlock({ p }: { p: Period }) {
                 }
                 caption={
                   <>
-                    posts with reach;{" "}
+                    posts
+                    <br />
                     <strong style={{ color: C.textSec }}>
                       {fmt(ext.high_impact.escalation)}
                     </strong>{" "}
@@ -1543,7 +1566,7 @@ function ExternalBlock({ p }: { p: Period }) {
                       {peak.count === 1 ? "post" : "posts"}
                     </strong>
                   </span>
-                  <span style={{ fontSize: 11.5, color: C.textMut }}>
+                  <span style={{ fontSize: 12.5, color: C.textMut }}>
                     See that day&apos;s posts
                   </span>
                 </span>
@@ -1556,11 +1579,13 @@ function ExternalBlock({ p }: { p: Period }) {
             title="Bank response · informational"
             tip="Response here means acknowledged and routed to an official channel. Shown for information, not as a target."
           >
+            {/* Figure first, one line (UX review, 2 Dec): "634 of 906 mentions · 70%". */}
             <Headline
-              big={sp.response_pct === null ? "—" : `${sp.response_pct}%`}
+              big={fmt(sp.responded)}
               chip={
-                <span style={{ fontSize: 12.5, color: C.textSec }}>
-                  {fmt(sp.responded)} of {fmt(sp.mentions)} mentions
+                <span style={{ fontSize: 13, color: C.textSec }}>
+                  of {fmt(sp.mentions)} mentions
+                  {sp.response_pct === null ? "" : ` · ${sp.response_pct}%`}
                 </span>
               }
             />
@@ -1623,7 +1648,19 @@ function ExternalBlock({ p }: { p: Period }) {
           </ExternalCard>
 
           <ExternalCard title="High-priority mentions" tip={m.rule}>
-            <div style={{ ...SPLIT_ROW, alignItems: "stretch", flex: 1 }}>
+            {/* 3 Dec: the unanswered trend sits beside the figure; responded and unanswered gauges below it. */}
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1.1fr)",
+                gap: 12,
+                alignItems: "stretch",
+              }}
+            >
+              <Headline
+                big={fmt(m.total)}
+                caption="listed customers who tagged the bank"
+              />
               <div
                 style={{
                   display: "flex",
@@ -1632,14 +1669,8 @@ function ExternalBlock({ p }: { p: Period }) {
                   minWidth: 0,
                 }}
               >
-                <Headline
-                  big={fmt(m.total)}
-                  caption="listed customers who tagged the bank"
-                />
-                <span style={{ ...STAT_LABEL, marginTop: 4 }}>
-                  Unanswered · trend
-                </span>
-                <div style={{ flex: 1, minHeight: 28, position: "relative" }}>
+                <span style={STAT_LABEL}>Unanswered · trend</span>
+                <div style={{ flex: 1, minHeight: 48, position: "relative" }}>
                   <AreaChart
                     id="trend-ext-unanswered"
                     values={unanswered}
@@ -1654,36 +1685,20 @@ function ExternalBlock({ p }: { p: Period }) {
                   />
                 </div>
               </div>
-              <div
-                style={{
-                  display: "flex",
-                  flexDirection: "column",
-                  justifyContent: "space-between",
-                  gap: 8,
-                  minWidth: 0,
-                }}
-              >
-                <div style={GAUGE_PAIR}>
-                  <ArcGauge
-                    value={share(m.responded, m.total)}
-                    color={C.green}
-                    centre={fmt(m.responded)}
-                    label="Responded"
-                  />
-                  <ArcGauge
-                    value={share(m.not_responded, m.total)}
-                    color={C.red}
-                    centre={fmt(m.not_responded)}
-                    label="Unanswered"
-                  />
-                </div>
-                <CardFoot
-                  label="Response rate"
-                  figure={fmtPct(share(m.responded, m.total))}
-                  value={share(m.responded, m.total)}
-                  color={NEUTRAL}
-                />
-              </div>
+            </div>
+            <div style={GAUGE_PAIR}>
+              <ArcGauge
+                value={share(m.responded, m.total)}
+                color={C.green}
+                centre={fmt(m.responded)}
+                label="Responded"
+              />
+              <ArcGauge
+                value={share(m.not_responded, m.total)}
+                color={C.red}
+                centre={fmt(m.not_responded)}
+                label="Unanswered"
+              />
             </div>
           </ExternalCard>
         </div>
@@ -2036,9 +2051,9 @@ export function CxPulse({ p }: { p: Period }) {
         >
           <div style={{ ...DIALS(5), alignItems: "start" }}>
             <Dial
-              value={100}
+              ring={false}
+              value={null}
               color={C.violet}
-              centre={fmtCompact(i.volume)}
               big={fmt(i.volume)}
               label="Volume"
               sub={<TrendChip pct={i.change_pct} label={p.compare} />}
@@ -2048,6 +2063,7 @@ export function CxPulse({ p }: { p: Period }) {
               color={C.green}
               big={fmt(i.resolved)}
               label="Resolved"
+              sub={`of ${fmt(i.volume)} contacts`}
             />
             <Dial
               value={share(i.open, i.volume)}
@@ -2061,13 +2077,18 @@ export function CxPulse({ p }: { p: Period }) {
               color={C.cyan}
               big={fmt(i.waiting_on_customer)}
               label="Waiting on customer"
+              sub={`of ${fmt(i.volume)} contacts`}
             />
             <Dial
               value={share(i.open_too_long, i.volume)}
               color={C.red}
               big={na ? "—" : fmt(i.open_too_long)}
-              label="Open too long"
-              sub={na ? "needs 48 hours" : "over 48 hours"}
+              label="Open over 48 hours"
+              sub={
+                na
+                  ? "needs 48 hours"
+                  : `of all ${fmt(i.volume)} contacts · one 48-hour limit`
+              }
             />
           </div>
         </div>

@@ -1,5 +1,5 @@
+import { DEFS } from "@/lib/hdfc-v3/defs";
 import { C, MutedNote, Tile } from "./primitives";
-import { DEFS } from "./V4";
 
 /** B11 item 10. Definitions match the ⓘ text on the dials (V4.tsx DEFS) where both exist. */
 const TERMS: [string, string][] = [

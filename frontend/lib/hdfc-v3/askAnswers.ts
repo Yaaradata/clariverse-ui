@@ -192,8 +192,129 @@ function ombudsmanCards(p: Period): AskQA[] {
   ];
 }
 
+/**
+ * "36 public items; share of voice up 233% vs previous period, below the alert level." → "36 posts · up 233%". The
+ * previous period's count is not in periods.json (only the share change), so the base cannot be shown here.
+ */
+function signalCell(text: string): string {
+  const m = /^([\d,]+) public items; share of voice (up|down) (\d+)%/.exec(
+    text,
+  );
+  return m ? `${m[1]} posts · ${m[2]} ${m[3]}%` : text;
+}
+
+/* ---------------------------------------------------------------- business named in the question */
+
+const BUSINESSES: { re: RegExp; match: RegExp; name: string }[] = [
+  { re: /\bcards?\b/i, match: /^cards/i, name: "Cards" },
+  { re: /\b(upi|bhim|induspay)\b/i, match: /upi/i, name: "UPI" },
+  {
+    re: /\bpersonal loans?\b/i,
+    match: /^personal loans/i,
+    name: "Personal loans",
+  },
+  { re: /\bhome loans?\b/i, match: /^home loans/i, name: "Home loans" },
+  {
+    re: /\b(vehicle|auto|car) (finance|loans?)\b/i,
+    match: /^vehicle/i,
+    name: "Vehicle finance",
+  },
+  { re: /\bloans?\b/i, match: /loans|vehicle finance/i, name: "Loans" },
+  { re: /\binsurance\b/i, match: /^insurance/i, name: "Insurance" },
+  {
+    re: /\b(accounts?|deposits?|savings)\b/i,
+    match: /^accounts/i,
+    name: "Accounts and deposits",
+  },
+  {
+    re: /\b(digital|indie|net ?banking|mobile app)\b/i,
+    match: /^digital/i,
+    name: "Digital",
+  },
+];
+
+const VERB: Record<string, string> = {
+  "md-building": "building",
+  "md-needs": "needing attention",
+  "md-improving": "improving",
+};
+
+/**
+ * When the question names a business ("cards", "upi", "loans"...), keep it: the answer's rows are filtered to that
+ * business. If none match, say so, then show the bank-wide rows. Answers without a Business column are unchanged.
+ */
+export function scopeToBusiness(a: AskQA, text: string, when: string): AskQA {
+  const col = a.table?.head.indexOf("Business") ?? -1;
+  if (!a.table || col < 0) return a;
+  const biz = BUSINESSES.find((x) => x.re.test(text));
+  if (!biz) return a;
+  const q = `${a.q.replace(/\?$/, "")}: ${biz.name}?`;
+  const rows = a.table.rows.filter((r) => biz.match.test(r[col]));
+  if (!rows.length)
+    return {
+      ...a,
+      id: `${a.id}-${biz.name}`,
+      q,
+      answer: `No ${biz.name} issue is ${VERB[a.id] ?? "listed"} ${when}. Across the bank:\n${a.answer}`,
+    };
+  const head = a.table.head;
+  const r0 = rows[0];
+  const detail = head
+    .map((h, i) =>
+      i === col || r0[i] === "—"
+        ? null
+        : i === col + 1 && h === "Issue"
+          ? r0[i]
+          : `${h.toLowerCase()} ${r0[i]}`,
+    )
+    .filter(Boolean)
+    .join("; ");
+  return tidy({
+    ...a,
+    id: `${a.id}-${biz.name}`,
+    q,
+    answer: `${r0[col]}: ${detail}.${rows.length > 1 ? ` ${rows.length} ${biz.name} rows below.` : ""}`,
+    table: { head, rows },
+  });
+}
+
+const ALERT = /[;,]? below the alert level\.?$/;
+
+/**
+ * Plain tables: an "Issue" column that is "—" on every row is dropped, and "below the alert level" is said once in
+ * the answer line instead of on each row.
+ */
+function tidy(a: AskQA): AskQA {
+  if (!a.table?.rows.length) return a;
+  const { head, rows } = a.table;
+  const keep = head.map(
+    (h, i) => !(h === "Issue" && rows.every((r) => (r[i] ?? "—") === "—")),
+  );
+  const below: string[] = [];
+  const cells = rows.map((r) =>
+    r
+      .filter((_c, i) => keep[i])
+      .map((c, i, row) => {
+        if (i === 0 || !ALERT.test(c)) return c;
+        below.push(row[0]);
+        return `${c.replace(ALERT, "")}.`;
+      }),
+  );
+  let answer = a.answer;
+  if (below.length && !answer.includes("below the alert level"))
+    answer =
+      below.length === rows.length
+        ? `${answer} All are below the alert level.`
+        : `${answer} ${below.join(" and ")} ${below.length > 1 ? "are" : "is"} below the alert level.`;
+  return {
+    ...a,
+    answer,
+    table: { head: head.filter((_h, i) => keep[i]), rows: cells },
+  };
+}
+
 export function mdQuestions(p: Period): AskQA[] {
-  return [...ombudsmanMd(p), ...mdBase(p)];
+  return [...ombudsmanMd(p), ...mdBase(p)].map(tidy);
 }
 
 function mdBase(p: Period): AskQA[] {
@@ -313,11 +434,15 @@ function mdBase(p: Period): AskQA[] {
       id: "md-building",
       q: "What is building in public voice?",
       answer: b.building[0]
-        ? `${b.building[0].issue ?? b.building[0].business_label} (${b.building[0].business_label}). ${b.building[0].text}`
+        ? `${b.building[0].issue ? `${b.building[0].issue} (${b.building[0].business_label})` : b.building[0].business_label}. ${b.building[0].text}`
         : "No issue is building by the rule in this period.",
       table: {
         head: ["Business", "Issue", "Signal"],
-        rows: b.building.map((x) => [x.business_label, x.issue ?? "—", x.text]),
+        rows: b.building.map((x) => [
+          x.business_label,
+          x.issue ?? "—",
+          signalCell(x.text),
+        ]),
       },
     },
     {
@@ -368,7 +493,7 @@ function mdBase(p: Period): AskQA[] {
 }
 
 export function cardsQuestions(p: Period): AskQA[] {
-  return [...ombudsmanCards(p), ...cardsBase(p)];
+  return [...ombudsmanCards(p), ...cardsBase(p)].map(tidy);
 }
 
 function cardsBase(p: Period): AskQA[] {

@@ -147,7 +147,7 @@ export function ProvenanceTag({
         display: "inline-flex",
         alignItems: "center",
         gap: 6,
-        fontSize: 12,
+        fontSize: 12.5,
         color: tone,
         border: `1px solid ${tint(tone, 0.3)}`,
         borderRadius: 999,
@@ -296,7 +296,7 @@ export function OwnerChip({ owner }: { owner: string }) {
 export function RungChip({ rung }: { rung: string }) {
   return (
     <Chip
-      label="Rung"
+      label="Escalation"
       value={rung}
       color={rungColor(rung)}
       title="Voice · Repeat · Grievance · MD's office · IO · RBI Ombudsman · Public"
@@ -625,7 +625,7 @@ export function WeeklyBars({
           <CartesianGrid stroke={C.border} vertical={false} />
           <XAxis
             dataKey="w"
-            tick={{ fill: C.textMut, fontSize: 11 }}
+            tick={{ fill: C.textMut, fontSize: 12 }}
             axisLine={{ stroke: C.border }}
             tickLine={false}
             label={{
@@ -633,11 +633,11 @@ export function WeeklyBars({
               position: "insideBottom",
               offset: -12,
               fill: C.textDim,
-              fontSize: 11,
+              fontSize: 12,
             }}
           />
           <YAxis
-            tick={{ fill: C.textMut, fontSize: 11 }}
+            tick={{ fill: C.textMut, fontSize: 12 }}
             axisLine={false}
             tickLine={false}
             width={44}
@@ -647,7 +647,7 @@ export function WeeklyBars({
               angle: -90,
               position: "insideLeft",
               fill: C.textDim,
-              fontSize: 11,
+              fontSize: 12,
               dy: 40,
             }}
           />
@@ -725,7 +725,7 @@ export function TrendLine({
           <CartesianGrid stroke={C.border} vertical={false} />
           <XAxis
             dataKey={xKey}
-            tick={{ fill: C.textMut, fontSize: 11 }}
+            tick={{ fill: C.textMut, fontSize: 12 }}
             axisLine={{ stroke: C.border }}
             tickLine={false}
             minTickGap={18}
@@ -734,11 +734,11 @@ export function TrendLine({
               position: "insideBottom",
               offset: -12,
               fill: C.textDim,
-              fontSize: 11,
+              fontSize: 12,
             }}
           />
           <YAxis
-            tick={{ fill: C.textMut, fontSize: 11 }}
+            tick={{ fill: C.textMut, fontSize: 12 }}
             axisLine={false}
             tickLine={false}
             width={44}
@@ -748,7 +748,7 @@ export function TrendLine({
               angle: -90,
               position: "insideLeft",
               fill: C.textDim,
-              fontSize: 11,
+              fontSize: 12,
               dy: 40,
             }}
           />
@@ -763,7 +763,7 @@ export function TrendLine({
                   ? {
                       value: referenceLabel,
                       fill: C.textMut,
-                      fontSize: 11,
+                      fontSize: 12,
                       position: "insideTopRight",
                     }
                   : undefined
@@ -1090,7 +1090,7 @@ export function HalfGauge({
       <div style={{ fontSize: 12.5, color: C.textSec, fontWeight: 600 }}>
         {label}
       </div>
-      <div style={{ fontSize: 11.5, color: C.textMut }}>{sub}</div>
+      <div style={{ fontSize: 12.5, color: C.textMut }}>{sub}</div>
     </div>
   );
 }

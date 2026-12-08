@@ -18,6 +18,7 @@ import {
   type AskScope,
   cardsQuestions,
   mdQuestions,
+  scopeToBusiness,
 } from "@/lib/hdfc-v3/askAnswers";
 import { addRecent, pin, useAskSession } from "@/lib/hdfc-v3/askSession";
 import { fmt } from "@/lib/hdfc-v3/format";
@@ -30,6 +31,31 @@ import type { AskFile } from "@/lib/hdfc-v3/types";
 import { matchPrompt } from "./AskLisN";
 import { C, MONO, tint } from "./primitives";
 import { ActionList } from "./V4";
+
+/** The five suggested questions per view, by id: cards, complaints/Ombudsman, digital app, building, priority. */
+const SHOWN: Record<AskScope | "all", string[]> = {
+  md: [
+    "v4-ombudsman_cards_week",
+    "md-ombudsman",
+    "release",
+    "md-building",
+    "md-lists",
+  ],
+  cards: [
+    "cards-top",
+    "cards-ombudsman",
+    "release",
+    "cards-rising",
+    "v4-priority_open_24h",
+  ],
+  all: [
+    "v4-ombudsman_cards_week",
+    "io",
+    "release",
+    "md_desk",
+    "v4-priority_open_24h",
+  ],
+};
 
 const MY_VIEW = "/hdfc-pulse/v2/my-view";
 
@@ -55,7 +81,23 @@ function closest(q: string, qs: AskQA[]): AskQA | null {
   return best;
 }
 
+/** A cell set in the number font only when the whole cell is a number ("1,204", "38%", "+12%", "—"). */
+const isNumber = (cell: string) => /^(?:[−+-]?[\d,.]+%?|—)$/.test(cell.trim());
+
+/** "this week", "this morning"...: the period in words, for "No Cards issue is building this week." */
+const WHEN: Record<string, string> = {
+  brief: "this morning",
+  "7d": "this week",
+  "30d": "this month",
+  all: "in the window",
+};
+
 export function AnswerBody({ a }: { a: AskQA }) {
+  // A column is right-aligned only when every cell in it is a number; text columns read from the left.
+  const numCol = (a.table?.head ?? []).map(
+    (_h, i) =>
+      i > 0 && (a.table?.rows ?? []).every((r) => isNumber(r[i] ?? "")),
+  );
   return (
     <>
       <div
@@ -102,7 +144,7 @@ export function AnswerBody({ a }: { a: AskQA }) {
                   <th
                     key={h}
                     style={{
-                      textAlign: i ? "right" : "left",
+                      textAlign: numCol[i] ? "right" : "left",
                       color: C.textMut,
                       fontWeight: 700,
                       fontSize: 12,
@@ -122,9 +164,8 @@ export function AnswerBody({ a }: { a: AskQA }) {
                     <td
                       key={`${a.table?.head[i]}`}
                       style={{
-                        textAlign: i ? "right" : "left",
-                        fontFamily:
-                          i && /^[\d−+—]/.test(cell) ? MONO : undefined,
+                        textAlign: numCol[i] ? "right" : "left",
+                        fontFamily: isNumber(cell) ? MONO : undefined,
                         padding: "5px 8px",
                         borderBottom: `1px solid ${C.border}`,
                         color: C.textSec,
@@ -203,6 +244,25 @@ export function AskBar({
       link: x.links[0],
     }));
   }, [period, scope, ask, scripted]);
+  // Five suggestions on screen, one each on cards, complaints and the Ombudsman, the digital app, what is building and
+  // priority customers. Every other question still answers when typed.
+  const picked: AskQA[] = useMemo(() => {
+    const pool = new Map<string, AskQA>();
+    for (const x of [
+      ...suggestions,
+      ...scripted,
+      ...ask.prompts.map((x) => ({
+        id: x.id,
+        q: x.prompt,
+        answer: x.answer,
+        link: x.links[0],
+      })),
+    ])
+      if (!pool.has(x.id)) pool.set(x.id, x);
+    return SHOWN[period && scope ? scope : "all"]
+      .map((id) => pool.get(id))
+      .filter((x): x is AskQA => Boolean(x));
+  }, [period, scope, ask, scripted, suggestions]);
 
   useEffect(() => {
     if (open) input.current?.focus();
@@ -219,7 +279,9 @@ export function AskBar({
     const t = text.trim();
     if (!t) return;
     let a: AskQA | null =
-      suggestions.find((x) => x.q === t) ?? closest(t, suggestions);
+      picked.find((x) => x.q === t) ??
+      suggestions.find((x) => x.q === t) ??
+      closest(t, suggestions);
     if (!a) {
       const old = matchPrompt(t, ask.prompts);
       if (old)
@@ -230,6 +292,8 @@ export function AskBar({
           link: old.links[0],
         };
     }
+    // Keep the business named in the question and filter the rows to it.
+    if (a) a = scopeToBusiness(a, t, WHEN[pid ?? ""] ?? "in this period");
     setShown({ q: t, a });
     addRecent(a?.q ?? t);
     setQ("");
@@ -360,6 +424,7 @@ export function AskBar({
             role="dialog"
             aria-label="Ask LisN"
             data-testid="ask-panel"
+            className="lisn-ask-panel"
             style={{
               position: "absolute",
               top: "calc(100% + 8px)",
@@ -370,13 +435,16 @@ export function AskBar({
               borderRadius: 16,
               boxShadow: `0 18px 50px ${tint(C.brand, 0.25)}`,
               padding: "14px 16px",
-              maxHeight: "min(68vh, 640px)",
+              // Fits under the header at any height and scrolls, so suggestions are never cut mid-row.
+              maxHeight: "min(calc(100vh - 150px), 640px)",
               overflowY: "auto",
+              overscrollBehavior: "contain",
               display: "flex",
               flexDirection: "column",
               gap: 12,
             }}
           >
+            <style>{".lisn-ask-panel > * { flex-shrink: 0; }"}</style>
             <div
               style={{
                 display: "flex",
@@ -513,7 +581,7 @@ export function AskBar({
                 gap: 6,
               }}
             >
-              {suggestions.map((x) => (
+              {picked.map((x) => (
                 <button
                   key={x.id}
                   type="button"

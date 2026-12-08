@@ -186,16 +186,61 @@ function ThemeToggle() {
   );
 }
 
+/** The last in-app page the exec was on, so Back returns there even in a fresh tab (sessionStorage is per tab). */
+const PREV_KEY = "lisn-v4-prev";
+const CUR_KEY = "lisn-v4-cur";
+
+function readStore(k: string): string | null {
+  try {
+    return sessionStorage.getItem(k);
+  } catch {
+    return null;
+  }
+}
+
+/** Remember the page before this one: on every route change the current path becomes the previous one. */
+function useTrackPrevious() {
+  const pathname = usePathname() ?? "";
+  const sp = useSearchParams();
+  const qs = sp?.toString();
+  useEffect(() => {
+    const here = qs ? `${pathname}?${qs}` : pathname;
+    const cur = readStore(CUR_KEY);
+    if (cur === here) return;
+    try {
+      if (cur) sessionStorage.setItem(PREV_KEY, cur);
+      sessionStorage.setItem(CUR_KEY, here);
+    } catch {
+      // storage blocked: Back falls back to the browser history
+    }
+  }, [pathname, qs]);
+}
+
+/** Parent page by route, for a page opened directly: a customer goes back to the list, a signal to the market view. */
+function parentOf(pathname: string, from: View): string {
+  const base = "/hdfc-pulse/v2";
+  if (pathname.startsWith(`${base}/customer/`))
+    return `${base}/priority?from=${from}`;
+  if (pathname.startsWith(`${base}/signal/`))
+    return `${base}/market?from=${from}`;
+  return `${base}/${from}`;
+}
+
 function BackButton({ from }: { from: View }) {
   const router = useRouter();
+  const pathname = usePathname() ?? "";
   return (
     <button
       type="button"
       data-testid="back"
       onClick={() => {
-        if (typeof window !== "undefined" && window.history.length > 1)
-          router.back();
-        else router.push(`/hdfc-pulse/v2/${from}`);
+        const prev = readStore(PREV_KEY);
+        const inApp =
+          prev?.startsWith("/hdfc-pulse/v2") && prev.split("?")[0] !== pathname;
+        // In-app history: step back to the page the exec came from (market, priority, a module...).
+        if (inApp && window.history.length > 1) router.back();
+        else if (inApp && prev) router.push(prev);
+        else router.push(parentOf(pathname, from));
       }}
       style={{
         display: "inline-flex",
@@ -341,6 +386,10 @@ function ShellInner({
   const current: View = view ?? from;
   const [askOpen, setAskOpen] = useState(false);
   const [navHover, setNavHover] = useState(false);
+  const pathname = usePathname() ?? "";
+  useTrackPrevious();
+  // The action queue lists its own 20 emails; a sample-size chip there would contradict it.
+  const showSample = Boolean(sampleRows) && !pathname.endsWith("/action-queue");
 
   return (
     <div
@@ -524,7 +573,7 @@ function ShellInner({
           <main
             style={{
               padding: "18px 20px 28px",
-              maxWidth: 1480,
+              maxWidth: 1760,
               width: "100%",
               margin: "0 auto",
               display: "flex",
@@ -553,14 +602,14 @@ function ShellInner({
                 >
                   {title}
                 </h1>
-                {sampleRows ? (
+                {showSample && sampleRows ? (
                   <span
                     data-testid="sample-rows"
-                    title="This page lists the rows kept for drill-down. Its counts are of those rows, not bank-scale totals; the MD and Cards views show the bank-scale figures."
+                    title={`Sample rows: ${sampleRows.toLocaleString("en-IN")} kept for drill-down. This page lists those rows, so its counts are of the sample, not bank-scale totals; the MD and Cards views show the bank-scale figures.`}
                     style={{
                       display: "inline-block",
                       marginTop: 6,
-                      fontSize: 12,
+                      fontSize: 12.5,
                       fontWeight: 700,
                       color: C.textSec,
                       border: `1px dashed ${C.borderLight}`,
@@ -568,8 +617,7 @@ function ShellInner({
                       padding: "1px 10px",
                     }}
                   >
-                    Sample rows · {sampleRows.toLocaleString("en-IN")} kept for
-                    drill-down
+                    Sample: {sampleRows.toLocaleString("en-IN")} rows
                   </span>
                 ) : null}
                 {subtitle ? (
@@ -602,6 +650,11 @@ function ShellInner({
       </div>
       <style>{`
         .lisn-sidebar { display: flex; }
+        /* Four list cards on one row at any laptop or desktop zoom (2 Dec: 1920 at 150% is 1,280px wide);
+           two per row only on a narrow window, one on a phone. */
+        :root { --lisn-four: repeat(4, minmax(0, 1fr)); }
+        @media (max-width: 1100px) { :root { --lisn-four: repeat(2, minmax(0, 1fr)); } }
+        @media (max-width: 600px) { :root { --lisn-four: minmax(0, 1fr); } }
         @media (max-width: 720px) {
           .lisn-sidebar, .lisn-sidebar-slot { display: none !important; }
         }
