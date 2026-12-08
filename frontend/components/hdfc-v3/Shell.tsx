@@ -8,7 +8,6 @@ import {
   Headphones,
   Inbox,
   LayoutDashboard,
-  MessageSquareText,
   Moon,
   Sun,
   Wrench,
@@ -413,10 +412,11 @@ function ShellInner({
             </div>
             <Nav view={current} collapsed={!navHover} />
             <div style={{ marginTop: "auto" }}>
-              <button
-                type="button"
-                onClick={() => setAskOpen(true)}
-                title="Ask LisN"
+              {/* Back to the HDFC role page (user, 9 Dec); Ask LisN stays in the header. */}
+              <Link
+                href="/role-based/hdfc"
+                data-testid="back-to-roles"
+                title="Back to roles"
                 style={{
                   width: "100%",
                   display: "flex",
@@ -428,13 +428,14 @@ function ShellInner({
                   color: C.text,
                   borderRadius: 8,
                   padding: "10px",
-                  cursor: "pointer",
                   fontSize: 14,
+                  textDecoration: "none",
+                  boxSizing: "border-box",
                 }}
               >
-                <MessageSquareText size={16} color={C.brandInk} />
-                {navHover ? "Ask LisN" : null}
-              </button>
+                <ArrowLeft size={16} color={C.brandInk} />
+                {navHover ? "Back to roles" : null}
+              </Link>
             </div>
           </aside>
         </div>
