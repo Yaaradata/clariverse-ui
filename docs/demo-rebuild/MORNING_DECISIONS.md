@@ -1758,3 +1758,26 @@ Numbered from NW-D45: NW-D40 to NW-D44 were already used by Pass 2 (§8–11 and
   `customer_post` is HDFC's own (names HDFC or PayZapp near the start, first person, no news, promotion or advice).
   HDFC keeps writing `data/out/app_jul_sep/periods.json` (IndusInd's own V4 output folder is not used).
 - Same figures: every reconcile check passes unchanged.
+
+## D35 · HDFC pulse V5: the 1 Nov – 7 Dec 2026 pull (user request, 8–9 Dec)
+
+- **Data:** the final pull on Drive ("HDFC v3 data (2026-11-01 to 2026-12-07)"): Play Store 4,454 · App Store 238 ·
+  Reddit 6,049 (1,658 posts, 4,391 comments) · X 2,670 · forums 30 = 13,441 records, 37 days. Checked before loading
+  (counts per day, duplicates, empty fields, relevance, personal data). The raw pull holds names and handles, so it stays
+  outside the repo (`../hdfc_inputs/hdfc_nov_dec`, `HDFC_V5_RAW`); only redacted outputs are committed.
+- **Known limits, from the data team:** X is collected more deeply from 1 Dec (scraper plan limits), so X is shown as
+  shares only, never month-on-month volumes; forums are thin because TechnoFino (92% of Jul–Sep forum posts) now blocks
+  scraping; Reddit comments are capped at 5 per post, and bot and moderator replies are filtered (off-topic); dates are
+  UTC in the raw files and IST on screen.
+- **Build:** V5 is a copy of V4 (`scripts/hdfc_v5`, `components/hdfc-v5`, `lib/hdfc-v5`, `app/hdfc-pulse/v5`), the
+  newest tab on the LisN card; V4 (Jul–Sep), 13 Oct and V1 are unchanged. Labels are the keyword rules for now (model
+  labelling can follow, as Jul–Sep had).
+- **Internal (synthetic) layer re-dated:** every fixed date moved +70 days (29 Sep 07:45 → 8 Dec 07:45, the same
+  weekday); the 13-week bank-scale targets scaled by 37/91 (contacts, complaints, escalations, contacting customers,
+  list contact shares); 13,000 sample rows (the same density). Ombudsman figures read low in the volume check because
+  few complaints can pass day 30 in a 37-day window; expected.
+- **Brands:** the pull covers HDFC Bank (with PayZapp, SmartWealth, SmartHub Vyapar, Home Loans, Corp Mobile Banking,
+  Loan Assist), HDFC Life and HDFC Securities (InvestRight). Per Ranjith, a brand shown without pull data is marked
+  "Illustrative"; none of HDFC ERGO, Mutual Fund/AMC, Credila, HDB Financial or Sky appears on any V5 screen today.
+- **Trending posts** show the whole redacted post (no cut summary), without links or leading handles, in a list that
+  scrolls at the height of the Good response panel.

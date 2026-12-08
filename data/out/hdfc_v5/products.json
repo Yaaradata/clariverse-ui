@@ -1,0 +1,1844 @@
+{
+ "provenance": "public",
+ "scope": "hdfc_bank · on_topic · window",
+ "note": "Each public item is tagged to one product from its business and theme. Loans are split into home, auto and personal by app and keyword. Row totals count each item once; issue lists count theme tags (an item can carry up to three). Wealth, SME and merchant, and corporate items are outside the product table.",
+ "rows": [
+  {
+   "id": "cards",
+   "label": "Cards",
+   "owner": "cards",
+   "module": "cards",
+   "count": 3936,
+   "negative": 1271,
+   "escalation": 153,
+   "repeat": 63,
+   "promise_break_mentions": 369,
+   "share_negative": 32.3,
+   "trend_change_pct": -33.9,
+   "trend_basis": {
+    "first_half": 164,
+    "second_half": 345,
+    "first_share": 10.38,
+    "second_share": 6.86
+   },
+   "top_issue": {
+    "id": "card_eligibility_upgrade",
+    "label": "Card eligibility, upgrade and LTF requests",
+    "negative": 374
+   },
+   "issues": [
+    {
+     "id": "card_eligibility_upgrade",
+     "label": "Card eligibility, upgrade and LTF requests",
+     "count": 1222,
+     "negative": 374,
+     "escalation": 54
+    },
+    {
+     "id": "card_application",
+     "label": "Card application, rejection and verification",
+     "count": 310,
+     "negative": 212,
+     "escalation": 29
+    },
+    {
+     "id": "rewards_value",
+     "label": "Rewards value, devaluation and caps",
+     "count": 748,
+     "negative": 198,
+     "escalation": 11
+    },
+    {
+     "id": "card_variant_migration",
+     "label": "Card variant migration and forced upgrade",
+     "count": 501,
+     "negative": 164,
+     "escalation": 26
+    },
+    {
+     "id": "reward_redemption",
+     "label": "Reward redemption and vouchers",
+     "count": 386,
+     "negative": 135,
+     "escalation": 4
+    },
+    {
+     "id": "card_fees_charges",
+     "label": "Card fees and charges",
+     "count": 259,
+     "negative": 86,
+     "escalation": 16
+    },
+    {
+     "id": "atm_debit_card",
+     "label": "Debit card and ATM",
+     "count": 167,
+     "negative": 76,
+     "escalation": 3
+    },
+    {
+     "id": "closure_requests",
+     "label": "Account and card closure requests",
+     "count": 211,
+     "negative": 74,
+     "escalation": 10
+    },
+    {
+     "id": "login_mpin",
+     "label": "Login, MPIN and registration",
+     "count": 114,
+     "negative": 67,
+     "escalation": 11
+    },
+    {
+     "id": "card_limit",
+     "label": "Credit limit",
+     "count": 162,
+     "negative": 65,
+     "escalation": 10
+    },
+    {
+     "id": "complaint_handling",
+     "label": "Complaints closed without resolution",
+     "count": 103,
+     "negative": 63,
+     "escalation": 36
+    },
+    {
+     "id": "account_opening",
+     "label": "Account opening and product conversion",
+     "count": 144,
+     "negative": 54,
+     "escalation": 6
+    },
+    {
+     "id": "care_unreachable",
+     "label": "Customer care unreachable or unhelpful",
+     "count": 100,
+     "negative": 52,
+     "escalation": 11
+    },
+    {
+     "id": "rm_service",
+     "label": "Relationship manager service",
+     "count": 88,
+     "negative": 46,
+     "escalation": 8
+    },
+    {
+     "id": "statements_documents",
+     "label": "Statements, certificates and documents",
+     "count": 94,
+     "negative": 37,
+     "escalation": 5
+    },
+    {
+     "id": "netbanking",
+     "label": "NetBanking",
+     "count": 61,
+     "negative": 33,
+     "escalation": 3
+    },
+    {
+     "id": "upi_failures",
+     "label": "UPI payments failing or pending",
+     "count": 95,
+     "negative": 30,
+     "escalation": 0
+    },
+    {
+     "id": "kyc_updates",
+     "label": "KYC, re-KYC and profile updates",
+     "count": 57,
+     "negative": 30,
+     "escalation": 6
+    },
+    {
+     "id": "app_speed_crash",
+     "label": "App speed, loading and crashes",
+     "count": 42,
+     "negative": 29,
+     "escalation": 2
+    },
+    {
+     "id": "card_dispatch",
+     "label": "Card dispatch and delivery",
+     "count": 41,
+     "negative": 27,
+     "escalation": 4
+    },
+    {
+     "id": "branch_service",
+     "label": "Branch service and staff behaviour",
+     "count": 47,
+     "negative": 26,
+     "escalation": 3
+    },
+    {
+     "id": "deposits_rates",
+     "label": "Deposits and interest rates",
+     "count": 102,
+     "negative": 25,
+     "escalation": 1
+    },
+    {
+     "id": "dispute_chargeback",
+     "label": "Disputes and chargebacks",
+     "count": 39,
+     "negative": 25,
+     "escalation": 10
+    },
+    {
+     "id": "recovery_conduct",
+     "label": "Recovery and collection conduct",
+     "count": 25,
+     "negative": 23,
+     "escalation": 10
+    },
+    {
+     "id": "credit_report",
+     "label": "CIBIL and credit-report correction",
+     "count": 39,
+     "negative": 19,
+     "escalation": 9
+    },
+    {
+     "id": "investments_wealth",
+     "label": "Investments, mutual funds and SmartWealth",
+     "count": 55,
+     "negative": 17,
+     "escalation": 2
+    },
+    {
+     "id": "merchant_pos",
+     "label": "Merchant QR, POS and sound box",
+     "count": 38,
+     "negative": 17,
+     "escalation": 1
+    },
+    {
+     "id": "refund_delay",
+     "label": "Refunds not credited",
+     "count": 20,
+     "negative": 16,
+     "escalation": 6
+    },
+    {
+     "id": "loan_servicing",
+     "label": "EMI and loan account servicing",
+     "count": 58,
+     "negative": 15,
+     "escalation": 2
+    },
+    {
+     "id": "failed_txn_reversal",
+     "label": "Failed transaction reversal",
+     "count": 24,
+     "negative": 15,
+     "escalation": 6
+    },
+    {
+     "id": "fees_charges_bank",
+     "label": "Bank charges and hidden fees",
+     "count": 34,
+     "negative": 14,
+     "escalation": 3
+    },
+    {
+     "id": "unauthorised_txn",
+     "label": "Unauthorised transactions",
+     "count": 20,
+     "negative": 14,
+     "escalation": 4
+    },
+    {
+     "id": "nri_forex",
+     "label": "NRI and forex services",
+     "count": 26,
+     "negative": 13,
+     "escalation": 2
+    },
+    {
+     "id": "account_freeze",
+     "label": "Account debit freezes and blocks",
+     "count": 18,
+     "negative": 11,
+     "escalation": 2
+    },
+    {
+     "id": "new_app_release",
+     "label": "New app and update experience",
+     "count": 12,
+     "negative": 10,
+     "escalation": 0
+    },
+    {
+     "id": "fraud_scam",
+     "label": "Fraud and scam calls",
+     "count": 12,
+     "negative": 10,
+     "escalation": 2
+    },
+    {
+     "id": "unsolicited_calls",
+     "label": "Unsolicited sales calls and use of data",
+     "count": 12,
+     "negative": 9,
+     "escalation": 1
+    },
+    {
+     "id": "mis_selling",
+     "label": "Mis-selling and bundled products",
+     "count": 11,
+     "negative": 7,
+     "escalation": 5
+    },
+    {
+     "id": "loan_processing",
+     "label": "Loan processing and disbursal",
+     "count": 5,
+     "negative": 3,
+     "escalation": 0
+    },
+    {
+     "id": "device_security_block",
+     "label": "Device security blocks and false alerts",
+     "count": 2,
+     "negative": 2,
+     "escalation": 0
+    },
+    {
+     "id": "loan_closure_documents",
+     "label": "Loan closure, foreclosure and documents",
+     "count": 5,
+     "negative": 0,
+     "escalation": 1
+    },
+    {
+     "id": "phishing",
+     "label": "Phishing messages and fake links",
+     "count": 1,
+     "negative": 0,
+     "escalation": 0
+    }
+   ],
+   "by_source": {
+    "playstore": 84,
+    "appstore": 7,
+    "x": 416,
+    "reddit": 3426,
+    "forum": 3
+   },
+   "replies": {
+    "reviews": 84,
+    "responded": 81,
+    "responded_pct": 96.4,
+    "open": 3,
+    "open_pct": 3.6,
+    "open_too_long": 3,
+    "open_too_long_pct_of_open": 100.0,
+    "open_too_long_pct_of_reviews": 3.6,
+    "median_reply_minutes": 22,
+    "median_reply_hours": 0.36,
+    "replied_within_48h": 75,
+    "redirect_only": 77,
+    "redirect_only_pct_of_replied": 95.1
+   }
+  },
+  {
+   "id": "payzapp",
+   "label": "PayZapp and UPI",
+   "owner": "payments",
+   "module": null,
+   "count": 2282,
+   "negative": 808,
+   "escalation": 28,
+   "repeat": 72,
+   "promise_break_mentions": 67,
+   "share_negative": 35.4,
+   "trend_change_pct": 0.1,
+   "trend_basis": {
+    "first_half": 982,
+    "second_half": 1221,
+    "first_share": 32.13,
+    "second_share": 32.16
+   },
+   "top_issue": {
+    "id": "app_speed_crash",
+    "label": "App speed, loading and crashes",
+    "negative": 266
+   },
+   "issues": [
+    {
+     "id": "app_speed_crash",
+     "label": "App speed, loading and crashes",
+     "count": 314,
+     "negative": 266,
+     "escalation": 1
+    },
+    {
+     "id": "login_mpin",
+     "label": "Login, MPIN and registration",
+     "count": 108,
+     "negative": 90,
+     "escalation": 2
+    },
+    {
+     "id": "complaint_handling",
+     "label": "Complaints closed without resolution",
+     "count": 50,
+     "negative": 37,
+     "escalation": 8
+    },
+    {
+     "id": "upi_failures",
+     "label": "UPI payments failing or pending",
+     "count": 45,
+     "negative": 32,
+     "escalation": 2
+    },
+    {
+     "id": "new_app_release",
+     "label": "New app and update experience",
+     "count": 35,
+     "negative": 30,
+     "escalation": 0
+    },
+    {
+     "id": "care_unreachable",
+     "label": "Customer care unreachable or unhelpful",
+     "count": 29,
+     "negative": 28,
+     "escalation": 1
+    },
+    {
+     "id": "refund_delay",
+     "label": "Refunds not credited",
+     "count": 27,
+     "negative": 18,
+     "escalation": 6
+    },
+    {
+     "id": "device_security_block",
+     "label": "Device security blocks and false alerts",
+     "count": 16,
+     "negative": 13,
+     "escalation": 0
+    },
+    {
+     "id": "netbanking",
+     "label": "NetBanking",
+     "count": 15,
+     "negative": 10,
+     "escalation": 1
+    },
+    {
+     "id": "statements_documents",
+     "label": "Statements, certificates and documents",
+     "count": 13,
+     "negative": 9,
+     "escalation": 2
+    },
+    {
+     "id": "failed_txn_reversal",
+     "label": "Failed transaction reversal",
+     "count": 12,
+     "negative": 9,
+     "escalation": 3
+    },
+    {
+     "id": "branch_service",
+     "label": "Branch service and staff behaviour",
+     "count": 11,
+     "negative": 7,
+     "escalation": 1
+    },
+    {
+     "id": "loan_servicing",
+     "label": "EMI and loan account servicing",
+     "count": 9,
+     "negative": 7,
+     "escalation": 0
+    },
+    {
+     "id": "reward_redemption",
+     "label": "Reward redemption and vouchers",
+     "count": 8,
+     "negative": 7,
+     "escalation": 0
+    },
+    {
+     "id": "account_freeze",
+     "label": "Account debit freezes and blocks",
+     "count": 8,
+     "negative": 7,
+     "escalation": 1
+    },
+    {
+     "id": "atm_debit_card",
+     "label": "Debit card and ATM",
+     "count": 13,
+     "negative": 6,
+     "escalation": 1
+    },
+    {
+     "id": "closure_requests",
+     "label": "Account and card closure requests",
+     "count": 11,
+     "negative": 6,
+     "escalation": 2
+    },
+    {
+     "id": "card_eligibility_upgrade",
+     "label": "Card eligibility, upgrade and LTF requests",
+     "count": 11,
+     "negative": 6,
+     "escalation": 0
+    },
+    {
+     "id": "rewards_value",
+     "label": "Rewards value, devaluation and caps",
+     "count": 6,
+     "negative": 6,
+     "escalation": 0
+    },
+    {
+     "id": "merchant_pos",
+     "label": "Merchant QR, POS and sound box",
+     "count": 9,
+     "negative": 5,
+     "escalation": 0
+    },
+    {
+     "id": "card_application",
+     "label": "Card application, rejection and verification",
+     "count": 4,
+     "negative": 4,
+     "escalation": 0
+    },
+    {
+     "id": "fees_charges_bank",
+     "label": "Bank charges and hidden fees",
+     "count": 9,
+     "negative": 3,
+     "escalation": 0
+    },
+    {
+     "id": "card_fees_charges",
+     "label": "Card fees and charges",
+     "count": 4,
+     "negative": 3,
+     "escalation": 0
+    },
+    {
+     "id": "fraud_scam",
+     "label": "Fraud and scam calls",
+     "count": 4,
+     "negative": 3,
+     "escalation": 0
+    },
+    {
+     "id": "kyc_updates",
+     "label": "KYC, re-KYC and profile updates",
+     "count": 3,
+     "negative": 3,
+     "escalation": 0
+    },
+    {
+     "id": "investments_wealth",
+     "label": "Investments, mutual funds and SmartWealth",
+     "count": 5,
+     "negative": 2,
+     "escalation": 0
+    },
+    {
+     "id": "nri_forex",
+     "label": "NRI and forex services",
+     "count": 3,
+     "negative": 2,
+     "escalation": 0
+    },
+    {
+     "id": "rm_service",
+     "label": "Relationship manager service",
+     "count": 4,
+     "negative": 1,
+     "escalation": 1
+    },
+    {
+     "id": "dispute_chargeback",
+     "label": "Disputes and chargebacks",
+     "count": 3,
+     "negative": 1,
+     "escalation": 1
+    },
+    {
+     "id": "account_opening",
+     "label": "Account opening and product conversion",
+     "count": 3,
+     "negative": 1,
+     "escalation": 0
+    },
+    {
+     "id": "credit_report",
+     "label": "CIBIL and credit-report correction",
+     "count": 2,
+     "negative": 1,
+     "escalation": 0
+    },
+    {
+     "id": "deposits_rates",
+     "label": "Deposits and interest rates",
+     "count": 2,
+     "negative": 1,
+     "escalation": 0
+    },
+    {
+     "id": "phishing",
+     "label": "Phishing messages and fake links",
+     "count": 1,
+     "negative": 1,
+     "escalation": 0
+    },
+    {
+     "id": "mis_selling",
+     "label": "Mis-selling and bundled products",
+     "count": 1,
+     "negative": 1,
+     "escalation": 0
+    },
+    {
+     "id": "card_variant_migration",
+     "label": "Card variant migration and forced upgrade",
+     "count": 1,
+     "negative": 1,
+     "escalation": 0
+    },
+    {
+     "id": "unauthorised_txn",
+     "label": "Unauthorised transactions",
+     "count": 1,
+     "negative": 1,
+     "escalation": 1
+    },
+    {
+     "id": "loan_processing",
+     "label": "Loan processing and disbursal",
+     "count": 1,
+     "negative": 1,
+     "escalation": 0
+    },
+    {
+     "id": "recovery_conduct",
+     "label": "Recovery and collection conduct",
+     "count": 1,
+     "negative": 0,
+     "escalation": 0
+    },
+    {
+     "id": "card_dispatch",
+     "label": "Card dispatch and delivery",
+     "count": 1,
+     "negative": 0,
+     "escalation": 0
+    }
+   ],
+   "by_source": {
+    "playstore": 2016,
+    "appstore": 95,
+    "x": 92,
+    "reddit": 79
+   },
+   "replies": {
+    "reviews": 2016,
+    "responded": 1965,
+    "responded_pct": 97.5,
+    "open": 51,
+    "open_pct": 2.5,
+    "open_too_long": 46,
+    "open_too_long_pct_of_open": 90.2,
+    "open_too_long_pct_of_reviews": 2.3,
+    "median_reply_minutes": 15,
+    "median_reply_hours": 0.25,
+    "replied_within_48h": 1846,
+    "redirect_only": 707,
+    "redirect_only_pct_of_replied": 36.0
+   }
+  },
+  {
+   "id": "accounts",
+   "label": "Accounts and deposits",
+   "owner": "retail",
+   "module": null,
+   "count": 3035,
+   "negative": 839,
+   "escalation": 348,
+   "repeat": 32,
+   "promise_break_mentions": 158,
+   "share_negative": 27.6,
+   "trend_change_pct": 15.2,
+   "trend_basis": {
+    "first_half": 282,
+    "second_half": 1400,
+    "first_share": 21.83,
+    "second_share": 25.15
+   },
+   "top_issue": {
+    "id": "branch_service",
+    "label": "Branch service and staff behaviour",
+    "negative": 113
+   },
+   "issues": [
+    {
+     "id": "branch_service",
+     "label": "Branch service and staff behaviour",
+     "count": 221,
+     "negative": 113,
+     "escalation": 49
+    },
+    {
+     "id": "complaint_handling",
+     "label": "Complaints closed without resolution",
+     "count": 138,
+     "negative": 78,
+     "escalation": 41
+    },
+    {
+     "id": "care_unreachable",
+     "label": "Customer care unreachable or unhelpful",
+     "count": 106,
+     "negative": 50,
+     "escalation": 10
+    },
+    {
+     "id": "rm_service",
+     "label": "Relationship manager service",
+     "count": 90,
+     "negative": 46,
+     "escalation": 8
+    },
+    {
+     "id": "kyc_updates",
+     "label": "KYC, re-KYC and profile updates",
+     "count": 67,
+     "negative": 37,
+     "escalation": 14
+    },
+    {
+     "id": "account_opening",
+     "label": "Account opening and product conversion",
+     "count": 61,
+     "negative": 22,
+     "escalation": 6
+    },
+    {
+     "id": "account_freeze",
+     "label": "Account debit freezes and blocks",
+     "count": 36,
+     "negative": 20,
+     "escalation": 7
+    },
+    {
+     "id": "fees_charges_bank",
+     "label": "Bank charges and hidden fees",
+     "count": 49,
+     "negative": 19,
+     "escalation": 12
+    },
+    {
+     "id": "closure_requests",
+     "label": "Account and card closure requests",
+     "count": 49,
+     "negative": 18,
+     "escalation": 6
+    },
+    {
+     "id": "fraud_scam",
+     "label": "Fraud and scam calls",
+     "count": 19,
+     "negative": 16,
+     "escalation": 8
+    },
+    {
+     "id": "deposits_rates",
+     "label": "Deposits and interest rates",
+     "count": 49,
+     "negative": 15,
+     "escalation": 2
+    },
+    {
+     "id": "atm_debit_card",
+     "label": "Debit card and ATM",
+     "count": 23,
+     "negative": 9,
+     "escalation": 3
+    },
+    {
+     "id": "nri_forex",
+     "label": "NRI and forex services",
+     "count": 16,
+     "negative": 8,
+     "escalation": 4
+    },
+    {
+     "id": "statements_documents",
+     "label": "Statements, certificates and documents",
+     "count": 45,
+     "negative": 6,
+     "escalation": 2
+    },
+    {
+     "id": "unsolicited_calls",
+     "label": "Unsolicited sales calls and use of data",
+     "count": 12,
+     "negative": 5,
+     "escalation": 0
+    },
+    {
+     "id": "credit_report",
+     "label": "CIBIL and credit-report correction",
+     "count": 6,
+     "negative": 2,
+     "escalation": 0
+    },
+    {
+     "id": "recovery_conduct",
+     "label": "Recovery and collection conduct",
+     "count": 2,
+     "negative": 2,
+     "escalation": 0
+    },
+    {
+     "id": "mis_selling",
+     "label": "Mis-selling and bundled products",
+     "count": 2,
+     "negative": 2,
+     "escalation": 2
+    },
+    {
+     "id": "card_eligibility_upgrade",
+     "label": "Card eligibility, upgrade and LTF requests",
+     "count": 1,
+     "negative": 1,
+     "escalation": 0
+    },
+    {
+     "id": "merchant_pos",
+     "label": "Merchant QR, POS and sound box",
+     "count": 1,
+     "negative": 0,
+     "escalation": 0
+    },
+    {
+     "id": "investments_wealth",
+     "label": "Investments, mutual funds and SmartWealth",
+     "count": 1,
+     "negative": 0,
+     "escalation": 0
+    }
+   ],
+   "by_source": {
+    "x": 1663,
+    "reddit": 1353,
+    "forum": 19
+   },
+   "replies": null
+  },
+  {
+   "id": "personal_loans",
+   "label": "Personal loans",
+   "owner": "loans",
+   "module": null,
+   "count": 284,
+   "negative": 159,
+   "escalation": 63,
+   "repeat": 9,
+   "promise_break_mentions": 24,
+   "share_negative": 56.0,
+   "trend_change_pct": 50.4,
+   "trend_basis": {
+    "first_half": 28,
+    "second_half": 143,
+    "first_share": 1.73,
+    "second_share": 2.61
+   },
+   "top_issue": {
+    "id": "recovery_conduct",
+    "label": "Recovery and collection conduct",
+    "negative": 57
+   },
+   "issues": [
+    {
+     "id": "recovery_conduct",
+     "label": "Recovery and collection conduct",
+     "count": 69,
+     "negative": 57,
+     "escalation": 29
+    },
+    {
+     "id": "loan_servicing",
+     "label": "EMI and loan account servicing",
+     "count": 73,
+     "negative": 41,
+     "escalation": 11
+    },
+    {
+     "id": "branch_service",
+     "label": "Branch service and staff behaviour",
+     "count": 29,
+     "negative": 21,
+     "escalation": 8
+    },
+    {
+     "id": "complaint_handling",
+     "label": "Complaints closed without resolution",
+     "count": 23,
+     "negative": 19,
+     "escalation": 11
+    },
+    {
+     "id": "closure_requests",
+     "label": "Account and card closure requests",
+     "count": 22,
+     "negative": 10,
+     "escalation": 3
+    },
+    {
+     "id": "app_speed_crash",
+     "label": "App speed, loading and crashes",
+     "count": 8,
+     "negative": 8,
+     "escalation": 1
+    },
+    {
+     "id": "loan_processing",
+     "label": "Loan processing and disbursal",
+     "count": 19,
+     "negative": 7,
+     "escalation": 1
+    },
+    {
+     "id": "statements_documents",
+     "label": "Statements, certificates and documents",
+     "count": 11,
+     "negative": 6,
+     "escalation": 1
+    },
+    {
+     "id": "login_mpin",
+     "label": "Login, MPIN and registration",
+     "count": 6,
+     "negative": 6,
+     "escalation": 0
+    },
+    {
+     "id": "rm_service",
+     "label": "Relationship manager service",
+     "count": 6,
+     "negative": 5,
+     "escalation": 0
+    },
+    {
+     "id": "fees_charges_bank",
+     "label": "Bank charges and hidden fees",
+     "count": 11,
+     "negative": 4,
+     "escalation": 1
+    },
+    {
+     "id": "card_eligibility_upgrade",
+     "label": "Card eligibility, upgrade and LTF requests",
+     "count": 11,
+     "negative": 3,
+     "escalation": 0
+    },
+    {
+     "id": "deposits_rates",
+     "label": "Deposits and interest rates",
+     "count": 10,
+     "negative": 3,
+     "escalation": 3
+    },
+    {
+     "id": "care_unreachable",
+     "label": "Customer care unreachable or unhelpful",
+     "count": 7,
+     "negative": 3,
+     "escalation": 2
+    },
+    {
+     "id": "loan_closure_documents",
+     "label": "Loan closure, foreclosure and documents",
+     "count": 7,
+     "negative": 3,
+     "escalation": 1
+    },
+    {
+     "id": "account_freeze",
+     "label": "Account debit freezes and blocks",
+     "count": 6,
+     "negative": 3,
+     "escalation": 2
+    },
+    {
+     "id": "card_fees_charges",
+     "label": "Card fees and charges",
+     "count": 5,
+     "negative": 3,
+     "escalation": 1
+    },
+    {
+     "id": "kyc_updates",
+     "label": "KYC, re-KYC and profile updates",
+     "count": 4,
+     "negative": 3,
+     "escalation": 0
+    },
+    {
+     "id": "unsolicited_calls",
+     "label": "Unsolicited sales calls and use of data",
+     "count": 3,
+     "negative": 3,
+     "escalation": 1
+    },
+    {
+     "id": "failed_txn_reversal",
+     "label": "Failed transaction reversal",
+     "count": 3,
+     "negative": 3,
+     "escalation": 1
+    },
+    {
+     "id": "investments_wealth",
+     "label": "Investments, mutual funds and SmartWealth",
+     "count": 6,
+     "negative": 2,
+     "escalation": 1
+    },
+    {
+     "id": "account_opening",
+     "label": "Account opening and product conversion",
+     "count": 5,
+     "negative": 2,
+     "escalation": 0
+    },
+    {
+     "id": "mis_selling",
+     "label": "Mis-selling and bundled products",
+     "count": 2,
+     "negative": 2,
+     "escalation": 2
+    },
+    {
+     "id": "refund_delay",
+     "label": "Refunds not credited",
+     "count": 2,
+     "negative": 2,
+     "escalation": 1
+    },
+    {
+     "id": "netbanking",
+     "label": "NetBanking",
+     "count": 4,
+     "negative": 1,
+     "escalation": 1
+    },
+    {
+     "id": "rewards_value",
+     "label": "Rewards value, devaluation and caps",
+     "count": 4,
+     "negative": 1,
+     "escalation": 0
+    },
+    {
+     "id": "credit_report",
+     "label": "CIBIL and credit-report correction",
+     "count": 3,
+     "negative": 1,
+     "escalation": 2
+    },
+    {
+     "id": "nri_forex",
+     "label": "NRI and forex services",
+     "count": 1,
+     "negative": 1,
+     "escalation": 1
+    },
+    {
+     "id": "fraud_scam",
+     "label": "Fraud and scam calls",
+     "count": 1,
+     "negative": 1,
+     "escalation": 0
+    },
+    {
+     "id": "unauthorised_txn",
+     "label": "Unauthorised transactions",
+     "count": 1,
+     "negative": 1,
+     "escalation": 0
+    },
+    {
+     "id": "dispute_chargeback",
+     "label": "Disputes and chargebacks",
+     "count": 1,
+     "negative": 1,
+     "escalation": 0
+    },
+    {
+     "id": "merchant_pos",
+     "label": "Merchant QR, POS and sound box",
+     "count": 5,
+     "negative": 0,
+     "escalation": 0
+    },
+    {
+     "id": "card_limit",
+     "label": "Credit limit",
+     "count": 1,
+     "negative": 0,
+     "escalation": 0
+    },
+    {
+     "id": "atm_debit_card",
+     "label": "Debit card and ATM",
+     "count": 1,
+     "negative": 0,
+     "escalation": 0
+    }
+   ],
+   "by_source": {
+    "playstore": 24,
+    "appstore": 2,
+    "x": 159,
+    "reddit": 97,
+    "forum": 2
+   },
+   "replies": {
+    "reviews": 24,
+    "responded": 24,
+    "responded_pct": 100.0,
+    "open": 0,
+    "open_pct": 0.0,
+    "open_too_long": 0,
+    "open_too_long_pct_of_open": null,
+    "open_too_long_pct_of_reviews": 0.0,
+    "median_reply_minutes": 14,
+    "median_reply_hours": 0.23,
+    "replied_within_48h": 24,
+    "redirect_only": 19,
+    "redirect_only_pct_of_replied": 79.2
+   }
+  },
+  {
+   "id": "home_loans",
+   "label": "Home loans",
+   "owner": "loans",
+   "module": null,
+   "count": 118,
+   "negative": 75,
+   "escalation": 10,
+   "repeat": 5,
+   "promise_break_mentions": 15,
+   "share_negative": 63.6,
+   "trend_change_pct": 3.5,
+   "trend_basis": {
+    "first_half": 34,
+    "second_half": 56,
+    "first_share": 1.28,
+    "second_share": 1.33
+   },
+   "top_issue": {
+    "id": "app_speed_crash",
+    "label": "App speed, loading and crashes",
+    "negative": 17
+   },
+   "issues": [
+    {
+     "id": "app_speed_crash",
+     "label": "App speed, loading and crashes",
+     "count": 17,
+     "negative": 17,
+     "escalation": 0
+    },
+    {
+     "id": "loan_processing",
+     "label": "Loan processing and disbursal",
+     "count": 20,
+     "negative": 12,
+     "escalation": 5
+    },
+    {
+     "id": "loan_servicing",
+     "label": "EMI and loan account servicing",
+     "count": 18,
+     "negative": 9,
+     "escalation": 1
+    },
+    {
+     "id": "closure_requests",
+     "label": "Account and card closure requests",
+     "count": 10,
+     "negative": 7,
+     "escalation": 4
+    },
+    {
+     "id": "recovery_conduct",
+     "label": "Recovery and collection conduct",
+     "count": 6,
+     "negative": 6,
+     "escalation": 0
+    },
+    {
+     "id": "loan_closure_documents",
+     "label": "Loan closure, foreclosure and documents",
+     "count": 6,
+     "negative": 5,
+     "escalation": 3
+    },
+    {
+     "id": "login_mpin",
+     "label": "Login, MPIN and registration",
+     "count": 8,
+     "negative": 4,
+     "escalation": 0
+    },
+    {
+     "id": "statements_documents",
+     "label": "Statements, certificates and documents",
+     "count": 6,
+     "negative": 4,
+     "escalation": 1
+    },
+    {
+     "id": "complaint_handling",
+     "label": "Complaints closed without resolution",
+     "count": 5,
+     "negative": 4,
+     "escalation": 3
+    },
+    {
+     "id": "device_security_block",
+     "label": "Device security blocks and false alerts",
+     "count": 4,
+     "negative": 4,
+     "escalation": 0
+    },
+    {
+     "id": "branch_service",
+     "label": "Branch service and staff behaviour",
+     "count": 6,
+     "negative": 3,
+     "escalation": 1
+    },
+    {
+     "id": "care_unreachable",
+     "label": "Customer care unreachable or unhelpful",
+     "count": 4,
+     "negative": 3,
+     "escalation": 1
+    },
+    {
+     "id": "mis_selling",
+     "label": "Mis-selling and bundled products",
+     "count": 3,
+     "negative": 3,
+     "escalation": 1
+    },
+    {
+     "id": "new_app_release",
+     "label": "New app and update experience",
+     "count": 2,
+     "negative": 2,
+     "escalation": 0
+    },
+    {
+     "id": "rewards_value",
+     "label": "Rewards value, devaluation and caps",
+     "count": 2,
+     "negative": 2,
+     "escalation": 0
+    },
+    {
+     "id": "rm_service",
+     "label": "Relationship manager service",
+     "count": 3,
+     "negative": 1,
+     "escalation": 0
+    },
+    {
+     "id": "card_eligibility_upgrade",
+     "label": "Card eligibility, upgrade and LTF requests",
+     "count": 2,
+     "negative": 1,
+     "escalation": 0
+    },
+    {
+     "id": "deposits_rates",
+     "label": "Deposits and interest rates",
+     "count": 1,
+     "negative": 1,
+     "escalation": 0
+    },
+    {
+     "id": "refund_delay",
+     "label": "Refunds not credited",
+     "count": 1,
+     "negative": 1,
+     "escalation": 1
+    },
+    {
+     "id": "fees_charges_bank",
+     "label": "Bank charges and hidden fees",
+     "count": 1,
+     "negative": 1,
+     "escalation": 0
+    },
+    {
+     "id": "account_opening",
+     "label": "Account opening and product conversion",
+     "count": 1,
+     "negative": 1,
+     "escalation": 0
+    },
+    {
+     "id": "reward_redemption",
+     "label": "Reward redemption and vouchers",
+     "count": 1,
+     "negative": 1,
+     "escalation": 0
+    },
+    {
+     "id": "investments_wealth",
+     "label": "Investments, mutual funds and SmartWealth",
+     "count": 1,
+     "negative": 1,
+     "escalation": 0
+    },
+    {
+     "id": "credit_report",
+     "label": "CIBIL and credit-report correction",
+     "count": 1,
+     "negative": 0,
+     "escalation": 0
+    }
+   ],
+   "by_source": {
+    "playstore": 48,
+    "appstore": 6,
+    "x": 35,
+    "reddit": 27,
+    "forum": 2
+   },
+   "replies": {
+    "reviews": 48,
+    "responded": 1,
+    "responded_pct": 2.1,
+    "open": 47,
+    "open_pct": 97.9,
+    "open_too_long": 45,
+    "open_too_long_pct_of_open": 95.7,
+    "open_too_long_pct_of_reviews": 93.8,
+    "median_reply_minutes": 19,
+    "median_reply_hours": 0.32,
+    "replied_within_48h": 1,
+    "redirect_only": 1,
+    "redirect_only_pct_of_replied": 100.0
+   }
+  },
+  {
+   "id": "auto_loans",
+   "label": "Auto and two-wheeler loans",
+   "owner": "loans",
+   "module": null,
+   "count": 19,
+   "negative": 10,
+   "escalation": 1,
+   "repeat": 0,
+   "promise_break_mentions": 5,
+   "share_negative": 52.6,
+   "trend_change_pct": null,
+   "trend_basis": {
+    "first_half": 2,
+    "second_half": 6,
+    "first_share": 0.16,
+    "second_share": 0.11
+   },
+   "top_issue": {
+    "id": "loan_servicing",
+    "label": "EMI and loan account servicing",
+    "negative": 3
+   },
+   "issues": [
+    {
+     "id": "loan_servicing",
+     "label": "EMI and loan account servicing",
+     "count": 6,
+     "negative": 3,
+     "escalation": 1
+    },
+    {
+     "id": "deposits_rates",
+     "label": "Deposits and interest rates",
+     "count": 6,
+     "negative": 3,
+     "escalation": 1
+    },
+    {
+     "id": "branch_service",
+     "label": "Branch service and staff behaviour",
+     "count": 3,
+     "negative": 3,
+     "escalation": 0
+    },
+    {
+     "id": "account_opening",
+     "label": "Account opening and product conversion",
+     "count": 3,
+     "negative": 2,
+     "escalation": 0
+    },
+    {
+     "id": "care_unreachable",
+     "label": "Customer care unreachable or unhelpful",
+     "count": 2,
+     "negative": 2,
+     "escalation": 0
+    },
+    {
+     "id": "loan_processing",
+     "label": "Loan processing and disbursal",
+     "count": 2,
+     "negative": 1,
+     "escalation": 0
+    },
+    {
+     "id": "card_application",
+     "label": "Card application, rejection and verification",
+     "count": 1,
+     "negative": 1,
+     "escalation": 0
+    },
+    {
+     "id": "fees_charges_bank",
+     "label": "Bank charges and hidden fees",
+     "count": 2,
+     "negative": 0,
+     "escalation": 0
+    },
+    {
+     "id": "card_limit",
+     "label": "Credit limit",
+     "count": 1,
+     "negative": 0,
+     "escalation": 0
+    },
+    {
+     "id": "login_mpin",
+     "label": "Login, MPIN and registration",
+     "count": 1,
+     "negative": 0,
+     "escalation": 0
+    },
+    {
+     "id": "unauthorised_txn",
+     "label": "Unauthorised transactions",
+     "count": 1,
+     "negative": 0,
+     "escalation": 0
+    },
+    {
+     "id": "card_eligibility_upgrade",
+     "label": "Card eligibility, upgrade and LTF requests",
+     "count": 1,
+     "negative": 0,
+     "escalation": 0
+    },
+    {
+     "id": "rm_service",
+     "label": "Relationship manager service",
+     "count": 1,
+     "negative": 0,
+     "escalation": 0
+    }
+   ],
+   "by_source": {
+    "x": 8,
+    "reddit": 11
+   },
+   "replies": null
+  },
+  {
+   "id": "insurance",
+   "label": "Insurance (bank-sold)",
+   "owner": "product",
+   "module": null,
+   "count": 61,
+   "negative": 27,
+   "escalation": 8,
+   "repeat": 2,
+   "promise_break_mentions": 3,
+   "share_negative": 44.3,
+   "trend_change_pct": null,
+   "trend_basis": {
+    "first_half": 8,
+    "second_half": 19,
+    "first_share": 0.63,
+    "second_share": 0.36
+   },
+   "top_issue": {
+    "id": "mis_selling",
+    "label": "Mis-selling and bundled products",
+    "negative": 5
+   },
+   "issues": [
+    {
+     "id": "mis_selling",
+     "label": "Mis-selling and bundled products",
+     "count": 10,
+     "negative": 5,
+     "escalation": 5
+    },
+    {
+     "id": "complaint_handling",
+     "label": "Complaints closed without resolution",
+     "count": 7,
+     "negative": 5,
+     "escalation": 5
+    },
+    {
+     "id": "branch_service",
+     "label": "Branch service and staff behaviour",
+     "count": 2,
+     "negative": 1,
+     "escalation": 1
+    },
+    {
+     "id": "fees_charges_bank",
+     "label": "Bank charges and hidden fees",
+     "count": 2,
+     "negative": 1,
+     "escalation": 0
+    },
+    {
+     "id": "rewards_value",
+     "label": "Rewards value, devaluation and caps",
+     "count": 1,
+     "negative": 1,
+     "escalation": 1
+    },
+    {
+     "id": "reward_redemption",
+     "label": "Reward redemption and vouchers",
+     "count": 1,
+     "negative": 1,
+     "escalation": 1
+    }
+   ],
+   "by_source": {
+    "playstore": 1,
+    "x": 26,
+    "reddit": 34
+   },
+   "replies": {
+    "reviews": 1,
+    "responded": 1,
+    "responded_pct": 100.0,
+    "open": 0,
+    "open_pct": 0.0,
+    "open_too_long": 0,
+    "open_too_long_pct_of_open": null,
+    "open_too_long_pct_of_reviews": 0.0,
+    "median_reply_minutes": 411,
+    "median_reply_hours": 6.85,
+    "replied_within_48h": 1,
+    "redirect_only": 1,
+    "redirect_only_pct_of_replied": 100.0
+   }
+  },
+  {
+   "id": "digital",
+   "label": "Digital (app and NetBanking)",
+   "owner": "digital",
+   "module": "digital",
+   "count": 1809,
+   "negative": 1166,
+   "escalation": 19,
+   "repeat": 92,
+   "promise_break_mentions": 49,
+   "share_negative": 64.5,
+   "trend_change_pct": 1.1,
+   "trend_basis": {
+    "first_half": 963,
+    "second_half": 804,
+    "first_share": 25.4,
+    "second_share": 25.68
+   },
+   "top_issue": {
+    "id": "app_speed_crash",
+    "label": "App speed, loading and crashes",
+    "negative": 543
+   },
+   "issues": [
+    {
+     "id": "app_speed_crash",
+     "label": "App speed, loading and crashes",
+     "count": 591,
+     "negative": 543,
+     "escalation": 3
+    },
+    {
+     "id": "login_mpin",
+     "label": "Login, MPIN and registration",
+     "count": 330,
+     "negative": 272,
+     "escalation": 14
+    },
+    {
+     "id": "new_app_release",
+     "label": "New app and update experience",
+     "count": 83,
+     "negative": 78,
+     "escalation": 0
+    },
+    {
+     "id": "device_security_block",
+     "label": "Device security blocks and false alerts",
+     "count": 42,
+     "negative": 39,
+     "escalation": 0
+    },
+    {
+     "id": "complaint_handling",
+     "label": "Complaints closed without resolution",
+     "count": 30,
+     "negative": 25,
+     "escalation": 3
+    },
+    {
+     "id": "statements_documents",
+     "label": "Statements, certificates and documents",
+     "count": 24,
+     "negative": 19,
+     "escalation": 0
+    },
+    {
+     "id": "care_unreachable",
+     "label": "Customer care unreachable or unhelpful",
+     "count": 19,
+     "negative": 18,
+     "escalation": 0
+    },
+    {
+     "id": "netbanking",
+     "label": "NetBanking",
+     "count": 34,
+     "negative": 16,
+     "escalation": 1
+    },
+    {
+     "id": "branch_service",
+     "label": "Branch service and staff behaviour",
+     "count": 20,
+     "negative": 14,
+     "escalation": 5
+    },
+    {
+     "id": "closure_requests",
+     "label": "Account and card closure requests",
+     "count": 15,
+     "negative": 12,
+     "escalation": 3
+    },
+    {
+     "id": "reward_redemption",
+     "label": "Reward redemption and vouchers",
+     "count": 16,
+     "negative": 11,
+     "escalation": 0
+    },
+    {
+     "id": "account_freeze",
+     "label": "Account debit freezes and blocks",
+     "count": 13,
+     "negative": 10,
+     "escalation": 2
+    },
+    {
+     "id": "card_eligibility_upgrade",
+     "label": "Card eligibility, upgrade and LTF requests",
+     "count": 9,
+     "negative": 7,
+     "escalation": 0
+    },
+    {
+     "id": "account_opening",
+     "label": "Account opening and product conversion",
+     "count": 8,
+     "negative": 6,
+     "escalation": 1
+    },
+    {
+     "id": "rm_service",
+     "label": "Relationship manager service",
+     "count": 7,
+     "negative": 5,
+     "escalation": 0
+    },
+    {
+     "id": "phishing",
+     "label": "Phishing messages and fake links",
+     "count": 5,
+     "negative": 5,
+     "escalation": 0
+    },
+    {
+     "id": "recovery_conduct",
+     "label": "Recovery and collection conduct",
+     "count": 5,
+     "negative": 5,
+     "escalation": 2
+    },
+    {
+     "id": "deposits_rates",
+     "label": "Deposits and interest rates",
+     "count": 5,
+     "negative": 5,
+     "escalation": 1
+    },
+    {
+     "id": "unauthorised_txn",
+     "label": "Unauthorised transactions",
+     "count": 5,
+     "negative": 4,
+     "escalation": 0
+    },
+    {
+     "id": "refund_delay",
+     "label": "Refunds not credited",
+     "count": 4,
+     "negative": 4,
+     "escalation": 1
+    },
+    {
+     "id": "fraud_scam",
+     "label": "Fraud and scam calls",
+     "count": 4,
+     "negative": 4,
+     "escalation": 2
+    },
+    {
+     "id": "kyc_updates",
+     "label": "KYC, re-KYC and profile updates",
+     "count": 4,
+     "negative": 3,
+     "escalation": 0
+    },
+    {
+     "id": "fees_charges_bank",
+     "label": "Bank charges and hidden fees",
+     "count": 4,
+     "negative": 3,
+     "escalation": 1
+    },
+    {
+     "id": "nri_forex",
+     "label": "NRI and forex services",
+     "count": 3,
+     "negative": 3,
+     "escalation": 0
+    },
+    {
+     "id": "dispute_chargeback",
+     "label": "Disputes and chargebacks",
+     "count": 3,
+     "negative": 2,
+     "escalation": 1
+    },
+    {
+     "id": "atm_debit_card",
+     "label": "Debit card and ATM",
+     "count": 2,
+     "negative": 2,
+     "escalation": 1
+    },
+    {
+     "id": "card_dispatch",
+     "label": "Card dispatch and delivery",
+     "count": 2,
+     "negative": 1,
+     "escalation": 0
+    },
+    {
+     "id": "rewards_value",
+     "label": "Rewards value, devaluation and caps",
+     "count": 1,
+     "negative": 1,
+     "escalation": 0
+    },
+    {
+     "id": "merchant_pos",
+     "label": "Merchant QR, POS and sound box",
+     "count": 1,
+     "negative": 1,
+     "escalation": 0
+    },
+    {
+     "id": "failed_txn_reversal",
+     "label": "Failed transaction reversal",
+     "count": 1,
+     "negative": 1,
+     "escalation": 0
+    },
+    {
+     "id": "unsolicited_calls",
+     "label": "Unsolicited sales calls and use of data",
+     "count": 1,
+     "negative": 0,
+     "escalation": 0
+    }
+   ],
+   "by_source": {
+    "playstore": 1647,
+    "appstore": 46,
+    "x": 73,
+    "reddit": 42,
+    "forum": 1
+   },
+   "replies": {
+    "reviews": 1647,
+    "responded": 1629,
+    "responded_pct": 98.9,
+    "open": 18,
+    "open_pct": 1.1,
+    "open_too_long": 18,
+    "open_too_long_pct_of_open": 100.0,
+    "open_too_long_pct_of_reviews": 1.1,
+    "median_reply_minutes": 12,
+    "median_reply_hours": 0.2,
+    "replied_within_48h": 1512,
+    "redirect_only": 1125,
+    "redirect_only_pct_of_replied": 69.1
+   }
+  }
+ ],
+ "excluded": {
+  "sme_merchant": 148,
+  "wealth": 383,
+  "corporate": 13
+ },
+ "total_rows": 11544,
+ "total_items": 12088,
+ "reconciles": true,
+ "trend_rule": "Source-weighted share of trend-basis items, second half (15 Aug–28 Sep) vs first half (1 Jul–14 Aug): each source's share counts in proportion to its share of the window. Reddit (collector changed 1 Sep) and the Play Store HDFC Bank app export (from 25 Jul) are left out. Shown only when both halves have at least 15 items.",
+ "labels": {
+  "cards": "Cards",
+  "payzapp": "PayZapp and UPI",
+  "accounts": "Accounts and deposits",
+  "personal_loans": "Personal loans",
+  "home_loans": "Home loans",
+  "auto_loans": "Auto and two-wheeler loans",
+  "insurance": "Insurance (bank-sold)",
+  "digital": "Digital (app and NetBanking)"
+ }
+}

@@ -72,6 +72,10 @@ UI_DIRS = [
     ROOT / "frontend" / "app" / "hdfc-pulse" / "v2",
     ROOT / "frontend" / "components" / "hdfc-v3",
     ROOT / "frontend" / "lib" / "hdfc-v3",
+    # V5: the same screens on the 1 Nov – 7 Dec 2026 pull.
+    ROOT / "frontend" / "app" / "hdfc-pulse" / "v5",
+    ROOT / "frontend" / "components" / "hdfc-v5",
+    ROOT / "frontend" / "lib" / "hdfc-v5",
 ]
 # Files shared with other demos: checked only for people's names and internal references (the role-based menu lists
 # the HDFC roles beside other banks' roles, whose copy follows their own rules).
@@ -89,6 +93,11 @@ DATA_FILES = [
     ROOT / "data" / "out" / "app_jul_sep" / "mood.json",
     ROOT / "data" / "out" / "app_jul_sep" / "app_pulse.json",
     ROOT / "data" / "out" / "app_jul_sep" / "periods.json",
+    # V5 (1 Nov – 7 Dec 2026)
+    ROOT / "data" / "seed" / "hdfc_v5" / "aggregates.json",
+    *[ROOT / "data" / "out" / "hdfc_v5" / f for f in ("products.json", "responses.json", "store_series.json", "briefing.json",
+                                                    "ask.json", "themes.json", "signals.json", "meta.json", "mood.json",
+                                                    "app_pulse.json", "periods.json")],
 ]
 # Customer voice (quotes, their paraphrased summaries, review titles, asks) is the customer's words, not our copy.
 CUSTOMER_VOICE_KEYS = {"redacted_text", "summary", "title", "text", "feature_asks", "asks"}

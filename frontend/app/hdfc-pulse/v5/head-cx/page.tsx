@@ -1,0 +1,21 @@
+import { MdView } from "@/components/hdfc-v5/MdView";
+import { Shell } from "@/components/hdfc-v5/Shell";
+import { loadBundle } from "@/lib/hdfc-v5/load";
+import { shellProps } from "@/lib/hdfc-v5/shellProps";
+import { sliceBundle } from "@/lib/hdfc-v5/slice";
+
+/** One view for the MD's office and the Head of CX (30 Sep review); /head-cx renders the same page. */
+export default function HeadCxPage() {
+  const b = loadBundle();
+  return (
+    <Shell
+      {...shellProps(b)}
+      title="Head of CX"
+      subtitle="The pulse first, then today's morning brief, business by business."
+      view="mds-office"
+      periods={sliceBundle(b, { view: "exec" }).periods}
+    >
+      <MdView b={sliceBundle(b, { view: "exec" })} />
+    </Shell>
+  );
+}

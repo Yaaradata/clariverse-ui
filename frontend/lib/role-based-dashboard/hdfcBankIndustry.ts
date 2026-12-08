@@ -15,9 +15,14 @@ export const HDFC_PULSE_VERSIONS: Record<
 > = {
   [HDFC_PULSE_V2_ROLE_ID]: [
     {
+      label: "V5",
+      href: "/hdfc-pulse/v5/mds-office",
+      title: "Current: V5, on the 1 Nov – 7 Dec 2026 public pull",
+    },
+    {
       label: "V4",
       href: "/hdfc-pulse/v2/mds-office",
-      title: "Current: V4 (B11), with actions, roles and presenter mode",
+      title: "V4 (B11) on the Jul–Sep 2026 data",
     },
     {
       label: "13 Oct",

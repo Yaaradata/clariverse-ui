@@ -1,0 +1,1903 @@
+{
+ "apps": [
+  {
+   "app": "Corp Mobile Banking",
+   "entity": "hdfc_bank",
+   "group_company": false,
+   "business": "corporate",
+   "streams": [
+    {
+     "stream": "playstore:Corp Mobile Banking",
+     "records": 3,
+     "earliest": "2026-11-14",
+     "latest": "2026-12-06",
+     "window_first": "2026-11-14",
+     "full_window": false,
+     "partial_reason": null,
+     "mode": "trend_within_window",
+     "baseline_items": 0,
+     "baseline_weeks": 0.0
+    }
+   ],
+   "mode": "trend_within_window",
+   "window": {
+    "n": 3
+   },
+   "by_store": {
+    "playstore": {
+     "n": 3,
+     "ratings": {
+      "1": 1,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 2
+     },
+     "avg_rating": 3.67,
+     "share_positive": 66.7,
+     "share_negative": 33.3
+    }
+   },
+   "baseline": null,
+   "trend": {
+    "mode": "trend_within_window",
+    "method": "source_weighted",
+    "first_half": 0,
+    "second_half": 0,
+    "first_share": 0.0,
+    "second_share": 0.0,
+    "change_pct": null,
+    "first_half_dates": "2026-11-01 to 2026-11-19",
+    "second_half_dates": "2026-11-20 to 2026-12-07"
+   },
+   "top_issues": [],
+   "versions_by_store": {
+    "playstore": []
+   },
+   "praise_exemplars": [],
+   "fix_list": []
+  },
+  {
+   "app": "HDFC Bank app",
+   "entity": "hdfc_bank",
+   "group_company": false,
+   "business": "retail_banking",
+   "streams": [
+    {
+     "stream": "appstore:HDFC Bank app",
+     "records": 57,
+     "earliest": "2026-11-01",
+     "latest": "2026-12-06",
+     "window_first": "2026-11-01",
+     "full_window": true,
+     "partial_reason": null,
+     "mode": "trend_within_window",
+     "baseline_items": 0,
+     "baseline_weeks": 0.0
+    },
+    {
+     "stream": "playstore:HDFC Bank app",
+     "records": 1763,
+     "earliest": "2026-11-01",
+     "latest": "2026-12-07",
+     "window_first": "2026-11-01",
+     "full_window": true,
+     "partial_reason": null,
+     "mode": "trend_within_window",
+     "baseline_items": 0,
+     "baseline_weeks": 0.0
+    }
+   ],
+   "mode": "trend_within_window",
+   "window": {
+    "n": 1820
+   },
+   "by_store": {
+    "playstore": {
+     "n": 1763,
+     "ratings": {
+      "1": 1052,
+      "2": 117,
+      "3": 77,
+      "4": 64,
+      "5": 453
+     },
+     "avg_rating": 2.29,
+     "share_positive": 29.3,
+     "share_negative": 66.3
+    },
+    "appstore": {
+     "n": 57,
+     "ratings": {
+      "1": 39,
+      "2": 3,
+      "3": 4,
+      "4": 2,
+      "5": 9
+     },
+     "avg_rating": 1.93,
+     "share_positive": 19.3,
+     "share_negative": 73.7
+    }
+   },
+   "baseline": null,
+   "trend": {
+    "mode": "trend_within_window",
+    "method": "source_weighted",
+    "first_half": 1021,
+    "second_half": 799,
+    "first_share": 39.63,
+    "second_share": 39.63,
+    "change_pct": 0.0,
+    "first_half_dates": "2026-11-01 to 2026-11-19",
+    "second_half_dates": "2026-11-20 to 2026-12-07"
+   },
+   "top_issues": [
+    {
+     "id": "app_speed_crash",
+     "label": "App speed, loading and crashes",
+     "count": 383,
+     "exemplars": [
+      "playstore:b3a23b54-9df8-40c3-9600-cdec572787a4",
+      "playstore:f0e0c912-2c7d-412f-96a8-6697cc03c45c",
+      "appstore:14879376939"
+     ]
+    },
+    {
+     "id": "login_mpin",
+     "label": "Login, MPIN and registration",
+     "count": 216,
+     "exemplars": [
+      "playstore:7c10a260-62e7-4afa-9725-5726fe66be6c",
+      "playstore:668f9ec0-3dea-496a-8913-b96ba737c8a9",
+      "appstore:14865734350"
+     ]
+    },
+    {
+     "id": "new_app_release",
+     "label": "New app and update experience",
+     "count": 80,
+     "exemplars": [
+      "playstore:8766a4a3-5604-4376-9d67-e5b018e05866",
+      "playstore:bc387a2d-35d0-48fc-ab1c-7151d444f4b7",
+      "appstore:14812515979"
+     ]
+    },
+    {
+     "id": "device_security_block",
+     "label": "Device security blocks and false alerts",
+     "count": 39,
+     "exemplars": [
+      "playstore:d9c928de-b969-49d7-93a4-39795b2cdbdf",
+      "playstore:796afd19-6e46-4780-9020-922035e0c37a"
+     ]
+    },
+    {
+     "id": "reward_redemption",
+     "label": "Reward redemption and vouchers",
+     "count": 37,
+     "exemplars": [
+      "playstore:260692d4-ed63-47ef-b7d4-1bd60784edd7",
+      "playstore:ca17ed40-dcf1-40cd-8565-14bbca040050"
+     ]
+    }
+   ],
+   "versions_by_store": {
+    "playstore": [
+     {
+      "version": "11.1.0",
+      "n": 1732,
+      "ratings": {
+       "1": 1035,
+       "2": 117,
+       "3": 76,
+       "4": 64,
+       "5": 440
+      },
+      "avg_rating": 2.28,
+      "share_positive": 29.1,
+      "share_negative": 66.5
+     }
+    ],
+    "appstore": [
+     {
+      "version": "11.1.0",
+      "n": 57,
+      "ratings": {
+       "1": 39,
+       "2": 3,
+       "3": 4,
+       "4": 2,
+       "5": 9
+      },
+      "avg_rating": 1.93,
+      "share_positive": 19.3,
+      "share_negative": 73.7
+     }
+    ]
+   },
+   "praise_exemplars": [
+    "playstore:9776720b-5d67-4746-8f7f-d989540a7a48",
+    "playstore:ee4f91a8-f826-4aa1-a27c-903a3143acd7",
+    "appstore:14874280733"
+   ],
+   "fix_list": [
+    {
+     "issue": "App speed, loading and crashes",
+     "theme": "app_speed_crash",
+     "count": 383,
+     "owner": "digital",
+     "first_seen_version": "7.1.6",
+     "latest_version_seen": "11.1.0",
+     "example_ids": [
+      "playstore:b3a23b54-9df8-40c3-9600-cdec572787a4",
+      "playstore:f0e0c912-2c7d-412f-96a8-6697cc03c45c",
+      "appstore:14879376939"
+     ],
+     "feature_asks": [
+      "app"
+     ]
+    },
+    {
+     "issue": "Login, MPIN and registration",
+     "theme": "login_mpin",
+     "count": 216,
+     "owner": "digital",
+     "first_seen_version": "11.0.1",
+     "latest_version_seen": "11.1.0",
+     "example_ids": [
+      "playstore:7c10a260-62e7-4afa-9725-5726fe66be6c",
+      "playstore:668f9ec0-3dea-496a-8913-b96ba737c8a9",
+      "appstore:14865734350"
+     ],
+     "feature_asks": [
+      "better checks before transaction such as"
+     ]
+    },
+    {
+     "issue": "New app and update experience",
+     "theme": "new_app_release",
+     "count": 80,
+     "owner": "digital",
+     "first_seen_version": "7.5.3",
+     "latest_version_seen": "11.1.0",
+     "example_ids": [
+      "playstore:8766a4a3-5604-4376-9d67-e5b018e05866",
+      "playstore:bc387a2d-35d0-48fc-ab1c-7151d444f4b7",
+      "appstore:14812515979"
+     ],
+     "feature_asks": [
+      "app"
+     ]
+    },
+    {
+     "issue": "Device security blocks and false alerts",
+     "theme": "device_security_block",
+     "count": 39,
+     "owner": "digital",
+     "first_seen_version": "8.3.1",
+     "latest_version_seen": "11.1.0",
+     "example_ids": [
+      "playstore:d9c928de-b969-49d7-93a4-39795b2cdbdf",
+      "playstore:796afd19-6e46-4780-9020-922035e0c37a"
+     ],
+     "feature_asks": []
+    },
+    {
+     "issue": "Reward redemption and vouchers",
+     "theme": "reward_redemption",
+     "count": 37,
+     "owner": "cards",
+     "first_seen_version": "11.1.0",
+     "latest_version_seen": "11.1.0",
+     "example_ids": [
+      "playstore:260692d4-ed63-47ef-b7d4-1bd60784edd7",
+      "playstore:ca17ed40-dcf1-40cd-8565-14bbca040050"
+     ],
+     "feature_asks": []
+    },
+    {
+     "issue": "Statements, certificates and documents",
+     "theme": "statements_documents",
+     "count": 11,
+     "owner": "operations",
+     "first_seen_version": "11.1.0",
+     "latest_version_seen": "11.1.0",
+     "example_ids": [
+      "playstore:f1a0df8e-463c-4f80-96b5-61187cefa440",
+      "playstore:8b1eca8d-b777-40cb-b09f-26edc2bfcca1",
+      "appstore:14792524905"
+     ],
+     "feature_asks": []
+    },
+    {
+     "issue": "Customer care unreachable or unhelpful",
+     "theme": "care_unreachable",
+     "count": 8,
+     "owner": "cx",
+     "first_seen_version": "11.1.0",
+     "latest_version_seen": "11.1.0",
+     "example_ids": [
+      "playstore:515e7b5a-2e99-4d41-9c2b-09e2a0753ff4",
+      "playstore:583b18e1-01af-4ffe-957a-1f9b43943ef0",
+      "appstore:14787463528"
+     ],
+     "feature_asks": []
+    },
+    {
+     "issue": "Complaints closed without resolution",
+     "theme": "complaint_handling",
+     "count": 8,
+     "owner": "cx",
+     "first_seen_version": "11.1.0",
+     "latest_version_seen": "11.1.0",
+     "example_ids": [
+      "playstore:00afc92c-78d0-44af-b996-a78d3250d5c1",
+      "playstore:0a663af5-94cc-4c10-805d-6e0a16d2f1a1",
+      "appstore:14755827692"
+     ],
+     "feature_asks": []
+    }
+   ]
+  },
+  {
+   "app": "HDFC Life",
+   "entity": "hdfc_life",
+   "group_company": true,
+   "business": "group_company",
+   "streams": [
+    {
+     "stream": "appstore:HDFC Life",
+     "records": 36,
+     "earliest": "2026-11-01",
+     "latest": "2026-12-03",
+     "window_first": "2026-11-01",
+     "full_window": false,
+     "partial_reason": null,
+     "mode": "trend_within_window",
+     "baseline_items": 0,
+     "baseline_weeks": 0.0
+    },
+    {
+     "stream": "playstore:HDFC Life",
+     "records": 101,
+     "earliest": "2026-11-01",
+     "latest": "2026-12-06",
+     "window_first": "2026-11-01",
+     "full_window": true,
+     "partial_reason": null,
+     "mode": "trend_within_window",
+     "baseline_items": 0,
+     "baseline_weeks": 0.0
+    }
+   ],
+   "mode": "trend_within_window",
+   "window": {
+    "n": 137
+   },
+   "by_store": {
+    "playstore": {
+     "n": 101,
+     "ratings": {
+      "1": 34,
+      "2": 7,
+      "3": 4,
+      "4": 12,
+      "5": 44
+     },
+     "avg_rating": 3.25,
+     "share_positive": 55.4,
+     "share_negative": 40.6
+    },
+    "appstore": {
+     "n": 36,
+     "ratings": {
+      "1": 10,
+      "2": 0,
+      "3": 5,
+      "4": 4,
+      "5": 17
+     },
+     "avg_rating": 3.5,
+     "share_positive": 58.3,
+     "share_negative": 27.8
+    }
+   },
+   "baseline": null,
+   "trend": {
+    "mode": "trend_within_window",
+    "method": "source_weighted",
+    "first_half": 48,
+    "second_half": 53,
+    "first_share": 2.2,
+    "second_share": 2.2,
+    "change_pct": 0.0,
+    "first_half_dates": "2026-11-01 to 2026-11-19",
+    "second_half_dates": "2026-11-20 to 2026-12-07"
+   },
+   "top_issues": [],
+   "versions_by_store": {
+    "playstore": [
+     {
+      "version": "9.2",
+      "n": 50,
+      "ratings": {
+       "1": 20,
+       "2": 1,
+       "3": 0,
+       "4": 6,
+       "5": 23
+      },
+      "avg_rating": 3.22,
+      "share_positive": 58.0,
+      "share_negative": 42.0
+     },
+     {
+      "version": "9.1",
+      "n": 48,
+      "ratings": {
+       "1": 12,
+       "2": 6,
+       "3": 4,
+       "4": 6,
+       "5": 20
+      },
+      "avg_rating": 3.33,
+      "share_positive": 54.2,
+      "share_negative": 37.5
+     }
+    ],
+    "appstore": [
+     {
+      "version": "9.2",
+      "n": 23,
+      "ratings": {
+       "1": 6,
+       "2": 0,
+       "3": 3,
+       "4": 3,
+       "5": 11
+      },
+      "avg_rating": 3.57,
+      "share_positive": 60.9,
+      "share_negative": 26.1
+     },
+     {
+      "version": "9.1",
+      "n": 13,
+      "ratings": {
+       "1": 4,
+       "2": 0,
+       "3": 2,
+       "4": 1,
+       "5": 6
+      },
+      "avg_rating": 3.38,
+      "share_positive": 53.8,
+      "share_negative": 30.8
+     }
+    ]
+   },
+   "praise_exemplars": [
+    "playstore:85eb7439-6e87-4754-b260-f348e0199b0e",
+    "playstore:5766b02d-f99e-4381-9c34-04f86b3d4f28",
+    "appstore:14862916015"
+   ],
+   "fix_list": []
+  },
+  {
+   "app": "HDFC Securities InvestRight",
+   "entity": "hdfc_securities",
+   "group_company": true,
+   "business": "group_company",
+   "streams": [
+    {
+     "stream": "appstore:HDFC Securities InvestRight",
+     "records": 34,
+     "earliest": "2026-11-05",
+     "latest": "2026-12-05",
+     "window_first": "2026-11-05",
+     "full_window": false,
+     "partial_reason": null,
+     "mode": "trend_within_window",
+     "baseline_items": 0,
+     "baseline_weeks": 0.0
+    },
+    {
+     "stream": "playstore:HDFC Securities InvestRight",
+     "records": 180,
+     "earliest": "2026-11-01",
+     "latest": "2026-12-07",
+     "window_first": "2026-11-01",
+     "full_window": true,
+     "partial_reason": null,
+     "mode": "trend_within_window",
+     "baseline_items": 0,
+     "baseline_weeks": 0.0
+    }
+   ],
+   "mode": "trend_within_window",
+   "window": {
+    "n": 214
+   },
+   "by_store": {
+    "playstore": {
+     "n": 180,
+     "ratings": {
+      "1": 35,
+      "2": 4,
+      "3": 12,
+      "4": 18,
+      "5": 111
+     },
+     "avg_rating": 3.92,
+     "share_positive": 71.7,
+     "share_negative": 21.7
+    },
+    "appstore": {
+     "n": 34,
+     "ratings": {
+      "1": 9,
+      "2": 3,
+      "3": 1,
+      "4": 4,
+      "5": 17
+     },
+     "avg_rating": 3.5,
+     "share_positive": 61.8,
+     "share_negative": 35.3
+    }
+   },
+   "baseline": null,
+   "trend": {
+    "mode": "trend_within_window",
+    "method": "source_weighted",
+    "first_half": 92,
+    "second_half": 88,
+    "first_share": 3.92,
+    "second_share": 3.92,
+    "change_pct": 0.0,
+    "first_half_dates": "2026-11-01 to 2026-11-19",
+    "second_half_dates": "2026-11-20 to 2026-12-07"
+   },
+   "top_issues": [],
+   "versions_by_store": {
+    "playstore": [
+     {
+      "version": "5.4.0",
+      "n": 13,
+      "ratings": {
+       "1": 4,
+       "2": 0,
+       "3": 0,
+       "4": 1,
+       "5": 8
+      },
+      "avg_rating": 3.69,
+      "share_positive": 69.2,
+      "share_negative": 30.8
+     },
+     {
+      "version": "5.3.6",
+      "n": 32,
+      "ratings": {
+       "1": 6,
+       "2": 0,
+       "3": 1,
+       "4": 3,
+       "5": 22
+      },
+      "avg_rating": 4.09,
+      "share_positive": 78.1,
+      "share_negative": 18.8
+     },
+     {
+      "version": "5.3.4",
+      "n": 41,
+      "ratings": {
+       "1": 7,
+       "2": 1,
+       "3": 1,
+       "4": 3,
+       "5": 29
+      },
+      "avg_rating": 4.12,
+      "share_positive": 78.0,
+      "share_negative": 19.5
+     },
+     {
+      "version": "5.3.3",
+      "n": 59,
+      "ratings": {
+       "1": 11,
+       "2": 1,
+       "3": 6,
+       "4": 4,
+       "5": 37
+      },
+      "avg_rating": 3.93,
+      "share_positive": 69.5,
+      "share_negative": 20.3
+     },
+     {
+      "version": "5.3.2",
+      "n": 16,
+      "ratings": {
+       "1": 5,
+       "2": 1,
+       "3": 1,
+       "4": 3,
+       "5": 6
+      },
+      "avg_rating": 3.25,
+      "share_positive": 56.2,
+      "share_negative": 37.5
+     }
+    ],
+    "appstore": [
+     {
+      "version": "5.3.4",
+      "n": 14,
+      "ratings": {
+       "1": 2,
+       "2": 1,
+       "3": 0,
+       "4": 1,
+       "5": 10
+      },
+      "avg_rating": 4.14,
+      "share_positive": 78.6,
+      "share_negative": 21.4
+     },
+     {
+      "version": "5.3.3",
+      "n": 14,
+      "ratings": {
+       "1": 5,
+       "2": 2,
+       "3": 0,
+       "4": 3,
+       "5": 4
+      },
+      "avg_rating": 2.93,
+      "share_positive": 50.0,
+      "share_negative": 50.0
+     }
+    ]
+   },
+   "praise_exemplars": [
+    "playstore:587aaa2b-f349-47b1-ba72-6e285500c7d7",
+    "playstore:d03c409c-2e34-4716-9512-d8787267aa98",
+    "appstore:14792641440"
+   ],
+   "fix_list": []
+  },
+  {
+   "app": "Home Loans",
+   "entity": "hdfc_bank",
+   "group_company": false,
+   "business": "loans",
+   "streams": [
+    {
+     "stream": "appstore:Home Loans",
+     "records": 6,
+     "earliest": "2026-11-02",
+     "latest": "2026-12-06",
+     "window_first": "2026-11-02",
+     "full_window": true,
+     "partial_reason": null,
+     "mode": "trend_within_window",
+     "baseline_items": 0,
+     "baseline_weeks": 0.0
+    },
+    {
+     "stream": "playstore:Home Loans",
+     "records": 47,
+     "earliest": "2026-11-01",
+     "latest": "2026-12-07",
+     "window_first": "2026-11-01",
+     "full_window": true,
+     "partial_reason": null,
+     "mode": "trend_within_window",
+     "baseline_items": 0,
+     "baseline_weeks": 0.0
+    }
+   ],
+   "mode": "trend_within_window",
+   "window": {
+    "n": 53
+   },
+   "by_store": {
+    "playstore": {
+     "n": 47,
+     "ratings": {
+      "1": 34,
+      "2": 5,
+      "3": 0,
+      "4": 0,
+      "5": 8
+     },
+     "avg_rating": 1.79,
+     "share_positive": 17.0,
+     "share_negative": 83.0
+    },
+    "appstore": {
+     "n": 6,
+     "ratings": {
+      "1": 6,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0
+     },
+     "avg_rating": 1.0,
+     "share_positive": 0.0,
+     "share_negative": 100.0
+    }
+   },
+   "baseline": null,
+   "trend": {
+    "mode": "trend_within_window",
+    "method": "source_weighted",
+    "first_half": 27,
+    "second_half": 26,
+    "first_share": 1.15,
+    "second_share": 1.15,
+    "change_pct": 0.0,
+    "first_half_dates": "2026-11-01 to 2026-11-19",
+    "second_half_dates": "2026-11-20 to 2026-12-07"
+   },
+   "top_issues": [
+    {
+     "id": "app_speed_crash",
+     "label": "App speed, loading and crashes",
+     "count": 15,
+     "exemplars": [
+      "playstore:2a9da389-e05c-49b9-a0e3-007290b5414b",
+      "playstore:9aa38ff5-e8bb-4813-9f37-341c2868b981",
+      "appstore:14756002054"
+     ]
+    },
+    {
+     "id": "device_security_block",
+     "label": "Device security blocks and false alerts",
+     "count": 4,
+     "exemplars": [
+      "playstore:aed062f6-d2b5-4c75-b3d4-e921aba7710e",
+      "playstore:d699c66d-b234-4888-ad50-244a28155dcd",
+      "playstore:70709083-bd10-4c25-a291-987554250ecb"
+     ]
+    },
+    {
+     "id": "login_mpin",
+     "label": "Login, MPIN and registration",
+     "count": 3,
+     "exemplars": [
+      "appstore:14877945702",
+      "playstore:979bc20a-cacd-4ccb-a818-69f8c21a19b9",
+      "playstore:0eb37f48-53b4-4e77-9043-e69752afbf1e"
+     ]
+    },
+    {
+     "id": "closure_requests",
+     "label": "Account and card closure requests",
+     "count": 2,
+     "exemplars": [
+      "playstore:8b0e989b-404b-41fd-8c0b-430ba68175b1",
+      "playstore:b9a5f447-516a-45fe-95ce-d62b7b5583a2"
+     ]
+    },
+    {
+     "id": "recovery_conduct",
+     "label": "Recovery and collection conduct",
+     "count": 1,
+     "exemplars": [
+      "playstore:e8785b6c-2de5-4a53-87d3-5a4acb1269d0"
+     ]
+    }
+   ],
+   "versions_by_store": {
+    "playstore": [
+     {
+      "version": "5.53",
+      "n": 42,
+      "ratings": {
+       "1": 29,
+       "2": 5,
+       "3": 0,
+       "4": 0,
+       "5": 8
+      },
+      "avg_rating": 1.88,
+      "share_positive": 19.0,
+      "share_negative": 81.0
+     }
+    ],
+    "appstore": []
+   },
+   "praise_exemplars": [],
+   "fix_list": [
+    {
+     "issue": "App speed, loading and crashes",
+     "theme": "app_speed_crash",
+     "count": 15,
+     "owner": "digital",
+     "first_seen_version": "5.46",
+     "latest_version_seen": "5.53",
+     "example_ids": [
+      "playstore:2a9da389-e05c-49b9-a0e3-007290b5414b",
+      "playstore:9aa38ff5-e8bb-4813-9f37-341c2868b981",
+      "appstore:14756002054"
+     ],
+     "feature_asks": []
+    },
+    {
+     "issue": "Device security blocks and false alerts",
+     "theme": "device_security_block",
+     "count": 4,
+     "owner": "digital",
+     "first_seen_version": "4.4",
+     "latest_version_seen": "5.53",
+     "example_ids": [
+      "playstore:aed062f6-d2b5-4c75-b3d4-e921aba7710e",
+      "playstore:d699c66d-b234-4888-ad50-244a28155dcd",
+      "playstore:70709083-bd10-4c25-a291-987554250ecb"
+     ],
+     "feature_asks": []
+    },
+    {
+     "issue": "Login, MPIN and registration",
+     "theme": "login_mpin",
+     "count": 3,
+     "owner": "digital",
+     "first_seen_version": "5.46",
+     "latest_version_seen": "5.53",
+     "example_ids": [
+      "appstore:14877945702",
+      "playstore:979bc20a-cacd-4ccb-a818-69f8c21a19b9",
+      "playstore:0eb37f48-53b4-4e77-9043-e69752afbf1e"
+     ],
+     "feature_asks": []
+    },
+    {
+     "issue": "Account and card closure requests",
+     "theme": "closure_requests",
+     "count": 2,
+     "owner": "operations",
+     "first_seen_version": "5.53",
+     "latest_version_seen": "5.53",
+     "example_ids": [
+      "playstore:8b0e989b-404b-41fd-8c0b-430ba68175b1",
+      "playstore:b9a5f447-516a-45fe-95ce-d62b7b5583a2"
+     ],
+     "feature_asks": []
+    },
+    {
+     "issue": "Recovery and collection conduct",
+     "theme": "recovery_conduct",
+     "count": 1,
+     "owner": "compliance",
+     "first_seen_version": "5.53",
+     "latest_version_seen": "5.53",
+     "example_ids": [
+      "playstore:e8785b6c-2de5-4a53-87d3-5a4acb1269d0"
+     ],
+     "feature_asks": []
+    },
+    {
+     "issue": "Branch service and staff behaviour",
+     "theme": "branch_service",
+     "count": 1,
+     "owner": "retail",
+     "first_seen_version": "5.53",
+     "latest_version_seen": "5.53",
+     "example_ids": [
+      "playstore:2f21546c-90bb-4d7c-b613-a0ad874c6fb7"
+     ],
+     "feature_asks": []
+    },
+    {
+     "issue": "Customer care unreachable or unhelpful",
+     "theme": "care_unreachable",
+     "count": 1,
+     "owner": "cx",
+     "first_seen_version": "5.46",
+     "latest_version_seen": "5.46",
+     "example_ids": [
+      "appstore:14782389057"
+     ],
+     "feature_asks": []
+    }
+   ]
+  },
+  {
+   "app": "Loan Assist",
+   "entity": "hdfc_bank",
+   "group_company": false,
+   "business": "loans",
+   "streams": [
+    {
+     "stream": "appstore:Loan Assist",
+     "records": 2,
+     "earliest": "2026-11-06",
+     "latest": "2026-11-09",
+     "window_first": "2026-11-06",
+     "full_window": false,
+     "partial_reason": null,
+     "mode": "trend_within_window",
+     "baseline_items": 0,
+     "baseline_weeks": 0.0
+    },
+    {
+     "stream": "playstore:Loan Assist",
+     "records": 13,
+     "earliest": "2026-11-05",
+     "latest": "2026-12-05",
+     "window_first": "2026-11-05",
+     "full_window": false,
+     "partial_reason": null,
+     "mode": "trend_within_window",
+     "baseline_items": 0,
+     "baseline_weeks": 0.0
+    }
+   ],
+   "mode": "trend_within_window",
+   "window": {
+    "n": 15
+   },
+   "by_store": {
+    "playstore": {
+     "n": 13,
+     "ratings": {
+      "1": 7,
+      "2": 1,
+      "3": 0,
+      "4": 2,
+      "5": 3
+     },
+     "avg_rating": 2.46,
+     "share_positive": 38.5,
+     "share_negative": 61.5
+    },
+    "appstore": {
+     "n": 2,
+     "ratings": {
+      "1": 1,
+      "2": 1,
+      "3": 0,
+      "4": 0,
+      "5": 0
+     },
+     "avg_rating": 1.5,
+     "share_positive": 0.0,
+     "share_negative": 100.0
+    }
+   },
+   "baseline": null,
+   "trend": {
+    "mode": "trend_within_window",
+    "method": "source_weighted",
+    "first_half": 0,
+    "second_half": 0,
+    "first_share": 0.0,
+    "second_share": 0.0,
+    "change_pct": null,
+    "first_half_dates": "2026-11-01 to 2026-11-19",
+    "second_half_dates": "2026-11-20 to 2026-12-07"
+   },
+   "top_issues": [
+    {
+     "id": "app_speed_crash",
+     "label": "App speed, loading and crashes",
+     "count": 5,
+     "exemplars": [
+      "playstore:1f7fa37a-f08e-44a2-b59d-279d1571b0c8",
+      "playstore:9d7d6b29-c2eb-43dc-9146-08b3167a8dab",
+      "playstore:6f72463d-7993-4f41-8b0e-4163882ce0a9"
+     ]
+    },
+    {
+     "id": "statements_documents",
+     "label": "Statements, certificates and documents",
+     "count": 1,
+     "exemplars": [
+      "playstore:7e51a5b1-6dba-498b-9e48-2ba4b5e6a257"
+     ]
+    },
+    {
+     "id": "login_mpin",
+     "label": "Login, MPIN and registration",
+     "count": 1,
+     "exemplars": [
+      "playstore:3aa79daf-7daa-4ab9-8c81-a2d82b640149"
+     ]
+    },
+    {
+     "id": "loan_servicing",
+     "label": "EMI and loan account servicing",
+     "count": 1,
+     "exemplars": [
+      "playstore:54c75d5d-ae85-45f7-99d1-ae06519bfaba"
+     ]
+    }
+   ],
+   "versions_by_store": {
+    "playstore": [],
+    "appstore": []
+   },
+   "praise_exemplars": [
+    "playstore:d7cf5003-d388-4322-9de0-ec3e80017d21"
+   ],
+   "fix_list": [
+    {
+     "issue": "App speed, loading and crashes",
+     "theme": "app_speed_crash",
+     "count": 5,
+     "owner": "digital",
+     "first_seen_version": "3.1",
+     "latest_version_seen": "5.17",
+     "example_ids": [
+      "playstore:1f7fa37a-f08e-44a2-b59d-279d1571b0c8",
+      "playstore:9d7d6b29-c2eb-43dc-9146-08b3167a8dab",
+      "playstore:6f72463d-7993-4f41-8b0e-4163882ce0a9"
+     ],
+     "feature_asks": []
+    },
+    {
+     "issue": "Statements, certificates and documents",
+     "theme": "statements_documents",
+     "count": 1,
+     "owner": "operations",
+     "first_seen_version": "5.19",
+     "latest_version_seen": "5.19",
+     "example_ids": [
+      "playstore:7e51a5b1-6dba-498b-9e48-2ba4b5e6a257"
+     ],
+     "feature_asks": []
+    },
+    {
+     "issue": "Login, MPIN and registration",
+     "theme": "login_mpin",
+     "count": 1,
+     "owner": "digital",
+     "first_seen_version": "5.17",
+     "latest_version_seen": "5.17",
+     "example_ids": [
+      "playstore:3aa79daf-7daa-4ab9-8c81-a2d82b640149"
+     ],
+     "feature_asks": []
+    },
+    {
+     "issue": "EMI and loan account servicing",
+     "theme": "loan_servicing",
+     "count": 1,
+     "owner": "loans",
+     "first_seen_version": "5.17",
+     "latest_version_seen": "5.17",
+     "example_ids": [
+      "playstore:54c75d5d-ae85-45f7-99d1-ae06519bfaba"
+     ],
+     "feature_asks": []
+    }
+   ]
+  },
+  {
+   "app": "PayZapp",
+   "entity": "hdfc_bank",
+   "group_company": false,
+   "business": "payments",
+   "streams": [
+    {
+     "stream": "appstore:PayZapp",
+     "records": 91,
+     "earliest": "2026-11-01",
+     "latest": "2026-12-06",
+     "window_first": "2026-11-01",
+     "full_window": true,
+     "partial_reason": null,
+     "mode": "trend_within_window",
+     "baseline_items": 0,
+     "baseline_weeks": 0.0
+    },
+    {
+     "stream": "playstore:PayZapp",
+     "records": 1997,
+     "earliest": "2026-11-01",
+     "latest": "2026-12-07",
+     "window_first": "2026-11-01",
+     "full_window": true,
+     "partial_reason": null,
+     "mode": "trend_within_window",
+     "baseline_items": 0,
+     "baseline_weeks": 0.0
+    }
+   ],
+   "mode": "trend_within_window",
+   "window": {
+    "n": 2088
+   },
+   "by_store": {
+    "playstore": {
+     "n": 1997,
+     "ratings": {
+      "1": 565,
+      "2": 94,
+      "3": 115,
+      "4": 186,
+      "5": 1037
+     },
+     "avg_rating": 3.52,
+     "share_positive": 61.2,
+     "share_negative": 33.0
+    },
+    "appstore": {
+     "n": 91,
+     "ratings": {
+      "1": 44,
+      "2": 4,
+      "3": 5,
+      "4": 1,
+      "5": 37
+     },
+     "avg_rating": 2.81,
+     "share_positive": 41.8,
+     "share_negative": 52.7
+    }
+   },
+   "baseline": null,
+   "trend": {
+    "mode": "trend_within_window",
+    "method": "source_weighted",
+    "first_half": 953,
+    "second_half": 1135,
+    "first_share": 45.47,
+    "second_share": 45.47,
+    "change_pct": 0.0,
+    "first_half_dates": "2026-11-01 to 2026-11-19",
+    "second_half_dates": "2026-11-20 to 2026-12-07"
+   },
+   "top_issues": [
+    {
+     "id": "app_speed_crash",
+     "label": "App speed, loading and crashes",
+     "count": 209,
+     "exemplars": [
+      "playstore:7dcf3a91-9230-43de-840c-c9a7b369ff35",
+      "playstore:c05bec69-7a42-45d6-82aa-a3ccf69146d1",
+      "appstore:14808407301"
+     ]
+    },
+    {
+     "id": "login_mpin",
+     "label": "Login, MPIN and registration",
+     "count": 75,
+     "exemplars": [
+      "playstore:c92d9c44-ed3b-4526-ac71-236f7455e657",
+      "playstore:07ca2256-56ba-4b93-b8e2-504dd27dc116",
+      "appstore:14880051864"
+     ]
+    },
+    {
+     "id": "new_app_release",
+     "label": "New app and update experience",
+     "count": 27,
+     "exemplars": [
+      "playstore:0ca41588-133a-4c34-9a02-59b35c2159e9",
+      "playstore:27c48401-4646-4aaf-b33e-677bd2accfcd"
+     ]
+    },
+    {
+     "id": "device_security_block",
+     "label": "Device security blocks and false alerts",
+     "count": 13,
+     "exemplars": [
+      "playstore:78b9e6a9-da11-4525-af1b-04609856e592",
+      "playstore:53f2ee27-af2a-4beb-bfc9-0dadde20204b"
+     ]
+    },
+    {
+     "id": "care_unreachable",
+     "label": "Customer care unreachable or unhelpful",
+     "count": 9,
+     "exemplars": [
+      "appstore:14852949387",
+      "playstore:6c14e07f-e42f-401a-b652-84dbf35f8fac",
+      "playstore:0d4decd5-0ae1-44ac-a846-7fc591a5b09f"
+     ]
+    }
+   ],
+   "versions_by_store": {
+    "playstore": [
+     {
+      "version": "2.63.14",
+      "n": 35,
+      "ratings": {
+       "1": 10,
+       "2": 1,
+       "3": 2,
+       "4": 8,
+       "5": 14
+      },
+      "avg_rating": 3.43,
+      "share_positive": 62.9,
+      "share_negative": 31.4
+     },
+     {
+      "version": "2.63.13",
+      "n": 310,
+      "ratings": {
+       "1": 127,
+       "2": 16,
+       "3": 20,
+       "4": 25,
+       "5": 122
+      },
+      "avg_rating": 3.0,
+      "share_positive": 47.4,
+      "share_negative": 46.1
+     },
+     {
+      "version": "2.63.10",
+      "n": 791,
+      "ratings": {
+       "1": 157,
+       "2": 33,
+       "3": 46,
+       "4": 75,
+       "5": 480
+      },
+      "avg_rating": 3.87,
+      "share_positive": 70.2,
+      "share_negative": 24.0
+     },
+     {
+      "version": "2.63.8",
+      "n": 637,
+      "ratings": {
+       "1": 215,
+       "2": 36,
+       "3": 37,
+       "4": 50,
+       "5": 299
+      },
+      "avg_rating": 3.29,
+      "share_positive": 54.8,
+      "share_negative": 39.4
+     },
+     {
+      "version": "2.61.10",
+      "n": 162,
+      "ratings": {
+       "1": 31,
+       "2": 5,
+       "3": 8,
+       "4": 23,
+       "5": 95
+      },
+      "avg_rating": 3.9,
+      "share_positive": 72.8,
+      "share_negative": 22.2
+     },
+     {
+      "version": "2.61.9",
+      "n": 19,
+      "ratings": {
+       "1": 5,
+       "2": 1,
+       "3": 0,
+       "4": 2,
+       "5": 11
+      },
+      "avg_rating": 3.68,
+      "share_positive": 68.4,
+      "share_negative": 31.6
+     }
+    ],
+    "appstore": [
+     {
+      "version": "2.63.10",
+      "n": 49,
+      "ratings": {
+       "1": 24,
+       "2": 3,
+       "3": 4,
+       "4": 1,
+       "5": 17
+      },
+      "avg_rating": 2.67,
+      "share_positive": 36.7,
+      "share_negative": 55.1
+     },
+     {
+      "version": "2.63.8",
+      "n": 39,
+      "ratings": {
+       "1": 18,
+       "2": 1,
+       "3": 1,
+       "4": 0,
+       "5": 19
+      },
+      "avg_rating": 3.03,
+      "share_positive": 48.7,
+      "share_negative": 48.7
+     }
+    ]
+   },
+   "praise_exemplars": [
+    "playstore:281e47c9-34de-4f28-9ddb-906aa96b0ce3",
+    "playstore:52f26557-ce4b-4fd4-8730-f5254b5afe12",
+    "appstore:14860828580"
+   ],
+   "fix_list": [
+    {
+     "issue": "App speed, loading and crashes",
+     "theme": "app_speed_crash",
+     "count": 209,
+     "owner": "digital",
+     "first_seen_version": "2.9.7",
+     "latest_version_seen": "2.63.14",
+     "example_ids": [
+      "playstore:7dcf3a91-9230-43de-840c-c9a7b369ff35",
+      "playstore:c05bec69-7a42-45d6-82aa-a3ccf69146d1",
+      "appstore:14808407301"
+     ],
+     "feature_asks": [
+      "inbuilt keyboard removing dependency on"
+     ]
+    },
+    {
+     "issue": "Login, MPIN and registration",
+     "theme": "login_mpin",
+     "count": 75,
+     "owner": "digital",
+     "first_seen_version": "2.39.17",
+     "latest_version_seen": "2.63.14",
+     "example_ids": [
+      "playstore:c92d9c44-ed3b-4526-ac71-236f7455e657",
+      "playstore:07ca2256-56ba-4b93-b8e2-504dd27dc116",
+      "appstore:14880051864"
+     ],
+     "feature_asks": [
+      "a dark mode in the next"
+     ]
+    },
+    {
+     "issue": "New app and update experience",
+     "theme": "new_app_release",
+     "count": 27,
+     "owner": "digital",
+     "first_seen_version": "2.18.6",
+     "latest_version_seen": "2.63.13",
+     "example_ids": [
+      "playstore:0ca41588-133a-4c34-9a02-59b35c2159e9",
+      "playstore:27c48401-4646-4aaf-b33e-677bd2accfcd"
+     ],
+     "feature_asks": [
+      "inbuilt keyboard removing dependency on"
+     ]
+    },
+    {
+     "issue": "Device security blocks and false alerts",
+     "theme": "device_security_block",
+     "count": 13,
+     "owner": "digital",
+     "first_seen_version": "2.51.19",
+     "latest_version_seen": "2.63.13",
+     "example_ids": [
+      "playstore:78b9e6a9-da11-4525-af1b-04609856e592",
+      "playstore:53f2ee27-af2a-4beb-bfc9-0dadde20204b"
+     ],
+     "feature_asks": [
+      "a dark mode in the next"
+     ]
+    },
+    {
+     "issue": "Customer care unreachable or unhelpful",
+     "theme": "care_unreachable",
+     "count": 9,
+     "owner": "cx",
+     "first_seen_version": "2.63.8",
+     "latest_version_seen": "2.63.13",
+     "example_ids": [
+      "appstore:14852949387",
+      "playstore:6c14e07f-e42f-401a-b652-84dbf35f8fac",
+      "playstore:0d4decd5-0ae1-44ac-a846-7fc591a5b09f"
+     ],
+     "feature_asks": []
+    },
+    {
+     "issue": "UPI payments failing or pending",
+     "theme": "upi_failures",
+     "count": 5,
+     "owner": "payments",
+     "first_seen_version": "2.63.8",
+     "latest_version_seen": "2.63.13",
+     "example_ids": [
+      "playstore:0c1798f5-6d17-4bad-8d7f-783c99a564f7",
+      "playstore:c893f2ee-2e7a-4b45-b89d-1a8b923e89f0",
+      "appstore:14877388839"
+     ],
+     "feature_asks": []
+    },
+    {
+     "issue": "Account and card closure requests",
+     "theme": "closure_requests",
+     "count": 4,
+     "owner": "operations",
+     "first_seen_version": "2.61.10",
+     "latest_version_seen": "2.63.8",
+     "example_ids": [
+      "playstore:9b5dea6e-6955-41ba-b7b3-62de72f3c80f",
+      "playstore:15fd4e60-d537-474a-958e-e3b489bf2695",
+      "playstore:95b038de-2bfa-439d-9465-cb6ac0581cb8"
+     ],
+     "feature_asks": []
+    },
+    {
+     "issue": "EMI and loan account servicing",
+     "theme": "loan_servicing",
+     "count": 4,
+     "owner": "loans",
+     "first_seen_version": "2.63.8",
+     "latest_version_seen": "2.63.10",
+     "example_ids": [
+      "playstore:c3438402-2df0-42ec-8898-d305c057afca",
+      "playstore:5074aa31-206a-4c6b-8b5a-45d7c62d8e9c",
+      "playstore:63a6540c-780e-490c-ba84-f887884ef661"
+     ],
+     "feature_asks": []
+    }
+   ]
+  },
+  {
+   "app": "SmartHub Vyapar",
+   "entity": "hdfc_bank",
+   "group_company": false,
+   "business": "sme_merchant",
+   "streams": [
+    {
+     "stream": "appstore:SmartHub Vyapar",
+     "records": 5,
+     "earliest": "2026-11-02",
+     "latest": "2026-11-13",
+     "window_first": "2026-11-02",
+     "full_window": false,
+     "partial_reason": null,
+     "mode": "trend_within_window",
+     "baseline_items": 0,
+     "baseline_weeks": 0.0
+    },
+    {
+     "stream": "playstore:SmartHub Vyapar",
+     "records": 83,
+     "earliest": "2026-11-01",
+     "latest": "2026-12-05",
+     "window_first": "2026-11-01",
+     "full_window": true,
+     "partial_reason": null,
+     "mode": "trend_within_window",
+     "baseline_items": 0,
+     "baseline_weeks": 0.0
+    }
+   ],
+   "mode": "trend_within_window",
+   "window": {
+    "n": 88
+   },
+   "by_store": {
+    "playstore": {
+     "n": 83,
+     "ratings": {
+      "1": 43,
+      "2": 5,
+      "3": 3,
+      "4": 4,
+      "5": 28
+     },
+     "avg_rating": 2.63,
+     "share_positive": 38.6,
+     "share_negative": 57.8
+    },
+    "appstore": {
+     "n": 5,
+     "ratings": {
+      "1": 5,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0
+     },
+     "avg_rating": 1.0,
+     "share_positive": 0.0,
+     "share_negative": 100.0
+    }
+   },
+   "baseline": null,
+   "trend": {
+    "mode": "trend_within_window",
+    "method": "source_weighted",
+    "first_half": 64,
+    "second_half": 19,
+    "first_share": 1.81,
+    "second_share": 1.81,
+    "change_pct": 0.0,
+    "first_half_dates": "2026-11-01 to 2026-11-19",
+    "second_half_dates": "2026-11-20 to 2026-12-07"
+   },
+   "top_issues": [
+    {
+     "id": "app_speed_crash",
+     "label": "App speed, loading and crashes",
+     "count": 16,
+     "exemplars": [
+      "playstore:8d4686e7-fcda-4321-aefe-4efcecd06fe5",
+      "playstore:6cf45117-20cd-4fd0-942a-651cb8ced85c",
+      "appstore:14783656339"
+     ]
+    },
+    {
+     "id": "login_mpin",
+     "label": "Login, MPIN and registration",
+     "count": 6,
+     "exemplars": [
+      "playstore:26d8bb3e-2d90-4093-87ba-3b8275804b30",
+      "playstore:fb96948e-4c80-4ddd-87cb-63aebd122b0f",
+      "playstore:afac74d7-5051-49bf-835e-07496658fa24"
+     ]
+    },
+    {
+     "id": "merchant_pos",
+     "label": "Merchant QR, POS and sound box",
+     "count": 4,
+     "exemplars": [
+      "playstore:7576f591-4a2e-4c64-95a0-1f3e02de8132",
+      "playstore:13aed862-54c4-4e42-8fd6-a75e61d813b3",
+      "playstore:d339fdb3-1e5e-49c7-a77f-010d62a50b6a"
+     ]
+    },
+    {
+     "id": "complaint_handling",
+     "label": "Complaints closed without resolution",
+     "count": 2,
+     "exemplars": [
+      "playstore:b81da060-36c9-4c3e-a268-6455823535b2",
+      "playstore:c20dc10b-4d3c-41ba-b95a-a86f2c8a1dba"
+     ]
+    },
+    {
+     "id": "closure_requests",
+     "label": "Account and card closure requests",
+     "count": 1,
+     "exemplars": [
+      "playstore:c0f7d9f0-f220-419b-890d-e82e8e9ef95e"
+     ]
+    }
+   ],
+   "versions_by_store": {
+    "playstore": [
+     {
+      "version": "8.0.0",
+      "n": 78,
+      "ratings": {
+       "1": 43,
+       "2": 5,
+       "3": 2,
+       "4": 4,
+       "5": 24
+      },
+      "avg_rating": 2.5,
+      "share_positive": 35.9,
+      "share_negative": 61.5
+     }
+    ],
+    "appstore": []
+   },
+   "praise_exemplars": [
+    "playstore:c0d0ecd6-c206-45da-9a8a-deb8bf83d2fa",
+    "playstore:45da8f0a-a720-475f-8085-2d04e522c7c3",
+    "playstore:e3efa621-ef34-4527-961b-5279cd9bf963"
+   ],
+   "fix_list": [
+    {
+     "issue": "App speed, loading and crashes",
+     "theme": "app_speed_crash",
+     "count": 16,
+     "owner": "digital",
+     "first_seen_version": "8.0.0",
+     "latest_version_seen": "8.0.0",
+     "example_ids": [
+      "playstore:8d4686e7-fcda-4321-aefe-4efcecd06fe5",
+      "playstore:6cf45117-20cd-4fd0-942a-651cb8ced85c",
+      "appstore:14783656339"
+     ],
+     "feature_asks": []
+    },
+    {
+     "issue": "Login, MPIN and registration",
+     "theme": "login_mpin",
+     "count": 6,
+     "owner": "digital",
+     "first_seen_version": "8.0.0",
+     "latest_version_seen": "8.0.0",
+     "example_ids": [
+      "playstore:26d8bb3e-2d90-4093-87ba-3b8275804b30",
+      "playstore:fb96948e-4c80-4ddd-87cb-63aebd122b0f",
+      "playstore:afac74d7-5051-49bf-835e-07496658fa24"
+     ],
+     "feature_asks": []
+    },
+    {
+     "issue": "Merchant QR, POS and sound box",
+     "theme": "merchant_pos",
+     "count": 4,
+     "owner": "payments",
+     "first_seen_version": "8.0.0",
+     "latest_version_seen": "8.0.0",
+     "example_ids": [
+      "playstore:7576f591-4a2e-4c64-95a0-1f3e02de8132",
+      "playstore:13aed862-54c4-4e42-8fd6-a75e61d813b3",
+      "playstore:d339fdb3-1e5e-49c7-a77f-010d62a50b6a"
+     ],
+     "feature_asks": [
+      "me proper qr code other wise"
+     ]
+    },
+    {
+     "issue": "Complaints closed without resolution",
+     "theme": "complaint_handling",
+     "count": 2,
+     "owner": "cx",
+     "first_seen_version": "8.0.0",
+     "latest_version_seen": "8.0.0",
+     "example_ids": [
+      "playstore:b81da060-36c9-4c3e-a268-6455823535b2",
+      "playstore:c20dc10b-4d3c-41ba-b95a-a86f2c8a1dba"
+     ],
+     "feature_asks": []
+    },
+    {
+     "issue": "Account and card closure requests",
+     "theme": "closure_requests",
+     "count": 1,
+     "owner": "operations",
+     "first_seen_version": "8.0.0",
+     "latest_version_seen": "8.0.0",
+     "example_ids": [
+      "playstore:c0f7d9f0-f220-419b-890d-e82e8e9ef95e"
+     ],
+     "feature_asks": []
+    },
+    {
+     "issue": "Debit card and ATM",
+     "theme": "atm_debit_card",
+     "count": 1,
+     "owner": "operations",
+     "first_seen_version": "8.0.0",
+     "latest_version_seen": "8.0.0",
+     "example_ids": [
+      "playstore:307dbf93-33c2-4883-a37b-cc799f5e4d98"
+     ],
+     "feature_asks": []
+    },
+    {
+     "issue": "Unauthorised transactions",
+     "theme": "unauthorised_txn",
+     "count": 1,
+     "owner": "fraud_cyber",
+     "first_seen_version": "8.0.0",
+     "latest_version_seen": "8.0.0",
+     "example_ids": [
+      "playstore:7b6efedf-7728-4b7f-9d13-3bb8bd2da178"
+     ],
+     "feature_asks": []
+    }
+   ]
+  },
+  {
+   "app": "SmartWealth",
+   "entity": "hdfc_bank",
+   "group_company": false,
+   "business": "wealth",
+   "streams": [
+    {
+     "stream": "appstore:SmartWealth",
+     "records": 7,
+     "earliest": "2026-11-18",
+     "latest": "2026-12-03",
+     "window_first": "2026-11-18",
+     "full_window": false,
+     "partial_reason": null,
+     "mode": "trend_within_window",
+     "baseline_items": 0,
+     "baseline_weeks": 0.0
+    },
+    {
+     "stream": "playstore:SmartWealth",
+     "records": 267,
+     "earliest": "2026-11-01",
+     "latest": "2026-12-07",
+     "window_first": "2026-11-01",
+     "full_window": true,
+     "partial_reason": null,
+     "mode": "trend_within_window",
+     "baseline_items": 0,
+     "baseline_weeks": 0.0
+    }
+   ],
+   "mode": "trend_within_window",
+   "window": {
+    "n": 274
+   },
+   "by_store": {
+    "playstore": {
+     "n": 267,
+     "ratings": {
+      "1": 18,
+      "2": 4,
+      "3": 4,
+      "4": 9,
+      "5": 232
+     },
+     "avg_rating": 4.62,
+     "share_positive": 90.3,
+     "share_negative": 8.2
+    },
+    "appstore": {
+     "n": 7,
+     "ratings": {
+      "1": 1,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 6
+     },
+     "avg_rating": 4.43,
+     "share_positive": 85.7,
+     "share_negative": 14.3
+    }
+   },
+   "baseline": null,
+   "trend": {
+    "mode": "trend_within_window",
+    "method": "source_weighted",
+    "first_half": 138,
+    "second_half": 129,
+    "first_share": 5.81,
+    "second_share": 5.81,
+    "change_pct": 0.0,
+    "first_half_dates": "2026-11-01 to 2026-11-19",
+    "second_half_dates": "2026-11-20 to 2026-12-07"
+   },
+   "top_issues": [
+    {
+     "id": "app_speed_crash",
+     "label": "App speed, loading and crashes",
+     "count": 5,
+     "exemplars": [
+      "playstore:7727280f-1d26-4b9b-8155-7e8187e557fb",
+      "playstore:83d8eb2b-bc6e-42e6-ac74-3ed20278d52a",
+      "playstore:6226cdae-4e40-42b1-a139-e48df7436101"
+     ]
+    },
+    {
+     "id": "investments_wealth",
+     "label": "Investments, mutual funds and SmartWealth",
+     "count": 3,
+     "exemplars": [
+      "playstore:d6587895-d6c2-40a8-8080-5b6eedbcef0a",
+      "playstore:cfa76099-81c6-4919-a42f-286b0f70912c",
+      "playstore:86a2604f-6d98-4879-9e3b-05f890d2a6b1"
+     ]
+    },
+    {
+     "id": "login_mpin",
+     "label": "Login, MPIN and registration",
+     "count": 3,
+     "exemplars": [
+      "playstore:b7fd0442-e888-43cb-b1e4-6e5c6bd336d7",
+      "playstore:00741a5e-7f67-44ea-8ebf-0a5725f4b84d",
+      "playstore:8e90ff73-d902-49bc-891a-160440f5f75c"
+     ]
+    }
+   ],
+   "versions_by_store": {
+    "playstore": [
+     {
+      "version": "2.4.5",
+      "n": 91,
+      "ratings": {
+       "1": 5,
+       "2": 0,
+       "3": 1,
+       "4": 3,
+       "5": 82
+      },
+      "avg_rating": 4.73,
+      "share_positive": 93.4,
+      "share_negative": 5.5
+     },
+     {
+      "version": "2.4.4",
+      "n": 118,
+      "ratings": {
+       "1": 8,
+       "2": 3,
+       "3": 2,
+       "4": 5,
+       "5": 100
+      },
+      "avg_rating": 4.58,
+      "share_positive": 89.0,
+      "share_negative": 9.3
+     },
+     {
+      "version": "2.4.3",
+      "n": 57,
+      "ratings": {
+       "1": 5,
+       "2": 1,
+       "3": 1,
+       "4": 1,
+       "5": 49
+      },
+      "avg_rating": 4.54,
+      "share_positive": 87.7,
+      "share_negative": 10.5
+     }
+    ],
+    "appstore": []
+   },
+   "praise_exemplars": [
+    "appstore:14861563986",
+    "appstore:14843172752",
+    "playstore:4b33f880-bff1-49f8-994e-2c88a29cc6d3"
+   ],
+   "fix_list": [
+    {
+     "issue": "App speed, loading and crashes",
+     "theme": "app_speed_crash",
+     "count": 5,
+     "owner": "digital",
+     "first_seen_version": "2.4.3",
+     "latest_version_seen": "2.4.5",
+     "example_ids": [
+      "playstore:7727280f-1d26-4b9b-8155-7e8187e557fb",
+      "playstore:83d8eb2b-bc6e-42e6-ac74-3ed20278d52a",
+      "playstore:6226cdae-4e40-42b1-a139-e48df7436101"
+     ],
+     "feature_asks": []
+    },
+    {
+     "issue": "Investments, mutual funds and SmartWealth",
+     "theme": "investments_wealth",
+     "count": 3,
+     "owner": "product",
+     "first_seen_version": "2.4.3",
+     "latest_version_seen": "2.4.5",
+     "example_ids": [
+      "playstore:d6587895-d6c2-40a8-8080-5b6eedbcef0a",
+      "playstore:cfa76099-81c6-4919-a42f-286b0f70912c",
+      "playstore:86a2604f-6d98-4879-9e3b-05f890d2a6b1"
+     ],
+     "feature_asks": []
+    },
+    {
+     "issue": "Login, MPIN and registration",
+     "theme": "login_mpin",
+     "count": 3,
+     "owner": "digital",
+     "first_seen_version": "2.4.3",
+     "latest_version_seen": "2.4.5",
+     "example_ids": [
+      "playstore:b7fd0442-e888-43cb-b1e4-6e5c6bd336d7",
+      "playstore:00741a5e-7f67-44ea-8ebf-0a5725f4b84d",
+      "playstore:8e90ff73-d902-49bc-891a-160440f5f75c"
+     ],
+     "feature_asks": []
+    }
+   ]
+  }
+ ],
+ "note": "Ratings are counted in the window (1 July – 28 September). No baseline: the exports hold no history before July."
+}

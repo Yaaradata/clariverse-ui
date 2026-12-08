@@ -1,0 +1,1017 @@
+{
+ "scope": "hdfc_bank · on_topic · window",
+ "total_items": 12088,
+ "flags": {
+  "escalation_intent": {
+   "count": 639,
+   "share": 5.3,
+   "weekly": [
+    {
+     "week": "2026-10-26",
+     "count": 2,
+     "share": 2.22
+    },
+    {
+     "week": "2026-11-02",
+     "count": 53,
+     "share": 7.92
+    },
+    {
+     "week": "2026-11-09",
+     "count": 32,
+     "share": 8.2
+    },
+    {
+     "week": "2026-11-16",
+     "count": 13,
+     "share": 4.43
+    },
+    {
+     "week": "2026-11-23",
+     "count": 28,
+     "share": 8.94
+    },
+    {
+     "week": "2026-11-30",
+     "count": 304,
+     "share": 6.87
+    }
+   ],
+   "trend": {
+    "mode": "trend_within_window",
+    "method": "source_weighted",
+    "first_half": 96,
+    "second_half": 428,
+    "first_share": 7.34,
+    "second_share": 7.7,
+    "change_pct": 4.9,
+    "first_half_dates": "2026-11-01 to 2026-11-19",
+    "second_half_dates": "2026-11-20 to 2026-12-07"
+   },
+   "top_themes": [
+    {
+     "id": "other",
+     "label": "Other",
+     "count": 137
+    },
+    {
+     "id": "general_dissatisfaction",
+     "label": "General dissatisfaction",
+     "count": 93
+    },
+    {
+     "id": "recovery_conduct",
+     "label": "Recovery and collection conduct",
+     "count": 36
+    },
+    {
+     "id": "complaint_handling",
+     "label": "Complaints closed without resolution",
+     "count": 34
+    },
+    {
+     "id": "card_eligibility_upgrade",
+     "label": "Card eligibility, upgrade and LTF requests",
+     "count": 29
+    }
+   ],
+   "exemplars": [
+    "x:2129557165501477149",
+    "reddit:1y4cvy3",
+    "reddit:comment:19sl599ohlr28",
+    "x:2127658981225291820"
+   ]
+  },
+  "promise_break": {
+   "count": 702,
+   "share": 5.8,
+   "weekly": [
+    {
+     "week": "2026-10-26",
+     "count": 3,
+     "share": 2.29
+    },
+    {
+     "week": "2026-11-02",
+     "count": 36,
+     "share": 4.13
+    },
+    {
+     "week": "2026-11-09",
+     "count": 27,
+     "share": 4.5
+    },
+    {
+     "week": "2026-11-16",
+     "count": 25,
+     "share": 2.99
+    },
+    {
+     "week": "2026-11-23",
+     "count": 18,
+     "share": 2.83
+    },
+    {
+     "week": "2026-11-30",
+     "count": 130,
+     "share": 4.08
+    }
+   ],
+   "trend": {
+    "mode": "trend_within_window",
+    "method": "source_weighted",
+    "first_half": 77,
+    "second_half": 182,
+    "first_share": 3.81,
+    "second_share": 3.91,
+    "change_pct": 2.6,
+    "first_half_dates": "2026-11-01 to 2026-11-19",
+    "second_half_dates": "2026-11-20 to 2026-12-07"
+   },
+   "top_themes": [
+    {
+     "id": "card_eligibility_upgrade",
+     "label": "Card eligibility, upgrade and LTF requests",
+     "count": 108
+    },
+    {
+     "id": "general_dissatisfaction",
+     "label": "General dissatisfaction",
+     "count": 66
+    },
+    {
+     "id": "card_variant_migration",
+     "label": "Card variant migration and forced upgrade",
+     "count": 52
+    },
+    {
+     "id": "product_advice",
+     "label": "Product questions and advice-seeking",
+     "count": 49
+    },
+    {
+     "id": "login_mpin",
+     "label": "Login, MPIN and registration",
+     "count": 44
+    }
+   ],
+   "exemplars": [
+    "reddit:1xv1qt9",
+    "reddit:1xv5544",
+    "x:2124752629901545822",
+    "playstore:07ca2256-56ba-4b93-b8e2-504dd27dc116"
+   ]
+  },
+  "status_seeking": {
+   "count": 255,
+   "share": 2.1,
+   "weekly": [
+    {
+     "week": "2026-10-26",
+     "count": 2,
+     "share": 0.73
+    },
+    {
+     "week": "2026-11-02",
+     "count": 11,
+     "share": 1.24
+    },
+    {
+     "week": "2026-11-09",
+     "count": 4,
+     "share": 0.74
+    },
+    {
+     "week": "2026-11-16",
+     "count": 7,
+     "share": 0.82
+    },
+    {
+     "week": "2026-11-23",
+     "count": 5,
+     "share": 0.47
+    },
+    {
+     "week": "2026-11-30",
+     "count": 72,
+     "share": 1.99
+    }
+   ],
+   "trend": {
+    "mode": "trend_within_window",
+    "method": "source_weighted",
+    "first_half": 21,
+    "second_half": 87,
+    "first_share": 1.06,
+    "second_share": 1.77,
+    "change_pct": 66.6,
+    "first_half_dates": "2026-11-01 to 2026-11-19",
+    "second_half_dates": "2026-11-20 to 2026-12-07"
+   },
+   "top_themes": [
+    {
+     "id": "card_eligibility_upgrade",
+     "label": "Card eligibility, upgrade and LTF requests",
+     "count": 50
+    },
+    {
+     "id": "general_dissatisfaction",
+     "label": "General dissatisfaction",
+     "count": 28
+    },
+    {
+     "id": "login_mpin",
+     "label": "Login, MPIN and registration",
+     "count": 14
+    },
+    {
+     "id": "other",
+     "label": "Other",
+     "count": 13
+    },
+    {
+     "id": "product_advice",
+     "label": "Product questions and advice-seeking",
+     "count": 13
+    }
+   ],
+   "exemplars": [
+    "reddit:1xv5544",
+    "reddit:1y143yd",
+    "x:2127848526843621624",
+    "x:2123311946623750203"
+   ]
+  },
+  "cure_watch": {
+   "count": 195,
+   "share": 1.6,
+   "weekly": [
+    {
+     "week": "2026-10-26",
+     "count": 5,
+     "share": 3.18
+    },
+    {
+     "week": "2026-11-02",
+     "count": 19,
+     "share": 2.42
+    },
+    {
+     "week": "2026-11-09",
+     "count": 13,
+     "share": 2.38
+    },
+    {
+     "week": "2026-11-16",
+     "count": 8,
+     "share": 1.14
+    },
+    {
+     "week": "2026-11-23",
+     "count": 8,
+     "share": 1.19
+    },
+    {
+     "week": "2026-11-30",
+     "count": 57,
+     "share": 1.6
+    }
+   ],
+   "trend": {
+    "mode": "trend_within_window",
+    "method": "source_weighted",
+    "first_half": 43,
+    "second_half": 71,
+    "first_share": 2.3,
+    "second_share": 1.45,
+    "change_pct": -36.8,
+    "first_half_dates": "2026-11-01 to 2026-11-19",
+    "second_half_dates": "2026-11-20 to 2026-12-07"
+   },
+   "top_themes": [
+    {
+     "id": "general_dissatisfaction",
+     "label": "General dissatisfaction",
+     "count": 33
+    },
+    {
+     "id": "login_mpin",
+     "label": "Login, MPIN and registration",
+     "count": 29
+    },
+    {
+     "id": "app_speed_crash",
+     "label": "App speed, loading and crashes",
+     "count": 13
+    },
+    {
+     "id": "branch_service",
+     "label": "Branch service and staff behaviour",
+     "count": 12
+    },
+    {
+     "id": "card_application",
+     "label": "Card application, rejection and verification",
+     "count": 10
+    }
+   ],
+   "exemplars": [
+    "reddit:1xnen97",
+    "x:2128721907239559231",
+    "reddit:1xwbaz5",
+    "playstore:3d79eb6a-4257-4d6a-9077-eaa26bbd30f6"
+   ]
+  },
+  "closure_intent": {
+   "count": 157,
+   "share": 1.3,
+   "weekly": [
+    {
+     "week": "2026-10-26",
+     "count": 1,
+     "share": 0.46
+    },
+    {
+     "week": "2026-11-02",
+     "count": 6,
+     "share": 0.68
+    },
+    {
+     "week": "2026-11-09",
+     "count": 5,
+     "share": 0.77
+    },
+    {
+     "week": "2026-11-16",
+     "count": 3,
+     "share": 1.09
+    },
+    {
+     "week": "2026-11-23",
+     "count": 2,
+     "share": 0.43
+    },
+    {
+     "week": "2026-11-30",
+     "count": 20,
+     "share": 0.61
+    }
+   ],
+   "trend": {
+    "mode": "trend_within_window",
+    "method": "source_weighted",
+    "first_half": 15,
+    "second_half": 26,
+    "first_share": 0.82,
+    "second_share": 0.53,
+    "change_pct": -35.8,
+    "first_half_dates": "2026-11-01 to 2026-11-19",
+    "second_half_dates": "2026-11-20 to 2026-12-07"
+   },
+   "top_themes": [
+    {
+     "id": "closure_requests",
+     "label": "Account and card closure requests",
+     "count": 49
+    },
+    {
+     "id": "card_eligibility_upgrade",
+     "label": "Card eligibility, upgrade and LTF requests",
+     "count": 34
+    },
+    {
+     "id": "card_variant_migration",
+     "label": "Card variant migration and forced upgrade",
+     "count": 25
+    },
+    {
+     "id": "other",
+     "label": "Other",
+     "count": 6
+    },
+    {
+     "id": "login_mpin",
+     "label": "Login, MPIN and registration",
+     "count": 4
+    }
+   ],
+   "exemplars": [
+    "reddit:1y3j41p",
+    "playstore:98d0e565-3818-46ec-91e6-fabacc0b4e1d",
+    "reddit:comment:19somls3xkfkw",
+    "x:2126679651833802908"
+   ]
+  },
+  "repeat_contact": {
+   "count": 279,
+   "share": 2.3,
+   "weekly": [
+    {
+     "week": "2026-10-26",
+     "count": 9,
+     "share": 3.29
+    },
+    {
+     "week": "2026-11-02",
+     "count": 47,
+     "share": 3.28
+    },
+    {
+     "week": "2026-11-09",
+     "count": 32,
+     "share": 3.87
+    },
+    {
+     "week": "2026-11-16",
+     "count": 24,
+     "share": 1.99
+    },
+    {
+     "week": "2026-11-23",
+     "count": 24,
+     "share": 2.49
+    },
+    {
+     "week": "2026-11-30",
+     "count": 82,
+     "share": 3.39
+    }
+   ],
+   "trend": {
+    "mode": "trend_within_window",
+    "method": "source_weighted",
+    "first_half": 100,
+    "second_half": 125,
+    "first_share": 3.26,
+    "second_share": 3.13,
+    "change_pct": -3.9,
+    "first_half_dates": "2026-11-01 to 2026-11-19",
+    "second_half_dates": "2026-11-20 to 2026-12-07"
+   },
+   "top_themes": [
+    {
+     "id": "login_mpin",
+     "label": "Login, MPIN and registration",
+     "count": 62
+    },
+    {
+     "id": "general_dissatisfaction",
+     "label": "General dissatisfaction",
+     "count": 57
+    },
+    {
+     "id": "app_speed_crash",
+     "label": "App speed, loading and crashes",
+     "count": 45
+    },
+    {
+     "id": "card_eligibility_upgrade",
+     "label": "Card eligibility, upgrade and LTF requests",
+     "count": 14
+    },
+    {
+     "id": "device_security_block",
+     "label": "Device security blocks and false alerts",
+     "count": 11
+    }
+   ],
+   "exemplars": [
+    "playstore:796afd19-6e46-4780-9020-922035e0c37a",
+    "reddit:1y11oze",
+    "x:2121148437228089345",
+    "reddit:1y235xj"
+   ]
+  },
+  "feature_request": {
+   "count": 31,
+   "share": 0.3,
+   "weekly": [
+    {
+     "week": "2026-10-26",
+     "count": 0,
+     "share": 0.0
+    },
+    {
+     "week": "2026-11-02",
+     "count": 4,
+     "share": 0.32
+    },
+    {
+     "week": "2026-11-09",
+     "count": 0,
+     "share": 0.0
+    },
+    {
+     "week": "2026-11-16",
+     "count": 5,
+     "share": 0.36
+    },
+    {
+     "week": "2026-11-23",
+     "count": 4,
+     "share": 0.34
+    },
+    {
+     "week": "2026-11-30",
+     "count": 14,
+     "share": 0.61
+    }
+   ],
+   "trend": {
+    "mode": "trend_within_window",
+    "method": "source_weighted",
+    "first_half": 7,
+    "second_half": 20,
+    "first_share": 0.21,
+    "second_share": 0.53,
+    "change_pct": 154.0,
+    "first_half_dates": "2026-11-01 to 2026-11-19",
+    "second_half_dates": "2026-11-20 to 2026-12-07"
+   },
+   "top_themes": [
+    {
+     "id": "app_praise",
+     "label": "Where customers praise us: quick, easy app journeys",
+     "count": 8
+    },
+    {
+     "id": "other",
+     "label": "Other",
+     "count": 4
+    },
+    {
+     "id": "netbanking",
+     "label": "NetBanking",
+     "count": 3
+    },
+    {
+     "id": "new_app_release",
+     "label": "New app and update experience",
+     "count": 2
+    },
+    {
+     "id": "general_dissatisfaction",
+     "label": "General dissatisfaction",
+     "count": 2
+    }
+   ],
+   "exemplars": [
+    "reddit:1xocx01",
+    "playstore:12ef81d0-fd02-46a2-bd69-a1e32d16dd43",
+    "playstore:e75472c8-3b96-466e-b91a-a293e5d276fa",
+    "x:2128718166687891780"
+   ]
+  },
+  "switching": {
+   "count": 17,
+   "to_other_bank": 11,
+   "from_other_bank": 6,
+   "note": "Posts naming a move between HDFC Bank and another bank. Counted as mentions, never as confirmed moves."
+  }
+ },
+ "promise_by_request_type": [
+  {
+   "request_type": "other",
+   "count": 425,
+   "status_seeking": 66,
+   "repeat_share": 4.5,
+   "median_days_elapsed": 30,
+   "owner": "cx",
+   "top_theme": "general_dissatisfaction",
+   "exemplars": [
+    "reddit:1xv5544",
+    "reddit:1ya6bi0",
+    "playstore:5bc0aece-5efa-4a99-9028-20b6df83db7c"
+   ]
+  },
+  {
+   "request_type": "closure",
+   "count": 108,
+   "status_seeking": 10,
+   "repeat_share": 9.3,
+   "median_days_elapsed": 105,
+   "owner": "cards",
+   "top_theme": "card_eligibility_upgrade",
+   "exemplars": [
+    "playstore:07ca2256-56ba-4b93-b8e2-504dd27dc116",
+    "reddit:1xsgm7g",
+    "reddit:1y3j41p"
+   ]
+  },
+  {
+   "request_type": "credit_report",
+   "count": 63,
+   "status_seeking": 11,
+   "repeat_share": 3.2,
+   "median_days_elapsed": 90,
+   "owner": "compliance",
+   "top_theme": "card_eligibility_upgrade",
+   "exemplars": [
+    "reddit:1xv1qt9",
+    "reddit:1xqryer",
+    "playstore:807daa80-bd78-484c-8883-b74f438e9bf0"
+   ]
+  },
+  {
+   "request_type": "card_delivery",
+   "count": 42,
+   "status_seeking": 4,
+   "repeat_share": 4.8,
+   "median_days_elapsed": 20,
+   "owner": "operations",
+   "top_theme": "card_eligibility_upgrade",
+   "exemplars": [
+    "reddit:1xzygjc",
+    "reddit:1xwyqyf",
+    "x:2123771976343028032"
+   ]
+  },
+  {
+   "request_type": "refund",
+   "count": 23,
+   "status_seeking": 9,
+   "repeat_share": 4.3,
+   "median_days_elapsed": 14,
+   "owner": "operations",
+   "top_theme": "refund_delay",
+   "exemplars": [
+    "x:2125492505877856401",
+    "x:2125498039825785073",
+    "reddit:1y70qvt"
+   ]
+  },
+  {
+   "request_type": "kyc",
+   "count": 20,
+   "status_seeking": 3,
+   "repeat_share": 10.0,
+   "median_days_elapsed": 7,
+   "owner": "operations",
+   "top_theme": "kyc_updates",
+   "exemplars": [
+    "x:2124752629901545822",
+    "x:2129948050592530571",
+    "reddit:1xv9ov7"
+   ]
+  },
+  {
+   "request_type": "reversal",
+   "count": 13,
+   "status_seeking": 4,
+   "repeat_share": 0.0,
+   "median_days_elapsed": 6,
+   "owner": "payments",
+   "top_theme": "app_speed_crash",
+   "exemplars": [
+    "x:2128572227914502351",
+    "reddit:comment:19srd344vk5gk",
+    "reddit:1xq221e"
+   ]
+  },
+  {
+   "request_type": "loan_disbursal",
+   "count": 7,
+   "status_seeking": 1,
+   "repeat_share": 0.0,
+   "median_days_elapsed": 140,
+   "owner": "loans",
+   "top_theme": "loan_processing",
+   "exemplars": [
+    "reddit:1y143yd",
+    "x:2121063306261868583",
+    "x:2128111956494352636"
+   ]
+  },
+  {
+   "request_type": "dispute",
+   "count": 1,
+   "status_seeking": 0,
+   "repeat_share": 0.0,
+   "median_days_elapsed": 0,
+   "owner": "operations",
+   "top_theme": "dispute_chargeback",
+   "exemplars": [
+    "reddit:1y6q0a4"
+   ]
+  }
+ ],
+ "transparency_gap": {
+  "count": 255,
+  "share": 2.1,
+  "by_request_type": [
+   {
+    "request_type": "other",
+    "count": 213
+   },
+   {
+    "request_type": "credit_report",
+    "count": 11
+   },
+   {
+    "request_type": "closure",
+    "count": 10
+   },
+   {
+    "request_type": "refund",
+    "count": 9
+   },
+   {
+    "request_type": "reversal",
+    "count": 4
+   },
+   {
+    "request_type": "card_delivery",
+    "count": 4
+   },
+   {
+    "request_type": "kyc",
+    "count": 3
+   },
+   {
+    "request_type": "loan_disbursal",
+    "count": 1
+   }
+  ],
+  "exemplars": [
+   "reddit:1xv5544",
+   "reddit:1y143yd",
+   "x:2127848526843621624"
+  ]
+ },
+ "escalation_by_target": [
+  {
+   "target": "rbi",
+   "rung": "RBI Ombudsman",
+   "count": 473
+  },
+  {
+   "target": "grievance",
+   "rung": "Grievance",
+   "count": 87
+  },
+  {
+   "target": "rbi_ombudsman",
+   "rung": "RBI Ombudsman",
+   "count": 59
+  },
+  {
+   "target": "legal",
+   "rung": "RBI Ombudsman",
+   "count": 7
+  },
+  {
+   "target": "consumer_court",
+   "rung": "RBI Ombudsman",
+   "count": 7
+  },
+  {
+   "target": "ministers",
+   "rung": "Public",
+   "count": 6
+  }
+ ],
+ "ladder_public": {
+  "voice_negative": 4497,
+  "repeat": 279,
+  "escalation_language": 639,
+  "public_posts_with_escalation": 634,
+  "rbi_or_ombudsman_mentions": 532,
+  "climb_themes": [
+   {
+    "id": "recovery_conduct",
+    "label": "Recovery and collection conduct",
+    "count": 36
+   },
+   {
+    "id": "complaint_handling",
+    "label": "Complaints closed without resolution",
+    "count": 34
+   },
+   {
+    "id": "card_eligibility_upgrade",
+    "label": "Card eligibility, upgrade and LTF requests",
+    "count": 29
+   },
+   {
+    "id": "login_mpin",
+    "label": "Login, MPIN and registration",
+    "count": 27
+   },
+   {
+    "id": "branch_service",
+    "label": "Branch service and staff behaviour",
+    "count": 26
+   },
+   {
+    "id": "closure_requests",
+    "label": "Account and card closure requests",
+    "count": 17
+   }
+  ]
+ },
+ "voices_with_reach": [
+  {
+   "id": "x:2125514842782183704",
+   "who": "X account, about 1.5 million followers",
+   "reach": 1489775,
+   "theme": "general_dissatisfaction",
+   "theme_label": "General dissatisfaction",
+   "owner": "cx",
+   "escalation": false,
+   "created_at": "2026-11-25T14:30:03+05:30"
+  },
+  {
+   "id": "x:2129794059548209407",
+   "who": "X account, about 873k followers",
+   "reach": 873269,
+   "theme": "care_unreachable",
+   "theme_label": "Customer care unreachable or unhelpful",
+   "owner": "cx",
+   "escalation": true,
+   "created_at": "2026-12-07T09:54:08+05:30"
+  },
+  {
+   "id": "x:2119112005202387141",
+   "who": "X account, about 589k followers",
+   "reach": 589049,
+   "theme": "general_dissatisfaction",
+   "theme_label": "General dissatisfaction",
+   "owner": "cx",
+   "escalation": false,
+   "created_at": "2026-11-07T22:27:27+05:30"
+  },
+  {
+   "id": "x:2119638665194570207",
+   "who": "X account, about 360k followers",
+   "reach": 360486,
+   "theme": "reward_redemption",
+   "theme_label": "Reward redemption and vouchers",
+   "owner": "cards",
+   "escalation": false,
+   "created_at": "2026-11-09T09:20:13+05:30"
+  },
+  {
+   "id": "x:2117948836245336279",
+   "who": "X account, about 138k followers",
+   "reach": 138192,
+   "theme": "care_unreachable",
+   "theme_label": "Customer care unreachable or unhelpful",
+   "owner": "cx",
+   "escalation": false,
+   "created_at": "2026-11-04T17:25:26+05:30"
+  },
+  {
+   "id": "x:2123789823261749273",
+   "who": "X account, about 124k followers",
+   "reach": 123503,
+   "theme": "general_dissatisfaction",
+   "theme_label": "General dissatisfaction",
+   "owner": "cx",
+   "escalation": false,
+   "created_at": "2026-11-20T20:15:26+05:30"
+  },
+  {
+   "id": "x:2128858525900435678",
+   "who": "X account, about 98k followers",
+   "reach": 97910,
+   "theme": "general_dissatisfaction",
+   "theme_label": "General dissatisfaction",
+   "owner": "cx",
+   "escalation": false,
+   "created_at": "2026-12-04T19:56:39+05:30"
+  },
+  {
+   "id": "x:2123776698189488260",
+   "who": "X account, about 73k followers",
+   "reach": 73453,
+   "theme": "general_dissatisfaction",
+   "theme_label": "General dissatisfaction",
+   "owner": "cx",
+   "escalation": false,
+   "created_at": "2026-11-20T19:23:17+05:30"
+  }
+ ],
+ "closure_intent": {
+  "count": 157,
+  "drivers": [
+   {
+    "id": "closure_requests",
+    "label": "Account and card closure requests",
+    "count": 49
+   },
+   {
+    "id": "card_eligibility_upgrade",
+    "label": "Card eligibility, upgrade and LTF requests",
+    "count": 34
+   },
+   {
+    "id": "card_variant_migration",
+    "label": "Card variant migration and forced upgrade",
+    "count": 25
+   },
+   {
+    "id": "other",
+    "label": "Other",
+    "count": 6
+   },
+   {
+    "id": "login_mpin",
+    "label": "Login, MPIN and registration",
+    "count": 4
+   }
+  ],
+  "exemplars": [
+   "reddit:1y3j41p",
+   "playstore:98d0e565-3818-46ec-91e6-fabacc0b4e1d",
+   "reddit:comment:19somls3xkfkw",
+   "x:2126679651833802908"
+  ]
+ },
+ "cure_watch": {
+  "count": 195,
+  "by_theme": [
+   {
+    "id": "general_dissatisfaction",
+    "label": "General dissatisfaction",
+    "count": 33
+   },
+   {
+    "id": "login_mpin",
+    "label": "Login, MPIN and registration",
+    "count": 29
+   },
+   {
+    "id": "app_speed_crash",
+    "label": "App speed, loading and crashes",
+    "count": 13
+   },
+   {
+    "id": "branch_service",
+    "label": "Branch service and staff behaviour",
+    "count": 12
+   },
+   {
+    "id": "card_application",
+    "label": "Card application, rejection and verification",
+    "count": 10
+   }
+  ],
+  "exemplars": [
+   "reddit:1xnen97",
+   "x:2128721907239559231",
+   "reddit:1xwbaz5",
+   "playstore:3d79eb6a-4257-4d6a-9077-eaa26bbd30f6"
+  ]
+ },
+ "by_business": [
+  {
+   "business": "retail_banking",
+   "count": 4905,
+   "repeat": 126,
+   "escalation": 375,
+   "negative": 2032
+  },
+  {
+   "business": "cards",
+   "count": 3936,
+   "repeat": 63,
+   "escalation": 153,
+   "negative": 1271
+  },
+  {
+   "business": "payments",
+   "count": 2282,
+   "repeat": 72,
+   "escalation": 28,
+   "negative": 808
+  },
+  {
+   "business": "loans",
+   "count": 421,
+   "repeat": 14,
+   "escalation": 74,
+   "negative": 244
+  },
+  {
+   "business": "wealth",
+   "count": 383,
+   "repeat": 1,
+   "escalation": 1,
+   "negative": 46
+  },
+  {
+   "business": "sme_merchant",
+   "count": 148,
+   "repeat": 3,
+   "escalation": 6,
+   "negative": 92
+  },
+  {
+   "business": "corporate",
+   "count": 13,
+   "repeat": 0,
+   "escalation": 2,
+   "negative": 4
+  }
+ ]
+}

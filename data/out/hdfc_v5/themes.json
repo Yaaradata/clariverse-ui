@@ -1,0 +1,6461 @@
+{
+ "scope": "hdfc_bank · on_topic · window",
+ "total_items": 12088,
+ "basis_items": 6861,
+ "weeks": [
+  "2026-10-26",
+  "2026-11-02",
+  "2026-11-09",
+  "2026-11-16",
+  "2026-11-23",
+  "2026-11-30"
+ ],
+ "themes": [
+  {
+   "id": "other",
+   "label": "Other",
+   "group": "Other",
+   "pillar": "experience",
+   "owner": "cx",
+   "owner_label": "CX",
+   "business": "retail_banking",
+   "definition": "Anything that fits no theme above.",
+   "count": 2005,
+   "count_group_companies": 0,
+   "primary_count": 2005,
+   "by_source": {
+    "playstore": 102,
+    "appstore": 5,
+    "x": 879,
+    "reddit": 1016,
+    "forum": 3
+   },
+   "by_business": {
+    "retail_banking": 1418,
+    "payments": 108,
+    "sme_merchant": 2,
+    "wealth": 3,
+    "cards": 439,
+    "loans": 35
+   },
+   "sentiment": {
+    "positive": 177,
+    "neutral": 1828,
+    "negative": 0
+   },
+   "share_negative": 0.0,
+   "escalation_count": 137,
+   "share_escalation": 6.8,
+   "repeat_count": 7,
+   "status_seeking_count": 13,
+   "promise_break_count": 29,
+   "closure_intent_count": 6,
+   "weekly": [
+    {
+     "week": "2026-10-26",
+     "count": 13,
+     "share": 19.93
+    },
+    {
+     "week": "2026-11-02",
+     "count": 96,
+     "share": 12.98
+    },
+    {
+     "week": "2026-11-09",
+     "count": 67,
+     "share": 14.45
+    },
+    {
+     "week": "2026-11-16",
+     "count": 48,
+     "share": 12.46
+    },
+    {
+     "week": "2026-11-23",
+     "count": 73,
+     "share": 19.1
+    },
+    {
+     "week": "2026-11-30",
+     "count": 595,
+     "share": 14.67
+    }
+   ],
+   "weekly_all": [
+    {
+     "week": "2026-10-26",
+     "count": 23
+    },
+    {
+     "week": "2026-11-02",
+     "count": 265
+    },
+    {
+     "week": "2026-11-09",
+     "count": 296
+    },
+    {
+     "week": "2026-11-16",
+     "count": 267
+    },
+    {
+     "week": "2026-11-23",
+     "count": 261
+    },
+    {
+     "week": "2026-11-30",
+     "count": 771
+    }
+   ],
+   "trend": {
+    "mode": "trend_within_window",
+    "method": "source_weighted",
+    "first_half": 204,
+    "second_half": 785,
+    "first_share": 13.69,
+    "second_share": 14.7,
+    "change_pct": 7.4,
+    "first_half_dates": "2026-11-01 to 2026-11-19",
+    "second_half_dates": "2026-11-20 to 2026-12-07"
+   },
+   "vs_baseline": null,
+   "trend_mode": "insufficient",
+   "basis_share": 49.3,
+   "rise_pct": null,
+   "first_seen": "2026-11-01T07:11:56+05:30",
+   "latest": "2026-12-07T23:26:10+05:30",
+   "rung": "Voice",
+   "exemplars": [
+    "x:2127688676180435359",
+    "x:2127659166781341914",
+    "reddit:comment:19t9ps7x4xmci",
+    "reddit:1xoqpgc",
+    "playstore:1a61037d-19b3-4bb0-b7f5-f550f745a4f0"
+   ],
+   "last_day_count": 122,
+   "score": 0,
+   "status": "watching",
+   "action": "Route with evidence"
+  },
+  {
+   "id": "app_praise",
+   "label": "Where customers praise us: quick, easy app journeys",
+   "group": "App and digital",
+   "pillar": "experience",
+   "owner": "digital",
+   "owner_label": "Digital",
+   "business": "retail_banking",
+   "definition": "Positive app reviews: easy, fast, useful, smooth.",
+   "count": 1999,
+   "count_group_companies": 0,
+   "primary_count": 1999,
+   "by_source": {
+    "playstore": 1951,
+    "appstore": 48
+   },
+   "by_business": {
+    "payments": 1225,
+    "retail_banking": 488,
+    "sme_merchant": 29,
+    "wealth": 238,
+    "loans": 13,
+    "cards": 4,
+    "corporate": 2
+   },
+   "sentiment": {
+    "positive": 1999,
+    "neutral": 0,
+    "negative": 0
+   },
+   "share_negative": 0.0,
+   "escalation_count": 0,
+   "share_escalation": 0.0,
+   "repeat_count": 2,
+   "status_seeking_count": 0,
+   "promise_break_count": 1,
+   "closure_intent_count": 0,
+   "weekly": [
+    {
+     "week": "2026-10-26",
+     "count": 67,
+     "share": 29.25
+    },
+    {
+     "week": "2026-11-02",
+     "count": 330,
+     "share": 24.15
+    },
+    {
+     "week": "2026-11-09",
+     "count": 271,
+     "share": 27.07
+    },
+    {
+     "week": "2026-11-16",
+     "count": 434,
+     "share": 30.6
+    },
+    {
+     "week": "2026-11-23",
+     "count": 376,
+     "share": 32.95
+    },
+    {
+     "week": "2026-11-30",
+     "count": 473,
+     "share": 30.87
+    }
+   ],
+   "weekly_all": [
+    {
+     "week": "2026-10-26",
+     "count": 67
+    },
+    {
+     "week": "2026-11-02",
+     "count": 331
+    },
+    {
+     "week": "2026-11-09",
+     "count": 273
+    },
+    {
+     "week": "2026-11-16",
+     "count": 437
+    },
+    {
+     "week": "2026-11-23",
+     "count": 379
+    },
+    {
+     "week": "2026-11-30",
+     "count": 475
+    }
+   ],
+   "trend": {
+    "mode": "trend_within_window",
+    "method": "source_weighted",
+    "first_half": 897,
+    "second_half": 1091,
+    "first_share": 26.43,
+    "second_share": 31.43,
+    "change_pct": 18.9,
+    "first_half_dates": "2026-11-01 to 2026-11-19",
+    "second_half_dates": "2026-11-20 to 2026-12-07"
+   },
+   "vs_baseline": null,
+   "trend_mode": "trend_within_window",
+   "basis_share": 99.4,
+   "rise_pct": 18.9,
+   "first_seen": "2026-11-01T06:28:59+05:30",
+   "latest": "2026-12-07T15:35:45+05:30",
+   "rung": "Voice",
+   "exemplars": [
+    "playstore:9776720b-5d67-4746-8f7f-d989540a7a48",
+    "playstore:5d39797e-8fb6-4da1-8d39-454f2249fcbb",
+    "appstore:14860828580",
+    "appstore:14843172752"
+   ],
+   "last_day_count": 37,
+   "score": 0,
+   "status": "improving",
+   "action": "Monitor"
+  },
+  {
+   "id": "general_dissatisfaction",
+   "label": "General dissatisfaction",
+   "group": "Other",
+   "pillar": "experience",
+   "owner": "cx",
+   "owner_label": "CX",
+   "business": "retail_banking",
+   "definition": "Negative without a specific issue: 'worst bank', 'pathetic service'.",
+   "count": 1522,
+   "count_group_companies": 0,
+   "primary_count": 1522,
+   "by_source": {
+    "playstore": 725,
+    "appstore": 40,
+    "x": 343,
+    "reddit": 411,
+    "forum": 3
+   },
+   "by_business": {
+    "retail_banking": 886,
+    "payments": 364,
+    "wealth": 12,
+    "loans": 43,
+    "cards": 191,
+    "sme_merchant": 25,
+    "corporate": 1
+   },
+   "sentiment": {
+    "positive": 0,
+    "neutral": 0,
+    "negative": 1522
+   },
+   "share_negative": 100.0,
+   "escalation_count": 93,
+   "share_escalation": 6.1,
+   "repeat_count": 57,
+   "status_seeking_count": 28,
+   "promise_break_count": 66,
+   "closure_intent_count": 3,
+   "weekly": [
+    {
+     "week": "2026-10-26",
+     "count": 34,
+     "share": 14.31
+    },
+    {
+     "week": "2026-11-02",
+     "count": 224,
+     "share": 17.78
+    },
+    {
+     "week": "2026-11-09",
+     "count": 139,
+     "share": 16.76
+    },
+    {
+     "week": "2026-11-16",
+     "count": 158,
+     "share": 15.02
+    },
+    {
+     "week": "2026-11-23",
+     "count": 125,
+     "share": 15.67
+    },
+    {
+     "week": "2026-11-30",
+     "count": 383,
+     "share": 15.54
+    }
+   ],
+   "weekly_all": [
+    {
+     "week": "2026-10-26",
+     "count": 39
+    },
+    {
+     "week": "2026-11-02",
+     "count": 294
+    },
+    {
+     "week": "2026-11-09",
+     "count": 229
+    },
+    {
+     "week": "2026-11-16",
+     "count": 268
+    },
+    {
+     "week": "2026-11-23",
+     "count": 190
+    },
+    {
+     "week": "2026-11-30",
+     "count": 447
+    }
+   ],
+   "trend": {
+    "mode": "trend_within_window",
+    "method": "source_weighted",
+    "first_half": 482,
+    "second_half": 625,
+    "first_share": 16.78,
+    "second_share": 15.49,
+    "change_pct": -7.7,
+    "first_half_dates": "2026-11-01 to 2026-11-19",
+    "second_half_dates": "2026-11-20 to 2026-12-07"
+   },
+   "vs_baseline": null,
+   "trend_mode": "trend_within_window",
+   "basis_share": 72.7,
+   "rise_pct": -7.7,
+   "first_seen": "2026-11-01T06:02:53+05:30",
+   "latest": "2026-12-07T23:47:52+05:30",
+   "rung": "Voice",
+   "exemplars": [
+    "reddit:1ya8o5u",
+    "reddit:comment:19tcxlwbezdoj",
+    "x:2126302215929545002",
+    "x:2127667790513680618",
+    "playstore:3f63c575-0c7a-4402-a380-b805ee07f521"
+   ],
+   "last_day_count": 55,
+   "score": 0,
+   "status": "watching",
+   "action": "Route with evidence"
+  },
+  {
+   "id": "card_eligibility_upgrade",
+   "label": "Card eligibility, upgrade and LTF requests",
+   "group": "Cards",
+   "pillar": "experience",
+   "owner": "cards",
+   "owner_label": "Cards",
+   "business": "cards",
+   "definition": "Eligibility criteria (Infinia, DCB), upgrade paths, lifetime-free requests, pre-approved offers.",
+   "count": 1258,
+   "count_group_companies": 0,
+   "primary_count": 883,
+   "by_source": {
+    "playstore": 15,
+    "appstore": 1,
+    "x": 41,
+    "reddit": 1201
+   },
+   "by_business": {
+    "retail_banking": 10,
+    "payments": 11,
+    "cards": 1222,
+    "loans": 14,
+    "wealth": 1
+   },
+   "sentiment": {
+    "positive": 328,
+    "neutral": 538,
+    "negative": 392
+   },
+   "share_negative": 31.2,
+   "escalation_count": 54,
+   "share_escalation": 4.3,
+   "repeat_count": 21,
+   "status_seeking_count": 63,
+   "promise_break_count": 186,
+   "closure_intent_count": 48,
+   "weekly": [
+    {
+     "week": "2026-10-26",
+     "count": 1,
+     "share": 1.76
+    },
+    {
+     "week": "2026-11-02",
+     "count": 11,
+     "share": 1.4
+    },
+    {
+     "week": "2026-11-09",
+     "count": 10,
+     "share": 2.27
+    },
+    {
+     "week": "2026-11-16",
+     "count": 6,
+     "share": 1.07
+    },
+    {
+     "week": "2026-11-23",
+     "count": 6,
+     "share": 0.78
+    },
+    {
+     "week": "2026-11-30",
+     "count": 21,
+     "share": 0.56
+    }
+   ],
+   "weekly_all": [
+    {
+     "week": "2026-10-26",
+     "count": 14
+    },
+    {
+     "week": "2026-11-02",
+     "count": 177
+    },
+    {
+     "week": "2026-11-09",
+     "count": 342
+    },
+    {
+     "week": "2026-11-16",
+     "count": 239
+    },
+    {
+     "week": "2026-11-23",
+     "count": 208
+    },
+    {
+     "week": "2026-11-30",
+     "count": 251
+    }
+   ],
+   "trend": {
+    "mode": "trend_within_window",
+    "method": "source_weighted",
+    "first_half": 26,
+    "second_half": 31,
+    "first_share": 1.67,
+    "second_share": 0.67,
+    "change_pct": -59.7,
+    "first_half_dates": "2026-11-01 to 2026-11-19",
+    "second_half_dates": "2026-11-20 to 2026-12-07"
+   },
+   "vs_baseline": null,
+   "trend_mode": "insufficient",
+   "basis_share": 4.5,
+   "rise_pct": null,
+   "first_seen": "2026-11-01T11:13:32+05:30",
+   "latest": "2026-12-07T23:56:13+05:30",
+   "rung": "Voice",
+   "exemplars": [
+    "reddit:1y5xy5b",
+    "reddit:1ydgrm7",
+    "x:2122678096444997904",
+    "playstore:807daa80-bd78-484c-8883-b74f438e9bf0",
+    "x:2121844157300027877"
+   ],
+   "last_day_count": 27,
+   "score": 0,
+   "status": "watching",
+   "action": "Route with evidence"
+  },
+  {
+   "id": "app_speed_crash",
+   "label": "App speed, loading and crashes",
+   "group": "App and digital",
+   "pillar": "availability",
+   "owner": "digital",
+   "owner_label": "Digital",
+   "business": "retail_banking",
+   "definition": "App is slow, will not open, freezes, crashes or shows 'something went wrong'.",
+   "count": 1002,
+   "count_group_companies": 0,
+   "primary_count": 770,
+   "by_source": {
+    "playstore": 906,
+    "appstore": 35,
+    "x": 20,
+    "reddit": 40,
+    "forum": 1
+   },
+   "by_business": {
+    "cards": 42,
+    "retail_banking": 591,
+    "payments": 314,
+    "loans": 25,
+    "sme_merchant": 22,
+    "wealth": 8
+   },
+   "sentiment": {
+    "positive": 40,
+    "neutral": 74,
+    "negative": 888
+   },
+   "share_negative": 88.6,
+   "escalation_count": 7,
+   "share_escalation": 0.7,
+   "repeat_count": 69,
+   "status_seeking_count": 13,
+   "promise_break_count": 54,
+   "closure_intent_count": 7,
+   "weekly": [
+    {
+     "week": "2026-10-26",
+     "count": 50,
+     "share": 16.98
+    },
+    {
+     "week": "2026-11-02",
+     "count": 275,
+     "share": 17.39
+    },
+    {
+     "week": "2026-11-09",
+     "count": 146,
+     "share": 14.01
+    },
+    {
+     "week": "2026-11-16",
+     "count": 172,
+     "share": 13.5
+    },
+    {
+     "week": "2026-11-23",
+     "count": 109,
+     "share": 10.29
+    },
+    {
+     "week": "2026-11-30",
+     "count": 181,
+     "share": 11.57
+    }
+   ],
+   "weekly_all": [
+    {
+     "week": "2026-10-26",
+     "count": 50
+    },
+    {
+     "week": "2026-11-02",
+     "count": 294
+    },
+    {
+     "week": "2026-11-09",
+     "count": 155
+    },
+    {
+     "week": "2026-11-16",
+     "count": 178
+    },
+    {
+     "week": "2026-11-23",
+     "count": 114
+    },
+    {
+     "week": "2026-11-30",
+     "count": 191
+    }
+   ],
+   "trend": {
+    "mode": "trend_within_window",
+    "method": "source_weighted",
+    "first_half": 569,
+    "second_half": 384,
+    "first_share": 15.78,
+    "second_share": 11.62,
+    "change_pct": -26.3,
+    "first_half_dates": "2026-11-01 to 2026-11-19",
+    "second_half_dates": "2026-11-20 to 2026-12-07"
+   },
+   "vs_baseline": null,
+   "trend_mode": "trend_within_window",
+   "basis_share": 95.1,
+   "rise_pct": -26.3,
+   "first_seen": "2026-11-01T05:33:13+05:30",
+   "latest": "2026-12-07T17:22:06+05:30",
+   "rung": "Voice",
+   "exemplars": [
+    "playstore:d9c928de-b969-49d7-93a4-39795b2cdbdf",
+    "playstore:b3a23b54-9df8-40c3-9600-cdec572787a4",
+    "reddit:comment:19slfcawhvo79",
+    "reddit:1xoffo8",
+    "x:2129120990529786090"
+   ],
+   "last_day_count": 20,
+   "score": 0,
+   "status": "watching",
+   "action": "Route with evidence"
+  },
+  {
+   "id": "rewards_value",
+   "label": "Rewards value, devaluation and caps",
+   "group": "Cards",
+   "pillar": "experience",
+   "owner": "cards",
+   "owner_label": "Cards",
+   "business": "cards",
+   "definition": "Reward-point value, devaluation, SmartBuy caps, milestone and accelerated-reward changes, spend criteria.",
+   "count": 807,
+   "count_group_companies": 0,
+   "primary_count": 423,
+   "by_source": {
+    "playstore": 17,
+    "appstore": 1,
+    "x": 46,
+    "reddit": 743
+   },
+   "by_business": {
+    "retail_banking": 2,
+    "cards": 748,
+    "payments": 6,
+    "wealth": 28,
+    "loans": 6,
+    "sme_merchant": 17
+   },
+   "sentiment": {
+    "positive": 340,
+    "neutral": 232,
+    "negative": 235
+   },
+   "share_negative": 29.1,
+   "escalation_count": 12,
+   "share_escalation": 1.5,
+   "repeat_count": 15,
+   "status_seeking_count": 42,
+   "promise_break_count": 78,
+   "closure_intent_count": 20,
+   "weekly": [
+    {
+     "week": "2026-10-26",
+     "count": 0,
+     "share": 0.0
+    },
+    {
+     "week": "2026-11-02",
+     "count": 11,
+     "share": 1.19
+    },
+    {
+     "week": "2026-11-09",
+     "count": 8,
+     "share": 1.22
+    },
+    {
+     "week": "2026-11-16",
+     "count": 7,
+     "share": 1.97
+    },
+    {
+     "week": "2026-11-23",
+     "count": 6,
+     "share": 1.05
+    },
+    {
+     "week": "2026-11-30",
+     "count": 27,
+     "share": 0.7
+    }
+   ],
+   "weekly_all": [
+    {
+     "week": "2026-10-26",
+     "count": 6
+    },
+    {
+     "week": "2026-11-02",
+     "count": 131
+    },
+    {
+     "week": "2026-11-09",
+     "count": 181
+    },
+    {
+     "week": "2026-11-16",
+     "count": 177
+    },
+    {
+     "week": "2026-11-23",
+     "count": 116
+    },
+    {
+     "week": "2026-11-30",
+     "count": 162
+    }
+   ],
+   "trend": {
+    "mode": "trend_within_window",
+    "method": "source_weighted",
+    "first_half": 24,
+    "second_half": 40,
+    "first_share": 1.26,
+    "second_share": 0.8,
+    "change_pct": -36.3,
+    "first_half_dates": "2026-11-01 to 2026-11-19",
+    "second_half_dates": "2026-11-20 to 2026-12-07"
+   },
+   "vs_baseline": null,
+   "trend_mode": "insufficient",
+   "basis_share": 7.9,
+   "rise_pct": null,
+   "first_seen": "2026-11-01T08:25:48+05:30",
+   "latest": "2026-12-07T23:56:13+05:30",
+   "rung": "Voice",
+   "exemplars": [
+    "reddit:1xtqy16",
+    "reddit:1xv6jvi",
+    "playstore:260692d4-ed63-47ef-b7d4-1bd60784edd7",
+    "playstore:3ea135cc-da9a-420d-bef1-84580909ae83",
+    "x:2123311946623750203"
+   ],
+   "last_day_count": 34,
+   "score": 0,
+   "status": "watching",
+   "action": "Route with evidence"
+  },
+  {
+   "id": "product_advice",
+   "label": "Product questions and advice-seeking",
+   "group": "Other",
+   "pillar": "experience",
+   "owner": "product",
+   "owner_label": "Product",
+   "business": "retail_banking",
+   "definition": "Neutral questions and comparisons: which card, is this worth it, how to apply.",
+   "count": 620,
+   "count_group_companies": 0,
+   "primary_count": 620,
+   "by_source": {
+    "playstore": 2,
+    "x": 144,
+    "reddit": 474
+   },
+   "by_business": {
+    "payments": 8,
+    "retail_banking": 386,
+    "cards": 213,
+    "loans": 12,
+    "sme_merchant": 1
+   },
+   "sentiment": {
+    "positive": 80,
+    "neutral": 540,
+    "negative": 0
+   },
+   "share_negative": 0.0,
+   "escalation_count": 29,
+   "share_escalation": 4.7,
+   "repeat_count": 0,
+   "status_seeking_count": 13,
+   "promise_break_count": 49,
+   "closure_intent_count": 2,
+   "weekly": [
+    {
+     "week": "2026-10-26",
+     "count": 0,
+     "share": 0.0
+    },
+    {
+     "week": "2026-11-02",
+     "count": 14,
+     "share": 2.11
+    },
+    {
+     "week": "2026-11-09",
+     "count": 11,
+     "share": 2.72
+    },
+    {
+     "week": "2026-11-16",
+     "count": 3,
+     "share": 1.09
+    },
+    {
+     "week": "2026-11-23",
+     "count": 5,
+     "share": 1.64
+    },
+    {
+     "week": "2026-11-30",
+     "count": 96,
+     "share": 2.19
+    }
+   ],
+   "weekly_all": [
+    {
+     "week": "2026-10-26",
+     "count": 3
+    },
+    {
+     "week": "2026-11-02",
+     "count": 83
+    },
+    {
+     "week": "2026-11-09",
+     "count": 131
+    },
+    {
+     "week": "2026-11-16",
+     "count": 110
+    },
+    {
+     "week": "2026-11-23",
+     "count": 79
+    },
+    {
+     "week": "2026-11-30",
+     "count": 181
+    }
+   ],
+   "trend": {
+    "mode": "trend_within_window",
+    "method": "source_weighted",
+    "first_half": 28,
+    "second_half": 118,
+    "first_share": 2.15,
+    "second_share": 2.12,
+    "change_pct": -1.1,
+    "first_half_dates": "2026-11-01 to 2026-11-19",
+    "second_half_dates": "2026-11-20 to 2026-12-07"
+   },
+   "vs_baseline": null,
+   "trend_mode": "insufficient",
+   "basis_share": 23.5,
+   "rise_pct": null,
+   "first_seen": "2026-11-01T17:28:34+05:30",
+   "latest": "2026-12-07T23:47:53+05:30",
+   "rung": "Voice",
+   "exemplars": [
+    "reddit:1y5790t",
+    "reddit:1y6off7",
+    "x:2128334208125050961",
+    "x:2127672860449943774",
+    "playstore:aa31e3d5-abda-44b7-9f3a-c45bbd6d5719"
+   ],
+   "last_day_count": 33,
+   "score": 0,
+   "status": "watching",
+   "action": "Route with evidence"
+  },
+  {
+   "id": "login_mpin",
+   "label": "Login, MPIN and registration",
+   "group": "App and digital",
+   "pillar": "availability",
+   "owner": "digital",
+   "owner_label": "Digital",
+   "business": "retail_banking",
+   "definition": "Cannot log in, register or verify; MPIN, password, OTP or SMS verification, device binding, forced re-registration.",
+   "count": 582,
+   "count_group_companies": 0,
+   "primary_count": 532,
+   "by_source": {
+    "playstore": 361,
+    "appstore": 21,
+    "x": 85,
+    "reddit": 113,
+    "forum": 2
+   },
+   "by_business": {
+    "retail_banking": 330,
+    "payments": 108,
+    "cards": 114,
+    "wealth": 6,
+    "sme_merchant": 9,
+    "loans": 15
+   },
+   "sentiment": {
+    "positive": 26,
+    "neutral": 106,
+    "negative": 450
+   },
+   "share_negative": 77.3,
+   "escalation_count": 27,
+   "share_escalation": 4.6,
+   "repeat_count": 70,
+   "status_seeking_count": 18,
+   "promise_break_count": 46,
+   "closure_intent_count": 4,
+   "weekly": [
+    {
+     "week": "2026-10-26",
+     "count": 18,
+     "share": 7.23
+    },
+    {
+     "week": "2026-11-02",
+     "count": 122,
+     "share": 8.6
+    },
+    {
+     "week": "2026-11-09",
+     "count": 59,
+     "share": 6.17
+    },
+    {
+     "week": "2026-11-16",
+     "count": 59,
+     "share": 4.61
+    },
+    {
+     "week": "2026-11-23",
+     "count": 63,
+     "share": 6.81
+    },
+    {
+     "week": "2026-11-30",
+     "count": 137,
+     "share": 6.58
+    }
+   ],
+   "weekly_all": [
+    {
+     "week": "2026-10-26",
+     "count": 20
+    },
+    {
+     "week": "2026-11-02",
+     "count": 155
+    },
+    {
+     "week": "2026-11-09",
+     "count": 83
+    },
+    {
+     "week": "2026-11-16",
+     "count": 80
+    },
+    {
+     "week": "2026-11-23",
+     "count": 81
+    },
+    {
+     "week": "2026-11-30",
+     "count": 153
+    }
+   ],
+   "trend": {
+    "mode": "trend_within_window",
+    "method": "source_weighted",
+    "first_half": 234,
+    "second_half": 232,
+    "first_share": 7.16,
+    "second_share": 6.44,
+    "change_pct": -10.1,
+    "first_half_dates": "2026-11-01 to 2026-11-19",
+    "second_half_dates": "2026-11-20 to 2026-12-07"
+   },
+   "vs_baseline": null,
+   "trend_mode": "trend_within_window",
+   "basis_share": 80.1,
+   "rise_pct": -10.1,
+   "first_seen": "2026-11-01T05:37:18+05:30",
+   "latest": "2026-12-07T19:26:29+05:30",
+   "rung": "Repeat",
+   "exemplars": [
+    "reddit:comment:19s52muf3rhs4",
+    "x:2118685108119191827",
+    "playstore:d9c928de-b969-49d7-93a4-39795b2cdbdf",
+    "playstore:7c10a260-62e7-4afa-9725-5726fe66be6c",
+    "reddit:1y1u90a"
+   ],
+   "last_day_count": 10,
+   "score": 0,
+   "status": "watching",
+   "action": "Route with evidence"
+  },
+  {
+   "id": "card_variant_migration",
+   "label": "Card variant migration and forced upgrade",
+   "group": "Cards",
+   "pillar": "experience",
+   "owner": "cards",
+   "owner_label": "Cards",
+   "business": "cards",
+   "definition": "Card variants phased out or converted (Swiggy HDFC, Tata Neu, co-brand changes); forced upgrade or downgrade.",
+   "count": 502,
+   "count_group_companies": 0,
+   "primary_count": 439,
+   "by_source": {
+    "playstore": 1,
+    "x": 22,
+    "reddit": 479
+   },
+   "by_business": {
+    "payments": 1,
+    "cards": 501
+   },
+   "sentiment": {
+    "positive": 125,
+    "neutral": 212,
+    "negative": 165
+   },
+   "share_negative": 32.9,
+   "escalation_count": 26,
+   "share_escalation": 5.2,
+   "repeat_count": 10,
+   "status_seeking_count": 21,
+   "promise_break_count": 68,
+   "closure_intent_count": 28,
+   "weekly": [
+    {
+     "week": "2026-10-26",
+     "count": 0,
+     "share": 0.0
+    },
+    {
+     "week": "2026-11-02",
+     "count": 2,
+     "share": 0.3
+    },
+    {
+     "week": "2026-11-09",
+     "count": 6,
+     "share": 1.57
+    },
+    {
+     "week": "2026-11-16",
+     "count": 1,
+     "share": 0.36
+    },
+    {
+     "week": "2026-11-23",
+     "count": 4,
+     "share": 1.31
+    },
+    {
+     "week": "2026-11-30",
+     "count": 9,
+     "share": 0.24
+    }
+   ],
+   "weekly_all": [
+    {
+     "week": "2026-10-26",
+     "count": 7
+    },
+    {
+     "week": "2026-11-02",
+     "count": 73
+    },
+    {
+     "week": "2026-11-09",
+     "count": 151
+    },
+    {
+     "week": "2026-11-16",
+     "count": 85
+    },
+    {
+     "week": "2026-11-23",
+     "count": 68
+    },
+    {
+     "week": "2026-11-30",
+     "count": 107
+    }
+   ],
+   "trend": {
+    "mode": "trend_within_window",
+    "method": "source_weighted",
+    "first_half": 8,
+    "second_half": 15,
+    "first_share": 0.63,
+    "second_share": 0.28,
+    "change_pct": -55.7,
+    "first_half_dates": "2026-11-01 to 2026-11-19",
+    "second_half_dates": "2026-11-20 to 2026-12-07"
+   },
+   "vs_baseline": null,
+   "trend_mode": "insufficient",
+   "basis_share": 4.6,
+   "rise_pct": null,
+   "first_seen": "2026-11-01T11:13:32+05:30",
+   "latest": "2026-12-07T20:59:31+05:30",
+   "rung": "Voice",
+   "exemplars": [
+    "reddit:1y5xy5b",
+    "reddit:1y1b69b",
+    "x:2125182332630085841",
+    "x:2129203259785294003",
+    "playstore:59615e3d-18b5-403e-a8ed-792087df1d46"
+   ],
+   "last_day_count": 11,
+   "score": 0,
+   "status": "watching",
+   "action": "Route with evidence"
+  },
+  {
+   "id": "reward_redemption",
+   "label": "Reward redemption and vouchers",
+   "group": "Cards",
+   "pillar": "experience",
+   "owner": "cards",
+   "owner_label": "Cards",
+   "business": "cards",
+   "definition": "Redeeming points, vouchers not available or not received, milestone vouchers pending.",
+   "count": 415,
+   "count_group_companies": 0,
+   "primary_count": 247,
+   "by_source": {
+    "playstore": 56,
+    "appstore": 2,
+    "x": 26,
+    "reddit": 331
+   },
+   "by_business": {
+    "payments": 8,
+    "cards": 386,
+    "retail_banking": 17,
+    "loans": 1,
+    "wealth": 2,
+    "sme_merchant": 1
+   },
+   "sentiment": {
+    "positive": 105,
+    "neutral": 155,
+    "negative": 155
+   },
+   "share_negative": 37.3,
+   "escalation_count": 5,
+   "share_escalation": 1.2,
+   "repeat_count": 11,
+   "status_seeking_count": 15,
+   "promise_break_count": 34,
+   "closure_intent_count": 9,
+   "weekly": [
+    {
+     "week": "2026-10-26",
+     "count": 2,
+     "share": 2.22
+    },
+    {
+     "week": "2026-11-02",
+     "count": 16,
+     "share": 1.54
+    },
+    {
+     "week": "2026-11-09",
+     "count": 18,
+     "share": 1.94
+    },
+    {
+     "week": "2026-11-16",
+     "count": 5,
+     "share": 0.43
+    },
+    {
+     "week": "2026-11-23",
+     "count": 9,
+     "share": 1.17
+    },
+    {
+     "week": "2026-11-30",
+     "count": 31,
+     "share": 1.53
+    }
+   ],
+   "weekly_all": [
+    {
+     "week": "2026-10-26",
+     "count": 7
+    },
+    {
+     "week": "2026-11-02",
+     "count": 81
+    },
+    {
+     "week": "2026-11-09",
+     "count": 96
+    },
+    {
+     "week": "2026-11-16",
+     "count": 72
+    },
+    {
+     "week": "2026-11-23",
+     "count": 56
+    },
+    {
+     "week": "2026-11-30",
+     "count": 90
+    }
+   ],
+   "trend": {
+    "mode": "trend_within_window",
+    "method": "source_weighted",
+    "first_half": 40,
+    "second_half": 44,
+    "first_share": 1.53,
+    "second_share": 1.19,
+    "change_pct": -21.9,
+    "first_half_dates": "2026-11-01 to 2026-11-19",
+    "second_half_dates": "2026-11-20 to 2026-12-07"
+   },
+   "vs_baseline": null,
+   "trend_mode": "insufficient",
+   "basis_share": 20.2,
+   "rise_pct": null,
+   "first_seen": "2026-11-01T07:45:37+05:30",
+   "latest": "2026-12-07T23:31:53+05:30",
+   "rung": "RBI Ombudsman",
+   "exemplars": [
+    "reddit:comment:19s8ew1rtxays",
+    "reddit:1ybr2yj",
+    "playstore:260692d4-ed63-47ef-b7d4-1bd60784edd7",
+    "x:2119638665194570207",
+    "x:2116782877606285423"
+   ],
+   "last_day_count": 13,
+   "score": 0,
+   "status": "watching",
+   "action": "Set a new date"
+  },
+  {
+   "id": "complaint_handling",
+   "label": "Complaints closed without resolution",
+   "group": "Service",
+   "pillar": "experience",
+   "owner": "cx",
+   "owner_label": "CX",
+   "business": "retail_banking",
+   "definition": "Complaints or tickets closed without a fix, generic replies, having to repeat the complaint, DMs with no outcome.",
+   "count": 366,
+   "count_group_companies": 0,
+   "primary_count": 131,
+   "by_source": {
+    "playstore": 65,
+    "appstore": 4,
+    "x": 195,
+    "reddit": 99,
+    "forum": 3
+   },
+   "by_business": {
+    "payments": 50,
+    "retail_banking": 175,
+    "sme_merchant": 9,
+    "loans": 28,
+    "cards": 103,
+    "wealth": 1
+   },
+   "sentiment": {
+    "positive": 23,
+    "neutral": 105,
+    "negative": 238
+   },
+   "share_negative": 65.0,
+   "escalation_count": 110,
+   "share_escalation": 30.1,
+   "repeat_count": 30,
+   "status_seeking_count": 23,
+   "promise_break_count": 65,
+   "closure_intent_count": 1,
+   "weekly": [
+    {
+     "week": "2026-10-26",
+     "count": 7,
+     "share": 3.99
+    },
+    {
+     "week": "2026-11-02",
+     "count": 30,
+     "share": 3.41
+    },
+    {
+     "week": "2026-11-09",
+     "count": 19,
+     "share": 3.27
+    },
+    {
+     "week": "2026-11-16",
+     "count": 13,
+     "share": 1.56
+    },
+    {
+     "week": "2026-11-23",
+     "count": 13,
+     "share": 2.55
+    },
+    {
+     "week": "2026-11-30",
+     "count": 163,
+     "share": 4.47
+    }
+   ],
+   "weekly_all": [
+    {
+     "week": "2026-10-26",
+     "count": 8
+    },
+    {
+     "week": "2026-11-02",
+     "count": 46
+    },
+    {
+     "week": "2026-11-09",
+     "count": 43
+    },
+    {
+     "week": "2026-11-16",
+     "count": 37
+    },
+    {
+     "week": "2026-11-23",
+     "count": 33
+    },
+    {
+     "week": "2026-11-30",
+     "count": 178
+    }
+   ],
+   "trend": {
+    "mode": "trend_within_window",
+    "method": "source_weighted",
+    "first_half": 64,
+    "second_half": 200,
+    "first_share": 3.19,
+    "second_share": 3.96,
+    "change_pct": 24.0,
+    "first_half_dates": "2026-11-01 to 2026-11-19",
+    "second_half_dates": "2026-11-20 to 2026-12-07"
+   },
+   "vs_baseline": null,
+   "trend_mode": "trend_within_window",
+   "basis_share": 72.1,
+   "rise_pct": 24.0,
+   "first_seen": "2026-11-01T07:45:37+05:30",
+   "latest": "2026-12-07T22:26:10+05:30",
+   "rung": "RBI Ombudsman",
+   "exemplars": [
+    "reddit:1y4cvy3",
+    "reddit:comment:19seuy5z6lk2s",
+    "x:2121148437228089345",
+    "playstore:27c48401-4646-4aaf-b33e-677bd2accfcd",
+    "playstore:5bc0aece-5efa-4a99-9028-20b6df83db7c"
+   ],
+   "last_day_count": 21,
+   "score": 114.28,
+   "status": "needs_you",
+   "action": "Update and close"
+  },
+  {
+   "id": "branch_service",
+   "label": "Branch service and staff behaviour",
+   "group": "Service",
+   "pillar": "experience",
+   "owner": "retail",
+   "owner_label": "Retail",
+   "business": "retail_banking",
+   "definition": "Branch visits, staff behaviour, rudeness, being sent to the home branch.",
+   "count": 361,
+   "count_group_companies": 0,
+   "primary_count": 164,
+   "by_source": {
+    "playstore": 29,
+    "appstore": 1,
+    "x": 219,
+    "reddit": 105,
+    "forum": 7
+   },
+   "by_business": {
+    "payments": 11,
+    "wealth": 12,
+    "loans": 38,
+    "retail_banking": 243,
+    "sme_merchant": 10,
+    "cards": 47
+   },
+   "sentiment": {
+    "positive": 39,
+    "neutral": 123,
+    "negative": 199
+   },
+   "share_negative": 55.1,
+   "escalation_count": 69,
+   "share_escalation": 19.1,
+   "repeat_count": 10,
+   "status_seeking_count": 20,
+   "promise_break_count": 43,
+   "closure_intent_count": 7,
+   "weekly": [
+    {
+     "week": "2026-10-26",
+     "count": 1,
+     "share": 0.46
+    },
+    {
+     "week": "2026-11-02",
+     "count": 33,
+     "share": 4.27
+    },
+    {
+     "week": "2026-11-09",
+     "count": 13,
+     "share": 2.67
+    },
+    {
+     "week": "2026-11-16",
+     "count": 16,
+     "share": 3.29
+    },
+    {
+     "week": "2026-11-23",
+     "count": 9,
+     "share": 1.77
+    },
+    {
+     "week": "2026-11-30",
+     "count": 156,
+     "share": 3.87
+    }
+   ],
+   "weekly_all": [
+    {
+     "week": "2026-10-26",
+     "count": 6
+    },
+    {
+     "week": "2026-11-02",
+     "count": 49
+    },
+    {
+     "week": "2026-11-09",
+     "count": 27
+    },
+    {
+     "week": "2026-11-16",
+     "count": 39
+    },
+    {
+     "week": "2026-11-23",
+     "count": 41
+    },
+    {
+     "week": "2026-11-30",
+     "count": 167
+    }
+   ],
+   "trend": {
+    "mode": "trend_within_window",
+    "method": "source_weighted",
+    "first_half": 61,
+    "second_half": 194,
+    "first_share": 3.65,
+    "second_share": 3.69,
+    "change_pct": 1.3,
+    "first_half_dates": "2026-11-01 to 2026-11-19",
+    "second_half_dates": "2026-11-20 to 2026-12-07"
+   },
+   "vs_baseline": null,
+   "trend_mode": "trend_within_window",
+   "basis_share": 70.6,
+   "rise_pct": 1.3,
+   "first_seen": "2026-11-01T16:08:48+05:30",
+   "latest": "2026-12-07T21:38:05+05:30",
+   "rung": "Repeat",
+   "exemplars": [
+    "x:2120594988245692471",
+    "reddit:comment:19sbcjcttgk76",
+    "reddit:1xkzx43",
+    "x:2119260889895559322",
+    "playstore:2f21546c-90bb-4d7c-b613-a0ad874c6fb7"
+   ],
+   "last_day_count": 32,
+   "score": 5.59,
+   "status": "this_week",
+   "action": "Route with evidence"
+  },
+  {
+   "id": "closure_requests",
+   "label": "Account and card closure requests",
+   "group": "Service",
+   "pillar": "experience",
+   "owner": "operations",
+   "owner_label": "Operations",
+   "business": "retail_banking",
+   "definition": "Difficulty closing a card, account or loan; closure pending; charges after closure.",
+   "count": 322,
+   "count_group_companies": 0,
+   "primary_count": 152,
+   "by_source": {
+    "playstore": 16,
+    "appstore": 3,
+    "x": 67,
+    "reddit": 234,
+    "forum": 2
+   },
+   "by_business": {
+    "loans": 32,
+    "payments": 11,
+    "sme_merchant": 2,
+    "retail_banking": 64,
+    "cards": 211,
+    "wealth": 2
+   },
+   "sentiment": {
+    "positive": 55,
+    "neutral": 139,
+    "negative": 128
+   },
+   "share_negative": 39.8,
+   "escalation_count": 28,
+   "share_escalation": 8.7,
+   "repeat_count": 11,
+   "status_seeking_count": 12,
+   "promise_break_count": 38,
+   "closure_intent_count": 102,
+   "weekly": [
+    {
+     "week": "2026-10-26",
+     "count": 2,
+     "share": 0.69
+    },
+    {
+     "week": "2026-11-02",
+     "count": 5,
+     "share": 0.54
+    },
+    {
+     "week": "2026-11-09",
+     "count": 11,
+     "share": 2.53
+    },
+    {
+     "week": "2026-11-16",
+     "count": 4,
+     "share": 1.19
+    },
+    {
+     "week": "2026-11-23",
+     "count": 5,
+     "share": 0.71
+    },
+    {
+     "week": "2026-11-30",
+     "count": 56,
+     "share": 1.54
+    }
+   ],
+   "weekly_all": [
+    {
+     "week": "2026-10-26",
+     "count": 4
+    },
+    {
+     "week": "2026-11-02",
+     "count": 44
+    },
+    {
+     "week": "2026-11-09",
+     "count": 73
+    },
+    {
+     "week": "2026-11-16",
+     "count": 55
+    },
+    {
+     "week": "2026-11-23",
+     "count": 42
+    },
+    {
+     "week": "2026-11-30",
+     "count": 93
+    }
+   ],
+   "trend": {
+    "mode": "trend_within_window",
+    "method": "source_weighted",
+    "first_half": 20,
+    "second_half": 68,
+    "first_share": 1.17,
+    "second_share": 1.39,
+    "change_pct": 19.5,
+    "first_half_dates": "2026-11-01 to 2026-11-19",
+    "second_half_dates": "2026-11-20 to 2026-12-07"
+   },
+   "vs_baseline": null,
+   "trend_mode": "insufficient",
+   "basis_share": 27.3,
+   "rise_pct": null,
+   "first_seen": "2026-11-01T12:04:34+05:30",
+   "latest": "2026-12-07T19:17:27+05:30",
+   "rung": "RBI Ombudsman",
+   "exemplars": [
+    "x:2117278966298079363",
+    "reddit:comment:19sszih668ikh",
+    "reddit:1xsiizv",
+    "x:2126679651833802908",
+    "playstore:9b5dea6e-6955-41ba-b7b3-62de72f3c80f"
+   ],
+   "last_day_count": 11,
+   "score": 0,
+   "status": "watching",
+   "action": "Set a new date"
+  },
+  {
+   "id": "card_application",
+   "label": "Card application, rejection and verification",
+   "group": "Cards",
+   "pillar": "experience",
+   "owner": "cards",
+   "owner_label": "Cards",
+   "business": "cards",
+   "definition": "Applications rejected, stuck in verification, video KYC, document checks.",
+   "count": 315,
+   "count_group_companies": 0,
+   "primary_count": 144,
+   "by_source": {
+    "playstore": 4,
+    "appstore": 1,
+    "x": 27,
+    "reddit": 283
+   },
+   "by_business": {
+    "payments": 4,
+    "cards": 310,
+    "loans": 1
+   },
+   "sentiment": {
+    "positive": 38,
+    "neutral": 60,
+    "negative": 217
+   },
+   "share_negative": 68.9,
+   "escalation_count": 29,
+   "share_escalation": 9.2,
+   "repeat_count": 17,
+   "status_seeking_count": 31,
+   "promise_break_count": 64,
+   "closure_intent_count": 11,
+   "weekly": [
+    {
+     "week": "2026-10-26",
+     "count": 0,
+     "share": 0.0
+    },
+    {
+     "week": "2026-11-02",
+     "count": 5,
+     "share": 0.62
+    },
+    {
+     "week": "2026-11-09",
+     "count": 3,
+     "share": 0.78
+    },
+    {
+     "week": "2026-11-16",
+     "count": 2,
+     "share": 0.15
+    },
+    {
+     "week": "2026-11-23",
+     "count": 1,
+     "share": 0.33
+    },
+    {
+     "week": "2026-11-30",
+     "count": 20,
+     "share": 0.49
+    }
+   ],
+   "weekly_all": [
+    {
+     "week": "2026-10-26",
+     "count": 5
+    },
+    {
+     "week": "2026-11-02",
+     "count": 49
+    },
+    {
+     "week": "2026-11-09",
+     "count": 80
+    },
+    {
+     "week": "2026-11-16",
+     "count": 55
+    },
+    {
+     "week": "2026-11-23",
+     "count": 49
+    },
+    {
+     "week": "2026-11-30",
+     "count": 68
+    }
+   ],
+   "trend": {
+    "mode": "trend_within_window",
+    "method": "source_weighted",
+    "first_half": 10,
+    "second_half": 22,
+    "first_share": 0.59,
+    "second_share": 0.4,
+    "change_pct": -31.3,
+    "first_half_dates": "2026-11-01 to 2026-11-19",
+    "second_half_dates": "2026-11-20 to 2026-12-07"
+   },
+   "vs_baseline": null,
+   "trend_mode": "insufficient",
+   "basis_share": 10.2,
+   "rise_pct": null,
+   "first_seen": "2026-11-01T07:41:14+05:30",
+   "latest": "2026-12-07T20:59:31+05:30",
+   "rung": "Voice",
+   "exemplars": [
+    "reddit:1y89uhi",
+    "reddit:1y85h6w",
+    "x:2127999182619509181",
+    "x:2121113233021104428",
+    "playstore:807daa80-bd78-484c-8883-b74f438e9bf0"
+   ],
+   "last_day_count": 9,
+   "score": 0,
+   "status": "watching",
+   "action": "Route with evidence"
+  },
+  {
+   "id": "offers_deals",
+   "label": "Card offers and deals",
+   "group": "Other",
+   "pillar": "experience",
+   "owner": "cards",
+   "owner_label": "Cards",
+   "business": "cards",
+   "definition": "Merchant deals and discounts that mention HDFC cards (mostly promotional).",
+   "count": 308,
+   "count_group_companies": 0,
+   "primary_count": 53,
+   "by_source": {
+    "playstore": 2,
+    "x": 10,
+    "reddit": 296
+   },
+   "by_business": {
+    "payments": 4,
+    "cards": 282,
+    "retail_banking": 4,
+    "loans": 2,
+    "sme_merchant": 16
+   },
+   "sentiment": {
+    "positive": 194,
+    "neutral": 60,
+    "negative": 54
+   },
+   "share_negative": 17.5,
+   "escalation_count": 4,
+   "share_escalation": 1.3,
+   "repeat_count": 0,
+   "status_seeking_count": 4,
+   "promise_break_count": 12,
+   "closure_intent_count": 2,
+   "weekly": [
+    {
+     "week": "2026-10-26",
+     "count": 0,
+     "share": 0.0
+    },
+    {
+     "week": "2026-11-02",
+     "count": 1,
+     "share": 0.15
+    },
+    {
+     "week": "2026-11-09",
+     "count": 0,
+     "share": 0.0
+    },
+    {
+     "week": "2026-11-16",
+     "count": 2,
+     "share": 0.43
+    },
+    {
+     "week": "2026-11-23",
+     "count": 2,
+     "share": 0.41
+    },
+    {
+     "week": "2026-11-30",
+     "count": 5,
+     "share": 0.11
+    }
+   ],
+   "weekly_all": [
+    {
+     "week": "2026-10-26",
+     "count": 5
+    },
+    {
+     "week": "2026-11-02",
+     "count": 45
+    },
+    {
+     "week": "2026-11-09",
+     "count": 75
+    },
+    {
+     "week": "2026-11-16",
+     "count": 74
+    },
+    {
+     "week": "2026-11-23",
+     "count": 49
+    },
+    {
+     "week": "2026-11-30",
+     "count": 52
+    }
+   ],
+   "trend": {
+    "mode": "trend_within_window",
+    "method": "source_weighted",
+    "first_half": 2,
+    "second_half": 10,
+    "first_share": 0.11,
+    "second_share": 0.19,
+    "change_pct": 69.8,
+    "first_half_dates": "2026-11-01 to 2026-11-19",
+    "second_half_dates": "2026-11-20 to 2026-12-07"
+   },
+   "vs_baseline": null,
+   "trend_mode": "insufficient",
+   "basis_share": 3.9,
+   "rise_pct": null,
+   "first_seen": "2026-11-01T18:44:19+05:30",
+   "latest": "2026-12-07T18:03:25+05:30",
+   "rung": "Voice",
+   "exemplars": [
+    "reddit:1y5xy5b",
+    "x:2128721907239559231",
+    "reddit:comment:19sh718sxdghu",
+    "x:2125160142505378245",
+    "playstore:541f0141-4799-42d5-aa5a-15943ff294ab"
+   ],
+   "last_day_count": 8,
+   "score": 0,
+   "status": "watching",
+   "action": "Route with evidence"
+  },
+  {
+   "id": "care_unreachable",
+   "label": "Customer care unreachable or unhelpful",
+   "group": "Service",
+   "pillar": "availability",
+   "owner": "cx",
+   "owner_label": "CX",
+   "business": "retail_banking",
+   "definition": "Cannot reach phone banking or chat, long waits, IVR loops, unhelpful bot (EVA) or agents.",
+   "count": 272,
+   "count_group_companies": 0,
+   "primary_count": 115,
+   "by_source": {
+    "playstore": 41,
+    "appstore": 7,
+    "x": 109,
+    "reddit": 107,
+    "forum": 8
+   },
+   "by_business": {
+    "loans": 13,
+    "payments": 29,
+    "retail_banking": 125,
+    "cards": 100,
+    "sme_merchant": 5
+   },
+   "sentiment": {
+    "positive": 17,
+    "neutral": 94,
+    "negative": 161
+   },
+   "share_negative": 59.2,
+   "escalation_count": 26,
+   "share_escalation": 9.6,
+   "repeat_count": 17,
+   "status_seeking_count": 13,
+   "promise_break_count": 30,
+   "closure_intent_count": 8,
+   "weekly": [
+    {
+     "week": "2026-10-26",
+     "count": 1,
+     "share": 0.23
+    },
+    {
+     "week": "2026-11-02",
+     "count": 23,
+     "share": 2.72
+    },
+    {
+     "week": "2026-11-09",
+     "count": 12,
+     "share": 1.5
+    },
+    {
+     "week": "2026-11-16",
+     "count": 13,
+     "share": 1.84
+    },
+    {
+     "week": "2026-11-23",
+     "count": 16,
+     "share": 2.11
+    },
+    {
+     "week": "2026-11-30",
+     "count": 90,
+     "share": 2.51
+    }
+   ],
+   "weekly_all": [
+    {
+     "week": "2026-10-26",
+     "count": 4
+    },
+    {
+     "week": "2026-11-02",
+     "count": 43
+    },
+    {
+     "week": "2026-11-09",
+     "count": 29
+    },
+    {
+     "week": "2026-11-16",
+     "count": 43
+    },
+    {
+     "week": "2026-11-23",
+     "count": 35
+    },
+    {
+     "week": "2026-11-30",
+     "count": 107
+    }
+   ],
+   "trend": {
+    "mode": "trend_within_window",
+    "method": "source_weighted",
+    "first_half": 46,
+    "second_half": 118,
+    "first_share": 2.18,
+    "second_share": 2.42,
+    "change_pct": 11.1,
+    "first_half_dates": "2026-11-01 to 2026-11-19",
+    "second_half_dates": "2026-11-20 to 2026-12-07"
+   },
+   "vs_baseline": null,
+   "trend_mode": "trend_within_window",
+   "basis_share": 60.3,
+   "rise_pct": 11.1,
+   "first_seen": "2026-11-01T12:04:34+05:30",
+   "latest": "2026-12-07T19:54:57+05:30",
+   "rung": "RBI Ombudsman",
+   "exemplars": [
+    "reddit:comment:19seuy5z6lk2s",
+    "reddit:1ybqgl6",
+    "x:2117927612647432383",
+    "playstore:98d0e565-3818-46ec-91e6-fabacc0b4e1d",
+    "playstore:3ea135cc-da9a-420d-bef1-84580909ae83"
+   ],
+   "last_day_count": 11,
+   "score": 33.09,
+   "status": "this_week",
+   "action": "Route with evidence"
+  },
+  {
+   "id": "card_fees_charges",
+   "label": "Card fees and charges",
+   "group": "Cards",
+   "pillar": "experience",
+   "owner": "cards",
+   "owner_label": "Cards",
+   "business": "cards",
+   "definition": "Annual and renewal fees, late fees, finance charges, no-cost EMI charges on cards.",
+   "count": 269,
+   "count_group_companies": 0,
+   "primary_count": 100,
+   "by_source": {
+    "playstore": 4,
+    "x": 28,
+    "reddit": 237
+   },
+   "by_business": {
+    "payments": 4,
+    "cards": 259,
+    "loans": 5,
+    "sme_merchant": 1
+   },
+   "sentiment": {
+    "positive": 74,
+    "neutral": 103,
+    "negative": 92
+   },
+   "share_negative": 34.2,
+   "escalation_count": 17,
+   "share_escalation": 6.3,
+   "repeat_count": 3,
+   "status_seeking_count": 11,
+   "promise_break_count": 37,
+   "closure_intent_count": 9,
+   "weekly": [
+    {
+     "week": "2026-10-26",
+     "count": 1,
+     "share": 0.46
+    },
+    {
+     "week": "2026-11-02",
+     "count": 2,
+     "share": 0.3
+    },
+    {
+     "week": "2026-11-09",
+     "count": 2,
+     "share": 0.52
+    },
+    {
+     "week": "2026-11-16",
+     "count": 3,
+     "share": 0.79
+    },
+    {
+     "week": "2026-11-23",
+     "count": 2,
+     "share": 0.41
+    },
+    {
+     "week": "2026-11-30",
+     "count": 20,
+     "share": 0.49
+    }
+   ],
+   "weekly_all": [
+    {
+     "week": "2026-10-26",
+     "count": 3
+    },
+    {
+     "week": "2026-11-02",
+     "count": 36
+    },
+    {
+     "week": "2026-11-09",
+     "count": 56
+    },
+    {
+     "week": "2026-11-16",
+     "count": 65
+    },
+    {
+     "week": "2026-11-23",
+     "count": 43
+    },
+    {
+     "week": "2026-11-30",
+     "count": 59
+    }
+   ],
+   "trend": {
+    "mode": "trend_within_window",
+    "method": "source_weighted",
+    "first_half": 6,
+    "second_half": 26,
+    "first_share": 0.42,
+    "second_share": 0.49,
+    "change_pct": 16.0,
+    "first_half_dates": "2026-11-01 to 2026-11-19",
+    "second_half_dates": "2026-11-20 to 2026-12-07"
+   },
+   "vs_baseline": null,
+   "trend_mode": "insufficient",
+   "basis_share": 11.9,
+   "rise_pct": null,
+   "first_seen": "2026-11-01T08:25:48+05:30",
+   "latest": "2026-12-07T18:52:36+05:30",
+   "rung": "RBI Ombudsman",
+   "exemplars": [
+    "reddit:1xv6jvi",
+    "reddit:1ya6bi0",
+    "x:2129586263900758252",
+    "x:2125123662806442325",
+    "playstore:824d3121-e251-4b9f-94aa-b572d3eb7fc0"
+   ],
+   "last_day_count": 7,
+   "score": 0,
+   "status": "watching",
+   "action": "Route with evidence"
+  },
+  {
+   "id": "account_opening",
+   "label": "Account opening and product conversion",
+   "group": "Service",
+   "pillar": "experience",
+   "owner": "retail",
+   "owner_label": "Retail",
+   "business": "retail_banking",
+   "definition": "Opening savings or current accounts, pending opening, account variant conversion, minimum balance programmes.",
+   "count": 231,
+   "count_group_companies": 0,
+   "primary_count": 104,
+   "by_source": {
+    "playstore": 4,
+    "appstore": 1,
+    "x": 48,
+    "reddit": 176,
+    "forum": 2
+   },
+   "by_business": {
+    "retail_banking": 69,
+    "sme_merchant": 5,
+    "cards": 144,
+    "loans": 9,
+    "wealth": 1,
+    "payments": 3
+   },
+   "sentiment": {
+    "positive": 61,
+    "neutral": 78,
+    "negative": 92
+   },
+   "share_negative": 39.8,
+   "escalation_count": 15,
+   "share_escalation": 6.5,
+   "repeat_count": 3,
+   "status_seeking_count": 12,
+   "promise_break_count": 46,
+   "closure_intent_count": 7,
+   "weekly": [
+    {
+     "week": "2026-10-26",
+     "count": 0,
+     "share": 0.0
+    },
+    {
+     "week": "2026-11-02",
+     "count": 10,
+     "share": 1.32
+    },
+    {
+     "week": "2026-11-09",
+     "count": 4,
+     "share": 0.87
+    },
+    {
+     "week": "2026-11-16",
+     "count": 3,
+     "share": 0.8
+    },
+    {
+     "week": "2026-11-23",
+     "count": 5,
+     "share": 0.9
+    },
+    {
+     "week": "2026-11-30",
+     "count": 21,
+     "share": 0.47
+    }
+   ],
+   "weekly_all": [
+    {
+     "week": "2026-10-26",
+     "count": 3
+    },
+    {
+     "week": "2026-11-02",
+     "count": 39
+    },
+    {
+     "week": "2026-11-09",
+     "count": 49
+    },
+    {
+     "week": "2026-11-16",
+     "count": 37
+    },
+    {
+     "week": "2026-11-23",
+     "count": 31
+    },
+    {
+     "week": "2026-11-30",
+     "count": 57
+    }
+   ],
+   "trend": {
+    "mode": "trend_within_window",
+    "method": "source_weighted",
+    "first_half": 15,
+    "second_half": 40,
+    "first_share": 0.98,
+    "second_share": 0.75,
+    "change_pct": -22.8,
+    "first_half_dates": "2026-11-01 to 2026-11-19",
+    "second_half_dates": "2026-11-20 to 2026-12-07"
+   },
+   "vs_baseline": null,
+   "trend_mode": "insufficient",
+   "basis_share": 23.8,
+   "rise_pct": null,
+   "first_seen": "2026-11-01T21:33:46+05:30",
+   "latest": "2026-12-07T22:37:53+05:30",
+   "rung": "Voice",
+   "exemplars": [
+    "reddit:1xv1qt9",
+    "reddit:comment:19tbclpmai76r",
+    "x:2129158737701286258",
+    "x:2123815443492372845",
+    "playstore:5e436911-29f5-4c8e-aeab-97aea0fcfe65"
+   ],
+   "last_day_count": 15,
+   "score": 0,
+   "status": "watching",
+   "action": "Set a new date"
+  },
+  {
+   "id": "atm_debit_card",
+   "label": "Debit card and ATM",
+   "group": "Service",
+   "pillar": "availability",
+   "owner": "operations",
+   "owner_label": "Operations",
+   "business": "retail_banking",
+   "definition": "Debit card issues, ATM limits and failures, debit card variants.",
+   "count": 209,
+   "count_group_companies": 0,
+   "primary_count": 78,
+   "by_source": {
+    "playstore": 42,
+    "appstore": 3,
+    "x": 52,
+    "reddit": 112
+   },
+   "by_business": {
+    "cards": 167,
+    "payments": 13,
+    "retail_banking": 25,
+    "wealth": 2,
+    "sme_merchant": 1,
+    "loans": 1
+   },
+   "sentiment": {
+    "positive": 29,
+    "neutral": 85,
+    "negative": 95
+   },
+   "share_negative": 45.5,
+   "escalation_count": 8,
+   "share_escalation": 3.8,
+   "repeat_count": 5,
+   "status_seeking_count": 4,
+   "promise_break_count": 13,
+   "closure_intent_count": 1,
+   "weekly": [
+    {
+     "week": "2026-10-26",
+     "count": 2,
+     "share": 1.93
+    },
+    {
+     "week": "2026-11-02",
+     "count": 10,
+     "share": 1.07
+    },
+    {
+     "week": "2026-11-09",
+     "count": 13,
+     "share": 1.54
+    },
+    {
+     "week": "2026-11-16",
+     "count": 10,
+     "share": 1.06
+    },
+    {
+     "week": "2026-11-23",
+     "count": 4,
+     "share": 0.41
+    },
+    {
+     "week": "2026-11-30",
+     "count": 54,
+     "share": 1.94
+    }
+   ],
+   "weekly_all": [
+    {
+     "week": "2026-10-26",
+     "count": 2
+    },
+    {
+     "week": "2026-11-02",
+     "count": 28
+    },
+    {
+     "week": "2026-11-09",
+     "count": 35
+    },
+    {
+     "week": "2026-11-16",
+     "count": 40
+    },
+    {
+     "week": "2026-11-23",
+     "count": 19
+    },
+    {
+     "week": "2026-11-30",
+     "count": 76
+    }
+   ],
+   "trend": {
+    "mode": "trend_within_window",
+    "method": "source_weighted",
+    "first_half": 32,
+    "second_half": 65,
+    "first_share": 1.31,
+    "second_share": 1.51,
+    "change_pct": 14.8,
+    "first_half_dates": "2026-11-01 to 2026-11-19",
+    "second_half_dates": "2026-11-20 to 2026-12-07"
+   },
+   "vs_baseline": null,
+   "trend_mode": "insufficient",
+   "basis_share": 46.4,
+   "rise_pct": null,
+   "first_seen": "2026-11-01T11:47:13+05:30",
+   "latest": "2026-12-07T23:31:50+05:30",
+   "rung": "Voice",
+   "exemplars": [
+    "reddit:1y9u8ye",
+    "reddit:1xxrpxg",
+    "playstore:260692d4-ed63-47ef-b7d4-1bd60784edd7",
+    "x:2129586263900758252",
+    "playstore:60704417-5e9a-4aa8-b58b-0ac49e701c6e"
+   ],
+   "last_day_count": 9,
+   "score": 0,
+   "status": "watching",
+   "action": "Route with evidence"
+  },
+  {
+   "id": "rm_service",
+   "label": "Relationship manager service",
+   "group": "Service",
+   "pillar": "experience",
+   "owner": "rm",
+   "owner_label": "RM",
+   "business": "retail_banking",
+   "definition": "RM unreachable, RM changes, RM advice and conduct.",
+   "count": 205,
+   "count_group_companies": 0,
+   "primary_count": 105,
+   "by_source": {
+    "playstore": 7,
+    "appstore": 1,
+    "x": 76,
+    "reddit": 121
+   },
+   "by_business": {
+    "wealth": 5,
+    "retail_banking": 97,
+    "cards": 88,
+    "payments": 4,
+    "loans": 10,
+    "sme_merchant": 1
+   },
+   "sentiment": {
+    "positive": 32,
+    "neutral": 68,
+    "negative": 105
+   },
+   "share_negative": 51.2,
+   "escalation_count": 17,
+   "share_escalation": 8.3,
+   "repeat_count": 6,
+   "status_seeking_count": 7,
+   "promise_break_count": 33,
+   "closure_intent_count": 8,
+   "weekly": [
+    {
+     "week": "2026-10-26",
+     "count": 1,
+     "share": 1.76
+    },
+    {
+     "week": "2026-11-02",
+     "count": 10,
+     "share": 1.51
+    },
+    {
+     "week": "2026-11-09",
+     "count": 7,
+     "share": 1.3
+    },
+    {
+     "week": "2026-11-16",
+     "count": 7,
+     "share": 1.99
+    },
+    {
+     "week": "2026-11-23",
+     "count": 2,
+     "share": 0.21
+    },
+    {
+     "week": "2026-11-30",
+     "count": 48,
+     "share": 1.07
+    }
+   ],
+   "weekly_all": [
+    {
+     "week": "2026-10-26",
+     "count": 2
+    },
+    {
+     "week": "2026-11-02",
+     "count": 37
+    },
+    {
+     "week": "2026-11-09",
+     "count": 41
+    },
+    {
+     "week": "2026-11-16",
+     "count": 31
+    },
+    {
+     "week": "2026-11-23",
+     "count": 17
+    },
+    {
+     "week": "2026-11-30",
+     "count": 66
+    }
+   ],
+   "trend": {
+    "mode": "trend_within_window",
+    "method": "source_weighted",
+    "first_half": 23,
+    "second_half": 60,
+    "first_share": 1.65,
+    "second_share": 1.14,
+    "change_pct": -31.1,
+    "first_half_dates": "2026-11-01 to 2026-11-19",
+    "second_half_dates": "2026-11-20 to 2026-12-07"
+   },
+   "vs_baseline": null,
+   "trend_mode": "insufficient",
+   "basis_share": 40.5,
+   "rise_pct": null,
+   "first_seen": "2026-11-01T13:17:36+05:30",
+   "latest": "2026-12-07T21:10:21+05:30",
+   "rung": "Grievance",
+   "exemplars": [
+    "reddit:1ydgrm7",
+    "reddit:1y5be3c",
+    "x:2118913093900423618",
+    "x:2118713318877896929",
+    "playstore:d28e1e62-c29e-4539-b0c6-47e1c433e415"
+   ],
+   "last_day_count": 11,
+   "score": 0,
+   "status": "watching",
+   "action": "Route with evidence"
+  },
+  {
+   "id": "statements_documents",
+   "label": "Statements, certificates and documents",
+   "group": "Service",
+   "pillar": "experience",
+   "owner": "operations",
+   "owner_label": "Operations",
+   "business": "retail_banking",
+   "definition": "Statements, interest certificates, NOC or NDC, physical copies.",
+   "count": 194,
+   "count_group_companies": 0,
+   "primary_count": 88,
+   "by_source": {
+    "playstore": 25,
+    "appstore": 7,
+    "x": 33,
+    "reddit": 127,
+    "forum": 2
+   },
+   "by_business": {
+    "loans": 17,
+    "payments": 13,
+    "retail_banking": 69,
+    "cards": 94,
+    "wealth": 1
+   },
+   "sentiment": {
+    "positive": 27,
+    "neutral": 85,
+    "negative": 82
+   },
+   "share_negative": 42.3,
+   "escalation_count": 11,
+   "share_escalation": 5.7,
+   "repeat_count": 4,
+   "status_seeking_count": 6,
+   "promise_break_count": 27,
+   "closure_intent_count": 1,
+   "weekly": [
+    {
+     "week": "2026-10-26",
+     "count": 1,
+     "share": 0.23
+    },
+    {
+     "week": "2026-11-02",
+     "count": 7,
+     "share": 0.74
+    },
+    {
+     "week": "2026-11-09",
+     "count": 10,
+     "share": 1.26
+    },
+    {
+     "week": "2026-11-16",
+     "count": 10,
+     "share": 1.13
+    },
+    {
+     "week": "2026-11-23",
+     "count": 3,
+     "share": 0.29
+    },
+    {
+     "week": "2026-11-30",
+     "count": 33,
+     "share": 1.1
+    }
+   ],
+   "weekly_all": [
+    {
+     "week": "2026-10-26",
+     "count": 5
+    },
+    {
+     "week": "2026-11-02",
+     "count": 26
+    },
+    {
+     "week": "2026-11-09",
+     "count": 35
+    },
+    {
+     "week": "2026-11-16",
+     "count": 41
+    },
+    {
+     "week": "2026-11-23",
+     "count": 30
+    },
+    {
+     "week": "2026-11-30",
+     "count": 54
+    }
+   ],
+   "trend": {
+    "mode": "trend_within_window",
+    "method": "source_weighted",
+    "first_half": 22,
+    "second_half": 44,
+    "first_share": 0.87,
+    "second_share": 1.02,
+    "change_pct": 18.3,
+    "first_half_dates": "2026-11-01 to 2026-11-19",
+    "second_half_dates": "2026-11-20 to 2026-12-07"
+   },
+   "vs_baseline": null,
+   "trend_mode": "insufficient",
+   "basis_share": 34.0,
+   "rise_pct": null,
+   "first_seen": "2026-11-01T07:41:14+05:30",
+   "latest": "2026-12-07T21:05:17+05:30",
+   "rung": "Voice",
+   "exemplars": [
+    "x:2124510843253784687",
+    "reddit:1xu3d9v",
+    "reddit:1xydphg",
+    "x:2127832907217834135",
+    "playstore:f1a0df8e-463c-4f80-96b5-61187cefa440"
+   ],
+   "last_day_count": 3,
+   "score": 0,
+   "status": "watching",
+   "action": "Set a new date"
+  },
+  {
+   "id": "deposits_rates",
+   "label": "Deposits and interest rates",
+   "group": "Service",
+   "pillar": "experience",
+   "owner": "retail",
+   "owner_label": "Retail",
+   "business": "retail_banking",
+   "definition": "Fixed deposits, interest rates, sweep-in.",
+   "count": 189,
+   "count_group_companies": 0,
+   "primary_count": 105,
+   "by_source": {
+    "playstore": 3,
+    "x": 36,
+    "reddit": 150
+   },
+   "by_business": {
+    "loans": 17,
+    "retail_banking": 54,
+    "cards": 102,
+    "wealth": 12,
+    "sme_merchant": 2,
+    "payments": 2
+   },
+   "sentiment": {
+    "positive": 33,
+    "neutral": 95,
+    "negative": 61
+   },
+   "share_negative": 32.3,
+   "escalation_count": 8,
+   "share_escalation": 4.2,
+   "repeat_count": 0,
+   "status_seeking_count": 8,
+   "promise_break_count": 22,
+   "closure_intent_count": 6,
+   "weekly": [
+    {
+     "week": "2026-10-26",
+     "count": 1,
+     "share": 0.23
+    },
+    {
+     "week": "2026-11-02",
+     "count": 5,
+     "share": 0.66
+    },
+    {
+     "week": "2026-11-09",
+     "count": 2,
+     "share": 0.52
+    },
+    {
+     "week": "2026-11-16",
+     "count": 3,
+     "share": 0.81
+    },
+    {
+     "week": "2026-11-23",
+     "count": 0,
+     "share": 0.0
+    },
+    {
+     "week": "2026-11-30",
+     "count": 20,
+     "share": 0.45
+    }
+   ],
+   "weekly_all": [
+    {
+     "week": "2026-10-26",
+     "count": 3
+    },
+    {
+     "week": "2026-11-02",
+     "count": 32
+    },
+    {
+     "week": "2026-11-09",
+     "count": 48
+    },
+    {
+     "week": "2026-11-16",
+     "count": 31
+    },
+    {
+     "week": "2026-11-23",
+     "count": 27
+    },
+    {
+     "week": "2026-11-30",
+     "count": 36
+    }
+   ],
+   "trend": {
+    "mode": "trend_within_window",
+    "method": "source_weighted",
+    "first_half": 9,
+    "second_half": 30,
+    "first_share": 0.6,
+    "second_share": 0.55,
+    "change_pct": -8.5,
+    "first_half_dates": "2026-11-01 to 2026-11-19",
+    "second_half_dates": "2026-11-20 to 2026-12-07"
+   },
+   "vs_baseline": null,
+   "trend_mode": "insufficient",
+   "basis_share": 20.6,
+   "rise_pct": null,
+   "first_seen": "2026-11-01T15:55:27+05:30",
+   "latest": "2026-12-07T22:51:36+05:30",
+   "rung": "Voice",
+   "exemplars": [
+    "reddit:1y4cvy3",
+    "reddit:1xtqy16",
+    "x:2119260889895559322",
+    "x:2129987528799523038",
+    "playstore:deca5105-b75a-47c6-aec4-32fe36e2aa2d"
+   ],
+   "last_day_count": 12,
+   "score": 0,
+   "status": "watching",
+   "action": "Route with evidence"
+  },
+  {
+   "id": "investments_wealth",
+   "label": "Investments, mutual funds and SmartWealth",
+   "group": "Wealth",
+   "pillar": "experience",
+   "owner": "product",
+   "owner_label": "Product",
+   "business": "wealth",
+   "definition": "Mutual funds, SIPs, portfolio tracking, SmartWealth.",
+   "count": 181,
+   "count_group_companies": 0,
+   "primary_count": 87,
+   "by_source": {
+    "playstore": 9,
+    "appstore": 1,
+    "x": 16,
+    "reddit": 153,
+    "forum": 2
+   },
+   "by_business": {
+    "wealth": 113,
+    "payments": 5,
+    "loans": 7,
+    "cards": 55,
+    "retail_banking": 1
+   },
+   "sentiment": {
+    "positive": 36,
+    "neutral": 97,
+    "negative": 48
+   },
+   "share_negative": 26.5,
+   "escalation_count": 3,
+   "share_escalation": 1.7,
+   "repeat_count": 1,
+   "status_seeking_count": 2,
+   "promise_break_count": 12,
+   "closure_intent_count": 2,
+   "weekly": [
+    {
+     "week": "2026-10-26",
+     "count": 0,
+     "share": 0.0
+    },
+    {
+     "week": "2026-11-02",
+     "count": 5,
+     "share": 0.51
+    },
+    {
+     "week": "2026-11-09",
+     "count": 1,
+     "share": 0.26
+    },
+    {
+     "week": "2026-11-16",
+     "count": 3,
+     "share": 0.8
+    },
+    {
+     "week": "2026-11-23",
+     "count": 5,
+     "share": 0.68
+    },
+    {
+     "week": "2026-11-30",
+     "count": 9,
+     "share": 0.25
+    }
+   ],
+   "weekly_all": [
+    {
+     "week": "2026-10-26",
+     "count": 1
+    },
+    {
+     "week": "2026-11-02",
+     "count": 35
+    },
+    {
+     "week": "2026-11-09",
+     "count": 26
+    },
+    {
+     "week": "2026-11-16",
+     "count": 36
+    },
+    {
+     "week": "2026-11-23",
+     "count": 25
+    },
+    {
+     "week": "2026-11-30",
+     "count": 47
+    }
+   ],
+   "trend": {
+    "mode": "trend_within_window",
+    "method": "source_weighted",
+    "first_half": 8,
+    "second_half": 18,
+    "first_share": 0.44,
+    "second_share": 0.4,
+    "change_pct": -9.2,
+    "first_half_dates": "2026-11-01 to 2026-11-19",
+    "second_half_dates": "2026-11-20 to 2026-12-07"
+   },
+   "vs_baseline": null,
+   "trend_mode": "insufficient",
+   "basis_share": 14.4,
+   "rise_pct": null,
+   "first_seen": "2026-11-01T23:42:56+05:30",
+   "latest": "2026-12-07T20:36:25+05:30",
+   "rung": "Voice",
+   "exemplars": [
+    "reddit:comment:19sopf4oy1zvp",
+    "reddit:comment:19trjbx5cj18h",
+    "playstore:d6587895-d6c2-40a8-8080-5b6eedbcef0a",
+    "x:2129087669770883523",
+    "x:2128425888178188318"
+   ],
+   "last_day_count": 11,
+   "score": 0,
+   "status": "watching",
+   "action": "Route with evidence"
+  },
+  {
+   "id": "card_limit",
+   "label": "Credit limit",
+   "group": "Cards",
+   "pillar": "experience",
+   "owner": "cards",
+   "owner_label": "Cards",
+   "business": "cards",
+   "definition": "Credit limit too low, limit enhancement, limit cut.",
+   "count": 164,
+   "count_group_companies": 0,
+   "primary_count": 80,
+   "by_source": {
+    "playstore": 1,
+    "x": 12,
+    "reddit": 151
+   },
+   "by_business": {
+    "cards": 162,
+    "loans": 2
+   },
+   "sentiment": {
+    "positive": 30,
+    "neutral": 69,
+    "negative": 65
+   },
+   "share_negative": 39.6,
+   "escalation_count": 10,
+   "share_escalation": 6.1,
+   "repeat_count": 3,
+   "status_seeking_count": 15,
+   "promise_break_count": 39,
+   "closure_intent_count": 7,
+   "weekly": [
+    {
+     "week": "2026-10-26",
+     "count": 0,
+     "share": 0.0
+    },
+    {
+     "week": "2026-11-02",
+     "count": 3,
+     "share": 0.45
+    },
+    {
+     "week": "2026-11-09",
+     "count": 1,
+     "share": 0.26
+    },
+    {
+     "week": "2026-11-16",
+     "count": 3,
+     "share": 1.09
+    },
+    {
+     "week": "2026-11-23",
+     "count": 1,
+     "share": 0.11
+    },
+    {
+     "week": "2026-11-30",
+     "count": 4,
+     "share": 0.09
+    }
+   ],
+   "weekly_all": [
+    {
+     "week": "2026-10-26",
+     "count": 7
+    },
+    {
+     "week": "2026-11-02",
+     "count": 12
+    },
+    {
+     "week": "2026-11-09",
+     "count": 39
+    },
+    {
+     "week": "2026-11-16",
+     "count": 42
+    },
+    {
+     "week": "2026-11-23",
+     "count": 37
+    },
+    {
+     "week": "2026-11-30",
+     "count": 23
+    }
+   ],
+   "trend": {
+    "mode": "trend_within_window",
+    "method": "source_weighted",
+    "first_half": 5,
+    "second_half": 8,
+    "first_share": 0.39,
+    "second_share": 0.16,
+    "change_pct": -59.5,
+    "first_half_dates": "2026-11-01 to 2026-11-19",
+    "second_half_dates": "2026-11-20 to 2026-12-07"
+   },
+   "vs_baseline": null,
+   "trend_mode": "insufficient",
+   "basis_share": 7.9,
+   "rise_pct": null,
+   "first_seen": "2026-11-01T11:34:01+05:30",
+   "latest": "2026-12-07T17:40:51+05:30",
+   "rung": "Voice",
+   "exemplars": [
+    "reddit:1y85h6w",
+    "reddit:1xv5544",
+    "x:2124017738452443623",
+    "x:2123432337648369852",
+    "playstore:a921118b-2f4e-49d9-97f7-9a6f52a4666b"
+   ],
+   "last_day_count": 4,
+   "score": 0,
+   "status": "watching",
+   "action": "Route with evidence"
+  },
+  {
+   "id": "loan_servicing",
+   "label": "EMI and loan account servicing",
+   "group": "Loans",
+   "pillar": "experience",
+   "owner": "loans",
+   "owner_label": "Loans",
+   "business": "loans",
+   "definition": "EMI schedule, EMI debit issues, loan details missing in app, interest-rate resets, part-payments.",
+   "count": 164,
+   "count_group_companies": 0,
+   "primary_count": 75,
+   "by_source": {
+    "playstore": 14,
+    "appstore": 2,
+    "x": 56,
+    "reddit": 91,
+    "forum": 1
+   },
+   "by_business": {
+    "loans": 97,
+    "payments": 9,
+    "cards": 58
+   },
+   "sentiment": {
+    "positive": 21,
+    "neutral": 68,
+    "negative": 75
+   },
+   "share_negative": 45.7,
+   "escalation_count": 15,
+   "share_escalation": 9.1,
+   "repeat_count": 4,
+   "status_seeking_count": 6,
+   "promise_break_count": 19,
+   "closure_intent_count": 2,
+   "weekly": [
+    {
+     "week": "2026-10-26",
+     "count": 0,
+     "share": 0.0
+    },
+    {
+     "week": "2026-11-02",
+     "count": 6,
+     "share": 0.59
+    },
+    {
+     "week": "2026-11-09",
+     "count": 4,
+     "share": 0.55
+    },
+    {
+     "week": "2026-11-16",
+     "count": 2,
+     "share": 0.43
+    },
+    {
+     "week": "2026-11-23",
+     "count": 2,
+     "share": 0.41
+    },
+    {
+     "week": "2026-11-30",
+     "count": 50,
+     "share": 1.29
+    }
+   ],
+   "weekly_all": [
+    {
+     "week": "2026-10-26",
+     "count": 1
+    },
+    {
+     "week": "2026-11-02",
+     "count": 40
+    },
+    {
+     "week": "2026-11-09",
+     "count": 16
+    },
+    {
+     "week": "2026-11-16",
+     "count": 32
+    },
+    {
+     "week": "2026-11-23",
+     "count": 10
+    },
+    {
+     "week": "2026-11-30",
+     "count": 59
+    }
+   ],
+   "trend": {
+    "mode": "trend_within_window",
+    "method": "source_weighted",
+    "first_half": 10,
+    "second_half": 59,
+    "first_share": 0.44,
+    "second_share": 1.12,
+    "change_pct": 157.4,
+    "first_half_dates": "2026-11-01 to 2026-11-19",
+    "second_half_dates": "2026-11-20 to 2026-12-07"
+   },
+   "vs_baseline": null,
+   "trend_mode": "insufficient",
+   "basis_share": 42.1,
+   "rise_pct": null,
+   "first_seen": "2026-11-01T22:21:08+05:30",
+   "latest": "2026-12-07T14:23:16+05:30",
+   "rung": "Voice",
+   "exemplars": [
+    "reddit:1xpuy52",
+    "x:2126395576648696060",
+    "reddit:1xzfird",
+    "x:2129579406859591714",
+    "playstore:59615e3d-18b5-403e-a8ed-792087df1d46"
+   ],
+   "last_day_count": 6,
+   "score": 0,
+   "status": "watching",
+   "action": "Route with evidence"
+  },
+  {
+   "id": "upi_failures",
+   "label": "UPI payments failing or pending",
+   "group": "Payments",
+   "pillar": "availability",
+   "owner": "payments",
+   "owner_label": "Payments",
+   "business": "payments",
+   "definition": "UPI payments failing, pending, declined or blocked; UPI PIN; UPI limits.",
+   "count": 140,
+   "count_group_companies": 0,
+   "primary_count": 113,
+   "by_source": {
+    "playstore": 20,
+    "appstore": 4,
+    "x": 11,
+    "reddit": 105
+   },
+   "by_business": {
+    "payments": 45,
+    "cards": 95
+   },
+   "sentiment": {
+    "positive": 42,
+    "neutral": 36,
+    "negative": 62
+   },
+   "share_negative": 44.3,
+   "escalation_count": 2,
+   "share_escalation": 1.4,
+   "repeat_count": 4,
+   "status_seeking_count": 5,
+   "promise_break_count": 23,
+   "closure_intent_count": 2,
+   "weekly": [
+    {
+     "week": "2026-10-26",
+     "count": 1,
+     "share": 1.76
+    },
+    {
+     "week": "2026-11-02",
+     "count": 5,
+     "share": 0.54
+    },
+    {
+     "week": "2026-11-09",
+     "count": 4,
+     "share": 0.34
+    },
+    {
+     "week": "2026-11-16",
+     "count": 3,
+     "share": 0.19
+    },
+    {
+     "week": "2026-11-23",
+     "count": 7,
+     "share": 0.62
+    },
+    {
+     "week": "2026-11-30",
+     "count": 12,
+     "share": 0.54
+    }
+   ],
+   "weekly_all": [
+    {
+     "week": "2026-10-26",
+     "count": 1
+    },
+    {
+     "week": "2026-11-02",
+     "count": 20
+    },
+    {
+     "week": "2026-11-09",
+     "count": 30
+    },
+    {
+     "week": "2026-11-16",
+     "count": 31
+    },
+    {
+     "week": "2026-11-23",
+     "count": 21
+    },
+    {
+     "week": "2026-11-30",
+     "count": 32
+    }
+   ],
+   "trend": {
+    "mode": "trend_within_window",
+    "method": "source_weighted",
+    "first_half": 12,
+    "second_half": 23,
+    "first_share": 0.5,
+    "second_share": 0.59,
+    "change_pct": 18.3,
+    "first_half_dates": "2026-11-01 to 2026-11-19",
+    "second_half_dates": "2026-11-20 to 2026-12-07"
+   },
+   "vs_baseline": null,
+   "trend_mode": "insufficient",
+   "basis_share": 25.0,
+   "rise_pct": null,
+   "first_seen": "2026-11-01T07:45:02+05:30",
+   "latest": "2026-12-07T20:20:35+05:30",
+   "rung": "Voice",
+   "exemplars": [
+    "x:2128721907239559231",
+    "reddit:1xwp6f5",
+    "playstore:0c1798f5-6d17-4bad-8d7f-783c99a564f7",
+    "reddit:1xv1rja",
+    "x:2117696028816351259"
+   ],
+   "last_day_count": 5,
+   "score": 0,
+   "status": "watching",
+   "action": "Route with evidence"
+  },
+  {
+   "id": "kyc_updates",
+   "label": "KYC, re-KYC and profile updates",
+   "group": "Service",
+   "pillar": "data_intimacy",
+   "owner": "operations",
+   "owner_label": "Operations",
+   "business": "retail_banking",
+   "definition": "KYC and re-KYC, mobile number or address updates, nominee, PAN or Aadhaar linking.",
+   "count": 138,
+   "count_group_companies": 0,
+   "primary_count": 83,
+   "by_source": {
+    "playstore": 4,
+    "x": 62,
+    "reddit": 72
+   },
+   "by_business": {
+    "retail_banking": 71,
+    "payments": 3,
+    "sme_merchant": 1,
+    "cards": 57,
+    "loans": 4,
+    "wealth": 2
+   },
+   "sentiment": {
+    "positive": 11,
+    "neutral": 49,
+    "negative": 78
+   },
+   "share_negative": 56.5,
+   "escalation_count": 20,
+   "share_escalation": 14.5,
+   "repeat_count": 6,
+   "status_seeking_count": 8,
+   "promise_break_count": 16,
+   "closure_intent_count": 1,
+   "weekly": [
+    {
+     "week": "2026-10-26",
+     "count": 0,
+     "share": 0.0
+    },
+    {
+     "week": "2026-11-02",
+     "count": 9,
+     "share": 1.26
+    },
+    {
+     "week": "2026-11-09",
+     "count": 6,
+     "share": 1.57
+    },
+    {
+     "week": "2026-11-16",
+     "count": 5,
+     "share": 1.52
+    },
+    {
+     "week": "2026-11-23",
+     "count": 2,
+     "share": 0.66
+    },
+    {
+     "week": "2026-11-30",
+     "count": 40,
+     "share": 0.99
+    }
+   ],
+   "weekly_all": [
+    {
+     "week": "2026-10-26",
+     "count": 2
+    },
+    {
+     "week": "2026-11-02",
+     "count": 18
+    },
+    {
+     "week": "2026-11-09",
+     "count": 24
+    },
+    {
+     "week": "2026-11-16",
+     "count": 23
+    },
+    {
+     "week": "2026-11-23",
+     "count": 17
+    },
+    {
+     "week": "2026-11-30",
+     "count": 50
+    }
+   ],
+   "trend": {
+    "mode": "trend_within_window",
+    "method": "source_weighted",
+    "first_half": 18,
+    "second_half": 48,
+    "first_share": 1.31,
+    "second_share": 0.89,
+    "change_pct": -32.1,
+    "first_half_dates": "2026-11-01 to 2026-11-19",
+    "second_half_dates": "2026-11-20 to 2026-12-07"
+   },
+   "vs_baseline": null,
+   "trend_mode": "insufficient",
+   "basis_share": 47.8,
+   "rise_pct": null,
+   "first_seen": "2026-11-01T16:57:43+05:30",
+   "latest": "2026-12-07T20:06:02+05:30",
+   "rung": "RBI Ombudsman",
+   "exemplars": [
+    "reddit:1xvfgnu",
+    "x:2124752629901545822",
+    "reddit:1xnftzy",
+    "x:2129948050592530571",
+    "playstore:2f4ebbd0-24ab-48f4-95da-8e37e146e24b"
+   ],
+   "last_day_count": 4,
+   "score": 0,
+   "status": "watching",
+   "action": "Set a new date"
+  },
+  {
+   "id": "new_app_release",
+   "label": "New app and update experience",
+   "group": "App and digital",
+   "pillar": "availability",
+   "owner": "digital",
+   "owner_label": "Digital",
+   "business": "retail_banking",
+   "definition": "Reactions to the new HDFC Bank app or a recent update: migration, old app better, features lost after update.",
+   "count": 133,
+   "count_group_companies": 0,
+   "primary_count": 130,
+   "by_source": {
+    "playstore": 118,
+    "appstore": 1,
+    "x": 2,
+    "reddit": 11,
+    "forum": 1
+   },
+   "by_business": {
+    "loans": 2,
+    "retail_banking": 83,
+    "payments": 35,
+    "cards": 12,
+    "wealth": 1
+   },
+   "sentiment": {
+    "positive": 3,
+    "neutral": 9,
+    "negative": 121
+   },
+   "share_negative": 91.0,
+   "escalation_count": 0,
+   "share_escalation": 0.0,
+   "repeat_count": 5,
+   "status_seeking_count": 3,
+   "promise_break_count": 4,
+   "closure_intent_count": 1,
+   "weekly": [
+    {
+     "week": "2026-10-26",
+     "count": 7,
+     "share": 2.13
+    },
+    {
+     "week": "2026-11-02",
+     "count": 47,
+     "share": 3.1
+    },
+    {
+     "week": "2026-11-09",
+     "count": 14,
+     "share": 1.37
+    },
+    {
+     "week": "2026-11-16",
+     "count": 16,
+     "share": 1.27
+    },
+    {
+     "week": "2026-11-23",
+     "count": 15,
+     "share": 1.62
+    },
+    {
+     "week": "2026-11-30",
+     "count": 21,
+     "share": 1.42
+    }
+   ],
+   "weekly_all": [
+    {
+     "week": "2026-10-26",
+     "count": 7
+    },
+    {
+     "week": "2026-11-02",
+     "count": 48
+    },
+    {
+     "week": "2026-11-09",
+     "count": 16
+    },
+    {
+     "week": "2026-11-16",
+     "count": 20
+    },
+    {
+     "week": "2026-11-23",
+     "count": 18
+    },
+    {
+     "week": "2026-11-30",
+     "count": 22
+    }
+   ],
+   "trend": {
+    "mode": "trend_within_window",
+    "method": "source_weighted",
+    "first_half": 79,
+    "second_half": 43,
+    "first_share": 2.24,
+    "second_share": 1.32,
+    "change_pct": -40.8,
+    "first_half_dates": "2026-11-01 to 2026-11-19",
+    "second_half_dates": "2026-11-20 to 2026-12-07"
+   },
+   "vs_baseline": null,
+   "trend_mode": "trend_within_window",
+   "basis_share": 91.7,
+   "rise_pct": -40.8,
+   "first_seen": "2026-11-01T08:53:16+05:30",
+   "latest": "2026-12-07T12:26:12+05:30",
+   "rung": "Voice",
+   "exemplars": [
+    "playstore:0ca41588-133a-4c34-9a02-59b35c2159e9",
+    "reddit:1y7fwm6",
+    "playstore:27c48401-4646-4aaf-b33e-677bd2accfcd",
+    "reddit:1y2ibq3",
+    "x:2126298536954507372"
+   ],
+   "last_day_count": 2,
+   "score": 0,
+   "status": "watching",
+   "action": "Route with evidence"
+  },
+  {
+   "id": "netbanking",
+   "label": "NetBanking",
+   "group": "App and digital",
+   "pillar": "availability",
+   "owner": "digital",
+   "owner_label": "Digital",
+   "business": "retail_banking",
+   "definition": "NetBanking access, errors and downtime.",
+   "count": 114,
+   "count_group_companies": 0,
+   "primary_count": 77,
+   "by_source": {
+    "playstore": 20,
+    "appstore": 3,
+    "x": 13,
+    "reddit": 77,
+    "forum": 1
+   },
+   "by_business": {
+    "retail_banking": 34,
+    "cards": 61,
+    "payments": 15,
+    "loans": 4
+   },
+   "sentiment": {
+    "positive": 16,
+    "neutral": 38,
+    "negative": 60
+   },
+   "share_negative": 52.6,
+   "escalation_count": 6,
+   "share_escalation": 5.3,
+   "repeat_count": 8,
+   "status_seeking_count": 11,
+   "promise_break_count": 13,
+   "closure_intent_count": 4,
+   "weekly": [
+    {
+     "week": "2026-10-26",
+     "count": 2,
+     "share": 0.45
+    },
+    {
+     "week": "2026-11-02",
+     "count": 5,
+     "share": 0.41
+    },
+    {
+     "week": "2026-11-09",
+     "count": 4,
+     "share": 0.55
+    },
+    {
+     "week": "2026-11-16",
+     "count": 2,
+     "share": 0.14
+    },
+    {
+     "week": "2026-11-23",
+     "count": 4,
+     "share": 0.42
+    },
+    {
+     "week": "2026-11-30",
+     "count": 18,
+     "share": 0.8
+    }
+   ],
+   "weekly_all": [
+    {
+     "week": "2026-10-26",
+     "count": 3
+    },
+    {
+     "week": "2026-11-02",
+     "count": 16
+    },
+    {
+     "week": "2026-11-09",
+     "count": 23
+    },
+    {
+     "week": "2026-11-16",
+     "count": 16
+    },
+    {
+     "week": "2026-11-23",
+     "count": 13
+    },
+    {
+     "week": "2026-11-30",
+     "count": 38
+    }
+   ],
+   "trend": {
+    "mode": "trend_within_window",
+    "method": "source_weighted",
+    "first_half": 11,
+    "second_half": 26,
+    "first_share": 0.4,
+    "second_share": 0.68,
+    "change_pct": 71.7,
+    "first_half_dates": "2026-11-01 to 2026-11-19",
+    "second_half_dates": "2026-11-20 to 2026-12-07"
+   },
+   "vs_baseline": null,
+   "trend_mode": "insufficient",
+   "basis_share": 32.5,
+   "rise_pct": null,
+   "first_seen": "2026-11-01T10:26:30+05:30",
+   "latest": "2026-12-07T21:38:05+05:30",
+   "rung": "Voice",
+   "exemplars": [
+    "reddit:comment:19th0tf4ggcwz",
+    "reddit:1xxrpxg",
+    "playstore:8c6084d0-4bb1-4bba-b436-e3ecd9907bbb",
+    "x:2129120990529786090",
+    "x:2128813224846111218"
+   ],
+   "last_day_count": 5,
+   "score": 0,
+   "status": "watching",
+   "action": "Monitor"
+  },
+  {
+   "id": "fees_charges_bank",
+   "label": "Bank charges and hidden fees",
+   "group": "Service",
+   "pillar": "experience",
+   "owner": "retail",
+   "owner_label": "Retail",
+   "business": "retail_banking",
+   "definition": "Account charges, penalties, deductions without intimation, minimum balance penalties.",
+   "count": 113,
+   "count_group_companies": 0,
+   "primary_count": 60,
+   "by_source": {
+    "playstore": 6,
+    "x": 39,
+    "reddit": 67,
+    "forum": 1
+   },
+   "by_business": {
+    "payments": 9,
+    "cards": 34,
+    "loans": 14,
+    "retail_banking": 55,
+    "sme_merchant": 1
+   },
+   "sentiment": {
+    "positive": 23,
+    "neutral": 45,
+    "negative": 45
+   },
+   "share_negative": 39.8,
+   "escalation_count": 17,
+   "share_escalation": 15.0,
+   "repeat_count": 3,
+   "status_seeking_count": 8,
+   "promise_break_count": 8,
+   "closure_intent_count": 4,
+   "weekly": [
+    {
+     "week": "2026-10-26",
+     "count": 0,
+     "share": 0.0
+    },
+    {
+     "week": "2026-11-02",
+     "count": 4,
+     "share": 0.54
+    },
+    {
+     "week": "2026-11-09",
+     "count": 0,
+     "share": 0.0
+    },
+    {
+     "week": "2026-11-16",
+     "count": 2,
+     "share": 0.43
+    },
+    {
+     "week": "2026-11-23",
+     "count": 1,
+     "share": 0.08
+    },
+    {
+     "week": "2026-11-30",
+     "count": 30,
+     "share": 0.84
+    }
+   ],
+   "weekly_all": [
+    {
+     "week": "2026-10-26",
+     "count": 1
+    },
+    {
+     "week": "2026-11-02",
+     "count": 12
+    },
+    {
+     "week": "2026-11-09",
+     "count": 10
+    },
+    {
+     "week": "2026-11-16",
+     "count": 22
+    },
+    {
+     "week": "2026-11-23",
+     "count": 19
+    },
+    {
+     "week": "2026-11-30",
+     "count": 39
+    }
+   ],
+   "trend": {
+    "mode": "trend_within_window",
+    "method": "source_weighted",
+    "first_half": 5,
+    "second_half": 41,
+    "first_share": 0.3,
+    "second_share": 0.79,
+    "change_pct": 165.3,
+    "first_half_dates": "2026-11-01 to 2026-11-19",
+    "second_half_dates": "2026-11-20 to 2026-12-07"
+   },
+   "vs_baseline": null,
+   "trend_mode": "insufficient",
+   "basis_share": 40.7,
+   "rise_pct": null,
+   "first_seen": "2026-11-01T21:07:36+05:30",
+   "latest": "2026-12-07T20:50:54+05:30",
+   "rung": "RBI Ombudsman",
+   "exemplars": [
+    "x:2129557165501477149",
+    "reddit:1xzggvs",
+    "reddit:1xzgf93",
+    "x:2127832907217834135",
+    "playstore:60704417-5e9a-4aa8-b58b-0ac49e701c6e"
+   ],
+   "last_day_count": 10,
+   "score": 0,
+   "status": "watching",
+   "action": "Route with evidence"
+  },
+  {
+   "id": "recovery_conduct",
+   "label": "Recovery and collection conduct",
+   "group": "Loans",
+   "pillar": "security",
+   "owner": "compliance",
+   "owner_label": "Compliance",
+   "business": "loans",
+   "definition": "Recovery agents, collection calls, harassment, legal notices on dues.",
+   "count": 111,
+   "count_group_companies": 0,
+   "primary_count": 91,
+   "by_source": {
+    "playstore": 6,
+    "x": 77,
+    "reddit": 27,
+    "forum": 1
+   },
+   "by_business": {
+    "loans": 75,
+    "retail_banking": 7,
+    "cards": 25,
+    "payments": 1,
+    "sme_merchant": 2,
+    "wealth": 1
+   },
+   "sentiment": {
+    "positive": 3,
+    "neutral": 13,
+    "negative": 95
+   },
+   "share_negative": 85.6,
+   "escalation_count": 41,
+   "share_escalation": 36.9,
+   "repeat_count": 12,
+   "status_seeking_count": 4,
+   "promise_break_count": 13,
+   "closure_intent_count": 0,
+   "weekly": [
+    {
+     "week": "2026-10-26",
+     "count": 2,
+     "share": 1.99
+    },
+    {
+     "week": "2026-11-02",
+     "count": 9,
+     "share": 1.09
+    },
+    {
+     "week": "2026-11-09",
+     "count": 5,
+     "share": 1.12
+    },
+    {
+     "week": "2026-11-16",
+     "count": 8,
+     "share": 2.91
+    },
+    {
+     "week": "2026-11-23",
+     "count": 2,
+     "share": 0.66
+    },
+    {
+     "week": "2026-11-30",
+     "count": 47,
+     "share": 1.14
+    }
+   ],
+   "weekly_all": [
+    {
+     "week": "2026-10-26",
+     "count": 3
+    },
+    {
+     "week": "2026-11-02",
+     "count": 10
+    },
+    {
+     "week": "2026-11-09",
+     "count": 16
+    },
+    {
+     "week": "2026-11-16",
+     "count": 11
+    },
+    {
+     "week": "2026-11-23",
+     "count": 7
+    },
+    {
+     "week": "2026-11-30",
+     "count": 54
+    }
+   ],
+   "trend": {
+    "mode": "trend_within_window",
+    "method": "source_weighted",
+    "first_half": 19,
+    "second_half": 64,
+    "first_share": 1.24,
+    "second_share": 1.16,
+    "change_pct": -6.5,
+    "first_half_dates": "2026-11-01 to 2026-11-19",
+    "second_half_dates": "2026-11-20 to 2026-12-07"
+   },
+   "vs_baseline": null,
+   "trend_mode": "trend_within_window",
+   "basis_share": 74.8,
+   "rise_pct": -6.5,
+   "first_seen": "2026-11-01T14:15:04+05:30",
+   "latest": "2026-12-07T20:09:59+05:30",
+   "rung": "RBI Ombudsman",
+   "exemplars": [
+    "x:2127661584227111213",
+    "reddit:comment:19tknosahpqg5",
+    "reddit:1y143yd",
+    "playstore:aed062f6-d2b5-4c75-b3d4-e921aba7710e",
+    "x:2124510843253784687"
+   ],
+   "last_day_count": 10,
+   "score": 0,
+   "status": "watching",
+   "action": "Route with evidence"
+  },
+  {
+   "id": "merchant_pos",
+   "label": "Merchant QR, POS and sound box",
+   "group": "Payments",
+   "pillar": "availability",
+   "owner": "payments",
+   "owner_label": "Payments",
+   "business": "sme_merchant",
+   "definition": "Merchant apps and devices: QR, POS machine, sound box, settlements (SmartHub Vyapar).",
+   "count": 99,
+   "count_group_companies": 0,
+   "primary_count": 45,
+   "by_source": {
+    "playstore": 14,
+    "appstore": 3,
+    "x": 19,
+    "reddit": 63
+   },
+   "by_business": {
+    "payments": 9,
+    "sme_merchant": 45,
+    "retail_banking": 2,
+    "loans": 5,
+    "cards": 38
+   },
+   "sentiment": {
+    "positive": 10,
+    "neutral": 32,
+    "negative": 57
+   },
+   "share_negative": 57.6,
+   "escalation_count": 4,
+   "share_escalation": 4.0,
+   "repeat_count": 2,
+   "status_seeking_count": 3,
+   "promise_break_count": 8,
+   "closure_intent_count": 1,
+   "weekly": [
+    {
+     "week": "2026-10-26",
+     "count": 1,
+     "share": 0.17
+    },
+    {
+     "week": "2026-11-02",
+     "count": 10,
+     "share": 0.81
+    },
+    {
+     "week": "2026-11-09",
+     "count": 3,
+     "share": 0.43
+    },
+    {
+     "week": "2026-11-16",
+     "count": 1,
+     "share": 0.06
+    },
+    {
+     "week": "2026-11-23",
+     "count": 2,
+     "share": 0.43
+    },
+    {
+     "week": "2026-11-30",
+     "count": 17,
+     "share": 0.56
+    }
+   ],
+   "weekly_all": [
+    {
+     "week": "2026-10-26",
+     "count": 2
+    },
+    {
+     "week": "2026-11-02",
+     "count": 19
+    },
+    {
+     "week": "2026-11-09",
+     "count": 13
+    },
+    {
+     "week": "2026-11-16",
+     "count": 23
+    },
+    {
+     "week": "2026-11-23",
+     "count": 9
+    },
+    {
+     "week": "2026-11-30",
+     "count": 32
+    }
+   ],
+   "trend": {
+    "mode": "trend_within_window",
+    "method": "source_weighted",
+    "first_half": 15,
+    "second_half": 20,
+    "first_share": 0.54,
+    "second_share": 0.45,
+    "change_pct": -17.0,
+    "first_half_dates": "2026-11-01 to 2026-11-19",
+    "second_half_dates": "2026-11-20 to 2026-12-07"
+   },
+   "vs_baseline": null,
+   "trend_mode": "insufficient",
+   "basis_share": 35.4,
+   "rise_pct": null,
+   "first_seen": "2026-11-01T07:59:34+05:30",
+   "latest": "2026-12-07T18:29:03+05:30",
+   "rung": "Voice",
+   "exemplars": [
+    "reddit:1yaax93",
+    "reddit:comment:19thh50lh5bwh",
+    "x:2128329549079597154",
+    "x:2127709223593058381",
+    "playstore:4aa40238-510b-4025-b381-c8be511f70e4"
+   ],
+   "last_day_count": 1,
+   "score": 0,
+   "status": "watching",
+   "action": "Route with evidence"
+  },
+  {
+   "id": "account_freeze",
+   "label": "Account debit freezes and blocks",
+   "group": "Service",
+   "pillar": "availability",
+   "owner": "operations",
+   "owner_label": "Operations",
+   "business": "retail_banking",
+   "definition": "Accounts frozen or debit-blocked (KYC, undelivered letters, law-enforcement holds, suspicious activity), liens and holds.",
+   "count": 84,
+   "count_group_companies": 0,
+   "primary_count": 46,
+   "by_source": {
+    "playstore": 13,
+    "appstore": 2,
+    "x": 42,
+    "reddit": 27
+   },
+   "by_business": {
+    "retail_banking": 49,
+    "payments": 8,
+    "cards": 18,
+    "loans": 6,
+    "sme_merchant": 1,
+    "wealth": 2
+   },
+   "sentiment": {
+    "positive": 7,
+    "neutral": 24,
+    "negative": 53
+   },
+   "share_negative": 63.1,
+   "escalation_count": 15,
+   "share_escalation": 17.9,
+   "repeat_count": 3,
+   "status_seeking_count": 4,
+   "promise_break_count": 11,
+   "closure_intent_count": 5,
+   "weekly": [
+    {
+     "week": "2026-10-26",
+     "count": 1,
+     "share": 0.27
+    },
+    {
+     "week": "2026-11-02",
+     "count": 12,
+     "share": 1.34
+    },
+    {
+     "week": "2026-11-09",
+     "count": 3,
+     "share": 0.44
+    },
+    {
+     "week": "2026-11-16",
+     "count": 4,
+     "share": 0.88
+    },
+    {
+     "week": "2026-11-23",
+     "count": 2,
+     "share": 0.43
+    },
+    {
+     "week": "2026-11-30",
+     "count": 34,
+     "share": 0.89
+    }
+   ],
+   "weekly_all": [
+    {
+     "week": "2026-10-26",
+     "count": 2
+    },
+    {
+     "week": "2026-11-02",
+     "count": 18
+    },
+    {
+     "week": "2026-11-09",
+     "count": 8
+    },
+    {
+     "week": "2026-11-16",
+     "count": 6
+    },
+    {
+     "week": "2026-11-23",
+     "count": 4
+    },
+    {
+     "week": "2026-11-30",
+     "count": 42
+    }
+   ],
+   "trend": {
+    "mode": "trend_within_window",
+    "method": "source_weighted",
+    "first_half": 19,
+    "second_half": 38,
+    "first_share": 0.93,
+    "second_share": 0.73,
+    "change_pct": -21.0,
+    "first_half_dates": "2026-11-01 to 2026-11-19",
+    "second_half_dates": "2026-11-20 to 2026-12-07"
+   },
+   "vs_baseline": null,
+   "trend_mode": "trend_within_window",
+   "basis_share": 67.9,
+   "rise_pct": -21.0,
+   "first_seen": "2026-11-01T13:10:31+05:30",
+   "latest": "2026-12-07T17:38:32+05:30",
+   "rung": "RBI Ombudsman",
+   "exemplars": [
+    "playstore:7c10a260-62e7-4afa-9725-5726fe66be6c",
+    "playstore:668f9ec0-3dea-496a-8913-b96ba737c8a9",
+    "reddit:1ycmvr6",
+    "reddit:comment:19skbvgpfr1pc",
+    "x:2128439787266982067"
+   ],
+   "last_day_count": 4,
+   "score": 0,
+   "status": "watching",
+   "action": "Set a new date"
+  },
+  {
+   "id": "device_security_block",
+   "label": "Device security blocks and false alerts",
+   "group": "App and digital",
+   "pillar": "availability",
+   "owner": "digital",
+   "owner_label": "Digital",
+   "business": "retail_banking",
+   "definition": "App refuses to run or disables itself because of device checks: developer options, USB debugging, root, 'security violation', 'device not compatible', risky-app warnings.",
+   "count": 64,
+   "count_group_companies": 0,
+   "primary_count": 64,
+   "by_source": {
+    "playstore": 62,
+    "reddit": 2
+   },
+   "by_business": {
+    "loans": 4,
+    "retail_banking": 42,
+    "payments": 16,
+    "cards": 2
+   },
+   "sentiment": {
+    "positive": 1,
+    "neutral": 5,
+    "negative": 58
+   },
+   "share_negative": 90.6,
+   "escalation_count": 0,
+   "share_escalation": 0.0,
+   "repeat_count": 11,
+   "status_seeking_count": 2,
+   "promise_break_count": 3,
+   "closure_intent_count": 2,
+   "weekly": [
+    {
+     "week": "2026-10-26",
+     "count": 4,
+     "share": 1.09
+    },
+    {
+     "week": "2026-11-02",
+     "count": 13,
+     "share": 0.91
+    },
+    {
+     "week": "2026-11-09",
+     "count": 7,
+     "share": 0.74
+    },
+    {
+     "week": "2026-11-16",
+     "count": 11,
+     "share": 0.9
+    },
+    {
+     "week": "2026-11-23",
+     "count": 10,
+     "share": 0.97
+    },
+    {
+     "week": "2026-11-30",
+     "count": 16,
+     "share": 1.14
+    }
+   ],
+   "weekly_all": [
+    {
+     "week": "2026-10-26",
+     "count": 4
+    },
+    {
+     "week": "2026-11-02",
+     "count": 14
+    },
+    {
+     "week": "2026-11-09",
+     "count": 7
+    },
+    {
+     "week": "2026-11-16",
+     "count": 11
+    },
+    {
+     "week": "2026-11-23",
+     "count": 11
+    },
+    {
+     "week": "2026-11-30",
+     "count": 16
+    }
+   ],
+   "trend": {
+    "mode": "trend_within_window",
+    "method": "source_weighted",
+    "first_half": 29,
+    "second_half": 33,
+    "first_share": 0.84,
+    "second_share": 1.07,
+    "change_pct": 27.2,
+    "first_half_dates": "2026-11-01 to 2026-11-19",
+    "second_half_dates": "2026-11-20 to 2026-12-07"
+   },
+   "vs_baseline": null,
+   "trend_mode": "trend_within_window",
+   "basis_share": 96.9,
+   "rise_pct": 27.2,
+   "first_seen": "2026-11-01T08:53:16+05:30",
+   "latest": "2026-12-07T15:25:24+05:30",
+   "rung": "Voice",
+   "exemplars": [
+    "playstore:d9c928de-b969-49d7-93a4-39795b2cdbdf",
+    "playstore:796afd19-6e46-4780-9020-922035e0c37a",
+    "reddit:comment:19s7q7ay78541",
+    "reddit:1y7qykw"
+   ],
+   "last_day_count": 1,
+   "score": 17.41,
+   "status": "this_week",
+   "action": "Route with evidence"
+  },
+  {
+   "id": "refund_delay",
+   "label": "Refunds not credited",
+   "group": "Payments",
+   "pillar": "experience",
+   "owner": "operations",
+   "owner_label": "Operations",
+   "business": "payments",
+   "definition": "Merchant or excess-payment refunds not credited in time.",
+   "count": 57,
+   "count_group_companies": 0,
+   "primary_count": 49,
+   "by_source": {
+    "playstore": 4,
+    "x": 37,
+    "reddit": 15,
+    "forum": 1
+   },
+   "by_business": {
+    "payments": 27,
+    "retail_banking": 4,
+    "cards": 20,
+    "loans": 3,
+    "sme_merchant": 3
+   },
+   "sentiment": {
+    "positive": 2,
+    "neutral": 11,
+    "negative": 44
+   },
+   "share_negative": 77.2,
+   "escalation_count": 15,
+   "share_escalation": 26.3,
+   "repeat_count": 2,
+   "status_seeking_count": 11,
+   "promise_break_count": 21,
+   "closure_intent_count": 0,
+   "weekly": [
+    {
+     "week": "2026-10-26",
+     "count": 0,
+     "share": 0.0
+    },
+    {
+     "week": "2026-11-02",
+     "count": 1,
+     "share": 0.09
+    },
+    {
+     "week": "2026-11-09",
+     "count": 2,
+     "share": 0.52
+    },
+    {
+     "week": "2026-11-16",
+     "count": 3,
+     "share": 0.79
+    },
+    {
+     "week": "2026-11-23",
+     "count": 4,
+     "share": 0.84
+    },
+    {
+     "week": "2026-11-30",
+     "count": 27,
+     "share": 0.64
+    }
+   ],
+   "weekly_all": [
+    {
+     "week": "2026-10-26",
+     "count": 0
+    },
+    {
+     "week": "2026-11-02",
+     "count": 5
+    },
+    {
+     "week": "2026-11-09",
+     "count": 4
+    },
+    {
+     "week": "2026-11-16",
+     "count": 6
+    },
+    {
+     "week": "2026-11-23",
+     "count": 7
+    },
+    {
+     "week": "2026-11-30",
+     "count": 29
+    }
+   ],
+   "trend": {
+    "mode": "trend_within_window",
+    "method": "source_weighted",
+    "first_half": 6,
+    "second_half": 36,
+    "first_share": 0.38,
+    "second_share": 0.67,
+    "change_pct": 78.6,
+    "first_half_dates": "2026-11-01 to 2026-11-19",
+    "second_half_dates": "2026-11-20 to 2026-12-07"
+   },
+   "vs_baseline": null,
+   "trend_mode": "trend_within_window",
+   "basis_share": 73.7,
+   "rise_pct": 78.6,
+   "first_seen": "2026-11-02T18:01:14+05:30",
+   "latest": "2026-12-07T19:29:29+05:30",
+   "rung": "RBI Ombudsman",
+   "exemplars": [
+    "x:2125492505877856401",
+    "x:2121569876393533923",
+    "reddit:1y70qvt",
+    "reddit:comment:19s1497x8tule",
+    "playstore:824d3121-e251-4b9f-94aa-b572d3eb7fc0"
+   ],
+   "last_day_count": 6,
+   "score": 56.58,
+   "status": "needs_you",
+   "action": "Notify proactively"
+  },
+  {
+   "id": "nri_forex",
+   "label": "NRI and forex services",
+   "group": "Service",
+   "pillar": "experience",
+   "owner": "retail",
+   "owner_label": "Retail",
+   "business": "retail_banking",
+   "definition": "NRI accounts, remittances, forex cards.",
+   "count": 54,
+   "count_group_companies": 0,
+   "primary_count": 28,
+   "by_source": {
+    "playstore": 4,
+    "appstore": 2,
+    "x": 19,
+    "reddit": 27,
+    "forum": 2
+   },
+   "by_business": {
+    "retail_banking": 19,
+    "cards": 26,
+    "payments": 3,
+    "loans": 1,
+    "sme_merchant": 4,
+    "wealth": 1
+   },
+   "sentiment": {
+    "positive": 8,
+    "neutral": 17,
+    "negative": 29
+   },
+   "share_negative": 53.7,
+   "escalation_count": 8,
+   "share_escalation": 14.8,
+   "repeat_count": 1,
+   "status_seeking_count": 2,
+   "promise_break_count": 5,
+   "closure_intent_count": 1,
+   "weekly": [
+    {
+     "week": "2026-10-26",
+     "count": 0,
+     "share": 0.0
+    },
+    {
+     "week": "2026-11-02",
+     "count": 1,
+     "share": 0.08
+    },
+    {
+     "week": "2026-11-09",
+     "count": 2,
+     "share": 0.52
+    },
+    {
+     "week": "2026-11-16",
+     "count": 4,
+     "share": 0.89
+    },
+    {
+     "week": "2026-11-23",
+     "count": 3,
+     "share": 0.25
+    },
+    {
+     "week": "2026-11-30",
+     "count": 15,
+     "share": 0.41
+    }
+   ],
+   "weekly_all": [
+    {
+     "week": "2026-10-26",
+     "count": 1
+    },
+    {
+     "week": "2026-11-02",
+     "count": 10
+    },
+    {
+     "week": "2026-11-09",
+     "count": 5
+    },
+    {
+     "week": "2026-11-16",
+     "count": 10
+    },
+    {
+     "week": "2026-11-23",
+     "count": 7
+    },
+    {
+     "week": "2026-11-30",
+     "count": 19
+    }
+   ],
+   "trend": {
+    "mode": "trend_within_window",
+    "method": "source_weighted",
+    "first_half": 5,
+    "second_half": 22,
+    "first_share": 0.25,
+    "second_share": 0.46,
+    "change_pct": 85.3,
+    "first_half_dates": "2026-11-01 to 2026-11-19",
+    "second_half_dates": "2026-11-20 to 2026-12-07"
+   },
+   "vs_baseline": null,
+   "trend_mode": "trend_within_window",
+   "basis_share": 50.0,
+   "rise_pct": 85.3,
+   "first_seen": "2026-11-01T07:59:34+05:30",
+   "latest": "2026-12-07T17:36:07+05:30",
+   "rung": "Voice",
+   "exemplars": [
+    "x:2121148437228089345",
+    "reddit:1y9f2qs",
+    "reddit:1y9hoza",
+    "x:2120448386205892613",
+    "playstore:a463ed5c-22f1-4407-ae9a-979766b8102d"
+   ],
+   "last_day_count": 2,
+   "score": 52.88,
+   "status": "this_week",
+   "action": "Route with evidence"
+  },
+  {
+   "id": "credit_report",
+   "label": "CIBIL and credit-report correction",
+   "group": "Security",
+   "pillar": "data_intimacy",
+   "owner": "compliance",
+   "owner_label": "Compliance",
+   "business": "retail_banking",
+   "definition": "Wrong entries on credit reports, CIBIL score impact, correction delays.",
+   "count": 51,
+   "count_group_companies": 0,
+   "primary_count": 31,
+   "by_source": {
+    "playstore": 1,
+    "x": 8,
+    "reddit": 42
+   },
+   "by_business": {
+    "payments": 2,
+    "cards": 39,
+    "loans": 4,
+    "retail_banking": 6
+   },
+   "sentiment": {
+    "positive": 16,
+    "neutral": 12,
+    "negative": 23
+   },
+   "share_negative": 45.1,
+   "escalation_count": 11,
+   "share_escalation": 21.6,
+   "repeat_count": 4,
+   "status_seeking_count": 6,
+   "promise_break_count": 15,
+   "closure_intent_count": 2,
+   "weekly": [
+    {
+     "week": "2026-10-26",
+     "count": 0,
+     "share": 0.0
+    },
+    {
+     "week": "2026-11-02",
+     "count": 0,
+     "share": 0.0
+    },
+    {
+     "week": "2026-11-09",
+     "count": 1,
+     "share": 0.26
+    },
+    {
+     "week": "2026-11-16",
+     "count": 1,
+     "share": 0.36
+    },
+    {
+     "week": "2026-11-23",
+     "count": 1,
+     "share": 0.08
+    },
+    {
+     "week": "2026-11-30",
+     "count": 5,
+     "share": 0.11
+    }
+   ],
+   "weekly_all": [
+    {
+     "week": "2026-10-26",
+     "count": 0
+    },
+    {
+     "week": "2026-11-02",
+     "count": 3
+    },
+    {
+     "week": "2026-11-09",
+     "count": 9
+    },
+    {
+     "week": "2026-11-16",
+     "count": 15
+    },
+    {
+     "week": "2026-11-23",
+     "count": 10
+    },
+    {
+     "week": "2026-11-30",
+     "count": 13
+    }
+   ],
+   "trend": {
+    "mode": "trend_within_window",
+    "method": "source_weighted",
+    "first_half": 2,
+    "second_half": 7,
+    "first_share": 0.16,
+    "second_share": 0.13,
+    "change_pct": -14.4,
+    "first_half_dates": "2026-11-01 to 2026-11-19",
+    "second_half_dates": "2026-11-20 to 2026-12-07"
+   },
+   "vs_baseline": null,
+   "trend_mode": "insufficient",
+   "basis_share": 17.6,
+   "rise_pct": null,
+   "first_seen": "2026-11-04T09:44:32+05:30",
+   "latest": "2026-12-07T10:54:53+05:30",
+   "rung": "Voice",
+   "exemplars": [
+    "reddit:1xnen97",
+    "reddit:1xv1noh",
+    "x:2128814837824442635",
+    "x:2127733701438296572",
+    "playstore:824d3121-e251-4b9f-94aa-b572d3eb7fc0"
+   ],
+   "last_day_count": 1,
+   "score": 0,
+   "status": "watching",
+   "action": "Route with evidence"
+  },
+  {
+   "id": "dispute_chargeback",
+   "label": "Disputes and chargebacks",
+   "group": "Service",
+   "pillar": "experience",
+   "owner": "operations",
+   "owner_label": "Operations",
+   "business": "cards",
+   "definition": "Disputed transactions, chargebacks, dispute outcomes and delays.",
+   "count": 48,
+   "count_group_companies": 0,
+   "primary_count": 39,
+   "by_source": {
+    "playstore": 1,
+    "x": 15,
+    "reddit": 31,
+    "forum": 1
+   },
+   "by_business": {
+    "retail_banking": 3,
+    "cards": 39,
+    "payments": 3,
+    "sme_merchant": 2,
+    "loans": 1
+   },
+   "sentiment": {
+    "positive": 4,
+    "neutral": 14,
+    "negative": 30
+   },
+   "share_negative": 62.5,
+   "escalation_count": 12,
+   "share_escalation": 25.0,
+   "repeat_count": 6,
+   "status_seeking_count": 4,
+   "promise_break_count": 2,
+   "closure_intent_count": 0,
+   "weekly": [
+    {
+     "week": "2026-10-26",
+     "count": 1,
+     "share": 1.76
+    },
+    {
+     "week": "2026-11-02",
+     "count": 1,
+     "share": 0.15
+    },
+    {
+     "week": "2026-11-09",
+     "count": 0,
+     "share": 0.0
+    },
+    {
+     "week": "2026-11-16",
+     "count": 0,
+     "share": 0.0
+    },
+    {
+     "week": "2026-11-23",
+     "count": 0,
+     "share": 0.0
+    },
+    {
+     "week": "2026-11-30",
+     "count": 14,
+     "share": 0.39
+    }
+   ],
+   "weekly_all": [
+    {
+     "week": "2026-10-26",
+     "count": 6
+    },
+    {
+     "week": "2026-11-02",
+     "count": 5
+    },
+    {
+     "week": "2026-11-09",
+     "count": 3
+    },
+    {
+     "week": "2026-11-16",
+     "count": 9
+    },
+    {
+     "week": "2026-11-23",
+     "count": 3
+    },
+    {
+     "week": "2026-11-30",
+     "count": 20
+    }
+   ],
+   "trend": {
+    "mode": "trend_within_window",
+    "method": "source_weighted",
+    "first_half": 2,
+    "second_half": 15,
+    "first_share": 0.16,
+    "second_share": 0.29,
+    "change_pct": 85.0,
+    "first_half_dates": "2026-11-01 to 2026-11-19",
+    "second_half_dates": "2026-11-20 to 2026-12-07"
+   },
+   "vs_baseline": null,
+   "trend_mode": "insufficient",
+   "basis_share": 35.4,
+   "rise_pct": null,
+   "first_seen": "2026-11-01T08:35:30+05:30",
+   "latest": "2026-12-07T18:37:11+05:30",
+   "rung": "RBI Ombudsman",
+   "exemplars": [
+    "reddit:1xsdrmn",
+    "reddit:1xsmeu9",
+    "x:2116728307584831546",
+    "x:2129090178220437761",
+    "playstore:005c8d09-909b-4632-8b70-5c681707328a"
+   ],
+   "last_day_count": 2,
+   "score": 0,
+   "status": "watching",
+   "action": "Set a new date"
+  },
+  {
+   "id": "loan_processing",
+   "label": "Loan processing and disbursal",
+   "group": "Loans",
+   "pillar": "experience",
+   "owner": "loans",
+   "owner_label": "Loans",
+   "business": "loans",
+   "definition": "Loan applications, sanction, disbursal delays, valuation and verification, documentation.",
+   "count": 47,
+   "count_group_companies": 0,
+   "primary_count": 31,
+   "by_source": {
+    "x": 25,
+    "reddit": 20,
+    "forum": 2
+   },
+   "by_business": {
+    "loans": 41,
+    "payments": 1,
+    "cards": 5
+   },
+   "sentiment": {
+    "positive": 10,
+    "neutral": 13,
+    "negative": 24
+   },
+   "share_negative": 51.1,
+   "escalation_count": 6,
+   "share_escalation": 12.8,
+   "repeat_count": 2,
+   "status_seeking_count": 5,
+   "promise_break_count": 15,
+   "closure_intent_count": 0,
+   "weekly": [
+    {
+     "week": "2026-10-26",
+     "count": 0,
+     "share": 0.0
+    },
+    {
+     "week": "2026-11-02",
+     "count": 2,
+     "share": 0.23
+    },
+    {
+     "week": "2026-11-09",
+     "count": 3,
+     "share": 0.78
+    },
+    {
+     "week": "2026-11-16",
+     "count": 1,
+     "share": 0.36
+    },
+    {
+     "week": "2026-11-23",
+     "count": 0,
+     "share": 0.0
+    },
+    {
+     "week": "2026-11-30",
+     "count": 19,
+     "share": 0.42
+    }
+   ],
+   "weekly_all": [
+    {
+     "week": "2026-10-26",
+     "count": 0
+    },
+    {
+     "week": "2026-11-02",
+     "count": 7
+    },
+    {
+     "week": "2026-11-09",
+     "count": 5
+    },
+    {
+     "week": "2026-11-16",
+     "count": 5
+    },
+    {
+     "week": "2026-11-23",
+     "count": 7
+    },
+    {
+     "week": "2026-11-30",
+     "count": 21
+    }
+   ],
+   "trend": {
+    "mode": "trend_within_window",
+    "method": "source_weighted",
+    "first_half": 6,
+    "second_half": 20,
+    "first_share": 0.43,
+    "second_share": 0.36,
+    "change_pct": -16.6,
+    "first_half_dates": "2026-11-01 to 2026-11-19",
+    "second_half_dates": "2026-11-20 to 2026-12-07"
+   },
+   "vs_baseline": null,
+   "trend_mode": "trend_within_window",
+   "basis_share": 55.3,
+   "rise_pct": -16.6,
+   "first_seen": "2026-11-02T08:35:04+05:30",
+   "latest": "2026-12-07T16:39:53+05:30",
+   "rung": "RBI Ombudsman",
+   "exemplars": [
+    "reddit:1xzfird",
+    "reddit:1y143yd",
+    "x:2121113703026397530",
+    "x:2121063306261868583",
+    "forums:mouthshut_psqquoorlpp"
+   ],
+   "last_day_count": 2,
+   "score": 0,
+   "status": "watching",
+   "action": "Monitor"
+  },
+  {
+   "id": "card_dispatch",
+   "label": "Card dispatch and delivery",
+   "group": "Cards",
+   "pillar": "experience",
+   "owner": "operations",
+   "owner_label": "Operations",
+   "business": "cards",
+   "definition": "Card or welcome kit not delivered, courier issues, activation after delivery.",
+   "count": 44,
+   "count_group_companies": 0,
+   "primary_count": 26,
+   "by_source": {
+    "x": 11,
+    "reddit": 32,
+    "forum": 1
+   },
+   "by_business": {
+    "cards": 41,
+    "retail_banking": 2,
+    "payments": 1
+   },
+   "sentiment": {
+    "positive": 0,
+    "neutral": 16,
+    "negative": 28
+   },
+   "share_negative": 63.6,
+   "escalation_count": 4,
+   "share_escalation": 9.1,
+   "repeat_count": 2,
+   "status_seeking_count": 5,
+   "promise_break_count": 8,
+   "closure_intent_count": 1,
+   "weekly": [
+    {
+     "week": "2026-10-26",
+     "count": 0,
+     "share": 0.0
+    },
+    {
+     "week": "2026-11-02",
+     "count": 1,
+     "share": 0.15
+    },
+    {
+     "week": "2026-11-09",
+     "count": 0,
+     "share": 0.0
+    },
+    {
+     "week": "2026-11-16",
+     "count": 1,
+     "share": 0.36
+    },
+    {
+     "week": "2026-11-23",
+     "count": 0,
+     "share": 0.0
+    },
+    {
+     "week": "2026-11-30",
+     "count": 9,
+     "share": 0.23
+    }
+   ],
+   "weekly_all": [
+    {
+     "week": "2026-10-26",
+     "count": 0
+    },
+    {
+     "week": "2026-11-02",
+     "count": 6
+    },
+    {
+     "week": "2026-11-09",
+     "count": 3
+    },
+    {
+     "week": "2026-11-16",
+     "count": 14
+    },
+    {
+     "week": "2026-11-23",
+     "count": 4
+    },
+    {
+     "week": "2026-11-30",
+     "count": 15
+    }
+   ],
+   "trend": {
+    "mode": "trend_within_window",
+    "method": "source_weighted",
+    "first_half": 1,
+    "second_half": 11,
+    "first_share": 0.08,
+    "second_share": 0.2,
+    "change_pct": 159.1,
+    "first_half_dates": "2026-11-01 to 2026-11-19",
+    "second_half_dates": "2026-11-20 to 2026-12-07"
+   },
+   "vs_baseline": null,
+   "trend_mode": "insufficient",
+   "basis_share": 27.3,
+   "rise_pct": null,
+   "first_seen": "2026-11-02T16:59:58+05:30",
+   "latest": "2026-12-07T16:26:07+05:30",
+   "rung": "Repeat",
+   "exemplars": [
+    "reddit:1xzygjc",
+    "reddit:1ya76za",
+    "x:2128023732858106023",
+    "x:2123771976343028032",
+    "forums:trustpilot_6b113dd83d9b3c5b927ebbc5"
+   ],
+   "last_day_count": 2,
+   "score": 0,
+   "status": "watching",
+   "action": "Set a new date"
+  },
+  {
+   "id": "fraud_scam",
+   "label": "Fraud and scam calls",
+   "group": "Security",
+   "pillar": "security",
+   "owner": "fraud_cyber",
+   "owner_label": "Fraud and Cyber",
+   "business": "retail_banking",
+   "definition": "Scam calls and messages, impersonation, frauds reported by customers.",
+   "count": 41,
+   "count_group_companies": 0,
+   "primary_count": 28,
+   "by_source": {
+    "playstore": 2,
+    "x": 28,
+    "reddit": 10,
+    "forum": 1
+   },
+   "by_business": {
+    "payments": 4,
+    "retail_banking": 23,
+    "cards": 12,
+    "wealth": 1,
+    "loans": 1
+   },
+   "sentiment": {
+    "positive": 1,
+    "neutral": 5,
+    "negative": 35
+   },
+   "share_negative": 85.4,
+   "escalation_count": 13,
+   "share_escalation": 31.7,
+   "repeat_count": 3,
+   "status_seeking_count": 2,
+   "promise_break_count": 3,
+   "closure_intent_count": 1,
+   "weekly": [
+    {
+     "week": "2026-10-26",
+     "count": 0,
+     "share": 0.0
+    },
+    {
+     "week": "2026-11-02",
+     "count": 2,
+     "share": 0.3
+    },
+    {
+     "week": "2026-11-09",
+     "count": 4,
+     "share": 1.04
+    },
+    {
+     "week": "2026-11-16",
+     "count": 1,
+     "share": 0.36
+    },
+    {
+     "week": "2026-11-23",
+     "count": 2,
+     "share": 0.41
+    },
+    {
+     "week": "2026-11-30",
+     "count": 18,
+     "share": 0.48
+    }
+   ],
+   "weekly_all": [
+    {
+     "week": "2026-10-26",
+     "count": 0
+    },
+    {
+     "week": "2026-11-02",
+     "count": 4
+    },
+    {
+     "week": "2026-11-09",
+     "count": 8
+    },
+    {
+     "week": "2026-11-16",
+     "count": 1
+    },
+    {
+     "week": "2026-11-23",
+     "count": 3
+    },
+    {
+     "week": "2026-11-30",
+     "count": 20
+    }
+   ],
+   "trend": {
+    "mode": "trend_within_window",
+    "method": "source_weighted",
+    "first_half": 7,
+    "second_half": 24,
+    "first_share": 0.55,
+    "second_share": 0.46,
+    "change_pct": -16.1,
+    "first_half_dates": "2026-11-01 to 2026-11-19",
+    "second_half_dates": "2026-11-20 to 2026-12-07"
+   },
+   "vs_baseline": null,
+   "trend_mode": "trend_within_window",
+   "basis_share": 75.6,
+   "rise_pct": -16.1,
+   "first_seen": "2026-11-03T14:05:10+05:30",
+   "latest": "2026-12-07T16:02:17+05:30",
+   "rung": "RBI Ombudsman",
+   "exemplars": [
+    "reddit:1xsmeu9",
+    "reddit:1y8h3km",
+    "x:2123349930362425836",
+    "x:2129579406859591714",
+    "playstore:e1f5b787-34e8-424a-ae24-a59e4fce4532"
+   ],
+   "last_day_count": 5,
+   "score": 0,
+   "status": "watching",
+   "action": "Route with evidence"
+  },
+  {
+   "id": "failed_txn_reversal",
+   "label": "Failed transaction reversal",
+   "group": "Payments",
+   "pillar": "experience",
+   "owner": "payments",
+   "owner_label": "Payments",
+   "business": "payments",
+   "definition": "Money debited but not received or not reversed; ATM cash not dispensed; failed transaction refund.",
+   "count": 40,
+   "count_group_companies": 0,
+   "primary_count": 31,
+   "by_source": {
+    "playstore": 3,
+    "x": 10,
+    "reddit": 27
+   },
+   "by_business": {
+    "cards": 24,
+    "payments": 12,
+    "retail_banking": 1,
+    "loans": 3
+   },
+   "sentiment": {
+    "positive": 2,
+    "neutral": 10,
+    "negative": 28
+   },
+   "share_negative": 70.0,
+   "escalation_count": 10,
+   "share_escalation": 25.0,
+   "repeat_count": 0,
+   "status_seeking_count": 7,
+   "promise_break_count": 7,
+   "closure_intent_count": 2,
+   "weekly": [
+    {
+     "week": "2026-10-26",
+     "count": 0,
+     "share": 0.0
+    },
+    {
+     "week": "2026-11-02",
+     "count": 0,
+     "share": 0.0
+    },
+    {
+     "week": "2026-11-09",
+     "count": 1,
+     "share": 0.09
+    },
+    {
+     "week": "2026-11-16",
+     "count": 1,
+     "share": 0.06
+    },
+    {
+     "week": "2026-11-23",
+     "count": 0,
+     "share": 0.0
+    },
+    {
+     "week": "2026-11-30",
+     "count": 10,
+     "share": 0.27
+    }
+   ],
+   "weekly_all": [
+    {
+     "week": "2026-10-26",
+     "count": 0
+    },
+    {
+     "week": "2026-11-02",
+     "count": 13
+    },
+    {
+     "week": "2026-11-09",
+     "count": 2
+    },
+    {
+     "week": "2026-11-16",
+     "count": 7
+    },
+    {
+     "week": "2026-11-23",
+     "count": 0
+    },
+    {
+     "week": "2026-11-30",
+     "count": 17
+    }
+   ],
+   "trend": {
+    "mode": "trend_within_window",
+    "method": "source_weighted",
+    "first_half": 2,
+    "second_half": 11,
+    "first_share": 0.06,
+    "second_share": 0.21,
+    "change_pct": 264.0,
+    "first_half_dates": "2026-11-01 to 2026-11-19",
+    "second_half_dates": "2026-11-20 to 2026-12-07"
+   },
+   "vs_baseline": null,
+   "trend_mode": "insufficient",
+   "basis_share": 32.5,
+   "rise_pct": null,
+   "first_seen": "2026-11-02T18:33:50+05:30",
+   "latest": "2026-12-07T16:46:30+05:30",
+   "rung": "Public",
+   "exemplars": [
+    "playstore:3d79eb6a-4257-4d6a-9077-eaa26bbd30f6",
+    "reddit:comment:19tjlksq3ja75",
+    "x:2127838793478853114",
+    "reddit:1y2htg4",
+    "x:2129897836921991536"
+   ],
+   "last_day_count": 1,
+   "score": 0,
+   "status": "watching",
+   "action": "Set a new date"
+  },
+  {
+   "id": "market_news",
+   "label": "Share price, results and corporate news",
+   "group": "Other",
+   "pillar": "experience",
+   "owner": "cx",
+   "owner_label": "CX",
+   "business": "corporate",
+   "definition": "Stock-market, results and leadership news; not customer experience.",
+   "count": 34,
+   "count_group_companies": 0,
+   "primary_count": 13,
+   "by_source": {
+    "playstore": 2,
+    "x": 18,
+    "reddit": 14
+   },
+   "by_business": {
+    "payments": 1,
+    "retail_banking": 6,
+    "corporate": 10,
+    "loans": 6,
+    "wealth": 6,
+    "cards": 5
+   },
+   "sentiment": {
+    "positive": 6,
+    "neutral": 15,
+    "negative": 13
+   },
+   "share_negative": 38.2,
+   "escalation_count": 4,
+   "share_escalation": 11.8,
+   "repeat_count": 0,
+   "status_seeking_count": 0,
+   "promise_break_count": 1,
+   "closure_intent_count": 1,
+   "weekly": [
+    {
+     "week": "2026-10-26",
+     "count": 1,
+     "share": 1.76
+    },
+    {
+     "week": "2026-11-02",
+     "count": 3,
+     "share": 0.45
+    },
+    {
+     "week": "2026-11-09",
+     "count": 3,
+     "share": 0.78
+    },
+    {
+     "week": "2026-11-16",
+     "count": 5,
+     "share": 1.52
+    },
+    {
+     "week": "2026-11-23",
+     "count": 2,
+     "share": 0.43
+    },
+    {
+     "week": "2026-11-30",
+     "count": 3,
+     "share": 0.07
+    }
+   ],
+   "weekly_all": [
+    {
+     "week": "2026-10-26",
+     "count": 1
+    },
+    {
+     "week": "2026-11-02",
+     "count": 6
+    },
+    {
+     "week": "2026-11-09",
+     "count": 5
+    },
+    {
+     "week": "2026-11-16",
+     "count": 9
+    },
+    {
+     "week": "2026-11-23",
+     "count": 5
+    },
+    {
+     "week": "2026-11-30",
+     "count": 4
+    }
+   ],
+   "trend": {
+    "mode": "trend_within_window",
+    "method": "source_weighted",
+    "first_half": 9,
+    "second_half": 11,
+    "first_share": 0.7,
+    "second_share": 0.22,
+    "change_pct": -68.6,
+    "first_half_dates": "2026-11-01 to 2026-11-19",
+    "second_half_dates": "2026-11-20 to 2026-12-07"
+   },
+   "vs_baseline": null,
+   "trend_mode": "trend_within_window",
+   "basis_share": 58.8,
+   "rise_pct": -68.6,
+   "first_seen": "2026-11-01T15:38:30+05:30",
+   "latest": "2026-12-07T14:38:18+05:30",
+   "rung": "Voice",
+   "exemplars": [
+    "reddit:1xojc1c",
+    "playstore:07ca2256-56ba-4b93-b8e2-504dd27dc116",
+    "reddit:1xojfi4",
+    "x:2129806142096506924",
+    "x:2127640475402436608"
+   ],
+   "last_day_count": 4,
+   "score": 0,
+   "status": "watching",
+   "action": "Route with evidence"
+  },
+  {
+   "id": "unauthorised_txn",
+   "label": "Unauthorised transactions",
+   "group": "Security",
+   "pillar": "security",
+   "owner": "fraud_cyber",
+   "owner_label": "Fraud and Cyber",
+   "business": "cards",
+   "definition": "Transactions the customer did not make, card misuse, money stolen from account.",
+   "count": 31,
+   "count_group_companies": 0,
+   "primary_count": 18,
+   "by_source": {
+    "playstore": 6,
+    "x": 10,
+    "reddit": 14,
+    "forum": 1
+   },
+   "by_business": {
+    "retail_banking": 5,
+    "sme_merchant": 1,
+    "cards": 20,
+    "wealth": 2,
+    "payments": 1,
+    "loans": 2
+   },
+   "sentiment": {
+    "positive": 3,
+    "neutral": 5,
+    "negative": 23
+   },
+   "share_negative": 74.2,
+   "escalation_count": 6,
+   "share_escalation": 19.4,
+   "repeat_count": 2,
+   "status_seeking_count": 2,
+   "promise_break_count": 6,
+   "closure_intent_count": 1,
+   "weekly": [
+    {
+     "week": "2026-10-26",
+     "count": 1,
+     "share": 1.76
+    },
+    {
+     "week": "2026-11-02",
+     "count": 1,
+     "share": 0.15
+    },
+    {
+     "week": "2026-11-09",
+     "count": 2,
+     "share": 0.52
+    },
+    {
+     "week": "2026-11-16",
+     "count": 1,
+     "share": 0.36
+    },
+    {
+     "week": "2026-11-23",
+     "count": 0,
+     "share": 0.0
+    },
+    {
+     "week": "2026-11-30",
+     "count": 11,
+     "share": 0.55
+    }
+   ],
+   "weekly_all": [
+    {
+     "week": "2026-10-26",
+     "count": 2
+    },
+    {
+     "week": "2026-11-02",
+     "count": 3
+    },
+    {
+     "week": "2026-11-09",
+     "count": 5
+    },
+    {
+     "week": "2026-11-16",
+     "count": 3
+    },
+    {
+     "week": "2026-11-23",
+     "count": 4
+    },
+    {
+     "week": "2026-11-30",
+     "count": 13
+    }
+   ],
+   "trend": {
+    "mode": "trend_within_window",
+    "method": "source_weighted",
+    "first_half": 5,
+    "second_half": 12,
+    "first_share": 0.39,
+    "second_share": 0.34,
+    "change_pct": -12.4,
+    "first_half_dates": "2026-11-01 to 2026-11-19",
+    "second_half_dates": "2026-11-20 to 2026-12-07"
+   },
+   "vs_baseline": null,
+   "trend_mode": "trend_within_window",
+   "basis_share": 54.8,
+   "rise_pct": -12.4,
+   "first_seen": "2026-11-01T08:35:30+05:30",
+   "latest": "2026-12-07T15:25:24+05:30",
+   "rung": "RBI Ombudsman",
+   "exemplars": [
+    "x:2116728307584831546",
+    "reddit:1xv07h7",
+    "x:2128439787266982067",
+    "playstore:7d1f95be-9786-48a7-9f16-32592ae05a79",
+    "playstore:9c644a6a-0dbe-4aea-996d-4befa8d57fb4"
+   ],
+   "last_day_count": 1,
+   "score": 0,
+   "status": "watching",
+   "action": "Route with evidence"
+  },
+  {
+   "id": "mis_selling",
+   "label": "Mis-selling and bundled products",
+   "group": "Security",
+   "pillar": "data_intimacy",
+   "owner": "compliance",
+   "owner_label": "Compliance",
+   "business": "retail_banking",
+   "definition": "Insurance or investments pushed with loans or accounts, misleading claims, ULIPs.",
+   "count": 29,
+   "count_group_companies": 0,
+   "primary_count": 24,
+   "by_source": {
+    "playstore": 2,
+    "x": 15,
+    "reddit": 12
+   },
+   "by_business": {
+    "payments": 1,
+    "retail_banking": 12,
+    "loans": 5,
+    "cards": 11
+   },
+   "sentiment": {
+    "positive": 4,
+    "neutral": 5,
+    "negative": 20
+   },
+   "share_negative": 69.0,
+   "escalation_count": 15,
+   "share_escalation": 51.7,
+   "repeat_count": 0,
+   "status_seeking_count": 1,
+   "promise_break_count": 3,
+   "closure_intent_count": 0,
+   "weekly": [
+    {
+     "week": "2026-10-26",
+     "count": 0,
+     "share": 0.0
+    },
+    {
+     "week": "2026-11-02",
+     "count": 0,
+     "share": 0.0
+    },
+    {
+     "week": "2026-11-09",
+     "count": 0,
+     "share": 0.0
+    },
+    {
+     "week": "2026-11-16",
+     "count": 3,
+     "share": 1.09
+    },
+    {
+     "week": "2026-11-23",
+     "count": 1,
+     "share": 0.33
+    },
+    {
+     "week": "2026-11-30",
+     "count": 10,
+     "share": 0.31
+    }
+   ],
+   "weekly_all": [
+    {
+     "week": "2026-10-26",
+     "count": 1
+    },
+    {
+     "week": "2026-11-02",
+     "count": 1
+    },
+    {
+     "week": "2026-11-09",
+     "count": 2
+    },
+    {
+     "week": "2026-11-16",
+     "count": 5
+    },
+    {
+     "week": "2026-11-23",
+     "count": 1
+    },
+    {
+     "week": "2026-11-30",
+     "count": 15
+    }
+   ],
+   "trend": {
+    "mode": "trend_within_window",
+    "method": "source_weighted",
+    "first_half": 2,
+    "second_half": 15,
+    "first_share": 0.16,
+    "second_share": 0.29,
+    "change_pct": 86.9,
+    "first_half_dates": "2026-11-01 to 2026-11-19",
+    "second_half_dates": "2026-11-20 to 2026-12-07"
+   },
+   "vs_baseline": null,
+   "trend_mode": "trend_within_window",
+   "basis_share": 58.6,
+   "rise_pct": null,
+   "first_seen": "2026-11-01T22:58:59+05:30",
+   "latest": "2026-12-07T16:02:17+05:30",
+   "rung": "RBI Ombudsman",
+   "exemplars": [
+    "x:2126395576648696060",
+    "reddit:comment:19sl87dhq0saq",
+    "reddit:1xzduw6",
+    "x:2129479611813884210",
+    "playstore:9e0b8e7f-e735-4661-b381-eda39eb427d8"
+   ],
+   "last_day_count": 4,
+   "score": 0,
+   "status": "watching",
+   "action": "Route with evidence"
+  },
+  {
+   "id": "unsolicited_calls",
+   "label": "Unsolicited sales calls and use of data",
+   "group": "Security",
+   "pillar": "data_intimacy",
+   "owner": "compliance",
+   "owner_label": "Compliance",
+   "business": "retail_banking",
+   "definition": "Repeated sales calls, spam, 'where did you get my number', marketing without consent.",
+   "count": 28,
+   "count_group_companies": 0,
+   "primary_count": 25,
+   "by_source": {
+    "playstore": 1,
+    "x": 17,
+    "reddit": 10
+   },
+   "by_business": {
+    "cards": 12,
+    "retail_banking": 13,
+    "loans": 3
+   },
+   "sentiment": {
+    "positive": 0,
+    "neutral": 11,
+    "negative": 17
+   },
+   "share_negative": 60.7,
+   "escalation_count": 2,
+   "share_escalation": 7.1,
+   "repeat_count": 4,
+   "status_seeking_count": 1,
+   "promise_break_count": 2,
+   "closure_intent_count": 0,
+   "weekly": [
+    {
+     "week": "2026-10-26",
+     "count": 0,
+     "share": 0.0
+    },
+    {
+     "week": "2026-11-02",
+     "count": 1,
+     "share": 0.15
+    },
+    {
+     "week": "2026-11-09",
+     "count": 1,
+     "share": 0.26
+    },
+    {
+     "week": "2026-11-16",
+     "count": 0,
+     "share": 0.0
+    },
+    {
+     "week": "2026-11-23",
+     "count": 1,
+     "share": 0.33
+    },
+    {
+     "week": "2026-11-30",
+     "count": 15,
+     "share": 0.38
+    }
+   ],
+   "weekly_all": [
+    {
+     "week": "2026-10-26",
+     "count": 0
+    },
+    {
+     "week": "2026-11-02",
+     "count": 1
+    },
+    {
+     "week": "2026-11-09",
+     "count": 1
+    },
+    {
+     "week": "2026-11-16",
+     "count": 4
+    },
+    {
+     "week": "2026-11-23",
+     "count": 4
+    },
+    {
+     "week": "2026-11-30",
+     "count": 16
+    }
+   ],
+   "trend": {
+    "mode": "trend_within_window",
+    "method": "source_weighted",
+    "first_half": 2,
+    "second_half": 16,
+    "first_share": 0.16,
+    "second_share": 0.3,
+    "change_pct": 92.8,
+    "first_half_dates": "2026-11-01 to 2026-11-19",
+    "second_half_dates": "2026-11-20 to 2026-12-07"
+   },
+   "vs_baseline": null,
+   "trend_mode": "trend_within_window",
+   "basis_share": 64.3,
+   "rise_pct": null,
+   "first_seen": "2026-11-03T14:05:40+05:30",
+   "latest": "2026-12-07T19:26:29+05:30",
+   "rung": "Public",
+   "exemplars": [
+    "reddit:comment:19sq7fazzpu3k",
+    "reddit:comment:19tbwpg8j8lc3",
+    "x:2128362464953970782",
+    "playstore:45daa747-df1c-4324-ba13-33f1997eae93",
+    "x:2128888084737790085"
+   ],
+   "last_day_count": 2,
+   "score": 0,
+   "status": "watching",
+   "action": "Route with evidence"
+  },
+  {
+   "id": "loan_closure_documents",
+   "label": "Loan closure, foreclosure and documents",
+   "group": "Loans",
+   "pillar": "experience",
+   "owner": "loans",
+   "owner_label": "Loans",
+   "business": "loans",
+   "definition": "Foreclosure, final settlement, NOC, release of original property documents.",
+   "count": 18,
+   "count_group_companies": 0,
+   "primary_count": 1,
+   "by_source": {
+    "playstore": 1,
+    "x": 4,
+    "reddit": 13
+   },
+   "by_business": {
+    "loans": 13,
+    "cards": 5
+   },
+   "sentiment": {
+    "positive": 1,
+    "neutral": 9,
+    "negative": 8
+   },
+   "share_negative": 44.4,
+   "escalation_count": 5,
+   "share_escalation": 27.8,
+   "repeat_count": 0,
+   "status_seeking_count": 0,
+   "promise_break_count": 4,
+   "closure_intent_count": 1,
+   "weekly": [
+    {
+     "week": "2026-10-26",
+     "count": 1,
+     "share": 0.23
+    },
+    {
+     "week": "2026-11-02",
+     "count": 0,
+     "share": 0.0
+    },
+    {
+     "week": "2026-11-09",
+     "count": 1,
+     "share": 0.26
+    },
+    {
+     "week": "2026-11-16",
+     "count": 0,
+     "share": 0.0
+    },
+    {
+     "week": "2026-11-23",
+     "count": 0,
+     "share": 0.0
+    },
+    {
+     "week": "2026-11-30",
+     "count": 3,
+     "share": 0.07
+    }
+   ],
+   "weekly_all": [
+    {
+     "week": "2026-10-26",
+     "count": 1
+    },
+    {
+     "week": "2026-11-02",
+     "count": 1
+    },
+    {
+     "week": "2026-11-09",
+     "count": 5
+    },
+    {
+     "week": "2026-11-16",
+     "count": 4
+    },
+    {
+     "week": "2026-11-23",
+     "count": 3
+    },
+    {
+     "week": "2026-11-30",
+     "count": 4
+    }
+   ],
+   "trend": {
+    "mode": "trend_within_window",
+    "method": "source_weighted",
+    "first_half": 2,
+    "second_half": 3,
+    "first_share": 0.11,
+    "second_share": 0.05,
+    "change_pct": -50.3,
+    "first_half_dates": "2026-11-01 to 2026-11-19",
+    "second_half_dates": "2026-11-20 to 2026-12-07"
+   },
+   "vs_baseline": null,
+   "trend_mode": "insufficient",
+   "basis_share": 27.8,
+   "rise_pct": null,
+   "first_seen": "2026-11-01T12:04:34+05:30",
+   "latest": "2026-12-03T16:29:15+05:30",
+   "rung": "Repeat",
+   "exemplars": [
+    "x:2121113703026397530",
+    "reddit:comment:19suyf46u99tw",
+    "x:2128378983884726640",
+    "reddit:1xqa084",
+    "playstore:b9a5f447-516a-45fe-95ce-d62b7b5583a2"
+   ],
+   "last_day_count": 0,
+   "score": 0,
+   "status": "watching",
+   "action": "Notify proactively"
+  },
+  {
+   "id": "service_praise",
+   "label": "Praise for service",
+   "group": "Other",
+   "pillar": "experience",
+   "owner": "cx",
+   "owner_label": "CX",
+   "business": "retail_banking",
+   "definition": "Customers praising staff, RMs, resolution or the bank overall.",
+   "count": 11,
+   "count_group_companies": 0,
+   "primary_count": 11,
+   "by_source": {
+    "x": 4,
+    "reddit": 7
+   },
+   "by_business": {
+    "retail_banking": 7,
+    "cards": 4
+   },
+   "sentiment": {
+    "positive": 11,
+    "neutral": 0,
+    "negative": 0
+   },
+   "share_negative": 0.0,
+   "escalation_count": 0,
+   "share_escalation": 0.0,
+   "repeat_count": 0,
+   "status_seeking_count": 0,
+   "promise_break_count": 0,
+   "closure_intent_count": 0,
+   "weekly": [
+    {
+     "week": "2026-10-26",
+     "count": 0,
+     "share": 0.0
+    },
+    {
+     "week": "2026-11-02",
+     "count": 0,
+     "share": 0.0
+    },
+    {
+     "week": "2026-11-09",
+     "count": 0,
+     "share": 0.0
+    },
+    {
+     "week": "2026-11-16",
+     "count": 1,
+     "share": 0.36
+    },
+    {
+     "week": "2026-11-23",
+     "count": 0,
+     "share": 0.0
+    },
+    {
+     "week": "2026-11-30",
+     "count": 2,
+     "share": 0.04
+    }
+   ],
+   "weekly_all": [
+    {
+     "week": "2026-10-26",
+     "count": 0
+    },
+    {
+     "week": "2026-11-02",
+     "count": 0
+    },
+    {
+     "week": "2026-11-09",
+     "count": 1
+    },
+    {
+     "week": "2026-11-16",
+     "count": 2
+    },
+    {
+     "week": "2026-11-23",
+     "count": 5
+    },
+    {
+     "week": "2026-11-30",
+     "count": 2
+    }
+   ],
+   "trend": {
+    "mode": "trend_within_window",
+    "method": "source_weighted",
+    "first_half": 0,
+    "second_half": 4,
+    "first_share": 0.0,
+    "second_share": 0.07,
+    "change_pct": null,
+    "first_half_dates": "2026-11-01 to 2026-11-19",
+    "second_half_dates": "2026-11-20 to 2026-12-07"
+   },
+   "vs_baseline": null,
+   "trend_mode": "insufficient",
+   "basis_share": 36.4,
+   "rise_pct": null,
+   "first_seen": "2026-11-15T18:13:07+05:30",
+   "latest": "2026-12-07T11:04:42+05:30",
+   "rung": "Voice",
+   "exemplars": [
+    "reddit:1y7c98g",
+    "reddit:comment:19t5wmhhvv1xg",
+    "x:2123794954241925353",
+    "x:2129811821804892487"
+   ],
+   "last_day_count": 1,
+   "score": 0,
+   "status": "improving",
+   "action": "Monitor"
+  },
+  {
+   "id": "phishing",
+   "label": "Phishing messages and fake links",
+   "group": "Security",
+   "pillar": "security",
+   "owner": "fraud_cyber",
+   "owner_label": "Fraud and Cyber",
+   "business": "retail_banking",
+   "definition": "Phishing SMS, fake links, fake apps, APK files.",
+   "count": 8,
+   "count_group_companies": 0,
+   "primary_count": 3,
+   "by_source": {
+    "playstore": 7,
+    "reddit": 1
+   },
+   "by_business": {
+    "retail_banking": 5,
+    "payments": 1,
+    "sme_merchant": 1,
+    "cards": 1
+   },
+   "sentiment": {
+    "positive": 1,
+    "neutral": 1,
+    "negative": 6
+   },
+   "share_negative": 75.0,
+   "escalation_count": 0,
+   "share_escalation": 0.0,
+   "repeat_count": 0,
+   "status_seeking_count": 0,
+   "promise_break_count": 0,
+   "closure_intent_count": 0,
+   "weekly": [
+    {
+     "week": "2026-10-26",
+     "count": 0,
+     "share": 0.0
+    },
+    {
+     "week": "2026-11-02",
+     "count": 3,
+     "share": 0.2
+    },
+    {
+     "week": "2026-11-09",
+     "count": 1,
+     "share": 0.09
+    },
+    {
+     "week": "2026-11-16",
+     "count": 0,
+     "share": 0.0
+    },
+    {
+     "week": "2026-11-23",
+     "count": 0,
+     "share": 0.0
+    },
+    {
+     "week": "2026-11-30",
+     "count": 3,
+     "share": 0.25
+    }
+   ],
+   "weekly_all": [
+    {
+     "week": "2026-10-26",
+     "count": 0
+    },
+    {
+     "week": "2026-11-02",
+     "count": 3
+    },
+    {
+     "week": "2026-11-09",
+     "count": 1
+    },
+    {
+     "week": "2026-11-16",
+     "count": 0
+    },
+    {
+     "week": "2026-11-23",
+     "count": 1
+    },
+    {
+     "week": "2026-11-30",
+     "count": 3
+    }
+   ],
+   "trend": {
+    "mode": "trend_within_window",
+    "method": "source_weighted",
+    "first_half": 4,
+    "second_half": 3,
+    "first_share": 0.11,
+    "second_share": 0.13,
+    "change_pct": 17.8,
+    "first_half_dates": "2026-11-01 to 2026-11-19",
+    "second_half_dates": "2026-11-20 to 2026-12-07"
+   },
+   "vs_baseline": null,
+   "trend_mode": "insufficient",
+   "basis_share": 87.5,
+   "rise_pct": null,
+   "first_seen": "2026-11-02T11:10:10+05:30",
+   "latest": "2026-12-06T19:30:42+05:30",
+   "rung": "Voice",
+   "exemplars": [
+    "playstore:29eba3b6-6838-4302-97c2-c43c5ae6028b",
+    "playstore:14e589c6-8e82-4930-b813-d1355f936f9f",
+    "playstore:78d20197-4950-48ea-a811-666c31d96d61",
+    "playstore:f6026e9c-5e6a-4a6e-a5c2-0d83d5f66929",
+    "playstore:2e981dda-90dc-4946-999b-777791d3ebea"
+   ],
+   "last_day_count": 0,
+   "score": 0,
+   "status": "watching",
+   "action": "Route with evidence"
+  },
+  {
+   "id": "trading_securities",
+   "label": "Trading and IPO (HDFC Securities)",
+   "group": "Group",
+   "pillar": "availability",
+   "owner": "product",
+   "owner_label": "Product",
+   "business": "group_company",
+   "definition": "InvestRight trading app, orders, IPO, brokerage (group company).",
+   "count": 0,
+   "count_group_companies": 239,
+   "primary_count": 0,
+   "by_source": {},
+   "by_business": {},
+   "sentiment": {
+    "positive": 0,
+    "neutral": 0,
+    "negative": 0
+   },
+   "share_negative": null,
+   "escalation_count": 0,
+   "share_escalation": null,
+   "repeat_count": 0,
+   "status_seeking_count": 0,
+   "promise_break_count": 0,
+   "closure_intent_count": 0,
+   "weekly": [
+    {
+     "week": "2026-10-26",
+     "count": 0,
+     "share": 0.0
+    },
+    {
+     "week": "2026-11-02",
+     "count": 0,
+     "share": 0.0
+    },
+    {
+     "week": "2026-11-09",
+     "count": 0,
+     "share": 0.0
+    },
+    {
+     "week": "2026-11-16",
+     "count": 0,
+     "share": 0.0
+    },
+    {
+     "week": "2026-11-23",
+     "count": 0,
+     "share": 0.0
+    },
+    {
+     "week": "2026-11-30",
+     "count": 0,
+     "share": 0.0
+    }
+   ],
+   "weekly_all": [
+    {
+     "week": "2026-10-26",
+     "count": 0
+    },
+    {
+     "week": "2026-11-02",
+     "count": 0
+    },
+    {
+     "week": "2026-11-09",
+     "count": 0
+    },
+    {
+     "week": "2026-11-16",
+     "count": 0
+    },
+    {
+     "week": "2026-11-23",
+     "count": 0
+    },
+    {
+     "week": "2026-11-30",
+     "count": 0
+    }
+   ],
+   "trend": {
+    "mode": "trend_within_window",
+    "method": "source_weighted",
+    "first_half": 0,
+    "second_half": 0,
+    "first_share": 0.0,
+    "second_share": 0.0,
+    "change_pct": null,
+    "first_half_dates": "2026-11-01 to 2026-11-19",
+    "second_half_dates": "2026-11-20 to 2026-12-07"
+   },
+   "vs_baseline": null,
+   "trend_mode": "insufficient",
+   "basis_share": 0,
+   "rise_pct": null,
+   "first_seen": null,
+   "latest": null,
+   "rung": "Voice",
+   "exemplars": [],
+   "last_day_count": 0,
+   "score": 0,
+   "status": "watching",
+   "action": "Route with evidence"
+  },
+  {
+   "id": "insurance_group",
+   "label": "Insurance policies and claims (HDFC Life, ERGO)",
+   "group": "Group",
+   "pillar": "experience",
+   "owner": "product",
+   "owner_label": "Product",
+   "business": "group_company",
+   "definition": "Policy servicing, claims, premiums, surrender (group companies).",
+   "count": 0,
+   "count_group_companies": 184,
+   "primary_count": 0,
+   "by_source": {},
+   "by_business": {},
+   "sentiment": {
+    "positive": 0,
+    "neutral": 0,
+    "negative": 0
+   },
+   "share_negative": null,
+   "escalation_count": 0,
+   "share_escalation": null,
+   "repeat_count": 0,
+   "status_seeking_count": 0,
+   "promise_break_count": 0,
+   "closure_intent_count": 0,
+   "weekly": [
+    {
+     "week": "2026-10-26",
+     "count": 0,
+     "share": 0.0
+    },
+    {
+     "week": "2026-11-02",
+     "count": 0,
+     "share": 0.0
+    },
+    {
+     "week": "2026-11-09",
+     "count": 0,
+     "share": 0.0
+    },
+    {
+     "week": "2026-11-16",
+     "count": 0,
+     "share": 0.0
+    },
+    {
+     "week": "2026-11-23",
+     "count": 0,
+     "share": 0.0
+    },
+    {
+     "week": "2026-11-30",
+     "count": 0,
+     "share": 0.0
+    }
+   ],
+   "weekly_all": [
+    {
+     "week": "2026-10-26",
+     "count": 0
+    },
+    {
+     "week": "2026-11-02",
+     "count": 0
+    },
+    {
+     "week": "2026-11-09",
+     "count": 0
+    },
+    {
+     "week": "2026-11-16",
+     "count": 0
+    },
+    {
+     "week": "2026-11-23",
+     "count": 0
+    },
+    {
+     "week": "2026-11-30",
+     "count": 0
+    }
+   ],
+   "trend": {
+    "mode": "trend_within_window",
+    "method": "source_weighted",
+    "first_half": 0,
+    "second_half": 0,
+    "first_share": 0.0,
+    "second_share": 0.0,
+    "change_pct": null,
+    "first_half_dates": "2026-11-01 to 2026-11-19",
+    "second_half_dates": "2026-11-20 to 2026-12-07"
+   },
+   "vs_baseline": null,
+   "trend_mode": "insufficient",
+   "basis_share": 0,
+   "rise_pct": null,
+   "first_seen": null,
+   "latest": null,
+   "rung": "Voice",
+   "exemplars": [],
+   "last_day_count": 0,
+   "score": 0,
+   "status": "watching",
+   "action": "Route with evidence"
+  }
+ ],
+ "pillars": [
+  {
+   "id": "availability",
+   "label": "Availability",
+   "count": 1970,
+   "sentiment": {
+    "positive": 137,
+    "neutral": 370,
+    "negative": 1463
+   },
+   "net_sentiment": -70.0,
+   "net_first_half": -74.8,
+   "net_second_half": -67.8,
+   "net_change_pts": 7.0,
+   "top_themes": [
+    {
+     "id": "app_speed_crash",
+     "label": "App speed, loading and crashes",
+     "count": 770
+    },
+    {
+     "id": "login_mpin",
+     "label": "Login, MPIN and registration",
+     "count": 532
+    },
+    {
+     "id": "new_app_release",
+     "label": "New app and update experience",
+     "count": 130
+    }
+   ]
+  },
+  {
+   "id": "experience",
+   "label": "Experience",
+   "count": 9815,
+   "sentiment": {
+    "positive": 3045,
+    "neutral": 3940,
+    "negative": 2830
+   },
+   "net_sentiment": 9.3,
+   "net_first_half": 7.2,
+   "net_second_half": 12.4,
+   "net_change_pts": 5.2,
+   "top_themes": [
+    {
+     "id": "other",
+     "label": "Other",
+     "count": 2005
+    },
+    {
+     "id": "app_praise",
+     "label": "Where customers praise us: quick, easy app journeys",
+     "count": 1999
+    },
+    {
+     "id": "general_dissatisfaction",
+     "label": "General dissatisfaction",
+     "count": 1522
+    }
+   ]
+  },
+  {
+   "id": "data_intimacy",
+   "label": "Data intimacy",
+   "count": 163,
+   "sentiment": {
+    "positive": 19,
+    "neutral": 53,
+    "negative": 91
+   },
+   "net_sentiment": -52.3,
+   "net_first_half": -55.0,
+   "net_second_half": -51.5,
+   "net_change_pts": 3.5,
+   "top_themes": [
+    {
+     "id": "kyc_updates",
+     "label": "KYC, re-KYC and profile updates",
+     "count": 83
+    },
+    {
+     "id": "credit_report",
+     "label": "CIBIL and credit-report correction",
+     "count": 31
+    },
+    {
+     "id": "unsolicited_calls",
+     "label": "Unsolicited sales calls and use of data",
+     "count": 25
+    }
+   ]
+  },
+  {
+   "id": "security",
+   "label": "Security",
+   "count": 140,
+   "sentiment": {
+    "positive": 7,
+    "neutral": 20,
+    "negative": 113
+   },
+   "net_sentiment": -81.2,
+   "net_first_half": -72.7,
+   "net_second_half": -83.8,
+   "net_change_pts": -11.1,
+   "top_themes": [
+    {
+     "id": "recovery_conduct",
+     "label": "Recovery and collection conduct",
+     "count": 91
+    },
+    {
+     "id": "fraud_scam",
+     "label": "Fraud and scam calls",
+     "count": 28
+    },
+    {
+     "id": "unauthorised_txn",
+     "label": "Unauthorised transactions",
+     "count": 18
+    }
+   ]
+  }
+ ]
+}

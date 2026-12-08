@@ -1,0 +1,436 @@
+{
+ "provenance": "public",
+ "rule": "Ratings are compared within one store only. Each weekly series starts at that store's first exported review; weeks before it are not plotted. Negative = 1–2★, positive = 4–5★.",
+ "apps": [
+  {
+   "app": "HDFC Bank app",
+   "stores": [
+    {
+     "store": "appstore",
+     "store_label": "App Store",
+     "records": 57,
+     "export_start": "2026-11-01",
+     "export_end": "2026-12-06",
+     "starts_mid_window": false,
+     "window": {
+      "n": 57,
+      "avg_rating": 1.93,
+      "share_negative": 73.7,
+      "share_positive": 19.3
+     },
+     "halves": {
+      "first": {
+       "n": 33,
+       "avg_rating": 2.06,
+       "share_negative": 69.7,
+       "share_positive": 24.2
+      },
+      "second": {
+       "n": 24,
+       "avg_rating": 1.75,
+       "share_negative": 79.2,
+       "share_positive": 12.5
+      },
+      "comparable": true
+     },
+     "weekly": [
+      {
+       "week": "2026-10-26",
+       "n": 5,
+       "avg_rating": 3.6,
+       "share_negative": 40.0,
+       "share_positive": 60.0
+      },
+      {
+       "week": "2026-11-02",
+       "n": 10,
+       "avg_rating": 1.7,
+       "share_negative": 80.0,
+       "share_positive": 20.0
+      },
+      {
+       "week": "2026-11-09",
+       "n": 12,
+       "avg_rating": 1.67,
+       "share_negative": 83.3,
+       "share_positive": 16.7
+      },
+      {
+       "week": "2026-11-16",
+       "n": 9,
+       "avg_rating": 2.0,
+       "share_negative": 55.6,
+       "share_positive": 11.1
+      },
+      {
+       "week": "2026-11-23",
+       "n": 13,
+       "avg_rating": 1.38,
+       "share_negative": 92.3,
+       "share_positive": 7.7
+      },
+      {
+       "week": "2026-11-30",
+       "n": 8,
+       "avg_rating": 2.38,
+       "share_negative": 62.5,
+       "share_positive": 25.0
+      }
+     ],
+     "versions": [
+      {
+       "version": "11.1.0",
+       "n": 57,
+       "avg_rating": 1.93,
+       "share_negative": 73.7,
+       "share_positive": 19.3
+      }
+     ],
+     "by_major": {
+      "11": {
+       "n": 57,
+       "avg_rating": 1.93,
+       "share_negative": 73.7,
+       "share_positive": 19.3
+      }
+     },
+     "replies": 0
+    },
+    {
+     "store": "playstore",
+     "store_label": "Play Store",
+     "records": 1763,
+     "export_start": "2026-11-01",
+     "export_end": "2026-12-07",
+     "starts_mid_window": false,
+     "window": {
+      "n": 1763,
+      "avg_rating": 2.29,
+      "share_negative": 66.3,
+      "share_positive": 29.3
+     },
+     "halves": {
+      "first": {
+       "n": 988,
+       "avg_rating": 2.24,
+       "share_negative": 67.7,
+       "share_positive": 27.9
+      },
+      "second": {
+       "n": 775,
+       "avg_rating": 2.35,
+       "share_negative": 64.5,
+       "share_positive": 31.1
+      },
+      "comparable": true
+     },
+     "weekly": [
+      {
+       "week": "2026-10-26",
+       "n": 90,
+       "avg_rating": 2.41,
+       "share_negative": 63.3,
+       "share_positive": 32.2
+      },
+      {
+       "week": "2026-11-02",
+       "n": 446,
+       "avg_rating": 2.11,
+       "share_negative": 71.3,
+       "share_positive": 23.8
+      },
+      {
+       "week": "2026-11-09",
+       "n": 284,
+       "avg_rating": 2.38,
+       "share_negative": 64.1,
+       "share_positive": 31.3
+      },
+      {
+       "week": "2026-11-16",
+       "n": 300,
+       "avg_rating": 2.37,
+       "share_negative": 63.7,
+       "share_positive": 31.7
+      },
+      {
+       "week": "2026-11-23",
+       "n": 244,
+       "avg_rating": 2.57,
+       "share_negative": 59.0,
+       "share_positive": 36.1
+      },
+      {
+       "week": "2026-11-30",
+       "n": 372,
+       "avg_rating": 2.18,
+       "share_negative": 69.1,
+       "share_positive": 28.0
+      },
+      {
+       "week": "2026-12-07",
+       "n": 27,
+       "avg_rating": 2.0,
+       "share_negative": 74.1,
+       "share_positive": 22.2
+      }
+     ],
+     "versions": [
+      {
+       "version": "11.1.0",
+       "n": 1732,
+       "avg_rating": 2.28,
+       "share_negative": 66.5,
+       "share_positive": 29.1
+      }
+     ],
+     "by_major": {
+      "11": {
+       "n": 1736,
+       "avg_rating": 2.28,
+       "share_negative": 66.5,
+       "share_positive": 29.1
+      }
+     },
+     "replies": 1742
+    }
+   ]
+  },
+  {
+   "app": "PayZapp",
+   "stores": [
+    {
+     "store": "appstore",
+     "store_label": "App Store",
+     "records": 91,
+     "export_start": "2026-11-01",
+     "export_end": "2026-12-06",
+     "starts_mid_window": false,
+     "window": {
+      "n": 91,
+      "avg_rating": 2.81,
+      "share_negative": 52.7,
+      "share_positive": 41.8
+     },
+     "halves": {
+      "first": {
+       "n": 52,
+       "avg_rating": 2.92,
+       "share_negative": 51.9,
+       "share_positive": 46.2
+      },
+      "second": {
+       "n": 39,
+       "avg_rating": 2.67,
+       "share_negative": 53.8,
+       "share_positive": 35.9
+      },
+      "comparable": true
+     },
+     "weekly": [
+      {
+       "week": "2026-10-26",
+       "n": 5,
+       "avg_rating": 1.8,
+       "share_negative": 80.0,
+       "share_positive": 20.0
+      },
+      {
+       "week": "2026-11-02",
+       "n": 16,
+       "avg_rating": 3.56,
+       "share_negative": 37.5,
+       "share_positive": 62.5
+      },
+      {
+       "week": "2026-11-09",
+       "n": 18,
+       "avg_rating": 2.89,
+       "share_negative": 50.0,
+       "share_positive": 44.4
+      },
+      {
+       "week": "2026-11-16",
+       "n": 23,
+       "avg_rating": 2.7,
+       "share_negative": 56.5,
+       "share_positive": 39.1
+      },
+      {
+       "week": "2026-11-23",
+       "n": 13,
+       "avg_rating": 2.23,
+       "share_negative": 69.2,
+       "share_positive": 30.8
+      },
+      {
+       "week": "2026-11-30",
+       "n": 16,
+       "avg_rating": 2.94,
+       "share_negative": 43.8,
+       "share_positive": 37.5
+      }
+     ],
+     "versions": [
+      {
+       "version": "2.63.10",
+       "n": 49,
+       "avg_rating": 2.67,
+       "share_negative": 55.1,
+       "share_positive": 36.7
+      },
+      {
+       "version": "2.63.8",
+       "n": 39,
+       "avg_rating": 3.03,
+       "share_negative": 48.7,
+       "share_positive": 48.7
+      }
+     ],
+     "by_major": {
+      "2": {
+       "n": 91,
+       "avg_rating": 2.81,
+       "share_negative": 52.7,
+       "share_positive": 41.8
+      }
+     },
+     "replies": 0
+    },
+    {
+     "store": "playstore",
+     "store_label": "Play Store",
+     "records": 1997,
+     "export_start": "2026-11-01",
+     "export_end": "2026-12-07",
+     "starts_mid_window": false,
+     "window": {
+      "n": 1997,
+      "avg_rating": 3.52,
+      "share_negative": 33.0,
+      "share_positive": 61.2
+     },
+     "halves": {
+      "first": {
+       "n": 901,
+       "avg_rating": 3.25,
+       "share_negative": 40.1,
+       "share_positive": 54.1
+      },
+      "second": {
+       "n": 1096,
+       "avg_rating": 3.74,
+       "share_negative": 27.2,
+       "share_positive": 67.2
+      },
+      "comparable": true
+     },
+     "weekly": [
+      {
+       "week": "2026-10-26",
+       "n": 63,
+       "avg_rating": 3.3,
+       "share_negative": 39.7,
+       "share_positive": 57.1
+      },
+      {
+       "week": "2026-11-02",
+       "n": 331,
+       "avg_rating": 3.07,
+       "share_negative": 45.0,
+       "share_positive": 49.2
+      },
+      {
+       "week": "2026-11-09",
+       "n": 261,
+       "avg_rating": 3.27,
+       "share_negative": 39.1,
+       "share_positive": 53.6
+      },
+      {
+       "week": "2026-11-16",
+       "n": 460,
+       "avg_rating": 3.56,
+       "share_negative": 32.0,
+       "share_positive": 62.8
+      },
+      {
+       "week": "2026-11-23",
+       "n": 370,
+       "avg_rating": 3.83,
+       "share_negative": 25.7,
+       "share_positive": 69.5
+      },
+      {
+       "week": "2026-11-30",
+       "n": 467,
+       "avg_rating": 3.73,
+       "share_negative": 27.0,
+       "share_positive": 66.6
+      },
+      {
+       "week": "2026-12-07",
+       "n": 45,
+       "avg_rating": 3.42,
+       "share_negative": 33.3,
+       "share_positive": 60.0
+      }
+     ],
+     "versions": [
+      {
+       "version": "2.63.14",
+       "n": 35,
+       "avg_rating": 3.43,
+       "share_negative": 31.4,
+       "share_positive": 62.9
+      },
+      {
+       "version": "2.63.13",
+       "n": 310,
+       "avg_rating": 3.0,
+       "share_negative": 46.1,
+       "share_positive": 47.4
+      },
+      {
+       "version": "2.63.10",
+       "n": 791,
+       "avg_rating": 3.87,
+       "share_negative": 24.0,
+       "share_positive": 70.2
+      },
+      {
+       "version": "2.63.8",
+       "n": 637,
+       "avg_rating": 3.29,
+       "share_negative": 39.4,
+       "share_positive": 54.8
+      },
+      {
+       "version": "2.61.10",
+       "n": 162,
+       "avg_rating": 3.9,
+       "share_negative": 22.2,
+       "share_positive": 72.8
+      },
+      {
+       "version": "2.61.9",
+       "n": 19,
+       "avg_rating": 3.68,
+       "share_negative": 31.6,
+       "share_positive": 68.4
+      }
+     ],
+     "by_major": {
+      "2": {
+       "n": 1994,
+       "avg_rating": 3.52,
+       "share_negative": 33.0,
+       "share_positive": 61.3
+      }
+     },
+     "replies": 1946
+    }
+   ]
+  }
+ ]
+}

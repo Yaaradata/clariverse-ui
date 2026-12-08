@@ -26,6 +26,11 @@ FILES = [
     ROOT / "data" / "seed" / "internal_v3" / "interactions.jsonl",
     ROOT / "data" / "seed" / "internal_v3" / "complaints.jsonl",
     *sorted((ROOT / "data" / "out" / "app_jul_sep").glob("*.json")),
+    # V5 (1 Nov – 7 Dec 2026): every file its screens load.
+    *sorted((ROOT / "data" / "seed" / "hdfc_v5").glob("*.json")),
+    ROOT / "data" / "seed" / "hdfc_v5" / "interactions.jsonl",
+    ROOT / "data" / "seed" / "hdfc_v5" / "complaints.jsonl",
+    *sorted((ROOT / "data" / "out" / "hdfc_v5").glob("*.json")),
     *sorted((ROOT / "data" / "out" / "app_jul_sep" / "work" / "llm_batches").glob("batch_*.jsonl")),
     # V1 (first demo) is still served at /hdfc-pulse/v1.
     *sorted((ROOT / "data" / "out" / "app").glob("*.json")),
@@ -105,6 +110,7 @@ SOURCE_LINK_PATTERNS = {
 }
 FE = ROOT / "frontend"
 LINK_SOURCES = [FE / "components" / "hdfc-v3", FE / "lib" / "hdfc-v3", FE / "app" / "hdfc-pulse" / "v2",
+                FE / "components" / "hdfc-v5", FE / "lib" / "hdfc-v5", FE / "app" / "hdfc-pulse" / "v5",
                 FE / "components" / "indusind-v1", FE / "lib" / "indusind-v1", FE / "app" / "role-based" / "indusind_bank",
                 FE / "components" / "natwest-pulse", FE / "lib" / "natwest-pulse", FE / "app" / "natwest-pulse",
                 FE / "components" / "swedbank-pulse", FE / "lib" / "swedbank-pulse", FE / "app" / "swedbank-pulse"]

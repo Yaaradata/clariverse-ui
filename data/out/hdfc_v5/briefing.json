@@ -1,0 +1,667 @@
+{
+ "needs_you": [
+  "complaint_handling",
+  "refund_delay"
+ ],
+ "this_week": [
+  "nri_forex",
+  "care_unreachable",
+  "device_security_block",
+  "branch_service"
+ ],
+ "improving": [
+  "app_praise",
+  "service_praise"
+ ],
+ "since_830": [
+  {
+   "theme": "card_eligibility_upgrade",
+   "label": "Card eligibility, upgrade and LTF requests",
+   "count": 17,
+   "owner": "cards",
+   "owner_label": "Cards",
+   "exemplars": [
+    "reddit:1yeyh07",
+    "reddit:1yf5vg4"
+   ]
+  },
+  {
+   "theme": "rewards_value",
+   "label": "Rewards value, devaluation and caps",
+   "count": 17,
+   "owner": "cards",
+   "owner_label": "Cards",
+   "exemplars": [
+    "reddit:comment:19trqkh9tclc1",
+    "x:2129871517953511518"
+   ]
+  },
+  {
+   "theme": "app_speed_crash",
+   "label": "App speed, loading and crashes",
+   "count": 13,
+   "owner": "digital",
+   "owner_label": "Digital",
+   "exemplars": [
+    "x:2129906794571125023",
+    "x:2129836562477379584"
+   ]
+  }
+ ],
+ "since_830_total": 411,
+ "since_830_from": "2026-12-07T08:30:00+05:30",
+ "top_riser": "complaint_handling",
+ "routing": [
+  {
+   "owner": "digital",
+   "owner_label": "Digital",
+   "themes": [
+    {
+     "id": "app_speed_crash",
+     "label": "App speed, loading and crashes",
+     "count": 1002,
+     "status": "watching"
+    },
+    {
+     "id": "login_mpin",
+     "label": "Login, MPIN and registration",
+     "count": 582,
+     "status": "watching"
+    },
+    {
+     "id": "new_app_release",
+     "label": "New app and update experience",
+     "count": 133,
+     "status": "watching"
+    }
+   ],
+   "total": 1895
+  },
+  {
+   "owner": "cards",
+   "owner_label": "Cards",
+   "themes": [
+    {
+     "id": "card_eligibility_upgrade",
+     "label": "Card eligibility, upgrade and LTF requests",
+     "count": 1258,
+     "status": "watching"
+    },
+    {
+     "id": "rewards_value",
+     "label": "Rewards value, devaluation and caps",
+     "count": 807,
+     "status": "watching"
+    },
+    {
+     "id": "card_variant_migration",
+     "label": "Card variant migration and forced upgrade",
+     "count": 502,
+     "status": "watching"
+    }
+   ],
+   "total": 3730
+  },
+  {
+   "owner": "cx",
+   "owner_label": "CX",
+   "themes": [
+    {
+     "id": "complaint_handling",
+     "label": "Complaints closed without resolution",
+     "count": 366,
+     "status": "needs_you"
+    },
+    {
+     "id": "care_unreachable",
+     "label": "Customer care unreachable or unhelpful",
+     "count": 272,
+     "status": "this_week"
+    }
+   ],
+   "total": 638
+  },
+  {
+   "owner": "operations",
+   "owner_label": "Operations",
+   "themes": [
+    {
+     "id": "closure_requests",
+     "label": "Account and card closure requests",
+     "count": 322,
+     "status": "watching"
+    },
+    {
+     "id": "atm_debit_card",
+     "label": "Debit card and ATM",
+     "count": 209,
+     "status": "watching"
+    },
+    {
+     "id": "statements_documents",
+     "label": "Statements, certificates and documents",
+     "count": 194,
+     "status": "watching"
+    }
+   ],
+   "total": 1096
+  },
+  {
+   "owner": "payments",
+   "owner_label": "Payments",
+   "themes": [
+    {
+     "id": "upi_failures",
+     "label": "UPI payments failing or pending",
+     "count": 140,
+     "status": "watching"
+    },
+    {
+     "id": "merchant_pos",
+     "label": "Merchant QR, POS and sound box",
+     "count": 99,
+     "status": "watching"
+    },
+    {
+     "id": "failed_txn_reversal",
+     "label": "Failed transaction reversal",
+     "count": 40,
+     "status": "watching"
+    }
+   ],
+   "total": 279
+  },
+  {
+   "owner": "loans",
+   "owner_label": "Loans",
+   "themes": [
+    {
+     "id": "loan_servicing",
+     "label": "EMI and loan account servicing",
+     "count": 164,
+     "status": "watching"
+    },
+    {
+     "id": "loan_processing",
+     "label": "Loan processing and disbursal",
+     "count": 47,
+     "status": "watching"
+    },
+    {
+     "id": "loan_closure_documents",
+     "label": "Loan closure, foreclosure and documents",
+     "count": 18,
+     "status": "watching"
+    }
+   ],
+   "total": 229
+  },
+  {
+   "owner": "retail",
+   "owner_label": "Retail",
+   "themes": [
+    {
+     "id": "branch_service",
+     "label": "Branch service and staff behaviour",
+     "count": 361,
+     "status": "this_week"
+    },
+    {
+     "id": "account_opening",
+     "label": "Account opening and product conversion",
+     "count": 231,
+     "status": "watching"
+    },
+    {
+     "id": "deposits_rates",
+     "label": "Deposits and interest rates",
+     "count": 189,
+     "status": "watching"
+    }
+   ],
+   "total": 948
+  },
+  {
+   "owner": "compliance",
+   "owner_label": "Compliance",
+   "themes": [
+    {
+     "id": "recovery_conduct",
+     "label": "Recovery and collection conduct",
+     "count": 111,
+     "status": "watching"
+    },
+    {
+     "id": "credit_report",
+     "label": "CIBIL and credit-report correction",
+     "count": 51,
+     "status": "watching"
+    },
+    {
+     "id": "mis_selling",
+     "label": "Mis-selling and bundled products",
+     "count": 29,
+     "status": "watching"
+    }
+   ],
+   "total": 219
+  },
+  {
+   "owner": "fraud_cyber",
+   "owner_label": "Fraud and Cyber",
+   "themes": [
+    {
+     "id": "fraud_scam",
+     "label": "Fraud and scam calls",
+     "count": 41,
+     "status": "watching"
+    },
+    {
+     "id": "unauthorised_txn",
+     "label": "Unauthorised transactions",
+     "count": 31,
+     "status": "watching"
+    },
+    {
+     "id": "phishing",
+     "label": "Phishing messages and fake links",
+     "count": 8,
+     "status": "watching"
+    }
+   ],
+   "total": 80
+  },
+  {
+   "owner": "rm",
+   "owner_label": "RM",
+   "themes": [
+    {
+     "id": "rm_service",
+     "label": "Relationship manager service",
+     "count": 205,
+     "status": "watching"
+    }
+   ],
+   "total": 205
+  },
+  {
+   "owner": "product",
+   "owner_label": "Product",
+   "themes": [
+    {
+     "id": "investments_wealth",
+     "label": "Investments, mutual funds and SmartWealth",
+     "count": 181,
+     "status": "watching"
+    }
+   ],
+   "total": 181
+  }
+ ],
+ "release_pulse": {
+  "id": "release-pulse",
+  "label": "Release pulse: the fix list customers have written",
+  "app": "HDFC Bank app",
+  "owner": "digital",
+  "owner_label": "Digital",
+  "pillar": "availability",
+  "rung": "Voice",
+  "action": "Route with evidence",
+  "status": "needs_you",
+  "count": 1211,
+  "n_reviews": 1820,
+  "ranks_top": false,
+  "largest_other_theme": 1258,
+  "new_app_n": 1793,
+  "new_app_negative": 1197,
+  "by_store": {
+   "playstore": {
+    "store": "playstore",
+    "store_label": "Play Store",
+    "n_reviews": 1763,
+    "share_positive": 29.3,
+    "avg_rating": 2.29,
+    "new_app_n": 1736,
+    "new_app_avg": 2.28,
+    "new_app_share_positive": 29.1,
+    "new_app_negative": 1155,
+    "old_app_n": 27,
+    "old_app_avg": 2.85,
+    "old_app_share_positive": 44.4
+   },
+   "appstore": {
+    "store": "appstore",
+    "store_label": "App Store",
+    "n_reviews": 57,
+    "share_positive": 19.3,
+    "avg_rating": 1.93,
+    "new_app_n": 57,
+    "new_app_avg": 1.93,
+    "new_app_share_positive": 19.3,
+    "new_app_negative": 42,
+    "old_app_n": 0,
+    "old_app_avg": null,
+    "old_app_share_positive": null
+   }
+  },
+  "fix_list": [
+   {
+    "issue": "App speed, loading and crashes",
+    "theme": "app_speed_crash",
+    "count": 383,
+    "owner": "digital",
+    "first_seen_version": "7.1.6",
+    "latest_version_seen": "11.1.0",
+    "example_ids": [
+     "playstore:b3a23b54-9df8-40c3-9600-cdec572787a4",
+     "playstore:f0e0c912-2c7d-412f-96a8-6697cc03c45c",
+     "appstore:14879376939"
+    ],
+    "feature_asks": [
+     "app"
+    ]
+   },
+   {
+    "issue": "Login, MPIN and registration",
+    "theme": "login_mpin",
+    "count": 216,
+    "owner": "digital",
+    "first_seen_version": "11.0.1",
+    "latest_version_seen": "11.1.0",
+    "example_ids": [
+     "playstore:7c10a260-62e7-4afa-9725-5726fe66be6c",
+     "playstore:668f9ec0-3dea-496a-8913-b96ba737c8a9",
+     "appstore:14865734350"
+    ],
+    "feature_asks": [
+     "better checks before transaction such as"
+    ]
+   },
+   {
+    "issue": "New app and update experience",
+    "theme": "new_app_release",
+    "count": 80,
+    "owner": "digital",
+    "first_seen_version": "7.5.3",
+    "latest_version_seen": "11.1.0",
+    "example_ids": [
+     "playstore:8766a4a3-5604-4376-9d67-e5b018e05866",
+     "playstore:bc387a2d-35d0-48fc-ab1c-7151d444f4b7",
+     "appstore:14812515979"
+    ],
+    "feature_asks": [
+     "app"
+    ]
+   },
+   {
+    "issue": "Device security blocks and false alerts",
+    "theme": "device_security_block",
+    "count": 39,
+    "owner": "digital",
+    "first_seen_version": "8.3.1",
+    "latest_version_seen": "11.1.0",
+    "example_ids": [
+     "playstore:d9c928de-b969-49d7-93a4-39795b2cdbdf",
+     "playstore:796afd19-6e46-4780-9020-922035e0c37a"
+    ],
+    "feature_asks": []
+   },
+   {
+    "issue": "Reward redemption and vouchers",
+    "theme": "reward_redemption",
+    "count": 37,
+    "owner": "cards",
+    "first_seen_version": "11.1.0",
+    "latest_version_seen": "11.1.0",
+    "example_ids": [
+     "playstore:260692d4-ed63-47ef-b7d4-1bd60784edd7",
+     "playstore:ca17ed40-dcf1-40cd-8565-14bbca040050"
+    ],
+    "feature_asks": []
+   },
+   {
+    "issue": "Statements, certificates and documents",
+    "theme": "statements_documents",
+    "count": 11,
+    "owner": "operations",
+    "first_seen_version": "11.1.0",
+    "latest_version_seen": "11.1.0",
+    "example_ids": [
+     "playstore:f1a0df8e-463c-4f80-96b5-61187cefa440",
+     "playstore:8b1eca8d-b777-40cb-b09f-26edc2bfcca1",
+     "appstore:14792524905"
+    ],
+    "feature_asks": []
+   },
+   {
+    "issue": "Customer care unreachable or unhelpful",
+    "theme": "care_unreachable",
+    "count": 8,
+    "owner": "cx",
+    "first_seen_version": "11.1.0",
+    "latest_version_seen": "11.1.0",
+    "example_ids": [
+     "playstore:515e7b5a-2e99-4d41-9c2b-09e2a0753ff4",
+     "playstore:583b18e1-01af-4ffe-957a-1f9b43943ef0",
+     "appstore:14787463528"
+    ],
+    "feature_asks": []
+   },
+   {
+    "issue": "Complaints closed without resolution",
+    "theme": "complaint_handling",
+    "count": 8,
+    "owner": "cx",
+    "first_seen_version": "11.1.0",
+    "latest_version_seen": "11.1.0",
+    "example_ids": [
+     "playstore:00afc92c-78d0-44af-b996-a78d3250d5c1",
+     "playstore:0a663af5-94cc-4c10-805d-6e0a16d2f1a1",
+     "appstore:14755827692"
+    ],
+    "feature_asks": []
+   }
+  ],
+  "versions_by_store": {
+   "playstore": [
+    {
+     "version": "11.1.0",
+     "n": 1732,
+     "ratings": {
+      "1": 1035,
+      "2": 117,
+      "3": 76,
+      "4": 64,
+      "5": 440
+     },
+     "avg_rating": 2.28,
+     "share_positive": 29.1,
+     "share_negative": 66.5
+    }
+   ],
+   "appstore": [
+    {
+     "version": "11.1.0",
+     "n": 57,
+     "ratings": {
+      "1": 39,
+      "2": 3,
+      "3": 4,
+      "4": 2,
+      "5": 9
+     },
+     "avg_rating": 1.93,
+     "share_positive": 19.3,
+     "share_negative": 73.7
+    }
+   ]
+  },
+  "exemplars": [
+   "playstore:d9c928de-b969-49d7-93a4-39795b2cdbdf",
+   "playstore:b3a23b54-9df8-40c3-9600-cdec572787a4",
+   "appstore:14879376939",
+   "appstore:14865734350"
+  ],
+  "praise_exemplars": [
+   "playstore:9776720b-5d67-4746-8f7f-d989540a7a48",
+   "playstore:ee4f91a8-f826-4aa1-a27c-903a3143acd7",
+   "appstore:14874280733"
+  ],
+  "daily_negative": [
+   {
+    "date": "2026-11-01",
+    "count": 59
+   },
+   {
+    "date": "2026-11-02",
+    "count": 59
+   },
+   {
+    "date": "2026-11-03",
+    "count": 47
+   },
+   {
+    "date": "2026-11-04",
+    "count": 62
+   },
+   {
+    "date": "2026-11-05",
+    "count": 63
+   },
+   {
+    "date": "2026-11-06",
+    "count": 41
+   },
+   {
+    "date": "2026-11-07",
+    "count": 32
+   },
+   {
+    "date": "2026-11-08",
+    "count": 22
+   },
+   {
+    "date": "2026-11-09",
+    "count": 17
+   },
+   {
+    "date": "2026-11-10",
+    "count": 25
+   },
+   {
+    "date": "2026-11-11",
+    "count": 28
+   },
+   {
+    "date": "2026-11-12",
+    "count": 26
+   },
+   {
+    "date": "2026-11-13",
+    "count": 32
+   },
+   {
+    "date": "2026-11-14",
+    "count": 38
+   },
+   {
+    "date": "2026-11-15",
+    "count": 26
+   },
+   {
+    "date": "2026-11-16",
+    "count": 30
+   },
+   {
+    "date": "2026-11-17",
+    "count": 31
+   },
+   {
+    "date": "2026-11-18",
+    "count": 23
+   },
+   {
+    "date": "2026-11-19",
+    "count": 31
+   },
+   {
+    "date": "2026-11-20",
+    "count": 27
+   },
+   {
+    "date": "2026-11-21",
+    "count": 31
+   },
+   {
+    "date": "2026-11-22",
+    "count": 23
+   },
+   {
+    "date": "2026-11-23",
+    "count": 24
+   },
+   {
+    "date": "2026-11-24",
+    "count": 20
+   },
+   {
+    "date": "2026-11-25",
+    "count": 20
+   },
+   {
+    "date": "2026-11-26",
+    "count": 25
+   },
+   {
+    "date": "2026-11-27",
+    "count": 25
+   },
+   {
+    "date": "2026-11-28",
+    "count": 14
+   },
+   {
+    "date": "2026-11-29",
+    "count": 28
+   },
+   {
+    "date": "2026-11-30",
+    "count": 36
+   },
+   {
+    "date": "2026-12-01",
+    "count": 47
+   },
+   {
+    "date": "2026-12-02",
+    "count": 40
+   },
+   {
+    "date": "2026-12-03",
+    "count": 32
+   },
+   {
+    "date": "2026-12-04",
+    "count": 37
+   },
+   {
+    "date": "2026-12-05",
+    "count": 35
+   },
+   {
+    "date": "2026-12-06",
+    "count": 35
+   },
+   {
+    "date": "2026-12-07",
+    "count": 20
+   }
+  ],
+  "coverage": [
+   "App Store 2026-11-01 to 2026-12-06",
+   "Play Store 2026-11-01 to 2026-12-07"
+  ],
+  "trend_label": "trend within window (Play Store export starts 25 July)"
+ },
+ "ranking_rule": "score = rise in share (second half vs first half) × volume × (1 + escalation share); issue themes with at least 8 items and at least 40% negative."
+}
