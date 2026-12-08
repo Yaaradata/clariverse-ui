@@ -37,7 +37,7 @@ LIMITS = {
 LIMIT_LABEL = {
     "priority_a": "Ultra-sensitive: 5 hours",
     "uhni": "Ultra-HNI: 24 hours",
-    "rbi": "RBI timeline",
+    "rbi": "Published RBI timeline",
     "default": "48 hours (default)",
 }
 

@@ -119,7 +119,7 @@ def score(c: dict, st: dict, T: dt.datetime) -> tuple[int, list[str]]:
         pts += 10
         why.append("public post via the social inbox")
     if st["awaiting_io"]:
-        why.append("awaiting IO review")
+        why.append("awaiting internal ombudsman review")
     return pts, why
 
 

@@ -29,7 +29,7 @@ import {
   useActions,
   useTeamRoles,
 } from "@/lib/hdfc-v3/v4";
-import { C, cols, MONO, MutedNote, Tile, tint } from "./primitives";
+import { C, cols, MONO, MutedNote, Reveal, Tile, tint } from "./primitives";
 
 export { DEFS };
 
@@ -162,10 +162,10 @@ export function InteractionHierarchy({
         className="v4-hier"
       >
         <div style={box}>
+          {/* 2 Dec: no "inside + public" line; the two boxes on the right carry those figures. */}
           <Fig
             label="Total customer interactions"
             value={h.total}
-            of={`${fmt(i.volume)} inside + ${fmt(pu.volume)} public`}
             def={DEFS.total}
           />
           <div
@@ -212,9 +212,6 @@ export function InteractionHierarchy({
                 </div>
               </div>
             ))}
-            <span style={{ fontSize: 12.5, color: C.textMut }}>
-              Shares of {fmt(h.total)} interactions.
-            </span>
           </div>
         </div>
         <Arrow />
@@ -238,7 +235,8 @@ export function InteractionHierarchy({
                   <tr style={{ color: C.textMut, fontSize: 12 }}>
                     <th style={{ ...cell, textAlign: "left" }}>Type</th>
                     <th style={cell}>
-                      Received <InfoTip text={DEFS.inside} />
+                      Received · share of {fmt(i.volume)}{" "}
+                      <InfoTip text={DEFS.inside} />
                     </th>
                     <th style={cell}>
                       Resolved <InfoTip text={DEFS.resolved} />
@@ -269,8 +267,8 @@ export function InteractionHierarchy({
                           {fmt(x.volume)}
                         </span>
                         <span style={{ fontSize: 12.5, color: C.textMut }}>
-                          {" "}
-                          of {fmt(i.volume)} · {fmtPct(pct(x.volume, i.volume))}
+                          {" · "}
+                          {fmtPct(pct(x.volume, i.volume))}
                         </span>
                       </td>
                       {(
@@ -342,10 +340,7 @@ export function InteractionHierarchy({
                       of {fmt(pu.volume)} public ·{" "}
                       {fmtPct(pct(x.volume, pu.volume))}
                     </div>
-                    <div style={{ fontSize: 12.5, color: C.textSec }}>
-                      Responded {fmt(x.responded)} · not {fmt(x.not_responded)}{" "}
-                      <InfoTip text={DEFS.responded} />
-                    </div>
+                    {/* 2 Dec: responded / not sits once, in Social response oversight below. */}
                   </div>
                 );
               })}
@@ -650,7 +645,8 @@ export function ActionList({
         ) : null}
         <span style={{ fontSize: 12, color: C.textMut }}>
           Status trail: New → Assigned → Acknowledged → Closed (hover the
-          status). Phase 2: status writes back to CRM and social tools.
+          status).{" "}
+          <InfoTip text="Phase 2: status writes back to CRM and social tools." />
         </span>
       </div>
     </div>
@@ -715,7 +711,14 @@ export function OpenTooLongTile({
           </div>
           {open ? <ChevronDown size={18} /> : <ChevronRight size={18} />}
         </button>
-        <div style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
+        <div
+          style={{
+            display: "flex",
+            gap: 14,
+            flexWrap: "wrap",
+            alignItems: "center",
+          }}
+        >
           {o.by_limit
             .filter((x) => x.count > 0)
             .map((x) => (
@@ -726,39 +729,42 @@ export function OpenTooLongTile({
                 {x.label}
               </div>
             ))}
+          <InfoTip text="Each item counts once, under its strictest limit: a customer on both lists counts under Ultra-sensitive (5 hours), so the Ultra-HNI figure here can be lower than the Ultra-HNI too-long count on the priority-customer cards." />
         </div>
       </div>
       {businesses ? (
-        <div style={cols(4, 170, 8)}>
-          {businesses.map((b) => (
-            <div key={b.id} data-testid="otl-business" style={box}>
-              <div style={{ fontSize: 13, fontWeight: 700 }}>{b.label}</div>
-              {/* One line (reviewer, 2 Dec): "910 of 2,525 open · 38%". */}
-              <div
-                style={{
-                  display: "flex",
-                  alignItems: "baseline",
-                  gap: 6,
-                  flexWrap: "wrap",
-                }}
-              >
-                <span
+        <Reveal label="by business">
+          <div style={cols(4, 170, 8)}>
+            {businesses.map((b) => (
+              <div key={b.id} data-testid="otl-business" style={box}>
+                <div style={{ fontSize: 13, fontWeight: 700 }}>{b.label}</div>
+                {/* One line (reviewer, 2 Dec): "910 of 2,525 open · 38%". */}
+                <div
                   style={{
-                    fontFamily: MONO,
-                    color: C.red,
-                    fontSize: 20,
-                    fontWeight: 750,
+                    display: "flex",
+                    alignItems: "baseline",
+                    gap: 6,
+                    flexWrap: "wrap",
                   }}
                 >
-                  {fmt(b.count)}
-                </span>
-                <span style={{ fontSize: 12.5, color: C.textMut }}>
-                  of {fmt(b.open)} open · {fmtPct(b.share_of_open)}
-                </span>
+                  <span
+                    style={{
+                      fontFamily: MONO,
+                      color: C.red,
+                      fontSize: 20,
+                      fontWeight: 750,
+                    }}
+                  >
+                    {fmt(b.count)}
+                  </span>
+                  <span style={{ fontSize: 12.5, color: C.textMut }}>
+                    of {fmt(b.open)} open · {fmtPct(b.share_of_open)}
+                  </span>
+                </div>
               </div>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        </Reveal>
       ) : null}
       {open ? (
         <ActionList
@@ -843,9 +849,9 @@ export function PrioritySlice({
                 def={DEFS.otl}
               />
               <Fig
-                label="Negative mentions"
+                label="Negative posts"
                 value={b.negative_mentions}
-                of="public posts in the social inbox"
+                of="social inbox"
                 def="Negative posts in the social inbox, linked to the customer by the bank's own records. LisN never matches people from public data."
               />
             </div>
@@ -989,7 +995,9 @@ export function SocialOversight({ s, scope }: { s: Social; scope: string }) {
                   fontSize: 13,
                 }}
               >
-                <span>{b.label.replace(/(\d) h\b/g, (_, d: string) => `${d} hours`)}</span>
+                <span>
+                  {b.label.replace(/(\d) h\b/g, (_, d: string) => `${d} hours`)}
+                </span>
                 <span
                   style={{
                     height: 8,
@@ -1252,9 +1260,8 @@ function TopRow({
 export function Phase2Note() {
   return (
     <MutedNote>
-      Phase 1: assign, notify (in-app notice and email preview), export and the
-      status trail work inside LisN only; nothing is sent. Phase 2: status
-      writes back to CRM and social tools.
+      Actions stay inside LisN; nothing is sent.{" "}
+      <InfoTip text="Phase 1: assign, notify (in-app notice and email preview), export and the status trail work inside LisN only; nothing is sent. Phase 2: status writes back to CRM and social tools." />
     </MutedNote>
   );
 }
@@ -1275,7 +1282,13 @@ export function ServiceMetrics({
     <Tile
       id="service-metrics"
       title={`Service metrics: ${scope}`}
-      sub="Same-day resolution, first-time resolution and first-time not resolved, computed from the interactions. A teaser: the definitions are confirmed in discovery."
+      sub={
+        <>
+          Same-day resolution and first-time resolution, computed from the
+          interactions.{" "}
+          <InfoTip text="Same-day resolution, first-time resolution and first-time not resolved, computed from the interactions. A teaser: the definitions are confirmed in discovery." />
+        </>
+      }
       prov="internal"
       tone="cyan"
     >
@@ -1300,47 +1313,53 @@ export function ServiceMetrics({
         </div>
       </div>
       {businesses?.length ? (
-        // Scrolls inside the tile (2 Dec): about five businesses show, the header stays in place.
-        <div
-          data-testid="service-business-table"
-          style={{
-            overflow: "auto",
-            maxHeight: 232,
-            border: `1px solid ${C.border}`,
-            borderRadius: 10,
-          }}
-        >
-          <table
-            style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}
+        // Behind "Show by business" (FB-008: one table on MD views); scrolls inside the tile, header in place.
+        <Reveal label="by business">
+          <div
+            data-testid="service-business-table"
+            style={{
+              overflow: "auto",
+              maxHeight: 232,
+              border: `1px solid ${C.border}`,
+              borderRadius: 10,
+            }}
           >
-            <thead>
-              <tr style={{ color: C.textMut, fontSize: 12 }}>
-                <th style={{ ...cell, ...STICKY_TH, textAlign: "left" }}>
-                  Business
-                </th>
-                <th style={{ ...cell, ...STICKY_TH }}>Same-day resolution</th>
-                <th style={{ ...cell, ...STICKY_TH }}>Resolved first time</th>
-              </tr>
-            </thead>
-            <tbody>
-              {businesses.map((b) => (
-                <tr
-                  key={b.id}
-                  data-testid="service-business"
-                  style={{ borderTop: `1px solid ${C.border}` }}
-                >
-                  <td style={{ ...cell, textAlign: "left" }}>{b.label}</td>
-                  <td style={{ ...cell, fontFamily: MONO }}>
-                    {fmtPct(b.service.sdr_pct)}
-                  </td>
-                  <td style={{ ...cell, fontFamily: MONO }}>
-                    {fmtPct(b.service.ftr_pct)}
-                  </td>
+            <table
+              style={{
+                width: "100%",
+                borderCollapse: "collapse",
+                fontSize: 13,
+              }}
+            >
+              <thead>
+                <tr style={{ color: C.textMut, fontSize: 12 }}>
+                  <th style={{ ...cell, ...STICKY_TH, textAlign: "left" }}>
+                    Business
+                  </th>
+                  <th style={{ ...cell, ...STICKY_TH }}>Same-day resolution</th>
+                  <th style={{ ...cell, ...STICKY_TH }}>Resolved first time</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+              </thead>
+              <tbody>
+                {businesses.map((b) => (
+                  <tr
+                    key={b.id}
+                    data-testid="service-business"
+                    style={{ borderTop: `1px solid ${C.border}` }}
+                  >
+                    <td style={{ ...cell, textAlign: "left" }}>{b.label}</td>
+                    <td style={{ ...cell, fontFamily: MONO }}>
+                      {fmtPct(b.service.sdr_pct)}
+                    </td>
+                    <td style={{ ...cell, fontFamily: MONO }}>
+                      {fmtPct(b.service.ftr_pct)}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </Reveal>
       ) : null}
     </Tile>
   );

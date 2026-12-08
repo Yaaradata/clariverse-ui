@@ -72,13 +72,13 @@ The left menu has four screens: **MD's office / Head of CX**, **Cards: business 
 
 ## 4. CX pulse: all customer contact (1.5 min)
 
-**Do:** Point at the **Overall contact volume** line, then the **Internal channels** dials and channel table.
+**Do:** Point at the **Internal channels** heading (the contact total) and its dials; open **Show by channel** for the channel table.
 
 **Say:**
 > "All customer contact: 24,01,310 on the bank's own channels since 1 July, and 17,193 collected in public.
 > Inside the bank: 23,22,019 resolved, 47,278 open, 32,013 waiting on the customer, and 30,287 open too long, meaning with the bank for more than 48 hours. 12% of contacts are negative. Calls are the largest channel at 13.4 lakh; then chat 3.2 lakh, email 3.1 lakh, branch 2.2 lakh and WhatsApp 1.8 lakh; the social inbox is 24,046. The channels add up to the dials."
 
-**Do:** Point at **External channels**: Total signals and High-impact signals.
+**Do:** Point at **External channels**: All public signals (positive against negative) and store reviews replied.
 
 **Say:**
 > "Outside: 6,332 positive against 7,510 negative, source-weighted. 272 posts with reach."

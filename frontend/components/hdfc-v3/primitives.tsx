@@ -1029,6 +1029,36 @@ export function Table({
   );
 }
 
+/**
+ * A detail table the exec opens on demand (FB-008: dials plus one table on MD views). Closed by default; the summary
+ * names what is inside ("Show by channel").
+ */
+export function Reveal({
+  label,
+  children,
+}: {
+  label: string;
+  children: ReactNode;
+}) {
+  return (
+    <details data-testid="reveal" style={{ minWidth: 0 }}>
+      <summary
+        style={{
+          cursor: "pointer",
+          fontSize: 13,
+          fontWeight: 650,
+          color: C.textSec,
+          padding: "4px 0",
+          width: "fit-content",
+        }}
+      >
+        Show {label}
+      </summary>
+      <div style={{ marginTop: 8 }}>{children}</div>
+    </details>
+  );
+}
+
 /** Half gauge (same anatomy as the credit-cards executive tile). Without a tone, higher reads greener. */
 export function HalfGauge({
   label,

@@ -487,7 +487,7 @@ export function RiskPill({ r }: { r?: OmbudsmanRisk }) {
   return (
     <span
       data-testid="ombudsman-pill"
-      title={`Ombudsman risk: ${r.at_risk} at risk (${r.brink} on the brink, ${r.eligible} eligible with no reply, ${r.unhappy} unhappy with the reply)`}
+      title={`Ombudsman risk: ${fmt(r.at_risk)} at risk (${fmt(r.brink)} on the brink, ${fmt(r.eligible)} eligible with no reply, ${fmt(r.unhappy)} unhappy with the reply)`}
       style={{
         display: "inline-flex",
         alignItems: "center",
@@ -503,7 +503,7 @@ export function RiskPill({ r }: { r?: OmbudsmanRisk }) {
       }}
     >
       <Scale size={11} style={{ flexShrink: 0 }} />
-      {r.at_risk} at risk
+      {fmt(r.at_risk)} at risk
     </span>
   );
 }

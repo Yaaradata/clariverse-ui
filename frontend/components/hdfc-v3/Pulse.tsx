@@ -32,6 +32,7 @@ import {
   MONO,
   MutedNote,
   ProvenanceTag,
+  Reveal,
   SERIES,
   Table,
   Tile,
@@ -401,13 +402,14 @@ export function Dial({
         style={{
           fontFamily: MONO,
           // Bank-scale figures run to seven digits: a long figure steps down so it stays inside its column.
+          // 2 Dec: the CX pulse has four dials, not five, so seven-digit figures keep 19px or more.
           fontSize:
             big.length > 9
-              ? 14
+              ? 16
               : big.length > 7
-                ? 16
+                ? 19
                 : big.length > 6
-                  ? 19
+                  ? 21
                   : 24,
           fontWeight: 750,
           whiteSpace: "nowrap",
@@ -779,12 +781,15 @@ function ArcGauge({
   color,
   centre,
   label,
+  base,
   children,
 }: {
   value: number | null;
   color: string;
   centre: string;
   label: string;
+  /** What the gauge's figure is a share of, one line ("of 213 contacts"). */
+  base?: ReactNode;
   children?: ReactNode;
 }) {
   const r = 34;
@@ -849,6 +854,11 @@ function ArcGauge({
       >
         {label}
       </span>
+      {base ? (
+        <span style={{ fontSize: 12.5, color: C.textMut, lineHeight: 1.25 }}>
+          {base}
+        </span>
+      ) : null}
       {children ? (
         <span
           style={{
@@ -975,6 +985,7 @@ function ListCard({ l, p }: { l: PulseList; p: Period }) {
             color={deltaColor(l.open_delta)}
             centre={fmtCompact(l.open)}
             label="Open"
+            base={`of ${fmt(l.volume)} contacts`}
           >
             <Delta n={l.open_delta} label={p.compare_detail} goodDown compact />
           </ArcGauge>
@@ -1267,7 +1278,8 @@ function Headline({
         <span
           style={{
             fontFamily: MONO,
-            fontSize: 30,
+            // Steps down on a 125% laptop so the gauges beside it keep 100px (rule 1).
+            fontSize: "clamp(24px, 1.6vw, 30px)",
             fontWeight: 750,
             lineHeight: 1,
           }}
@@ -1287,7 +1299,8 @@ function Headline({
 
 const SPLIT_ROW = {
   display: "grid",
-  gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1.4fr)",
+  // The gauge pair keeps at least 206px, so each gauge is 100px wide at every target size (rule 1).
+  gridTemplateColumns: "minmax(0, 1fr) minmax(206px, 1.2fr)",
   gap: 14,
   alignItems: "start",
 };
@@ -1522,12 +1535,14 @@ function ExternalBlock({ p }: { p: Period }) {
                   color={C.green}
                   centre={fmt(sp.high_impact_responded)}
                   label="Responded"
+                  base={`of ${fmt(sp.high_impact)} posts`}
                 />
                 <ArcGauge
                   value={share(ext.high_impact.negative, sp.high_impact)}
                   color={C.red}
                   centre={fmt(ext.high_impact.negative)}
                   label="Negative"
+                  base={`of ${fmt(sp.high_impact)} posts`}
                 />
               </div>
             </div>
@@ -1866,7 +1881,6 @@ function ExternalBlock({ p }: { p: Period }) {
 function ExternalSet({
   title,
   f,
-  hi,
 }: {
   title: string;
   f: {
@@ -1877,7 +1891,6 @@ function ExternalSet({
     negative_share: number | null;
     responded: PublicFigures["responded"];
   };
-  hi?: boolean;
 }) {
   const r = f.responded;
   return (
@@ -1894,14 +1907,8 @@ function ExternalSet({
       }}
     >
       <strong style={{ fontSize: 14.5 }}>{title}</strong>
-      <div style={DIALS(3)}>
-        <Dial
-          value={100}
-          color={hi ? C.amber : C.cyan}
-          centre={fmtCompact(f.volume)}
-          big={fmt(f.volume)}
-          label={hi ? "High impact" : "Signals"}
-        />
+      {/* 2 Dec: no volume dial; the total and the high-impact count are the Customer pulse cards above. */}
+      <div style={DIALS(2)}>
         <Dial
           value={f.positive_share}
           color={C.green}
@@ -1913,26 +1920,12 @@ function ExternalSet({
           value={share(r.responded, r.reviews)}
           color={C.violet}
           big={`${fmt(r.responded)} of ${fmt(r.reviews)}`}
-          label="Responded"
+          // Store replies (Play Store), not the "responded" of the Customer pulse cards, which counts every source.
+          label="Store reviews replied"
           sub={`positive ${fmt(r.positive_responded)} of ${fmt(r.positive_reviews)} · negative ${fmt(r.negative_responded)} of ${fmt(r.negative_reviews)}`}
         />
       </div>
     </div>
-  );
-}
-
-function LegendDot({ color }: { color: string }) {
-  return (
-    <span
-      aria-hidden
-      style={{
-        width: 9,
-        height: 9,
-        borderRadius: 999,
-        background: color,
-        flexShrink: 0,
-      }}
-    />
   );
 }
 
@@ -1969,156 +1962,95 @@ export function CxPulse({ p }: { p: Period }) {
       inlineTags
       tone="cyan"
     >
-      <div data-testid="overall-volume">
-        <div
+      {/* 2 Dec: no "overall contact volume" sum (internal and public are never added together); the internal volume
+          sits in its block head, the public total on the Customer pulse cards above. */}
+      {head(
+        "Internal channels",
+        "internal",
+        <span
           style={{
-            display: "flex",
-            justifyContent: "space-between",
-            flexWrap: "wrap",
+            display: "inline-flex",
+            alignItems: "baseline",
             gap: 8,
-            fontSize: 14.5,
+            fontSize: 13,
+            color: C.textSec,
           }}
         >
-          <span>
-            Overall contact volume{" "}
-            <strong style={{ fontFamily: MONO, fontSize: 18 }}>
-              {fmt(cx.overall.total)}
-            </strong>
-          </span>
-          <span
-            style={{
-              color: C.textSec,
-              display: "inline-flex",
-              alignItems: "center",
-              gap: 6,
-            }}
-          >
-            <LegendDot color={C.violet} />
-            Internal {fmt(cx.overall.internal)} (
-            {fmtPct(cx.overall.internal_pct)}) ·
-            <LegendDot color={C.cyan} />
-            External {fmt(cx.overall.external)} (
-            {fmtPct(cx.overall.external_pct)})
-          </span>
-        </div>
-        <div
-          style={{
-            display: "flex",
-            height: 10,
-            borderRadius: 999,
-            overflow: "hidden",
-            marginTop: 6,
-            background: C.inner,
-          }}
-        >
-          <div
-            style={{
-              width: `${cx.overall.internal_pct ?? 0}%`,
-              background: C.violet,
-            }}
-          />
-          <div
-            style={{
-              width: `${cx.overall.external_pct ?? 0}%`,
-              background: C.cyan,
-            }}
-          />
-        </div>
-      </div>
-
-      {head("Internal channels", "internal")}
+          <strong style={{ fontFamily: MONO, fontSize: 16, color: C.text }}>
+            {fmt(i.volume)}
+          </strong>
+          contacts
+          <TrendChip pct={i.change_pct} label={p.compare} />
+        </span>,
+      )}
       <div
         style={{
+          background: C.cardAlt,
+          border: `1px solid ${C.border}`,
+          borderRadius: 12,
+          padding: "12px 10px",
           display: "flex",
-          gap: 12,
-          flexWrap: "wrap",
-          alignItems: "stretch",
+          flexDirection: "column",
+          gap: 10,
         }}
       >
-        <div
-          style={{
-            flex: "5 1 520px",
-            minWidth: 0,
-            background: C.cardAlt,
-            border: `1px solid ${C.border}`,
-            borderRadius: 12,
-            padding: "12px 10px",
-            display: "flex",
-            flexDirection: "column",
-            justifyContent: "space-around",
-            gap: 10,
-          }}
-        >
-          <div style={{ ...DIALS(5), alignItems: "start" }}>
-            <Dial
-              ring={false}
-              value={null}
-              color={C.violet}
-              big={fmt(i.volume)}
-              label="Volume"
-              sub={<TrendChip pct={i.change_pct} label={p.compare} />}
-            />
-            <Dial
-              value={share(i.resolved, i.volume)}
-              color={C.green}
-              big={fmt(i.resolved)}
-              label="Resolved"
-              sub={`of ${fmt(i.volume)} contacts`}
-            />
-            <Dial
-              value={share(i.open, i.volume)}
-              color={C.amber}
-              big={fmt(i.open)}
-              label="Open"
-              sub={<Delta n={i.open_delta} label={p.compare} goodDown />}
-            />
-            <Dial
-              value={share(i.waiting_on_customer, i.volume)}
-              color={C.cyan}
-              big={fmt(i.waiting_on_customer)}
-              label="Waiting on customer"
-              sub={`of ${fmt(i.volume)} contacts`}
-            />
-            <Dial
-              value={share(i.open_too_long, i.volume)}
-              color={C.red}
-              big={na ? "—" : fmt(i.open_too_long)}
-              label="Open over 48 hours"
-              sub={
-                na
-                  ? "needs 48 hours"
-                  : `of all ${fmt(i.volume)} contacts · one 48-hour limit`
-              }
-            />
-          </div>
-        </div>
-        <div style={{ flex: "3 1 340px", minWidth: 0 }}>
-          <Table
-            head={[
-              "Channel",
-              "Volume",
-              "Resolved",
-              "Open",
-              "Waiting",
-              "Too long",
-            ]}
-            align={["left", "right", "right", "right", "right", "right"]}
-            rows={CHANNEL_ORDER.map((ch) => {
-              const c = i.by_channel[ch];
-              return [
-                CHANNEL_LABEL[ch],
-                fmt(c.volume),
-                fmt(c.resolved),
-                fmt(c.open),
-                fmt(c.waiting_on_customer),
-                c.open_too_long === null || c.open_too_long === undefined
-                  ? "—"
-                  : fmt(c.open_too_long),
-              ];
-            })}
+        <div style={{ ...DIALS(4), alignItems: "start" }}>
+          <Dial
+            value={share(i.resolved, i.volume)}
+            color={C.green}
+            big={fmt(i.resolved)}
+            label="Resolved"
+            sub="of all contacts"
+          />
+          <Dial
+            value={share(i.open, i.volume)}
+            color={C.amber}
+            big={fmt(i.open)}
+            label="Open"
+            sub={<Delta n={i.open_delta} label={p.compare} goodDown />}
+          />
+          <Dial
+            value={share(i.waiting_on_customer, i.volume)}
+            color={C.cyan}
+            big={fmt(i.waiting_on_customer)}
+            label="Waiting on customer"
+            sub="of all contacts"
+          />
+          <Dial
+            value={share(i.open_too_long, i.open)}
+            color={C.red}
+            big={na ? "—" : fmt(i.open_too_long)}
+            label="Over 48 hours, one limit for all"
+            sub={na ? "needs 48 hours" : `of ${fmt(i.open)} open`}
           />
         </div>
       </div>
+      <Reveal label="by channel">
+        <Table
+          head={[
+            "Channel",
+            "Volume",
+            "Resolved",
+            "Open",
+            "Waiting",
+            "Over 48h",
+          ]}
+          align={["left", "right", "right", "right", "right", "right"]}
+          rows={CHANNEL_ORDER.map((ch) => {
+            const c = i.by_channel[ch];
+            return [
+              CHANNEL_LABEL[ch],
+              fmt(c.volume),
+              fmt(c.resolved),
+              fmt(c.open),
+              fmt(c.waiting_on_customer),
+              c.open_too_long === null || c.open_too_long === undefined
+                ? "—"
+                : fmt(c.open_too_long),
+            ];
+          })}
+        />
+      </Reveal>
       {head(
         "External channels",
         "public",
@@ -2135,8 +2067,8 @@ export function CxPulse({ p }: { p: Period }) {
           gap: 12,
         }}
       >
-        <ExternalSet title="Total signals" f={e} />
-        <ExternalSet title="High-impact signals" f={e.high_impact} hi />
+        <ExternalSet title="All public signals" f={e} />
+        <ExternalSet title="High-impact signals" f={e.high_impact} />
       </div>
     </Tile>
   );

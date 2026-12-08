@@ -113,13 +113,13 @@ The left menu has four screens: **MD's office / Head of CX**, **Cards: business 
 
 ## 4. CX pulse: all customer contact (1.5 min)
 
-**Do:** Point at the **Overall contact volume** line, then the **Internal channels** dials and channel table.
+**Do:** Point at the **Internal channels** heading (the contact total) and its dials; open **Show by channel** for the channel table.
 
 **Say:**
 > "All customer contact: {inr(i['volume'])} on the bank's own channels since 1 July, and {inr(e['volume'])} collected in public.
 > Inside the bank: {inr(i['resolved'])} resolved, {inr(i['open'])} open, {inr(i['waiting_on_customer'])} waiting on the customer, and {inr(i['open_too_long'])} open too long, meaning with the bank for more than 48 hours. {pct(i['negative'], i['volume'])}% of contacts are negative. Calls are the largest channel at {lakh(ch['calls']['volume'])}; then chat {lakh(ch['chat']['volume'])}, email {lakh(ch['emails']['volume'])}, branch {lakh(ch['branch']['volume'])} and WhatsApp {lakh(ch['whatsapp']['volume'])}; the social inbox is {inr(ch['social']['volume'])}. The channels add up to the dials."
 
-**Do:** Point at **External channels**: Total signals and High-impact signals.
+**Do:** Point at **External channels**: All public signals (positive against negative) and store reviews replied.
 
 **Say:**
 > "Outside: {inr(e['positive'])} positive against {inr(e['negative'])} negative, source-weighted. {inr(e['high_impact']['volume'])} posts with reach."
