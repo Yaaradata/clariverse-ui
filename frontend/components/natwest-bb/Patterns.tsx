@@ -1,0 +1,241 @@
+"use client";
+
+import Link from "next/link";
+
+import { PATTERNS, TWELVE_WEEKS } from "@/lib/natwest-bb/copy";
+
+import { BASE } from "./Frame";
+import { useBB } from "./state";
+import { Count, Panel, plural, QuoteCard, Recommendation } from "./ui";
+
+function Head({ title, builtFrom }: { title: string; builtFrom: string }) {
+  return (
+    <>
+      <div className="crumb">
+        <Link href={BASE}>← Back to Business Banking brief</Link>
+      </div>
+      <h1>{title}</h1>
+      <div className="builtfrom">Built from: {builtFrom}</div>
+      <div className="tabs">
+        <span aria-current="page">Customer view</span>
+      </div>
+    </>
+  );
+}
+
+/** Screen 2: Pattern A, Mettle applicants waiting. Thin data: counts as sentences, not charts (NW-D125). */
+export function PatternA() {
+  const { b } = useBB();
+  const a = b.a;
+  const ia = b.internal;
+  const weeks = a.weekly.filter((w) => w.count > 0);
+  const named = a.named.map(
+    (n) => `${n.name}${n.count > 1 ? ` (${n.count})` : ""}`,
+  );
+  return (
+    <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
+      <div>
+        <Head
+          title={PATTERNS.a.title}
+          builtFrom={`${a.builtFrom.join(", ")} (public)`}
+        />
+      </div>
+
+      <Panel
+        title="Since when"
+        layers={["public"]}
+        count={<Count n={a.items} />}
+      >
+        <p className="sentence">
+          {plural(a.items, "public item")} in the window describe a slow,
+          stalled or refused application:{" "}
+          {weeks.map((w) => `${w.count} in the week ${w.label}`).join(", ")}.
+          This week ({b.meta.thisWeek}) has {a.rising.this}, against an average
+          of {a.rising.prevAvg} a week in the three weeks before.
+        </p>
+        {a.positiveQuote ? (
+          <div className="small muted">
+            One more item says approval took about four to five days (
+            {a.positiveQuote.source}, {a.positiveQuote.dateLabel}).
+          </div>
+        ) : null}
+      </Panel>
+
+      <Panel
+        title="What they say"
+        layers={["public"]}
+        count={<Count n={a.items} />}
+      >
+        <div className="grid3">
+          {a.quotes.map((q) => (
+            <QuoteCard key={q.url + q.text} q={q} />
+          ))}
+        </div>
+      </Panel>
+
+      <Panel
+        title="Where they say they are going"
+        layers={["public"]}
+        count={<Count n={a.items} />}
+      >
+        <p className="sentence">
+          {a.namedItems
+            ? `${a.namedItems} of the ${a.items} names another provider (${named.join(", ")}), and ${a.left} ${a.left === 1 ? "says they have" : "say they have"} already gone elsewhere.`
+            : `None of the ${a.items} names another provider.`}
+        </p>
+      </Panel>
+
+      <Panel title="What they did next" layers={["internal"]}>
+        <div className="grid2">
+          <div className="ratio">
+            <div className="small">{ia.a_contacts.label}</div>
+            <div className="band" aria-hidden="true">
+              <span
+                style={{
+                  left: 0,
+                  width: `${(ia.a_contacts.ratio / 2) * 100}%`,
+                  background:
+                    "linear-gradient(90deg,var(--accent2),var(--accent))",
+                }}
+              />
+              <span className="usual" style={{ left: "50%" }} />
+            </div>
+            <div className="rv">{ia.a_contacts.value}</div>
+            <div className="xs muted">The line marks usual.</div>
+          </div>
+          <div className="ratio">
+            <div className="small">{ia.a_switch.label}</div>
+            <div className="band" aria-hidden="true">
+              <span
+                style={{
+                  left: `${ia.a_switch.lo * 100 * 4}%`,
+                  width: `${(ia.a_switch.hi - ia.a_switch.lo) * 100 * 4}%`,
+                }}
+              />
+            </div>
+            <div className="rv">{ia.a_switch.value}</div>
+            <div className="xs muted">The bar runs from none to 1 in 4.</div>
+          </div>
+        </div>
+        <div className="ia-cap">
+          Association, not proof of cause. Measured in the test from your
+          application file.
+        </div>
+      </Panel>
+
+      <Recommendation
+        id="a"
+        question={PATTERNS.a.question}
+        owner={PATTERNS.a.owner}
+        watch={PATTERNS.a.watch}
+      />
+
+      <Panel title="What twelve weeks adds" layers={[]}>
+        <div className="xtiles">
+          {TWELVE_WEEKS.tiles.map((t) => (
+            <div key={t.title} className="xtile">
+              <b>{t.title}</b>
+              <span className="small muted">{t.body}</span>
+            </div>
+          ))}
+        </div>
+        <div className="small">{TWELVE_WEEKS.line}</div>
+      </Panel>
+
+      <div>
+        <Link className="btn ghost" href={`${BASE}#decisions`}>
+          ← Decisions on the brief
+        </Link>
+      </div>
+    </div>
+  );
+}
+
+/** Screen 3: Pattern B, the case file. No ombudsman decisions in the crawl, so 3.3 is out (NW-D126). */
+export function PatternB() {
+  const { b } = useBB();
+  const p = b.b;
+  const ia = b.internal;
+  return (
+    <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
+      <div>
+        <Head
+          title={PATTERNS.b.title}
+          builtFrom={`public reviews (${p.builtFrom.join(", ")}); (illustrative) review cohort file, contact summaries`}
+        />
+      </div>
+
+      <Panel
+        title="The journey"
+        layers={["public"]}
+        count={<Count n={p.items} what="reviews" />}
+      >
+        <ol className="journey">
+          {p.journey.map((s, i) => (
+            <li key={s.step} className={s.evidence ? undefined : "grey"}>
+              <span className="n">Step {i + 1}</span>
+              <span className="st">{s.step}</span>
+              <span className="ev">
+                {s.evidence ?? "No public evidence in this window"}
+              </span>
+            </li>
+          ))}
+        </ol>
+        <div className="xs muted">
+          Lit steps come from one public review ({p.quote.source},{" "}
+          {p.quote.dateLabel}).
+        </div>
+      </Panel>
+
+      <Panel
+        title="What customers say they could not do"
+        layers={["public"]}
+        count={<Count n={p.items} what="reviews" />}
+      >
+        <QuoteCard q={p.quote} tag={p.quote.job} />
+      </Panel>
+
+      <Panel title="Reviews due, by deadline week" layers={["internal"]}>
+        <table className="wtable">
+          <thead>
+            <tr>
+              <th>Before the deadline</th>
+              {ia.b_weeks.map((w) => (
+                <th key={w.label}>{w.label}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Contact rate against usual</td>
+              {ia.b_weeks.map((w, i) => (
+                <td
+                  key={w.label}
+                  className={`r${i === ia.b_weeks.length - 1 ? " hot" : ""}`}
+                >
+                  {w.value}
+                </td>
+              ))}
+            </tr>
+            <tr>
+              <td>Share quoting the same two form questions</td>
+              <td colSpan={ia.b_weeks.length}>{ia.b_share}</td>
+            </tr>
+          </tbody>
+        </table>
+        <div className="ia-cap">
+          Deadlines are known in advance. This is where the test would look
+          first.
+        </div>
+      </Panel>
+
+      <Recommendation
+        id="b"
+        question={PATTERNS.b.question}
+        owner={PATTERNS.b.owner}
+        watch={PATTERNS.b.watch}
+        extra={<div className="fixed-line">{PATTERNS.b.fixed}</div>}
+      />
+    </div>
+  );
+}

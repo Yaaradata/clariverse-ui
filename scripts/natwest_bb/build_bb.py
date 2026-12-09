@@ -1,0 +1,490 @@
+"""NatWest LiSN Business Banking demo (brief 02, 7 Dec 2026): crawl file -> data/out/natwest_bb/bundle.json.
+
+Every public figure on the screens is computed here from the crawl file; nothing public is typed by hand (brief §2).
+Internal figures are the brief's §6 values, verbatim, and nothing else (brief §6).
+
+Base: items tagged business_customer == "yes" (the crawl's own tally base, 94 of 102). Scenario tallies count negative
+and neutral items only, as the crawl tally does (NW-D118). Weeks run back from the last crawl day: 1-7 Dec is "this
+week" (NW-D119).
+
+Run from the repo root:  python scripts/natwest_bb/build_bb.py
+"""
+
+from __future__ import annotations
+
+import collections
+import datetime as dt
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+RAW = ROOT / "data" / "raw" / "natwest" / "business_banking"
+CRAWL = RAW / "combined-data" / "natwest_v2_lisn_items_2026-11-07_2026-12-07.jsonl"
+TALLY = RAW / "data-crawl-build-reports" / "tally.json"
+OUT = ROOT / "data" / "out" / "natwest_bb" / "bundle.json"
+
+START = dt.date(2026, 11, 7)
+END = dt.date(2026, 12, 7)
+
+DOORS = [
+    ("natwest", "NatWest business account and app", "NatWest business account and app"),
+    ("mettle", "Mettle", "Mettle"),
+    ("tyl", "Tyl", "Tyl"),
+    ("freeagent", "FreeAgent", "FreeAgent"),
+    ("service", "Service", "Service (phone, chat, branch, relationship manager)"),
+]
+JOBS = [
+    ("open", "Open an account"),
+    ("paid", "Get paid"),
+    ("pay", "Pay and move money"),
+    ("compliant", "Stay compliant (tax and reviews)"),
+    ("help", "Get help"),
+]
+SOURCE_LABEL = {
+    "trustpilot": "Trustpilot",
+    "appstore": "App Store",
+    "playstore": "Google Play",
+    "reddit": "Reddit",
+    "x": "X",
+    "mse": "MoneySavingExpert forum",
+}
+OWNERS = [
+    "Onboarding lead",
+    "Customer due diligence lead",
+    "Tyl operations lead",
+    "Digital lead",
+    "Service lead",
+    "Business Banking product lead",
+]
+
+# Brief §6, verbatim. Do not add other internal figures.
+INTERNAL = {
+    "a_contacts": {"label": "“Where is my application” contacts", "value": "1.6 times usual", "ratio": 1.6},
+    "a_switch": {
+        "label": "Applicants waiting over 10 days who then open another NatWest Group business account",
+        "value": "between 1 in 20 and 1 in 10",
+        "lo": 0.05,
+        "hi": 0.10,
+    },
+    "b_weeks": [
+        {"label": "4 weeks before", "value": "1.1x", "ratio": 1.1},
+        {"label": "3 weeks before", "value": "1.3x", "ratio": 1.3},
+        {"label": "2 weeks before", "value": "1.9x", "ratio": 1.9},
+        {"label": "Deadline week", "value": "2.4x", "ratio": 2.4},
+    ],
+    "b_share": "about half",
+    "decisions": [
+        {
+            "decision": "Day-5 status message tested for applicants.",
+            "owner": "Onboarding lead",
+            "result": "Status contacts back within usual range two weeks later.",
+            "pattern": "a",
+        },
+        {
+            "decision": "Two review-form questions reworded.",
+            "owner": "Customer due diligence lead",
+            "result": "Reports at the next deadline week.",
+            "pattern": "b",
+        },
+    ],
+}
+
+PRAISE_LABEL = {
+    "easy to use": "easy to use",
+    "general praise": "general praise",
+    "helpful support": "helpful support",
+}
+
+REMOVED = re.compile(r"Ulster|Royal Bank|Coutts|Rooster|\bRBS\b", re.I)
+
+
+def day(s: str) -> dt.date:
+    return dt.date.fromisoformat(s)
+
+
+def dlabel(d: dt.date, weekday: bool = False) -> str:
+    s = f"{d.day} {d.strftime('%b %Y')}"
+    return f"{d.strftime('%a')} {s}" if weekday else s
+
+
+def short(d: dt.date) -> str:
+    return f"{d.day} {d.strftime('%b')}"
+
+
+def weeks() -> list[dict]:
+    """Weeks back from the last crawl day; the first is the part week left at the start of the window."""
+    out = []
+    end = END
+    while end >= START:
+        start = max(START, end - dt.timedelta(days=6))
+        out.append({"start": start, "end": end})
+        end = start - dt.timedelta(days=1)
+    out.reverse()
+    for i, w in enumerate(out):
+        days = (w["end"] - w["start"]).days + 1
+        w["full"] = days == 7
+        w["label"] = f"{short(w['start'])} to {short(w['end'])}"
+        w["id"] = f"w{i + 1}"
+    return out
+
+
+WEEKS = weeks()
+
+
+def week_of(d: dt.date) -> str:
+    for w in WEEKS:
+        if w["start"] <= d <= w["end"]:
+            return w["id"]
+    raise ValueError(d)
+
+
+def sentences(t: str) -> int:
+    return len([s for s in re.split(r"(?<=[.!?])\s+", t.strip()) if s])
+
+
+def load() -> list[dict]:
+    rows = [json.loads(x) for x in CRAWL.read_text(encoding="utf-8").splitlines() if x.strip()]
+    for r in rows:
+        d = day(r["posted_date"])
+        assert START <= d <= END, r["id"]
+        r["_d"] = d
+        r["_w"] = week_of(d)
+    return rows
+
+
+def quote(r: dict, job: bool = False) -> dict:
+    q = r["quote"].strip()
+    assert sentences(q) <= 2, (r["id"], q)
+    assert not REMOVED.search(q), r["id"]
+    out = {
+        "text": q,
+        "source": SOURCE_LABEL[r["source"]],
+        "date": r["posted_date"],
+        "dateLabel": dlabel(r["_d"]),
+        "url": r["url"],
+    }
+    if job:
+        out["job"] = r["job"]
+    return out
+
+
+def weekly(items: list[dict]) -> list[dict]:
+    c = collections.Counter(r["_w"] for r in items)
+    return [{"id": w["id"], "label": w["label"], "full": w["full"], "count": c.get(w["id"], 0)} for w in WEEKS]
+
+
+def rising(items: list[dict]) -> dict:
+    """Brief §2: this week against the average of the previous three weeks."""
+    wk = weekly(items)
+    this = wk[-1]["count"]
+    prev = [w["count"] for w in wk[-4:-1]]
+    avg = sum(prev) / 3
+    return {"this": this, "prevAvg": round(avg, 1), "rising": this > avg}
+
+
+def in_period(rows: list[dict], period: str) -> list[dict]:
+    if period == "7d":
+        return [r for r in rows if r["_w"] == WEEKS[-1]["id"]]
+    return rows
+
+
+def tally_items(rows: list[dict], sc: str) -> list[dict]:
+    """The crawl tally's rule: negative and neutral items only (X carries no tone, so it is out)."""
+    return [r for r in rows if r["scenario"] == sc and r["tone"] in ("negative", "neutral")]
+
+
+def top(counter: collections.Counter) -> tuple[str, int]:
+    best = sorted(counter.items(), key=lambda kv: (-kv[1], kv[0]))
+    return best[0] if best else ("", 0)
+
+
+def cell_state(items: list[dict]) -> str:
+    """Grid rule (NW-D121): fewer than five public items stay Quiet; otherwise by the negative share among toned items."""
+    if len(items) < 5:
+        return "quiet"
+    toned = [r for r in items if r["tone"]]
+    neg = [r for r in toned if r["tone"] == "negative"]
+    pos = [r for r in toned if r["tone"] == "positive"]
+    share = len(neg) / max(1, len(toned))
+    if share >= 0.5 and rising(neg)["rising"]:
+        return "strain"
+    if share >= 0.3:
+        return "building"
+    if len(pos) / max(1, len(toned)) >= 0.5:
+        return "good"
+    return "quiet"
+
+
+PATTERN_CELL = {("open", "mettle"): "a", ("compliant", "natwest"): "b", ("compliant", "freeagent"): "d"}
+INTERNAL_CELL = {("open", "mettle"), ("compliant", "natwest")}
+
+
+def screen1(rows: list[dict], period: str) -> dict:
+    rs = in_period(rows, period)
+    grid = []
+    for jid, jlabel in JOBS:
+        cells = []
+        for did, dname, _ in DOORS:
+            items = [r for r in rs if r["job"] == jlabel and r["door"] == dname]
+            neg = [r for r in items if r["tone"] == "negative"]
+            th = collections.Counter(r["theme"] for r in items if r["theme"])
+            t, tn = top(th)
+            cells.append(
+                {
+                    "door": did,
+                    "items": len(items),
+                    "negative": len(neg),
+                    "state": cell_state(items),
+                    "public": len(items) > 0,
+                    "internal": (jid, did) in INTERNAL_CELL,
+                    "topTheme": t,
+                    "topThemeCount": tn,
+                    "pattern": PATTERN_CELL.get((jid, did)),
+                }
+            )
+        grid.append({"job": jid, "label": jlabel, "cells": cells})
+
+    voice = []
+    for did, dname, _ in DOORS:
+        items = [r for r in rs if r["door"] == dname]
+        toned = [r for r in items if r["tone"]]
+        neg = [r for r in toned if r["tone"] == "negative"]
+        neg_rep = [r for r in neg if r["company_replied"] in ("yes", "no")]
+        replied = [r for r in neg_rep if r["company_replied"] == "yes"]
+        t, tn = top(collections.Counter(r["theme"] for r in items if r["theme"]))
+        voice.append(
+            {
+                "door": did,
+                "items": len(items),
+                "toned": len(toned),
+                "negative": len(neg),
+                "negReplyBase": len(neg_rep),
+                "negReplied": len(replied),
+                "topTheme": t,
+                "topThemeCount": tn,
+            }
+        )
+    wk = weekly(rs)
+    full_weeks = [w for w in wk if w["full"]]
+    busiest = sorted(full_weeks, key=lambda w: (-w["count"], w["id"]))[0] if period == "full" else None
+
+    pos = [r for r in rs if r["tone"] == "positive"]
+    pt, pn = top(collections.Counter(r["theme"] for r in pos if r["theme"]))
+    pdoor, pdn = top(collections.Counter(r["door"] for r in pos if r["theme"] == pt))
+
+    a = tally_items(rs, "A")
+    b = tally_items(rs, "B")
+    d = tally_items(rs, "D")
+    return {
+        "items": len(rs),
+        "grid": grid,
+        "voice": voice,
+        "busiest": (
+            {"label": busiest["label"], "count": busiest["count"], "of": sum(w["count"] for w in full_weeks)}
+            if busiest
+            else None
+        ),
+        "stable": {"theme": pt, "count": pn, "positive": len(pos), "door": pdoor, "doorCount": pdn},
+        "cards": {"a": len(a), "b": len(b), "d": len(d)},
+    }
+
+
+def build() -> dict:
+    rows_all = load()
+    rows = [r for r in rows_all if r["business_customer"] == "yes"]
+    tally = json.loads(TALLY.read_text(encoding="utf-8"))
+
+    # ---- Pattern A: Mettle applicants waiting ----
+    a_all = [r for r in rows if r["scenario"] == "A"]
+    a = tally_items(rows, "A")
+    a_pos = [r for r in a_all if r not in a]
+    a_named = [r for r in a if r["competitor_named"]]
+    a_left = [r for r in a if r["says_will_leave"] == "yes"]
+    named = collections.Counter(n.strip() for r in a_named for n in r["competitor_named"].split(","))
+    a_quotes = [quote(r) for r in sorted(a, key=lambda r: r["_d"])][:3]
+    a_weekly = weekly(a)
+
+    # ---- Pattern B: business profile review, then restricted ----
+    b = tally_items(rows, "B")
+    assert len(b) == 1, "B is one review in this crawl; the journey strip below is written for that"
+    b0 = b[0]
+    bq = quote(b0, job=True)
+    journey = [
+        {"step": "Letter or prompt sent", "evidence": "An email asking for a details review, which the customer says never arrived."},
+        {"step": "Deadline", "evidence": None},
+        {"step": "Account restricted", "evidence": "The app said the account was restricted because the review was not done."},
+        {"step": "Customer contacts the bank", "evidence": None},
+        {"step": "Complaint", "evidence": None},
+        {"step": "Ombudsman", "evidence": None},
+    ]
+
+    # ---- D: tax deadline watch ----
+    d_items = [r for r in rows if r["theme"] in ("tax how-to question", "bank feed or integration broken")]
+    d_by_door = collections.Counter(r["door"] for r in d_items)
+
+    # ---- register ----
+    pos = [r for r in rows if r["tone"] == "positive"]
+    pt, _ = top(collections.Counter(r["theme"] for r in pos if r["theme"]))
+    pdoor, _ = top(collections.Counter(r["door"] for r in pos if r["theme"] == pt))
+    good = [r for r in pos if r["theme"] == pt and r["door"] == pdoor]
+    feat = collections.Counter(r["theme"] for r in rows if r["theme"].startswith("feature request"))
+    ft, fn = top(feat)
+
+    def first(items: list[dict]) -> str:
+        return dlabel(min(r["_d"] for r in items)) if items else ""
+
+    register = [
+        {
+            "id": "a",
+            "title": "Mettle applicants are waiting",
+            "job": "open",
+            "door": "mettle",
+            "weekly": [w["count"] for w in a_weekly],
+            "since": first(a),
+            "status": "Needs you",
+            "owner": "Onboarding lead",
+            "layer": "public",
+            "items": len(a),
+            "href": "/signal-brief-bb/pattern/a",
+        },
+        {
+            "id": "b",
+            "title": "A business profile review ends with an account restricted",
+            "job": "compliant",
+            "door": "natwest",
+            "weekly": [w["count"] for w in weekly(b)],
+            "since": first(b),
+            "status": "Needs you",
+            "owner": "Customer due diligence lead",
+            "layer": "both",
+            "items": len(b),
+            "href": "/signal-brief-bb/pattern/b",
+        },
+        {
+            "id": "d",
+            "title": "Tax deadline 7 February: what to watch",
+            "job": "compliant",
+            "door": "freeagent",
+            "weekly": [w["count"] for w in weekly(d_items)],
+            "since": first(d_items),
+            "status": "Watching",
+            "owner": "Service lead",
+            "layer": "public",
+            "items": len(d_items),
+            "href": "/signal-brief-bb#tax",
+        },
+        {
+            "id": "good",
+            "title": f"{pdoor} customers say it is {pt}" if pt == "easy to use" else f"{pdoor}: {pt}",
+            "job": None,
+            "door": {name: did for did, name, _ in DOORS}[pdoor],
+            "weekly": [w["count"] for w in weekly(good)],
+            "since": first(good),
+            "status": "Good news",
+            "owner": "Business Banking product lead",
+            "layer": "public",
+            "items": len(good),
+            "href": None,
+            "recommendation": f"Tell the {pdoor} product team which features the praise names, so they stay in the next release?",
+            "watch": f"“{pt}” stays the most common praise each week.",
+        },
+    ]
+    if fn >= 5:  # brief 5.3: the feature row only when the top request has five or more items
+        register.insert(3, {"id": "feature", "title": ft, "items": fn})
+
+    sources_a = sorted({SOURCE_LABEL[r["source"]] for r in a_all})
+    by_source = collections.Counter(SOURCE_LABEL[r["source"]] for r in rows)
+
+    bundle = {
+        "meta": {
+            "product": "LiSN",
+            "headerLeft": "LiSN: Customer Signal Brief",
+            "maker": "by YaaraLabs",
+            "headerCentre": "NatWest Business Banking",
+            "dateLabel": f"{dlabel(END, weekday=True)}, 07:45 GMT",
+            "windowStart": START.isoformat(),
+            "windowEnd": END.isoformat(),
+            "banner": (
+                f"Public voice is real, collected {START.day} {START.strftime('%B')} to {END.day} {END.strftime('%B')} 2026. "
+                "Internal figures are illustrative ratios until discovery. Not NatWest internal data."
+            ),
+            "footer": "LiSN recommends. People decide. It does not contact customers, execute or authorise.",
+            "periods": [
+                {"id": "7d", "label": "Last 7 days"},
+                {"id": "full", "label": f"Full window ({short(START)} to {short(END)})"},
+            ],
+            "defaultPeriod": "full",
+            "items": len(rows),
+            "itemsAll": len(rows_all),
+            "bySource": dict(sorted(by_source.items(), key=lambda kv: -kv[1])),
+            "ownersNote": "(replace with yours)",
+            "thisWeek": WEEKS[-1]["label"],
+            "prevWeeks": f"{short(WEEKS[-4]['start'])} to {short(WEEKS[-2]['end'])}",
+        },
+        "doors": [{"id": i, "label": label, "long": long} for i, label, long in DOORS],
+        "jobs": [{"id": i, "label": label} for i, label in JOBS],
+        "owners": OWNERS,
+        "weeks": [{"id": w["id"], "label": w["label"], "full": w["full"]} for w in WEEKS],
+        "periods": {"full": screen1(rows, "full"), "7d": screen1(rows, "7d")},
+        "a": {
+            "items": len(a),
+            "itemsPositive": len(a_pos),
+            "positiveQuote": quote(a_pos[0]) if a_pos else None,
+            "builtFrom": sources_a,
+            "weekly": a_weekly,
+            "rising": rising(a),
+            "quotes": a_quotes,
+            "named": [{"name": k, "count": v} for k, v in sorted(named.items(), key=lambda kv: (-kv[1], kv[0]))],
+            "namedItems": len(a_named),
+            "left": len(a_left),
+        },
+        "b": {
+            "items": len(b),
+            "builtFrom": sorted({SOURCE_LABEL[r["source"]] for r in b}),
+            "quote": bq,
+            "journey": journey,
+            "decisions": 0,
+        },
+        "d": {
+            "deadlines": [
+                {"date": "2026-08-07", "label": "7 Aug 2026"},
+                {"date": "2026-11-07", "label": "7 Nov 2026"},
+                {"date": "2027-02-07", "label": "7 Feb 2027", "highlight": True},
+                {"date": "2027-05-07", "label": "7 May 2027"},
+            ],
+            "items": len(d_items),
+            "byDoor": dict(d_by_door),
+            "quote": quote(sorted(d_items, key=lambda r: r["_d"])[0]) if d_items else None,
+            "enough": len(d_items) >= 10,
+        },
+        "c": {"items": len(tally_items(rows, "C")), "shown": False},
+        "featureTop": {"theme": ft, "items": fn, "shown": fn >= 5},
+        "register": register,
+        "internal": INTERNAL,
+        "ask": {"shown": False},
+    }
+
+    # ---- reconcile with the crawl's own tally ----
+    assert len(rows) == tally["items_counted"], (len(rows), tally["items_counted"])
+    door_counts = collections.Counter(r["door"] for r in rows)
+    assert dict(door_counts) == tally["by_door"], (door_counts, tally["by_door"])
+    for sc in "ABCD":
+        assert len(tally_items(rows, sc)) == tally["scenarios"][sc]["items"], sc
+    assert fn == tally["top_feature_requests"][0][1]
+    return bundle
+
+
+def main() -> int:
+    b = build()
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    OUT.write_text(json.dumps(b, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    p = b["periods"]["full"]
+    print(f"wrote {OUT.relative_to(ROOT)}: {b['meta']['items']} items; A {b['a']['items']}, B {b['b']['items']}, "
+          f"C {b['c']['items']}, D {b['d']['items']}; stable '{p['stable']['theme']}' {p['stable']['count']}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
