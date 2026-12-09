@@ -1461,6 +1461,60 @@ Numbered from NW-D45: NW-D40 to NW-D44 were already used by Pass 2 (§8–11 and
   group"); the hover names the right base per row (contacts, open issues or complaints). The right sub-panel's first
   block reads "Widest gap · Resolved first time · vulnerable 69.3% vs all 76.6% · worse by 7.3 pts" (Last 7 days; the
   top row of the table, whatever its unit). The labels lose "per 1,000" (it moved to the unit line).
+- **NW-D118 · NatWest Business Banking demo: route, role card, pipeline (brief 02, Ranjith M, 7 Dec 2026).** New route
+  `/signal-brief-bb` (Business Banking brief, `/pattern/a`, `/pattern/b`, `/register`) and a fourth role card "Business
+  Banking" (`natwest_business_banking`) on `/role-based/natwest_bank`. Code in `components/natwest-bb`, `lib/natwest-bb`;
+  pipeline `scripts/natwest_bb/build_bb.py` reads the crawl file
+  `data/raw/natwest/business_banking/combined-data/natwest_v2_lisn_items_2026-11-07_2026-12-07.jsonl` and writes
+  `data/out/natwest_bb/bundle.json`; `scripts/natwest_bb/check_bb.py` runs the brief §7 checks (with `--selftest`). The
+  V4 stylesheet and the YaaraLabs mark are imported from `components/natwest-v4`; no V4, v1, CCO, HDFC, IndusInd or
+  Swedbank file is changed. **The crawl is thin:** 102 items, 94 tagged as business customers. Story tallies: A 3, B 1,
+  C 0, D 2 (the crawl's own tally says "not shown as a public pattern" for all four). On 11 Dec the user chose to build
+  to the brief's rules with this crawl; every drop below follows from that.
+- **NW-D119 · Counting rules for Business Banking.** Base: items tagged `business_customer = yes` (94; equals the crawl
+  tally's `items_counted`). Story counts follow the crawl tally: negative and neutral items only (X carries no tone), so
+  A is 3 (a fourth, positive item, "approved in about 4 to 5 days", is shown as a side line). The pipeline asserts the
+  base, the door counts and the A–D tallies against `tally.json`. Weeks run back from the last crawl day (1–7 Dec, 24–30
+  Nov, 17–23 Nov, 10–16 Nov, and a part week 7–9 Nov); the rising rule is 1–7 Dec against the average of 10–30 Nov. The
+  window is labelled "7 Nov to 7 Dec" (31 days counted inclusively; the brief says 30).
+- **NW-D120 · Header, period and theme.** Header "LiSN: Customer Signal Brief" · "by YaaraLabs" · "NatWest Business
+  Banking · Mon 7 Dec 2026, 07:45 GMT"; the banner is the brief's wording with the crawl dates. The default period is
+  the full window, because the last 7 days hold 20 items. V4 is light only; this build adds a Light/Dark switch (light by
+  default) so both themes can be checked, with dark values for V4's fixed light colours (banner, tags, captions).
+- **NW-D121 · Five-doors grid states (brief 1.5 names the states, not the rule).** Fewer than five public items: Quiet.
+  Otherwise, among items with a tone: Under strain when half or more are negative and negatives this week are above the
+  previous three-week average; Building when three in ten or more are negative; Good when half or more are positive; else
+  Quiet. P marks a cell with any public item; I marks the two cells with §6 internal values (Open an account × Mettle,
+  Stay compliant × NatWest business account). Full window: Building in Get paid × Mettle, Pay and move money × NatWest
+  and × Mettle; Good in Get paid × Tyl, Stay compliant × FreeAgent, Get help × Mettle and × FreeAgent. All four expected
+  live cells (A, B, C, D) stay Quiet, which the brief accepts. The A, B and D cells still open their pattern (dashed
+  outline); other cells open a small panel with the count, negatives and top theme.
+- **NW-D122 · Pattern A (Screen 2) on 3 items.** Card and page keep the brief's title. 2.2 "What changed" is removed:
+  the crawl holds no published statement of the application review time, and figures are not looked up on the web.
+  2.3 and 2.5 are sentences, not charts (3 items; the brief's thin rule starts at 10). 2.5: 1 of the 3 names another
+  provider (HSBC) and says they have gone elsewhere. The first quote is a refusal the crawl tags as an application wait;
+  quotes stay verbatim (one ends in "!", the customer's own words). Operations view and Walk me through are hidden. 2.6
+  and 2.8 as the brief; Accept adds a row to 1.7 for the session.
+- **NW-D123 · Pattern B (Screen 3) on 1 review.** The crawl has no ombudsman decisions, so 3.3 "Published decisions" is
+  removed and the scenario step "open one decision link" cannot be shown; "Built from" names only what returned items.
+  The journey lights step 1 (review email the customer says never arrived) and step 3 (restricted) from the one
+  Trustpilot review (1 Dec 2026); the other four steps are grey. 3.5 reads the §6 values as rising towards the deadline:
+  4 weeks before 1.1x, 3 weeks 1.3x, 2 weeks 1.9x, deadline week 2.4x; "about half" spans the row.
+- **NW-D124 · Pattern C removed (brief Screen 4 decision rule).** 0 items about held Tyl payouts; all 7 Tyl items are
+  praise. No Screen 4, no side panel, no row on Screen 1. To be reported to Ranjith M.
+- **NW-D125 · Card D on Screen 1.** Shown as the one "Building" item, with owner and status. "What was said around 7
+  November" counts tax how-to and bank-feed items: 2, so it reads "Too few public items in this window to show." The
+  deadline strip (7 Feb 2027 highlighted, "inside a January to March test") and the three watch bullets stay.
+- **NW-D126 · Patterns register (Screen 5).** Four rows: A, B, D and one good-news row. The feature-request row is
+  dropped (the top request has 1 item). Good news: "FreeAgent customers say it is easy to use" (14 items), owner
+  Business Banking product lead; its recommendation and what-to-watch line are written for this build, because the brief
+  requires both on every pattern and gives none for this row.
+- **NW-D127 · Ask LiSN hidden on every Business Banking screen.** The brief's decision rule: the crawl cannot answer the
+  pre-loaded Making Tax Digital question with a count, three themes and two quotes (about 2 items). This overrides the
+  carry-over rule "Ask LisN pinned at the top" for this demo only.
+- **NW-D128 · Quotes and removed brands.** Five Tyl praise reviews name Ulster Bank staff; none is quoted, and the check
+  fails any removed brand on screen. Customer refs and names do not appear; quotes are two sentences or fewer, each with
+  source and date.
 - **IV-70 · IndusInd pulse V3: the HDFC V4 changes applied (user request, 2 Dec).** Source: the "LisN HDFC Bank demo
   review" session.
   - Karthik's 7 Oct review: Ask LisN pinned in the header with a white input; one "Public · live" tag per block.

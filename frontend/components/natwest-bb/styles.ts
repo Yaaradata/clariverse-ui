@@ -1,0 +1,65 @@
+/**
+ * Business Banking additions on top of the V4 stylesheet (components/natwest-v4/styles.ts, imported, not changed):
+ * the dark theme for the 8 Dec fixed colours, and the new panels (deadline strip, journey strip, ratio bars, tiles).
+ */
+export const BB_CSS = `
+.v3 .bb-hide{display:none}
+.v3[data-theme=dark] .banner{background:#241a3d;color:#ece6fb;border-bottom-color:#4b3a7a}
+.v3[data-theme=dark] .metaline,.v3[data-theme=dark] .ia-cap,.v3[data-theme=dark] .bcard .nextseen,.v3[data-theme=dark] .plain{color:var(--mut)}
+.v3[data-theme=dark] .layer-note,.v3[data-theme=dark] .legend{color:var(--sec)}
+.v3[data-theme=dark] .layer-internal,.v3[data-theme=dark] .chip.layer-internal{background:transparent;color:#e5e7eb;border-color:#9ca3af}
+.v3[data-theme=dark] .layer-public,.v3[data-theme=dark] .chip.layer-public{background:#0B6FA4;border-color:#38bdf8}
+.v3 .hdr-in{height:auto;min-height:46px;flex-wrap:wrap;padding:4px 0}
+.v3 .hdr-date{color:var(--mut);font-size:14px;white-space:nowrap}
+.v3 .count{font-size:13px;color:var(--mut);white-space:nowrap}
+.v3 .owners-note{font-size:14px;color:var(--mut)}
+.v3 .bcard .headfig{font-size:20px;font-weight:700;line-height:1.3;color:var(--text)}
+.v3 .bcard .headfig .mono{font-size:26px;color:var(--accent-ink)}
+.v3 .bcard .ask-q{font-size:16px;color:var(--sec);line-height:1.35}
+.v3 .dcard{display:flex;flex-direction:column;gap:12px}
+.v3 .dstrip{list-style:none;position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:6px 0 4px;padding-top:4px}
+.v3 .dstrip::before{content:"";position:absolute;left:12.5%;right:12.5%;top:13px;height:2px;background:var(--border2)}
+.v3 .dstrip>li{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-size:15px;color:var(--sec)}
+.v3 .dstrip .pt{width:20px;height:20px;border-radius:50%;background:var(--surface);border:2px solid var(--border2);z-index:1}
+.v3 .dstrip .hi .pt{background:var(--accent);border-color:var(--accent);box-shadow:0 0 10px var(--accent)}
+.v3 .dstrip .hi{color:var(--text);font-weight:700}
+.v3 .dstrip .hi .note{font-weight:500;font-size:13px;color:var(--accent-ink);background:var(--accent-soft);border-radius:999px;padding:2px 10px}
+.v3 .watch{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px;font-size:16px}
+.v3 .journey{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:0;padding:0;list-style:none}
+.v3 .journey li{display:flex;flex-direction:column;gap:8px;border-top:4px solid var(--accent);background:var(--alt);border-radius:0 0 10px 10px;padding:10px 12px;min-width:0}
+.v3 .journey li .n{font-size:12px;font-weight:700;color:var(--mut);letter-spacing:.06em;text-transform:uppercase}
+.v3 .journey li .st{font-size:16px;font-weight:700;line-height:1.25}
+.v3 .journey li .ev{font-size:14px;color:var(--sec);line-height:1.35}
+.v3 .journey li.grey{border-top-color:var(--border2);opacity:.55}
+.v3 .journey li.grey .ev{color:var(--mut)}
+.v3 .ratio{display:flex;flex-direction:column;gap:6px}
+.v3 .ratio .bar{height:14px}
+.v3 .ratio .rv{font-weight:700;font-size:20px}
+.v3 .ratio .band{position:relative;height:14px;border-radius:7px;background:var(--track)}
+.v3 .ratio .band>span{position:absolute;top:0;bottom:0;border-radius:7px;background:repeating-linear-gradient(135deg,var(--grey),var(--grey) 5px,var(--mut) 5px,var(--mut) 10px)}
+.v3 .ratio .usual{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--text)}
+.v3 .wtable{width:100%;border-collapse:collapse;font-size:16px}
+.v3 .wtable th{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);padding:8px;text-align:center;border-bottom:1px solid var(--border2);font-weight:600}
+.v3 .wtable th:first-child,.v3 .wtable td:first-child{text-align:left}
+.v3 .wtable td{padding:10px 8px;border-bottom:1px solid var(--border);text-align:center}
+.v3 .wtable td.r{font-family:var(--font-mono),monospace;font-weight:700;font-size:20px}
+.v3 .wtable td.r.hot{color:var(--accent-ink)}
+.v3 .xtiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.v3 .xtile{border:1px dashed var(--border2);border-radius:12px;padding:14px 16px;background:var(--alt);display:flex;flex-direction:column;gap:4px}
+.v3 .xtile b{font-size:17px}
+.v3 .recq{font-size:21px;font-weight:700;line-height:1.3;margin:0}
+.v3 .fixed-line{font-size:15px;color:var(--sec);border-left:3px solid var(--border2);padding-left:10px}
+.v3 .sentence{font-size:18px;line-height:1.45;margin:0}
+.v3 .tabs{display:flex;gap:4px;border-bottom:1px solid var(--border);margin:10px 0 14px}
+.v3 .tabs span{padding:8px 14px;font-size:15px;font-weight:600;border-bottom:2px solid var(--accent);color:var(--text)}
+.v3 .builtfrom{font-size:15px;color:var(--sec)}
+.v3 .reg-row td{vertical-align:middle}
+.v3 .reg-detail td{background:var(--alt);font-size:15px}
+.v3 .filters{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 14px}
+.v3 .filters .seg{flex-wrap:wrap}
+.v3 .cellpop{grid-column:1/-1}
+.v3 table.t td.n .txt{font-family:var(--font-outfit),system-ui,sans-serif;font-size:15px;color:var(--mut)}
+.v3 .reg-row a{color:var(--accent-ink);text-decoration:underline}
+@media (max-width:1100px){.v3 .journey{grid-template-columns:repeat(3,minmax(0,1fr))}.v3 .xtiles{grid-template-columns:1fr}}
+@media (max-width:760px){.v3 .dstrip{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:16px}.v3 .dstrip::before{display:none}.v3 .wtable{font-size:13px}.v3 .wtable th{font-size:11px;padding:6px 4px}.v3 .wtable td{padding:8px 4px}.v3 .wtable td.r{font-size:16px}.v3 .journey{grid-template-columns:1fr 1fr}.v3 .dstrip{font-size:13px}.v3 .dstrip>li{font-size:13px}.v3 .hdr-date{white-space:normal}.v3 .recq{font-size:19px}.v3 .bcard .headfig{font-size:18px}}
+`;

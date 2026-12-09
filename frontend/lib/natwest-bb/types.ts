@@ -1,0 +1,133 @@
+/** The NatWest Business Banking bundle, built by scripts/natwest_bb/build_bb.py from the crawl file. */
+
+export type Quote = {
+  text: string;
+  source: string;
+  date: string;
+  dateLabel: string;
+  url: string;
+  job?: string;
+};
+
+export type Week = { id: string; label: string; full: boolean; count: number };
+
+export type Cell = {
+  door: string;
+  items: number;
+  negative: number;
+  state: "strain" | "building" | "quiet" | "good";
+  public: boolean;
+  internal: boolean;
+  topTheme: string;
+  topThemeCount: number;
+  pattern: string | null;
+};
+
+export type Voice = {
+  door: string;
+  items: number;
+  toned: number;
+  negative: number;
+  negReplyBase: number;
+  negReplied: number;
+  topTheme: string;
+  topThemeCount: number;
+};
+
+export type Screen1 = {
+  items: number;
+  grid: { job: string; label: string; cells: Cell[] }[];
+  voice: Voice[];
+  busiest: { label: string; count: number; of: number } | null;
+  stable: {
+    theme: string;
+    count: number;
+    positive: number;
+    door: string;
+    doorCount: number;
+  };
+  cards: { a: number; b: number; d: number };
+};
+
+export type RegisterRow = {
+  id: string;
+  title: string;
+  job: string | null;
+  door: string;
+  weekly: number[];
+  since: string;
+  status: string;
+  owner: string;
+  layer: "public" | "internal" | "both";
+  items: number;
+  href: string | null;
+  recommendation?: string;
+  watch?: string;
+};
+
+export type Bundle = {
+  meta: {
+    product: string;
+    headerLeft: string;
+    maker: string;
+    headerCentre: string;
+    dateLabel: string;
+    windowStart: string;
+    windowEnd: string;
+    banner: string;
+    footer: string;
+    periods: { id: string; label: string }[];
+    defaultPeriod: string;
+    items: number;
+    itemsAll: number;
+    bySource: Record<string, number>;
+    ownersNote: string;
+    thisWeek: string;
+    prevWeeks: string;
+  };
+  doors: { id: string; label: string; long: string }[];
+  jobs: { id: string; label: string }[];
+  owners: string[];
+  weeks: { id: string; label: string; full: boolean }[];
+  periods: Record<string, Screen1>;
+  a: {
+    items: number;
+    itemsPositive: number;
+    positiveQuote: Quote | null;
+    builtFrom: string[];
+    weekly: Week[];
+    rising: { this: number; prevAvg: number; rising: boolean };
+    quotes: Quote[];
+    named: { name: string; count: number }[];
+    namedItems: number;
+    left: number;
+  };
+  b: {
+    items: number;
+    builtFrom: string[];
+    quote: Quote;
+    journey: { step: string; evidence: string | null }[];
+    decisions: number;
+  };
+  d: {
+    deadlines: { date: string; label: string; highlight?: boolean }[];
+    items: number;
+    byDoor: Record<string, number>;
+    quote: Quote | null;
+    enough: boolean;
+  };
+  register: RegisterRow[];
+  internal: {
+    a_contacts: { label: string; value: string; ratio: number };
+    a_switch: { label: string; value: string; lo: number; hi: number };
+    b_weeks: { label: string; value: string; ratio: number }[];
+    b_share: string;
+    decisions: {
+      decision: string;
+      owner: string;
+      result: string;
+      pattern: string;
+    }[];
+  };
+  ask: { shown: boolean };
+};
