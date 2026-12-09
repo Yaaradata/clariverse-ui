@@ -39,7 +39,7 @@ def main():
     months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
     pk = f"{int(peak['date'][8:])} {months[int(peak['date'][5:7]) - 1]}"
 
-    text = f"""# LisN · HDFC Customer Pulse: walkthrough script (bank-scale numbers)
+    text = f"""# LiSN · HDFC Customer Pulse: walkthrough script (bank-scale numbers)
 
 Written by `scripts/hdfc_v3/walkthrough.py` from the Full-window figures, on every pipeline run. Edit the script, not
 this file.
@@ -48,11 +48,11 @@ For an internal walkthrough with a manager. About 12 minutes.
 **Do** = what to click. **Say** = what to say (in your own words).
 
 Before you start:
-- Open `http://localhost:3000/role-based/hdfc`, click **"MD's office & Head of CX · LisN"**, and full-screen the browser.
+- Open `http://localhost:3000/role-based/hdfc`, click **"MD's office & Head of CX · LiSN"**, and full-screen the browser.
 - Pick a theme with the **Light / Dark** button in the header. The choice sticks for the whole demo.
 - In the top-right corner, click **Full window**. The screen opens on Last 7 days; every figure in this script is for **Full window, 1 Jul to 29 Sep 08:30** (public data ends 28 Sep), in the brief of **Tuesday 29 September 2026, 07:45**. Changes compare the second half of the window with the first half.
 
-The left menu has four screens: **MD's office / Head of CX**, **Cards: business view**, **Action queue: escalation emails** and **My view: pinned answers**. The **Ask LisN** bar sits at the bottom of every screen.
+The left menu has four screens: **MD's office / Head of CX**, **Cards: business view**, **Action queue: escalation emails** and **My view: pinned answers**. The **Ask LiSN** bar sits at the bottom of every screen.
 
 **On the numbers.** Internal figures are at HDFC Bank's scale, calibrated to public anchors (`public_anchors_volumes.md`; checked in `qa/volume_validation.md`). They are still illustrative until discovery, and every internal tile says so.
 
@@ -63,7 +63,7 @@ The left menu has four screens: **MD's office / Head of CX**, **Cards: business 
 **Do:** Land on the MD's office / Head of CX view. Don't scroll yet.
 
 **Say:**
-> "One view for the MD's office and the Head of CX, opening with the pulse. One period filter for everything. A Cards business view. And Ask LisN on every screen: the screens show the few things that matter, and everything else is one question away. The volumes are sized to the bank: about {lakh(i['volume'])} contacts and {lakh(o['now']['received'])} complaints a quarter, from HDFC's own published complaint numbers."
+> "One view for the MD's office and the Head of CX, opening with the pulse. One period filter for everything. A Cards business view. And Ask LiSN on every screen: the screens show the few things that matter, and everything else is one question away. The volumes are sized to the bank: about {lakh(i['volume'])} contacts and {lakh(o['now']['received'])} complaints a quarter, from HDFC's own published complaint numbers."
 
 ---
 
@@ -96,7 +96,7 @@ The left menu has four screens: **MD's office / Head of CX**, **Cards: business 
 **Do:** Scroll to the tinted **External channels** block below the dashed line. Hover the small (i).
 
 **Say:**
-> "Below the line, and never added to the cards above, is public voice: what LisN adds beyond the bank's own systems. These are the posts and reviews we collected, a sample, not a census. {inr(sp['mentions'])} public mentions, {round(e['positive_share'])}% positive and {round(e['negative_share'])}% negative. {inr(sp['high_impact'])} are high impact; {inr(sp['high_impact_responded'])} of those got a response and {inr(e['high_impact']['negative'])} are negative."
+> "Below the line, and never added to the cards above, is public voice: what LiSN adds beyond the bank's own systems. These are the posts and reviews we collected, a sample, not a census. {inr(sp['mentions'])} public mentions, {round(e['positive_share'])}% positive and {round(e['negative_share'])}% negative. {inr(sp['high_impact'])} are high impact; {inr(sp['high_impact_responded'])} of those got a response and {inr(e['high_impact']['negative'])} are negative."
 
 **Do:** Click **Peak: {pk} · {inr(peak['count'])} posts** on the High-impact card. Show the list, then click **Show the whole period**.
 
@@ -134,7 +134,7 @@ The left menu has four screens: **MD's office / Head of CX**, **Cards: business 
 > "This is the RBI rule, and only the RBI rule: 30 days to reply to a complaint, and after that the customer can go to the Ombudsman. Of {inr(now['received'])} complaints in the window, {inr(o['pending'])} are still pending a reply.
 > On the brink, 10 days or fewer left: {inr(now['brink'])}. Already eligible, past day 30 with no reply: {inr(now['eligible'])}. Those two together are {pct(near, o['pending'])}% of what is pending. Unhappy with the reply, so eligible at any point: {inr(now['unhappy'])}. That is {inr(now['at_risk'])} at risk in all.
 > About {pct(o['io']['decided'], now['received'])}% of complaints are partly or fully rejected, {inr(o['io']['decided'])} in the window; each goes to the Internal Ombudsman first, and {inr(now['awaiting_io'])} are waiting for that review now.
-> By business, {risk[0]['label']} and {risk[1]['label']} carry the most. LisN shows eligibility and risk; it never predicts that a customer will file."
+> By business, {risk[0]['label']} and {risk[1]['label']} carry the most. LiSN shows eligibility and risk; it never predicts that a customer will file."
 
 ---
 
@@ -175,12 +175,12 @@ The left menu has four screens: **MD's office / Head of CX**, **Cards: business 
 
 ---
 
-## 8. Ask LisN (1.5 min)
+## 8. Ask LiSN (1.5 min)
 
-**Do:** Click the **Ask LisN about your business** bar. Click a suggested question, then **Pin to my view**.
+**Do:** Click the **Ask LiSN about your business** bar. Click a suggested question, then **Pin to my view**.
 
 **Say:**
-> "Ask LisN suggests about ten questions for the view you are on and answers from the same figures as the page: a short answer and a small table. The answers are precomputed for the demo, and say so."
+> "Ask LiSN suggests about ten questions for the view you are on and answers from the same figures as the page: a short answer and a small table. The answers are precomputed for the demo, and say so."
 
 **Do:** On the Cards view, click **How are Home loans customers doing this week?** Then open **My view**.
 
@@ -211,7 +211,7 @@ The left menu has four screens: **MD's office / Head of CX**, **Cards: business 
 ## 11. Close (30 sec)
 
 **Say:**
-> "To sum up: the pulse first, internal and external kept apart; one period filter; the Ombudsman watch; a Cards view; and Ask LisN for everything else, all at the bank's scale.
+> "To sum up: the pulse first, internal and external kept apart; one period filter; the Ombudsman watch; a Cards view; and Ask LiSN for everything else, all at the bank's scale.
 > Decisions for us:
 > 1. Are the scale assumptions right: 24 lakh contacts, the channel mix, 12% negative, the 10% reject rate, the list sizes? HDFC's own RBI-format complaint disclosure should replace our anchor before the Anjani meeting.
 > 2. Are the simulated response rates believable enough to show?
@@ -235,7 +235,7 @@ The left menu has four screens: **MD's office / Head of CX**, **Cards: business 
 | What are "Sample rows"? | Drill-down and customer pages list the rows kept for drill-down; their counts are of those rows, not bank totals. |
 | Are the response rates real? | Play Store is collected ({round(src['playstore']['pct'])}%). App Store, X, Reddit and forums are simulated and marked Illustrative. |
 | What is "waiting on customer"? | The bank has sent a resolution or proposed one. Not counted as open or as not responded to. |
-| Is Ask LisN a live model? | Not in the demo. Suggested questions are answered from the page's own figures and tagged as precomputed. |
+| Is Ask LiSN a live model? | Not in the demo. Suggested questions are answered from the page's own figures and tagged as precomputed. |
 | What are full-window changes compared with? | The second half of the window against the first half. |
 | Can I click through to the original post? | No, by design. Posts are labelled by platform and date, and names are removed. |
 """

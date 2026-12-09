@@ -1781,3 +1781,30 @@ Numbered from NW-D45: NW-D40 to NW-D44 were already used by Pass 2 (§8–11 and
   "Illustrative"; none of HDFC ERGO, Mutual Fund/AMC, Credila, HDB Financial or Sky appears on any V5 screen today.
 - **Trending posts** show the whole redacted post (no cut summary), without links or leading handles, in a list that
   scrolls at the height of the Good response panel.
+
+## D36 · HDFC V5: the 9 Dec fix brief (Ranjith), sections A–D
+
+- **One time.** Every "as of" is 07:30 (`common.PERIOD_END`); the seed and the checks cut at the same time.
+- **Ombudsman baseline (A2).** The register carries complaints received before 1 Nov: four earlier layers (38, 76,
+  114 and 152 days back), each a copy of the window book, split into four lighter copies spread over 0–2 days (the
+  window sample has complaints that stand for 600+). Open copies stay open at a constant 0.965 daily survival
+  (`HDFC_V5_Q` in `seed_complaints_v3.py`); review queues run 25–75 days. Changes now sit mostly within
+  5–30% of the totals, some down; none equals its total (checked).
+- **Raw shares on tiles (A3).** Count ÷ base; source-weighting stays on trend lines only.
+- **Store replies (A5, C3).** Headline is the real Play Store figure with the redirect-only vs substantive split;
+  every other source is marked simulated.
+- **Cards mix (B11).** Regenerated as a card service desk (disputes, fees, statements, blocks and fraud, rewards);
+  upgrades under 10%. Complaints closed without resolution is 12% of Cards contacts so the register has a steady Cards
+  book (B9).
+- **Own themes (A6).** `periods_v3.OWN_THEMES` lists each business's themes; top issue and quote come only from them.
+- **Quotes (A8).** Negative, on theme, 20–160 characters, ends a sentence, carries a complaint word, no praise word,
+  no greeting; a non-card business never quotes a post about a card.
+- **Trends (B5).** No count trend includes X.
+- **Today's 15 (B7).** Ultra-sensitive, then Ultra-HNI, then the most times past the limit.
+- **No reply after 48 hours (B10).** Adds the register's complaints still unanswered after 48 hours, so it is never
+  below on-the-brink.
+- **New (C2–C7).** Pinned top post (cut before an accusation) with owner and Assign; theme by business and channel on
+  the signal page; one illustrative customer joined across four channels on the Save list; Home Loans app replies on
+  "What needs you"; closure rows read "RBI: 7 working days".
+- **Checks (D).** `scripts/hdfc_v5/check_fix_brief.py` runs the twelve checks plus B10; run it with
+  `check_reconcile_v3.py` before every demo.

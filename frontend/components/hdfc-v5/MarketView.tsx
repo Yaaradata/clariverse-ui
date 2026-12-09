@@ -628,7 +628,7 @@ export function MarketView({ b }: { b: Bundle }) {
         <Tile
           id="safety"
           title="Safety and reputation watch"
-          sub="Security and conduct themes, routed to Fraud and Cyber or Compliance. LisN detects in voice; it never makes fraud decisions."
+          sub="Security and conduct themes, routed to Fraud and Cyber or Compliance. LiSN detects in voice; it never makes fraud decisions."
           prov="public"
           tone="red"
         >

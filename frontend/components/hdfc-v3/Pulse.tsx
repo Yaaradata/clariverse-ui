@@ -1298,12 +1298,14 @@ function Headline({
 }
 
 const SPLIT_ROW = {
-  display: "grid",
-  // The gauge pair keeps at least 206px, so each gauge is 100px wide at every target size (rule 1).
-  gridTemplateColumns: "minmax(0, 1fr) minmax(206px, 1.2fr)",
+  // Figure on the left, gauge pair on the right; when the card is too narrow for both (1280-1400px
+  // screens, 125-150% scale) the gauges drop under the figure instead of running into it.
+  display: "flex",
+  flexWrap: "wrap" as const,
   gap: 14,
-  alignItems: "start",
+  alignItems: "flex-start",
 };
+const SPLIT_FIGURE = { flex: "1 1 104px", minWidth: 104 };
 
 /** The line under a card's gauges: a label, a figure and a bar. */
 function _CardFoot({
@@ -1369,6 +1371,9 @@ const GAUGE_PAIR = {
   display: "grid",
   gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
   gap: 6,
+  // The gauge pair keeps at least 206px, so each gauge is 100px wide at every size (rule 1).
+  flex: "1.2 1 206px",
+  minWidth: 0,
 };
 
 function ExternalBlock({ p }: { p: Period }) {
@@ -1442,17 +1447,19 @@ function ExternalBlock({ p }: { p: Period }) {
         >
           <ExternalCard title="Total mentions">
             <div style={SPLIT_ROW}>
-              <Headline
-                big={fmt(sp.mentions)}
-                chip={
-                  <TrendChip
-                    pct={ext.change_pct}
-                    label={`${p.compare_detail}, stores and forums`}
-                    compact
-                  />
-                }
-                caption="public posts and reviews"
-              />
+              <div style={SPLIT_FIGURE}>
+                <Headline
+                  big={fmt(sp.mentions)}
+                  chip={
+                    <TrendChip
+                      pct={ext.change_pct}
+                      label={`${p.compare_detail}, stores and forums`}
+                      compact
+                    />
+                  }
+                  caption="public posts and reviews"
+                />
+              </div>
               <div style={GAUGE_PAIR}>
                 <ArcGauge
                   value={ext.positive_share}
@@ -1504,31 +1511,69 @@ function ExternalBlock({ p }: { p: Period }) {
                   />
                 ))}
               </span>
+              <span
+                data-testid="source-legend"
+                style={{
+                  display: "flex",
+                  flexWrap: "wrap",
+                  gap: "2px 10px",
+                  fontSize: 11.5,
+                  color: C.textSec,
+                  lineHeight: 1.3,
+                }}
+              >
+                {sp.by_source.map((x, i) => (
+                  <span
+                    key={x.source}
+                    style={{
+                      display: "inline-flex",
+                      alignItems: "center",
+                      gap: 4,
+                    }}
+                  >
+                    <span
+                      aria-hidden
+                      style={{
+                        width: 8,
+                        height: 8,
+                        borderRadius: 2,
+                        background: SERIES[i % SERIES.length],
+                      }}
+                    />
+                    {x.label}{" "}
+                    <span style={{ fontFamily: MONO, color: C.textMut }}>
+                      {fmt(x.mentions)}
+                    </span>
+                  </span>
+                ))}
+              </span>
             </div>
           </ExternalCard>
 
           <ExternalCard title="High-impact mentions" tip={sp.rule}>
             <div style={SPLIT_ROW}>
-              <Headline
-                big={fmt(sp.high_impact)}
-                chip={
-                  <TrendChip
-                    pct={sp.high_impact_change_pct}
-                    label={p.compare_detail}
-                    compact
-                  />
-                }
-                caption={
-                  <>
-                    posts
-                    <br />
-                    <strong style={{ color: C.textSec }}>
-                      {fmt(ext.high_impact.escalation)}
-                    </strong>{" "}
-                    with escalation language
-                  </>
-                }
-              />
+              <div style={SPLIT_FIGURE}>
+                <Headline
+                  big={fmt(sp.high_impact)}
+                  chip={
+                    <TrendChip
+                      pct={sp.high_impact_change_pct}
+                      label={p.compare_detail}
+                      compact
+                    />
+                  }
+                  caption={
+                    <>
+                      posts
+                      <br />
+                      <strong style={{ color: C.textSec }}>
+                        {fmt(ext.high_impact.escalation)}
+                      </strong>{" "}
+                      with escalation language
+                    </>
+                  }
+                />
+              </div>
               <div style={GAUGE_PAIR}>
                 <ArcGauge
                   value={share(sp.high_impact_responded, sp.high_impact)}

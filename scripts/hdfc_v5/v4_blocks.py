@@ -81,6 +81,14 @@ def limit_of(r, customers) -> tuple[dt.timedelta, str]:
     return LIMITS["default_hours"] * H, "default"
 
 
+def limit_label(r, basis: str) -> str:
+    """The limit as shown on a row. Card closure names its RBI timeline (fix brief C7): no rupee figure, no multiplied
+    per-day compensation."""
+    if basis == "rbi" and r.get("theme") == "closure_requests":
+        return "RBI: 7 working days"
+    return LIMIT_LABEL[basis]
+
+
 def too_long(r, customers, is_open, t=END) -> bool:
     if not is_open(r, t):
         return False
@@ -157,7 +165,7 @@ def otl_rows(rs, customers, is_open, labels, n=40) -> list[dict]:
     rows.sort(key=lambda x: -x[0])
     return [{"id": case_ref(r), "product": PRODUCT_LABEL.get(r["product"], r["product"]),
              "theme": labels.get(r["theme"], r["theme"]), "kind": kind(r), "channel": CHANNEL_LABEL[r["_ch"]],
-             "age": age_label(END - r["_c"]), "over_by": age_label(over), "limit": LIMIT_LABEL[basis]}
+             "age": age_label(END - r["_c"]), "over_by": age_label(over), "limit": limit_label(r, basis)}
             for over, r, basis in rows[:n]]
 
 
@@ -175,9 +183,15 @@ def open_too_long(vol, customers, is_open, labels) -> dict:
 # ------------------------------------------------------------------ 3 · priority slice
 
 def priority_slice(vol, customers, is_open) -> list[dict]:
+    coh = lambda r: customers.get(r["masked_id"], {}).get("cohorts", [])  # noqa: E731
+    # Fix brief B6: the same four blocks as the MD view, then High-impact. Ultra-sensitive comes first: a customer on
+    # that list is not counted again, so Ultra-HNI "too long" equals its 24-hour line in the open-too-long breakdown.
     blocks = [
-        ("ultra_sensitive", "Ultra-sensitive", lambda r: "priority_a" in customers.get(r["masked_id"], {}).get("cohorts", [])),
-        ("uhni", "Ultra-HNI", lambda r: "uhni" in customers.get(r["masked_id"], {}).get("cohorts", [])),
+        ("ultra_sensitive", "Ultra-sensitive", lambda r: "priority_a" in coh(r)),
+        ("rbi_gov", "RBI & Government", lambda r: "priority_b" in coh(r) and "priority_a" not in coh(r)),
+        ("uhni", "Ultra-HNI", lambda r: "uhni" in coh(r) and "priority_a" not in coh(r)),
+        ("multi", "Customers with multiple relationships",
+         lambda r: "multi" in coh(r) and not {"priority_a", "priority_b", "uhni"} & set(coh(r))),
         # A property of the complaint (regulator or legal language, a third contact, public reach), never of the person.
         ("high_impact", "High-impact complaints", lambda r: bool(r["high_impact"])),
     ]
@@ -204,13 +218,16 @@ def to_close(vol, customers, is_open, labels) -> list[dict]:
             continue
         lim, basis = limit_of(r, customers)
         age = END - r["_c"]
-        rows.append((age - lim, r, basis, age))
-    rows.sort(key=lambda x: -x[0])
+        rows.append((age - lim, r, basis, age, age / lim if lim.total_seconds() > 0 else 0))
+    # Fix brief B7: listed-customer tier first (Ultra-sensitive, then Ultra-HNI), then how many times over its limit.
+    tier = {"priority_a": 0, "uhni": 1}
+    rows.sort(key=lambda x: (tier.get(x[2], 2), -x[4]))
     return [{"id": case_ref(r), "theme": labels.get(r["theme"], r["theme"]), "kind": kind(r),
              "channel": CHANNEL_LABEL[r["_ch"]], "age": age_label(age), "overdue": over > dt.timedelta(0),
-             "limit": LIMIT_LABEL[basis], "suggested_owner": "Upgrades lead" if r["theme"] in ("card_variant_migration", "card_eligibility_upgrade")
-             else "Premium cards lead" if basis in ("priority_a", "uhni") else "Escalations lead" if r["high_impact"] else "Cards · CX lead"}
-            for over, r, basis, age in rows[:15]]
+             "limit": limit_label(r, basis), "suggested_owner": "Upgrades lead" if r["theme"] in ("card_variant_migration", "card_eligibility_upgrade")
+             else "Premium cards lead" if basis in ("priority_a", "uhni") else "Escalations lead" if r["high_impact"] else "Cards · CX lead",
+             "times_limit": round(mult, 1), "age_hours": round(age.total_seconds() / 3600, 1)}
+            for over, r, basis, age, mult in rows[:15]]
 
 
 # ------------------------------------------------------------------ 5 · social response oversight
@@ -226,6 +243,11 @@ def post_ref(r) -> str:
     return "POST-" + hashlib.sha1(str(r["id"]).encode()).hexdigest()[:8].upper()
 
 
+def engagement(r) -> int:
+    e = r.get("engagement") or {}
+    return sum(int(e.get(k) or 0) for k in ("likes", "replies", "reposts", "upvotes", "helpful"))
+
+
 def social(prs, responded, public_end, labels, days=None) -> dict:
     mat = {s: {"responded": 0, "not_responded": 0} for s in ("positive", "neutral", "negative")}
     for r in prs:
@@ -233,8 +255,10 @@ def social(prs, responded, public_end, labels, days=None) -> dict:
     hrs = [h for r in prs if (h := reply_hours(r)) is not None and h >= 0]
     buckets = [("Under 4 h", 0, 4), ("4–24 h", 4, 24), ("1–3 days", 24, 72), ("Over 3 days", 72, 10 ** 9)]
     dist = [{"label": lb, "count": sum(1 for h in hrs if lo <= h < hi)} for lb, lo, hi in buckets]
-    late = [r for r in prs if r["sentiment"] == "negative" and not responded(r) and public_end - r["_c"] > 24 * H]
-    late.sort(key=lambda r: r["_c"])
+    # Unanswered negatives (fix brief A7, B14): specific themes only, the widest reach first, then the most recent.
+    late = [r for r in prs if r["sentiment"] == "negative" and not responded(r) and public_end - r["_c"] > 24 * H
+            and (r.get("themes") or ["other"])[0] not in ("general_dissatisfaction", "other")]
+    late.sort(key=lambda r: (-engagement(r), -r["_c"].timestamp()))
     daily = collections.OrderedDict()
     if prs:
         d0 = min(r["_c"] for r in prs).date()
@@ -256,7 +280,8 @@ def social(prs, responded, public_end, labels, days=None) -> dict:
         "unanswered_negatives": {"count": len(late), "list": [
             {"id": post_ref(r), "source": SOURCE_LABEL.get(r["source"], r["source"]),
              "theme": labels.get(r["themes"][0], r["themes"][0]) if r.get("themes") else "—",
-             "age": age_label(public_end - r["_c"]), "reach": bool(r.get("_reach"))} for r in late[:40]]},
+             "age": age_label(public_end - r["_c"]), "reach": engagement(r), "high_impact": bool(r.get("_reach"))}
+            for r in late[:40]], "rule": "Top 40 by reach (likes, replies, reposts, upvotes, helpful votes), then most recent."},
         "daily": [{"date": d.isoformat(), **v} for d, v in daily.items()],
         "note": "Responded: the bank's handle or the store developer replied. Play Store replies are collected; on other "
                 "sources replies are simulated. The bank's agency report is monthly; this is daily.",
@@ -265,7 +290,7 @@ def social(prs, responded, public_end, labels, days=None) -> dict:
 
 # ------------------------------------------------------------------ 6 · top 15 complaints
 
-def top_complaints(cs, labels, w) -> list[dict]:
+def top_complaints(cs, labels, w, vol=None, is_open=None) -> list[dict]:
     a, b = w["start"], w["end"]
     got = [(c, omb.status(c, END)) for c in cs if a <= c["_received_at"] < b]
     by = collections.defaultdict(list)
@@ -274,14 +299,19 @@ def top_complaints(cs, labels, w) -> list[dict]:
     rows = []
     for th, xs in by.items():
         open_xs = [(c, st) for c, st in xs if st and st["open"]]
-        oldest = max((END - c["_received_at"] for c, _ in open_xs), default=None)
+        # Fix brief B8: oldest open over the same case set as Today's 15 (the open Cards items), and the register.
+        ages = [END - c["_received_at"] for c, _ in open_xs]
+        if vol is not None:
+            ages += [END - r["_c"] for r in vol if r["theme"] == th and is_open(r, END)]
+        oldest = max(ages, default=None)
         esc = any(c["escalation"] or any(x["escalation"] for x in c["contacts"]) for c, _ in xs)
         risk = sum(c["w"] for c, st in xs if st and st["at_risk"])
         sample = sorted(xs, key=lambda p: p[0]["_received_at"])[:3]
         rows.append({
             "id": f"THEME-{th}", "theme": labels.get(th, th), "product": PRODUCT_LABEL.get(xs[0][0]["product"], ""),
             "count": sum(c["w"] for c, _ in xs), "open": sum(c["w"] for c, st in open_xs),
-            "oldest_open": age_label(oldest) if oldest else "none open", "escalation_language": esc,
+            "oldest_open": age_label(oldest) if oldest else "none open",
+            "oldest_open_hours": round(oldest.total_seconds() / 3600, 1) if oldest else None, "escalation_language": esc,
             "ombudsman_risk": risk, "ombudsman_flag": risk > 0,
             # Evidence (redacted): case timelines only; no customer text or identifier reaches the page.
             "evidence": [{"case": c["id"], "received": c["received_at"][:10], "channel": c["channel"].replace("_", " "),

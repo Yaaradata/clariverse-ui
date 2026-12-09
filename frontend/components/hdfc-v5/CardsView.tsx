@@ -237,7 +237,7 @@ export function IssuePulse({ p }: { p: Period }) {
               color={C.red}
               big={fmt(e.negative)}
               label="Public negatives"
-              sub={`negative of ${fmt(e.volume)} · ${fmtPct(e.negative_share)} source-weighted`}
+              sub={`negative of ${fmt(e.volume)} · ${fmtPct(e.negative_share)}`}
             />
             <Dial
               value={pct(e.responded.responded, e.responded.reviews)}
@@ -464,7 +464,7 @@ const HEAD: [string, string, string][] = [
   ["iesc", "Escalations", IN],
   ["evol", "Volume", EX],
   ["epn", "Positive / negative", EX],
-  ["eresp", "Responded", EX],
+  ["eresp", "Responded (simulated outside Play Store)", EX],
   ["ehi", "High impact", EX],
   ["eesc", "Escalations", EX],
   ["trend", "Trend", ""],
@@ -812,7 +812,7 @@ function QuestionCards({ p }: { p: Period }) {
     (t, r) => t + r.internal_repeat,
     0,
   );
-  const late = c.internal.not_responded_48h;
+  const late = p.v4?.cards?.open_too_long?.count ?? null; // one "open past its limit" figure (fix brief A4)
   const href = (id: DrillDownId) => withPeriod(`${CARDS}/${id}`, p);
   return (
     <div
@@ -830,7 +830,7 @@ function QuestionCards({ p }: { p: Period }) {
         icon={<Activity size={18} />}
         title="Are my customers happy?"
         micro="Sentiment · Trust pillars · Top pain"
-        answer={`Net sentiment of Cards public voice is ${fmtSigned(m.net, "", 0)} (${fmtSigned(change, " pts", 0)} ${p.compare}), source-weighted. ${topPain ? `${topPain.label} draws the most negative posts.` : ""}`}
+        answer={`Net sentiment of Cards public voice is ${fmtSigned(m.net, "", 0)} (${fmtSigned(change, " pts", 0)} ${p.compare}). ${topPain ? `${topPain.label} draws the most negative posts.` : ""}`}
         headlineLabel="Net sentiment"
         headline={fmtSigned(m.net, "", 0)}
         caption={`${fmt(m.items)} public items about Cards in the period. Positive share minus negative share, each source weighted by its share of the window.`}
@@ -861,9 +861,7 @@ function QuestionCards({ p }: { p: Period }) {
             sub: "customers saying they will close or leave",
           },
         ]}
-        saying={
-          h.saying[0]?.summary ?? "No quotable public item in this period."
-        }
+        saying={h.saying[0]?.summary ?? "No quote for this period."}
         prov={["public", "internal"]}
       />
       <QuestionCard
@@ -904,9 +902,7 @@ function QuestionCards({ p }: { p: Period }) {
             color: C.red,
           },
         ]}
-        saying={
-          riserQuote?.summary ?? "No quotable public item in this period."
-        }
+        saying={riserQuote?.summary ?? "No quote for this period."}
         prov={["public"]}
       />
       <QuestionCard
@@ -918,7 +914,7 @@ function QuestionCards({ p }: { p: Period }) {
         answer={`${fmt(sv.missed_timelines.total)} public Cards posts describe a missed timeline; ${fmt(sv.transparency.count)} ask where something is; ${fmt(sv.public_escalation)} use escalation language.`}
         headlineLabel="Missed timelines heard"
         headline={fmt(sv.missed_timelines.total)}
-        caption={`Public posts in the period, by request type on the drill-down. Inside the bank: ${late === null ? "the 48-hour figure needs 48 hours" : `${fmt(late)} Cards contacts with no reply after 48 hours`}.`}
+        caption={`Public posts in the period, by request type on the drill-down. Inside the bank: ${late === null ? "the limit figure needs the full period" : `${fmt(late)} Cards contacts open past their limit`}.`}
         gauges={[
           {
             label: "Repeat contact",
@@ -929,7 +925,7 @@ function QuestionCards({ p }: { p: Period }) {
           {
             label: "Asking status",
             value: sv.transparency.share ?? 0,
-            sub: "of Cards public posts",
+            sub: `${fmt(sv.transparency.count ?? 0)} of ${fmt(c.external.volume)} Cards public posts`,
             tone: "amber",
           },
         ]}
@@ -952,7 +948,7 @@ function QuestionCards({ p }: { p: Period }) {
         saying={
           sv.transparency.quote?.summary ??
           sv.closure.quote?.summary ??
-          "No quotable public item in this period."
+          "No quote for this period."
         }
         prov={["public", "internal"]}
       />
@@ -1176,7 +1172,7 @@ export function Happy({ p }: { p: Period }) {
           <Kpi
             label="Negative share"
             value={fmtPct(p.cards.external.negative_share)}
-            sub="source-weighted"
+            sub={`${fmt(p.cards.external.negative)} of ${fmt(p.cards.external.volume)} posts`}
             tone="amber"
           />
         </div>
@@ -1223,7 +1219,7 @@ export function Happy({ p }: { p: Period }) {
       <Tile
         id="happy-trend"
         title={titled("Sentiment trend", p)}
-        sub={`Net sentiment of Cards public voice per ${p.id === "all" ? "week" : "period of the same length"}, source-weighted. Dashed line: the average of the points shown.`}
+        sub={`Net sentiment of Cards public voice per ${p.id === "all" ? "week" : "period of the same length"}. Dashed line: the average of the points shown.`}
         prov="public"
       >
         <TrendLine
@@ -1291,7 +1287,7 @@ export function Happy({ p }: { p: Period }) {
             </div>
           ))}
           {h.saying.length === 0 ? (
-            <MutedNote>No quotable public items in this period.</MutedNote>
+            <MutedNote>No quote for this period.</MutedNote>
           ) : null}
         </div>
       </Tile>
@@ -1578,9 +1574,13 @@ export function Service({ p }: { p: Period }) {
             tone="green"
           />
           <Kpi
-            label="Open over 48 hours"
-            value={sr.open_too_long === null ? "—" : fmt(sr.open_too_long)}
-            sub={sr.open_too_long === null ? "needs 48 hours" : "still open"}
+            label="Open past its limit"
+            value={
+              p.v4?.cards?.open_too_long
+                ? fmt(p.v4.cards.open_too_long.count)
+                : "—"
+            }
+            sub="segment limit, RBI timeline, else 48 hours"
             tone="red"
           />
           <Kpi

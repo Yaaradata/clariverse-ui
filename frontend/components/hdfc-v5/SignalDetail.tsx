@@ -284,27 +284,43 @@ function ThemeSignal({ b, t }: { b: Bundle; t: Theme }) {
           </MutedNote>
         </Section>
         <Section n={3} title="Where">
-          <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
-            <span style={{ fontSize: 14 }}>
-              Business:{" "}
-              {Object.entries(t.by_business)
+          {/* Fix brief C4: the same theme by business and by channel in one row: the proof of "heard in parts". */}
+          <div
+            data-testid="signal-where-row"
+            style={{
+              display: "grid",
+              gridTemplateColumns:
+                "repeat(auto-fit, minmax(min(100%, 280px), 1fr))",
+              gap: 12,
+              alignItems: "start",
+            }}
+          >
+            <Table
+              head={["Business", "Items", "Share"]}
+              align={["left", "right", "right"]}
+              rows={Object.entries(t.by_business)
                 .sort((a, c) => c[1] - a[1])
-                .slice(0, 3)
-                .map(([k, v]) => `${BUSINESS[k] ?? k} ${fmt(v)}`)
-                .join(", ")}
-            </span>
+                .map(([k, v]) => [
+                  BUSINESS[k] ?? k,
+                  fmt(v),
+                  fmtPct((100 * v) / total),
+                ])}
+            />
+            <Table
+              head={["Channel", "Items", "Share"]}
+              align={["left", "right", "right"]}
+              rows={Object.entries(t.by_source)
+                .sort((a, c) => c[1] - a[1])
+                .map(([k, v]) => [
+                  SOURCE[k] ?? k,
+                  fmt(v),
+                  fmtPct((100 * v) / total),
+                ])}
+            />
           </div>
-          <Table
-            head={["Source", "Items", "Share"]}
-            align={["left", "right", "right"]}
-            rows={Object.entries(t.by_source)
-              .sort((a, c) => c[1] - a[1])
-              .map(([k, v]) => [
-                SOURCE[k] ?? k,
-                fmt(v),
-                fmtPct((100 * v) / total),
-              ])}
-          />
+          <MutedNote>
+            {`Heard in ${Object.keys(t.by_business).length} businesses and ${Object.keys(t.by_source).length} channels; no single business or channel team sees the whole of it.`}
+          </MutedNote>
         </Section>
         <Section n={4} title="How high">
           <div style={{ fontSize: 15, color: C.textSec, lineHeight: 1.5 }}>
@@ -338,7 +354,7 @@ function ThemeSignal({ b, t }: { b: Bundle; t: Theme }) {
           <MutedNote>
             Public voice from X, Reddit, consumer forums, Play Store and App
             Store, {rangeLong(b.meta.window.start, b.meta.window.end)}, HDFC
-            Bank only. Classified by LisN; counts reproduce from the classified
+            Bank only. Classified by LiSN; counts reproduce from the classified
             data.
           </MutedNote>
         </Section>

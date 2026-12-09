@@ -13,7 +13,7 @@
   "internal": "Internal · illustrative until discovery",
   "joined": "Joined · needs bank systems"
  },
- "scope_note": "Bank-wide figures: HDFC Bank only, on-topic items in the window. HDFC Life, HDFC Securities and other group companies are kept in the data and excluded from bank-wide figures.",
+ "scope_note": "Bank-wide figures: HDFC Bank only, 12,088 of 12,511 on-topic HDFC items in the window; 423 group-company items (HDFC Life, HDFC Securities and others) are kept in the data and excluded from bank-wide figures.",
  "records": {
   "total": 13441,
   "by_source": {

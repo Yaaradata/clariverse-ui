@@ -55,7 +55,7 @@ from common import (
 )
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from aggregate import quotable  # noqa: E402  (a quote naming a person is never used)
+from aggregate import REDIRECT_RE, quotable  # noqa: E402  (a quote naming a person is never used)
 from pii_names import ALLEGATION  # noqa: E402  (nor, as an anecdote, one that makes an allegation)
 from public_v3 import PRODUCTS as PUB_PRODUCTS  # noqa: E402
 from public_v3 import product_of  # noqa: E402
@@ -100,7 +100,8 @@ def windows(p: dict) -> dict:
         series = [(END - dt.timedelta(days=p["days"] * (k + 1)), END - dt.timedelta(days=p["days"] * k)) for k in range(n)][::-1]
     else:
         start = START
-        mid = START + (END - START) / 2
+        # the half-way mark, on a whole day at the period-end time (19 Nov 07:30), so every "since" reads one date
+        mid = END - dt.timedelta(days=round((END - START) / dt.timedelta(days=1) / 2))
         prev = (START, mid)  # full window: trends compare the second half with the first
         detail = "second half vs first half of the window (no earlier data to compare the full window with)"
         series, w = [], END
@@ -108,7 +109,7 @@ def windows(p: dict) -> dict:
             series.append((w - dt.timedelta(days=7), w))
             w -= dt.timedelta(days=7)
         series = series[::-1]
-    cur_for_trend = (START + (END - START) / 2, END) if not p["days"] else (start, END)
+    cur_for_trend = (prev[1], END) if not p["days"] else (start, END)
     return {"period_id": p["id"], "start": start, "end": END, "prev": prev, "trend_cur": cur_for_trend,
             # One label on screen for every period, matching the period filter; the detail says exactly what is compared.
             "compare": "vs previous period", "compare_detail": detail, "series": series}
@@ -304,7 +305,7 @@ def customer_pulse(inter, customers, notes, w) -> dict:
                                   for s, e in w["series"]],
             "response_pct": pct(responded, wn(ment), 0),
             "by_list": by_list,
-            "rule": "A post counts only when the bank's own verified handles or contact records link it to a listed customer; LisN never matches people from public data.",
+            "rule": "A post counts only when the bank's own verified handles or contact records link it to a listed customer; LiSN never matches people from public data.",
         },
         "rm": {**rm_alerts([r for r in inter if r["masked_id"] in listed], customers, told_all, w), "as_of": PERIOD_END},
     }
@@ -357,6 +358,12 @@ def weighted_share(rs, pred, W, min_items: int = 3):
     if not den:
         return pct(sum(1 for r in rs if pred(r)), len(rs))
     return round(100 * num / den, 1)
+
+
+def raw_share(rs, pred, W=None, min_items: int = 0):
+    """Raw share (%) of rs where pred holds: count over base, so every tile's percentage is its count divided by its
+    base (fix brief A3, D37). Source-weighting is kept only for trend lines and share-of-voice changes."""
+    return pct(sum(1 for r in rs if pred(r)), len(rs)) if rs else None
 
 
 # Bank replies on public posts. Play Store replies are collected (live). For the other sources the collection holds no
@@ -414,9 +421,9 @@ def public_block(rs_all, w, W, keep=lambda r: True) -> dict:
         "positive": sum(1 for r in rs if r["sentiment"] == "positive"),
         "negative": sum(1 for r in rs if r["sentiment"] == "negative"),
         "neutral": sum(1 for r in rs if r["sentiment"] == "neutral"),
-        "positive_share": weighted_share(rs, lambda r: r["sentiment"] == "positive", W),
-        "negative_share": weighted_share(rs, lambda r: r["sentiment"] == "negative", W),
-        "share_method": "source_weighted",
+        "positive_share": raw_share(rs, lambda r: r["sentiment"] == "positive", W),
+        "negative_share": raw_share(rs, lambda r: r["sentiment"] == "negative", W),
+        "share_method": "raw",
         "change_pct": change(cur_t, prev_t),
         "trend_basis": {"current": cur_t, "previous": prev_t, "sources": sorted(TREND_SOURCES)},
         "escalation": sum(1 for r in rs if r["escalation_intent"]),
@@ -427,9 +434,9 @@ def public_block(rs_all, w, W, keep=lambda r: True) -> dict:
             "positive": sum(1 for r in hi if r["sentiment"] == "positive"),
             "negative": sum(1 for r in hi if r["sentiment"] == "negative"),
             "escalation": sum(1 for r in hi if r["escalation_intent"]),
-            "positive_share": weighted_share(hi, lambda r: r["sentiment"] == "positive", W, 1),
-            "negative_share": weighted_share(hi, lambda r: r["sentiment"] == "negative", W, 1),
-            "share_method": "source_weighted",
+            "positive_share": raw_share(hi, lambda r: r["sentiment"] == "positive", W, 1),
+            "negative_share": raw_share(hi, lambda r: r["sentiment"] == "negative", W, 1),
+            "share_method": "raw",
             "responded": replies(hi),
         },
         "source_mix": {s: pct(v, len(rs)) for s, v in collections.Counter(r["source"] for r in rs).most_common()},
@@ -452,6 +459,21 @@ def redact_reply(text: str) -> str:
     t = re.sub(r"https?://\S+", "[official help centre link]", t)
     t = t.replace("!", ".")  # screen copy carries no exclamation marks (lint_terms), quoted or not
     return t[:420]
+
+
+def store_replies(rs) -> dict:
+    """The real reply figure (fix brief A5, C3): Play Store reviews the bank replied to, the median reply time, and how
+    many of those replies only redirect the customer (write to us, call, DM, a reference id) versus answer them. The
+    only public source whose replies were collected; every other source's reply is simulated (D24)."""
+    ps = [r for r in rs if r["source"] == "playstore"]
+    rep = [r for r in ps if r.get("reply")]
+    mins = sorted(m for r in rep if r["reply"].get("at")
+                  for m in [(dt.datetime.fromisoformat(r["reply"]["at"]) - dt.datetime.fromisoformat(r["created_at"])).total_seconds() / 60]
+                  if m >= 0)
+    redirect = sum(1 for r in rep if REDIRECT_RE.search(r["reply"].get("text") or ""))
+    return {"reviews": len(ps), "replied": len(rep), "pct": pct(len(rep), len(ps)),
+            "median_minutes": round(mins[len(mins) // 2]) if mins else None,
+            "redirect_only": redirect, "substantive": len(rep) - redirect}
 
 
 def social_pulse(pub, w, W) -> dict:
@@ -482,8 +504,9 @@ def social_pulse(pub, w, W) -> dict:
         day_posts = sorted([r for r in hi if r["created_at"][:10] == day and safe(r)], key=score, reverse=True)[:5]
         peak = {"date": day, "count": n_day, "posts": [as_post(r) for r in day_posts]}
     (ta, tb), (pa, pb) = w["trend_cur"], w["prev"]
-    hi_cur = sum(1 for r in pub if ta <= r["_c"] < tb and reach(r))
-    hi_prev = sum(1 for r in pub if pa <= r["_c"] < pb and reach(r))
+    # Fix brief B5: no count trend includes X (collected more deeply from 1 Dec); X counts as a share only.
+    hi_cur = sum(1 for r in pub if ta <= r["_c"] < tb and reach(r) and r["source"] != "x")
+    hi_prev = sum(1 for r in pub if pa <= r["_c"] < pb and reach(r) and r["source"] != "x")
     good_pool = lambda xs: [r for r in xs if r["source"] == "playstore" and r.get("reply") and r["sentiment"] == "negative"  # noqa: E731
                             and safe(r) and ROUTED.search(r["reply"]["text"])]
     pool, in_period = good_pool(rs), True
@@ -494,11 +517,33 @@ def social_pulse(pub, w, W) -> dict:
         g = sorted(pool, key=lambda r: (score(r), r["created_at"]) if in_period else (r["created_at"], score(r)), reverse=True)[0]
         good = {"text": full_post(g), "platform": SOURCE_LABEL[g["source"]], "date": g["created_at"][:10],
                 "engagement": engagement_of(g), "reply": redact_reply(g["reply"]["text"]), "in_period": in_period}
+    # Fix brief C2: the most engaged post of the period is pinned first, with an owner and Assign, even when it cannot
+    # be quoted in full: it is cut before the first word that names or accuses a person. Unanswered posts only.
+    pinned = None
+    big = sorted([r for r in rs if not responded(r) and score(r) >= 500], key=score, reverse=True)
+    for r in big[:3]:
+        t = full_post(r) or r.get("summary") or ""
+        m = ALLEGATION.search(t) or ACCUSE_RE.search(t)
+        cut = t[: m.start()].rstrip(" ,;:-") if m else t
+        cut = re.sub(r"\s+\S*$", "", cut) if m else cut  # never end on a half-word
+        if len(cut) >= 20:
+            pinned = {**as_post(r), "text": cut + ("…" if m else ""), "owner": "Head of social media",
+                      "theme": theme_labels().get(r["themes"][0], r["themes"][0])}
+            break
+    # The good-response example (C2): a store review where the bank's reply helped, the most found-helpful first.
+    helpful = [r for r in rs if r["source"] == "playstore" and r.get("reply") and safe(r) and r["sentiment"] == "negative"
+               and (r.get("engagement") or {}).get("helpful", 0) >= 20 and not REDIRECT_RE.search(r["reply"]["text"])]
+    if helpful:
+        g = max(helpful, key=lambda r: (r["engagement"]["helpful"], r["created_at"]))
+        good = {"text": full_post(g), "platform": SOURCE_LABEL[g["source"]], "date": g["created_at"][:10],
+                "engagement": engagement_of(g), "reply": redact_reply(g["reply"]["text"]), "in_period": True}
     return {
+        "pinned": pinned,
         "mentions": len(rs),
         # Trend shapes for the cards: the same measure for each earlier window of the period's length.
-        "mentions_series": [{"end": e.isoformat(), "count": sum(1 for r in pub if s <= r["_c"] < e)} for s, e in w["series"]],
-        "high_impact_series": [{"end": e.isoformat(), "count": sum(1 for r in pub if s <= r["_c"] < e and reach(r))} for s, e in w["series"]],
+        "mentions_series": [{"end": e.isoformat(), "count": sum(1 for r in pub if s <= r["_c"] < e and r["source"] != "x")} for s, e in w["series"]],
+        "high_impact_series": [{"end": e.isoformat(), "count": sum(1 for r in pub if s <= r["_c"] < e and reach(r) and r["source"] != "x")} for s, e in w["series"]],
+        "series_note": "Trend lines leave X out: it was collected more deeply from 1 Dec.",
         "negative_share_series": [
             {"end": e.isoformat(), "pct": weighted_share(xs, lambda r: r["sentiment"] == "negative", W) if xs else None}
             for s, e in w["series"] for xs in [[r for r in pub if s <= r["_c"] < e]]
@@ -508,6 +553,7 @@ def social_pulse(pub, w, W) -> dict:
             for s, e in w["series"] for xs in [[r for r in pub if s <= r["_c"] < e]]
         ],
         "by_source": by_source,
+        "store_replies": store_replies(rs),
         "responded": n_resp,
         "response_pct": pct(n_resp, len(rs), 0),
         "high_impact": len(hi),
@@ -586,8 +632,9 @@ def card_quote(r) -> str | None:
     fragments ("8/ Third: …") and placeholders ("[public office]") are never used. When the summary is too short to say
     what went wrong ("I deposited cash in Kalina Branch."), the first two sentences of the post are tried instead."""
     def ok(t: str) -> bool:
+        # Quote rule (fix brief A8): 20-160 characters, a complete statement (a question is not a complaint).
         n = len(t.split())
-        return 8 <= n <= 30 and t.rstrip().endswith((".", "?")) and not THREAD_RE.search(t)
+        return 6 <= n <= 30 and 20 <= len(t) <= 160 and t.rstrip().endswith((".", "!")) and not THREAD_RE.search(t)
 
     first = (r.get("summary") or "").strip()
     if ok(first):
@@ -597,7 +644,44 @@ def card_quote(r) -> str | None:
     return two if ok(two) else None
 
 
-def anecdote(rs, theme):
+# Fix brief A6: each business names only its own themes as a top issue and in its quote. Service themes common to
+# every business (complaint handling, care unreachable) are allowed for all.
+_COMMON = {"complaint_handling", "care_unreachable"}
+_LOANS = {"loan_processing", "loan_servicing", "recovery_conduct", "loan_closure_documents", "credit_report",
+          "mis_selling", "unsolicited_calls"}
+OWN_THEMES = {
+    "cards": {"card_eligibility_upgrade", "card_variant_migration", "card_application", "card_fees_charges", "card_limit",
+              "card_dispatch", "rewards_value", "reward_redemption", "offers_deals", "dispute_chargeback", "refund_delay",
+              "unauthorised_txn", "failed_txn_reversal", "fraud_scam", "phishing", "closure_requests",
+              "statements_documents", "device_security_block"},
+    "payzapp": {"app_speed_crash", "app_usability", "login_mpin", "upi_failures", "failed_txn_reversal", "refund_delay",
+                "merchant_pos", "new_app_release", "device_security_block", "fraud_scam", "offers_deals"},
+    "accounts": {"account_freeze", "account_opening", "kyc_updates", "branch_service", "fees_charges_bank",
+                 "atm_debit_card", "deposits_rates", "statements_documents", "nri_forex", "closure_requests", "rm_service",
+                 "unauthorised_txn", "failed_txn_reversal", "upi_failures", "fraud_scam"},
+    "personal_loans": _LOANS, "home_loans": _LOANS, "auto_loans": _LOANS,
+    "insurance": {"mis_selling", "insurance_group", "unsolicited_calls"},
+    "digital": {"app_speed_crash", "app_usability", "login_mpin", "netbanking", "new_app_release", "upi_failures",
+                "device_security_block"},
+}
+# A quote must read as a complaint (A8): praise words fail it even when the classifier called the post negative,
+# and a non-card business never quotes a post about a card.
+PRAISE_RE = re.compile(r"\b(approved|love|great|thanks?|excellent|awesome|smooth|happy|best|amazing)\b", re.I)
+CARD_WORD_RE = re.compile(r"\b(credit card|cards?|regalia|infinia|diners|tata neu|millennia|swiggy)\b", re.I)
+
+
+COMPLAINT_RE = re.compile(r"\b(not|no|never|worst|poor|pathetic|denied|rejected|slow|fail\w*|unable|can.t|doesn.t|won.t|issue|problem|ridiculous|frustrat\w*|dissatisf\w*|bad|terrible|delay\w*|waiting|unreliable|useless|horrible)\b", re.I)
+GREETING_RE = re.compile(r"^\s*(dear|hi|hello|hey)\b", re.I)
+
+
+ACCUSE_RE = re.compile(r"(?i)\b(on this|this|that)\s+(pervert|fraud\w*|cheat\w*|thie\w+|criminal\w*|harass\w*)")
+
+
+def own(pid: str, theme: str) -> bool:
+    return theme in _COMMON or theme in OWN_THEMES.get(pid, set())
+
+
+def anecdote(rs, theme, pid=None):
     # A card's anecdote is the business's voice in one line: never a quote naming a person, and never an allegation
     # (fraud, corruption, lying…) even against an unnamed role, which on an exec screen reads as the bank's view.
     cands = [
@@ -606,7 +690,9 @@ def anecdote(rs, theme):
         and not ALLEGATION.search(f"{r['summary']} {r.get('text') or ''}")
         and english(r) and customer_post(r) and card_quote(r)
     ]
-    pick = [r for r in cands if theme in r["themes"]] or cands
+    pick = [r for r in cands if r["themes"][0] == theme  # on the tile's top specific theme, or no quote (A8)
+            and not PRAISE_RE.search(card_quote(r)) and COMPLAINT_RE.search(card_quote(r))
+            and not GREETING_RE.search(card_quote(r)) and (pid == "cards" or not CARD_WORD_RE.search(card_quote(r)))]
     if not pick:
         return None
 
@@ -627,20 +713,26 @@ def theme_labels():
 
 # Fewest public posts a business card needs before it shows a negative share, per period.
 THIN_PUBLIC = {"brief": 3, "7d": 8, "30d": 20, "all": 30}
+CATCH_ALL = {"general_dissatisfaction", "other"}  # kept in full tables only (fix brief A7)
 
 
-def businesses(inter, pub, w, W, labels) -> list[dict]:
+def businesses(inter, pub, w, W, labels, customers=None) -> list[dict]:
     out = []
     a, b = w["start"], w["end"]
     for pid in PRODUCT_ORDER:
         irs = [r for r in inter if r["product"] == pid]
         ib = internal_block(irs, w)
+        # One definition everywhere (fix brief A4): open past its limit = segment limit, published RBI timeline, else
+        # 48 hours; the same count as the business view's "Open too long" (v4_blocks.open_too_long).
+        ib["past_limit"] = sum(r["w"] for r in irs if in_win(r, a, b) and v4.too_long(r, customers, is_open)) if customers is not None else None
         pb = public_block(pub, w, W, keep=lambda r, pid=pid: r["_product"] == pid)
         prs = [r for r in pub if r["_product"] == pid and a <= r["_c"] < b]
-        neg_t = collections.Counter(r["themes"][0] for r in prs if r["sentiment"] == "negative")
+        # The catch-all never names a top issue (fix brief A7): the next specific theme does.
+        neg_t = collections.Counter(r["themes"][0] for r in prs if r["sentiment"] == "negative" and r["themes"][0] not in CATCH_ALL
+                                    and own(pid, r["themes"][0]))
         top = neg_t.most_common(1)[0] if neg_t else None
         if not top:  # thin public voice: fall back to the internal top issue, and say so
-            it = wcounter([r for r in irs if in_win(r, a, b) and r["sentiment"] == "negative"], lambda r: r["theme"]).most_common(1)
+            it = wcounter([r for r in irs if in_win(r, a, b) and r["sentiment"] == "negative" and r["theme"] not in CATCH_ALL and own(pid, r["theme"])], lambda r: r["theme"]).most_common(1)
             top_issue = {"id": it[0][0], "label": labels.get(it[0][0], it[0][0]), "count": it[0][1], "source": "internal"} if it else None
         else:
             top_issue = {"id": top[0], "label": labels.get(top[0], top[0]), "count": top[1], "source": "public"}
@@ -653,8 +745,93 @@ def businesses(inter, pub, w, W, labels) -> list[dict]:
             "internal": ib,
             "external": pb,
             "top_issue": top_issue,
-            "anecdote": anecdote(prs, top_issue["id"]) if top_issue else None,
+            "anecdote": anecdote(prs, top_issue["id"], pid) if top_issue else None,
         })
+    return out
+
+
+# The verified scenarios of the 1 Nov - 7 Dec public pull (fix brief C1), checked with the data team. They replace the
+# small-base "+500%" risers (A11): each shows its share of voice from the first half of the window to the second (there
+# is no earlier public data), and opens to its evidence on the signal page.
+VERIFIED = [
+    ("complaint_handling", "bank", "All businesses"),
+    ("refund_delay", "bank", "All businesses"),
+    ("device_security_block", "digital", "Digital / app"),
+    ("care_unreachable", "bank", "Service delivery"),
+    ("nri_forex", "accounts", "NRI"),
+]
+MIN_IMPROVING = 100  # fix brief B15
+MIN_HALF = 50  # fewer items than this in either half reads as a small base
+
+
+# Fix brief C5: one illustrative customer, joined across channels into one timeline. Synthetic, fixed (not drawn
+# from the seed), and tagged illustrative on screen. A card closure request raised four times; LiSN joins it and
+# flags it at the second contact, before the public post.
+JOINED_CASE = {
+    "customer": "Customer XXXX4417",
+    "issue": "Card closure request not actioned",
+    "limit": "RBI: 7 working days",
+    "flagged_at": 1,
+    "steps": [
+        {"at": "2026-11-24T10:12:00+05:30", "channel": "Phone banking", "text": "Asks to close the credit card; told it will be done in 7 working days."},
+        {"at": "2026-11-27T18:40:00+05:30", "channel": "Email", "text": "Card still active, annual fee charged. Second contact on the same request."},
+        {"at": "2026-11-30T09:05:00+05:30", "channel": "Mobile app", "text": "Raises a service request in the app; status shows Open."},
+        {"at": "2026-12-03T21:18:00+05:30", "channel": "X (public post)", "text": "Posts that the card is still not closed after three requests."},
+    ],
+    "note": "Illustrative: one synthetic customer. Four contacts on four channels; each team saw one. LiSN joins them by the bank's own customer records and flags the case at the second contact, six days before the public post.",
+}
+
+
+def app_reply_outlier(pub, w) -> dict | None:
+    """The one HDFC app whose Play Store reviews the bank leaves unanswered (at least 20 reviews, under half replied)
+    while the bank replies to 90% or more overall. Real data: Home Loans, 0 of 47 in the pull."""
+    a, b = w["start"], w["end"]
+    ps = [r for r in pub if r["source"] == "playstore" and a <= r["_c"] < b]
+    if not ps:
+        return None
+    bank_pct = 100 * sum(1 for r in ps if r.get("reply")) / len(ps)
+    by = collections.defaultdict(list)
+    for r in ps:
+        by[r.get("app_name")].append(r)
+    worst = None
+    for app, xs in by.items():
+        n = sum(1 for r in xs if r.get("reply"))
+        if len(xs) >= 20 and n < 0.5 * len(xs) and bank_pct >= 90 and (worst is None or n / len(xs) < worst[1] / len(worst[2])):
+            worst = (app, n, xs)
+    if not worst:
+        return None
+    app, n, xs = worst
+    biz = "home_loans" if app == "Home Loans" else "digital"
+    return {"business": biz, "business_label": PRODUCT_LABEL[biz], "issue": f"{app} app reviews unanswered",
+            "kind": "store_replies",
+            "text": f"{inr(n)} of {inr(len(xs))} Play Store reviews of the {app} app replied, against {bank_pct:.1f}% for the bank's apps overall."}
+
+
+def verified_signals(pub) -> list[dict]:
+    themes = {t["id"]: t for t in load(OUT_APP / "themes.json")["themes"]}
+    out = []
+    for tid, biz, tag in VERIFIED:
+        t = themes.get(tid)
+        if not t:
+            continue
+        tr = t.get("trend") or {}
+        src = sorted(((v, SOURCE_LABEL[k]) for k, v in (t.get("by_source") or {}).items() if v), reverse=True)
+        lead = [lb for v, lb in src if v >= 0.15 * t["count"]][:3]
+        small = min(tr.get("first_half") or 0, tr.get("second_half") or 0) < MIN_HALF
+        share = (f"share of voice {tr['first_share']:.1f}% → {tr['second_share']:.1f}%, second half vs first half of the window"
+                 if tr.get("first_share") is not None and tr.get("second_share") is not None else "")
+        bits = [f"{inr(t['count'])} mentions, {t['share_negative']:.0f}% negative", share,
+                (f"mostly {' and '.join(lead)}" if len(lead) == 1 else ", ".join(lead[:-1]) + f" and {lead[-1]}") if lead else "",
+                f"small base ({inr(tr.get('first_half') or 0)} → {inr(tr.get('second_half') or 0)} items)" if small else ""]
+        out.append({"business": biz, "business_label": tag, "issue": t["label"],
+                    "text": "; ".join(b for b in bits if b) + ".", "signal": tid})
+    # High-impact posts: the busiest day in the whole pull.
+    by_day = collections.Counter(r["created_at"][:10] for r in pub if reach(r))
+    if by_day:
+        day, n = max(by_day.items(), key=lambda kv: (kv[1], kv[0]))
+        d = dt.date.fromisoformat(day)
+        out.append({"business": "bank", "business_label": "All businesses", "issue": "High-impact posts",
+                    "text": f"Peak on {d.day} {d.strftime('%b')}: {n} posts with wide reach in one day; {inr(sum(by_day.values()))} in the pull."})
     return out
 
 
@@ -668,14 +845,16 @@ def brief(biz: list[dict], pub, w, W, labels, p) -> dict:
     min_n = {"brief": 3, "7d": 8, "30d": 20, "all": 30}[p["id"]]
     needs = []
     for x in cards:
-        otl = x["internal"]["open_too_long"]
-        # In a 24-hour brief nothing can be 48 hours old: the open count stands in, and the text says which.
-        backlog, what = (otl, "internal cases open over 48 hours") if otl is not None else (x["internal"]["open"], "internal cases still open")
-        sev = backlog + x["external"]["escalation"]
+        backlog, what = x["internal"]["past_limit"], "internal cases open past their limit"
+        # Escalation language counted in the named theme only (fix brief A10), not the whole business.
+        tid = x["top_issue"]["id"] if x["top_issue"] else None
+        esc = sum(1 for r in pub if r["_product"] == x["id"] and a <= r["_c"] < b and r["themes"][0] == tid
+                  and r["escalation_intent"])
+        sev = backlog + esc
         if sev and x["top_issue"]:
             needs.append((sev, {
                 "business": x["id"], "business_label": x["label"], "issue": x["top_issue"]["label"],
-                "text": f"{inr(x['external']['escalation'])} posts with escalation language; {inr(backlog)} {what}.",
+                "text": f"{inr(esc)} {x['top_issue']['label'].lower()} posts with escalation language; {inr(backlog)} {what}.",
             }))
     needs = [v for _, v in sorted(needs, key=lambda z: -z[0])][:3]
     taken = {(n["business"], n["issue"]) for n in needs}
@@ -699,24 +878,24 @@ def brief(biz: list[dict], pub, w, W, labels, p) -> dict:
                     "business": pid, "business_label": x["label"], "issue": labels.get(th, th),
                     "text": f"{n_now} public items; share of voice up {round(100 * (s_now - s_prev) / s_prev)}% {w['compare']}, source-weighted.",
                 }))
-    building = [v for _, v in sorted(building, key=lambda z: -z[0])][:3]
+    building = verified_signals(pub)  # fix brief A11 / C1: the six verified scenarios from the real pull
     improving = []
     for x in cards:
         cur = [r for r in pub if r["_product"] == x["id"] and ta <= r["_c"] < tb]
         prv = [r for r in pub if r["_product"] == x["id"] and pa <= r["_c"] < pb]
-        if len(cur) < min_n or len(prv) < min_n:
-            continue
-        n_now = weighted_share(cur, lambda r: r["sentiment"] == "negative", W)
-        n_prev = weighted_share(prv, lambda r: r["sentiment"] == "negative", W)
+        if len(cur) < max(min_n, MIN_IMPROVING) or len(prv) < max(min_n, MIN_IMPROVING):
+            continue  # fix brief B15: nothing reads as improving on fewer than 100 items
+        n_now = raw_share(cur, lambda r: r["sentiment"] == "negative", W)
+        n_prev = raw_share(prv, lambda r: r["sentiment"] == "negative", W)
         if n_now is None or n_prev is None or not n_prev:
             continue
         d = (n_now - n_prev) / n_prev
         if d <= -0.15:
             improving.append((0, d, {"business": x["id"], "business_label": x["label"], "status": "improving",
-                                     "text": f"Negative share down from {n_prev:.0f}% to {n_now:.0f}% {w['compare']}."}))
+                                     "text": f"Negative share down from {n_prev:.0f}% to {n_now:.0f}% {w['compare']} (n = {inr(len(cur))})."}))
         elif abs(d) < 0.10:
             improving.append((1, d, {"business": x["id"], "business_label": x["label"], "status": "stable",
-                                     "text": f"Negative share steady at {n_now:.0f}% ({n_prev:.0f}% before)."}))
+                                     "text": f"Negative share steady at {n_now:.0f}% ({n_prev:.0f}% before; n = {inr(len(cur))})."}))
     improving = [v for *_, v in sorted(improving, key=lambda z: (z[0], z[1]))][:3]
     # Pad each column to three with the next-closest businesses, labelled for what they are.
     used_b = {(v["business"], v.get("issue")) for v in building}
@@ -746,10 +925,10 @@ def brief(biz: list[dict], pub, w, W, labels, p) -> dict:
                 continue
             cur = [r for r in pub if r["_product"] == x["id"] and ta <= r["_c"] < tb]
             prv = [r for r in pub if r["_product"] == x["id"] and pa <= r["_c"] < pb]
-            if len(cur) < min_n:
-                continue  # too few public posts to say anything about this business
-            n_now = weighted_share(cur, lambda r: r["sentiment"] == "negative", W) if cur else None
-            n_prev = weighted_share(prv, lambda r: r["sentiment"] == "negative", W) if prv else None
+            if len(cur) < max(min_n, MIN_IMPROVING):
+                continue  # too few public posts to say anything about this business (B15: under 100 is suppressed)
+            n_now = raw_share(cur, lambda r: r["sentiment"] == "negative", W) if cur else None
+            n_prev = raw_share(prv, lambda r: r["sentiment"] == "negative", W) if prv else None
             if n_now is None or not n_prev:
                 extra.append((9, {"business": x["id"], "business_label": x["label"], "status": "watch",
                                   "text": f"Too few public items to compare ({len(cur)} now, {len(prv)} before); negative share {n_now:.0f}%." if n_now is not None else f"Too few public items to compare ({len(cur)} now, {len(prv)} before)."}))
@@ -757,8 +936,8 @@ def brief(biz: list[dict], pub, w, W, labels, p) -> dict:
             d = (n_now - n_prev) / n_prev
             moved = f"{n_prev:.0f}" != f"{n_now:.0f}"
             extra.append((abs(d), {"business": x["id"], "business_label": x["label"], "status": "watch",
-                                   "text": (f"Negative share {'up' if d > 0 else 'down'} from {n_prev:.0f}% to {n_now:.0f}% {w['compare']}; below the alert level."
-                                            if moved else f"Negative share steady at {n_now:.0f}% {w['compare']}.")}))
+                                   "text": (f"Negative share {'up' if d > 0 else 'down'} from {n_prev:.0f}% to {n_now:.0f}% {w['compare']}; below the alert level (n = {inr(len(cur))})."
+                                            if moved else f"Negative share steady at {n_now:.0f}% {w['compare']} (n = {inr(len(cur))}).")}))
         for _, v in sorted(extra, key=lambda z: z[0]):
             if len(improving) >= 3:
                 break
@@ -768,10 +947,12 @@ def brief(biz: list[dict], pub, w, W, labels, p) -> dict:
         "building": building,
         "improving": improving,
         "rules": (
-            "What needs you: the businesses with the most internal cases open over 48 hours (still open, in the "
-            "Morning brief) plus public posts with escalation language. Signals that are building: issues whose source-weighted share of public voice rose "
-            f"by 30% or more {w['compare']} (at least {min_n} items). Improving or stable: businesses whose negative "
-            "share fell 15% or more, or held within 10%. Each column shows three: where fewer meet its rule, the "
+            "What needs you: the businesses with the most internal cases open past their limit (segment limit, "
+            "published RBI timeline, else 48 hours) plus public posts with escalation language in the named theme. Signals "
+            "that are building: the verified scenarios of the 1 Nov - 7 Dec public pull, each with its share of voice in the "
+            "first and second half of the window (small base flagged under 50 items a half). Improving or stable: businesses "
+            "whose negative share fell 15% or more, or held within 10%, on at least 100 public items (base shown). Each "
+            "column shows three: where fewer meet its rule, the "
             "next-closest businesses fill it, marked \"watch\"."
         ),
     }
@@ -806,7 +987,7 @@ def cards_view(inter, customers, pub, w, W, labels) -> dict:
             "internal": {k: ib[k] for k in ("volume", "resolved", "open", "waiting_on_customer", "open_too_long", "not_responded_48h", "escalations", "change_pct")},
             "external": {k: pbk[k] for k in ("volume", "positive", "negative", "negative_share", "escalation", "responded", "high_impact", "change_pct")},
             "trend": [{"end": e.isoformat(), "internal": sum(r["w"] for r in ir if in_win(r, s, e)),
-                       "external": sum(1 for r in prs_all if pk(r) and s <= r["_c"] < e)} for s, e in w["series"]],
+                       "external": sum(1 for r in prs_all if pk(r) and s <= r["_c"] < e and r["source"] != "x")} for s, e in w["series"]],
         }
 
     cats = []
@@ -829,7 +1010,7 @@ def cards_view(inter, customers, pub, w, W, labels) -> dict:
     # Mood: source-weighted net sentiment of Cards public voice, this period vs the comparison window.
     ta, tb = w["trend_cur"]
     pa, pbb = w["prev"]
-    net = lambda xs: (weighted_share(xs, lambda r: r["sentiment"] == "positive", W) or 0) - (weighted_share(xs, lambda r: r["sentiment"] == "negative", W) or 0) if xs else None  # noqa: E731
+    net = lambda xs: (raw_share(xs, lambda r: r["sentiment"] == "positive", W) or 0) - (raw_share(xs, lambda r: r["sentiment"] == "negative", W) or 0) if xs else None  # noqa: E731
     cur_m = [r for r in prs_all if ta <= r["_c"] < tb]
     prv_m = [r for r in prs_all if pa <= r["_c"] < pbb]
     mood = {"net": round(net(prs), 1) if prs else None, "net_trend_current": round(net(cur_m), 1) if cur_m else None,
@@ -859,7 +1040,7 @@ def cards_view(inter, customers, pub, w, W, labels) -> dict:
             "repeat_contact_internal": pct(sum(r["w"] for r in ir if r.get("repeat")), wn(ir)),
             "escalation_internal": sum(r["w"] for r in ir if r.get("escalation")),
             "escalation_external": sum(1 for r in pr if r["escalation_intent"]),
-            "negative_share": weighted_share(pr, lambda r: r["sentiment"] == "negative", W) if pr else None,
+            "negative_share": raw_share(pr, lambda r: r["sentiment"] == "negative", W) if pr else None,
         })
     # Themes by trust pillar (public).
     pillars = []
@@ -969,8 +1150,12 @@ def quote_of(rs, theme=None, need=None):
     for r in rs:
         if not (quotable(r) and r["summary"] and not ALLEGATION.search(f"{r['summary']} {r.get('text') or ''}")):
             continue
+        # Quote rule (fix brief A8): a negative post, on the tile's theme when it has one, 20-160 characters, a
+        # complete statement. Otherwise no quote ("No quote for this period"), never an off-theme one.
+        if r["sentiment"] != "negative" or (theme and (r.get("themes") or [None])[0] != theme):
+            continue
         q = quote_text(r)
-        if q and (need is None or need.search(q)):
+        if q and 20 <= len(q) <= 160 and not q.rstrip("\"'”").endswith("?") and (need is None or need.search(q)):
             cands.append((r, q))
     if not cands:
         return None
@@ -1000,8 +1185,8 @@ def cards_drilldowns(inter, customers, pub, w, W, labels, ivol, prs, prs_all, ir
     def net(xs):
         if not xs:
             return None
-        p = weighted_share(xs, lambda r: r["sentiment"] == "positive", W, 1) or 0
-        n = weighted_share(xs, lambda r: r["sentiment"] == "negative", W, 1) or 0
+        p = raw_share(xs, lambda r: r["sentiment"] == "positive", W, 1) or 0
+        n = raw_share(xs, lambda r: r["sentiment"] == "negative", W, 1) or 0
         return round(p - n, 1)
 
     def raw_net(xs):
@@ -1025,7 +1210,7 @@ def cards_drilldowns(inter, customers, pub, w, W, labels, ivol, prs, prs_all, ir
     for s, e in w["series"]:
         xs = [r for r in prs_all if s <= r["_c"] < e]
         weekly_net.append({"end": e.isoformat(), "items": len(xs), "net": net(xs)})
-    top_themes = [t for t, _ in collections.Counter(r["themes"][0] for r in prs if r["sentiment"] == "negative").most_common(4)]
+    top_themes = [t for t, _ in collections.Counter(r["themes"][0] for r in prs if r["sentiment"] == "negative" and r["themes"][0] not in CATCH_ALL).most_common(4)]
     seen = set()
     saying = []
     for th in top_themes:
@@ -1064,7 +1249,7 @@ def cards_drilldowns(inter, customers, pub, w, W, labels, ivol, prs, prs_all, ir
         themes_all.append({
             "id": th, "label": labels.get(th, th), "count": n,
             "negative": sum(1 for r in xs if r["sentiment"] == "negative"),
-            "negative_share": weighted_share(xs, lambda r: r["sentiment"] == "negative", W, 1),
+            "negative_share": raw_share(xs, lambda r: r["sentiment"] == "negative", W, 1),
             "escalation": sum(1 for r in xs if r["escalation_intent"]),
             "share_change_pct": change(s_now, s_prev) if s_now is not None and s_prev else None,
             "weekly": [{"end": e.isoformat(), "count": sum(1 for r in prs_all if r["themes"][0] == th and s <= r["_c"] < e),
@@ -1126,7 +1311,7 @@ def cards_drilldowns(inter, customers, pub, w, W, labels, ivol, prs, prs_all, ir
                     "public_intent": len(closure_pub), "quote": _q(quote_of(closure_pub, theme="closure_requests", need=CLOSE_RE))},
         "cure": {"count": len(cure), "top": [{"id": k, "label": labels.get(k, k), "count": v} for k, v in collections.Counter(r["themes"][0] for r in cure).most_common(3)],
                  "quote": _q(quote_of(cure, theme=cure_top))},
-        "transparency": {"count": len(status), "share": weighted_share(prs, lambda r: r["status_seeking"], W) if prs else None,
+        "transparency": {"count": len(status), "share": raw_share(prs, lambda r: r["status_seeking"], W) if prs else None,
                          "quote": _q(quote_of(status))},
         "disputes": funnel,
         "missed_timelines": {"total": sum(missed.values()), "rows": missed_rows},
@@ -1172,7 +1357,7 @@ def v4_period(inter, customers, pub, cards_complaints, w, labels) -> dict:
             "priority_slice": v4.priority_slice(cvol, customers, is_open),
             "to_close": v4.to_close(cvol, customers, is_open, labels),
             "social": v4.social(cprs, responded, pend, labels),
-            "top_complaints": v4.top_complaints(cards_complaints, labels, w),
+            "top_complaints": v4.top_complaints(cards_complaints, labels, w, cvol, is_open),
             "service": v4.service_metrics(cvol, open_at, b),
         },
         "bank": {
@@ -1199,7 +1384,7 @@ def main():
            "dominance_limit": SOURCE_DOMINANCE_LIMIT, "source_weights": {s: round(v, 4) for s, v in W.items()}, "periods": {}}
     for p in PERIODS:
         w = windows(p)
-        biz = businesses(inter, pub, w, W, labels)
+        biz = businesses(inter, pub, w, W, labels, customers)
         external = public_block(pub, w, W)
         internal = internal_block(inter, w)
         internal["by_channel"] = by_channel(inter, w)
@@ -1228,11 +1413,36 @@ def main():
         # Ombudsman watch (design: ombudsman_watch_design.md). Cards: the same block scoped to Cards, plus the risk by
         # category and the save list. A material risk leads the brief's "What needs you" (at most three items).
         cp["cards"]["ombudsman"] = {**omb.block(cards_complaints, w, [("cards", PRODUCT_LABEL["cards"])]),
-                                    **omb.cards_extra(complaints, w, labels)}
+                                    **omb.cards_extra(complaints, w, labels),
+                                    "joined_case": JOINED_CASE}
+        # Fix brief B10: in Issues by category, "no reply after 48 hours" counts the contacts and the register's
+        # complaints still unanswered after 48 hours, so it is never below "on the brink" for the same category.
+        reg = {x["id"]: x.get("no_reply_48h", 0) for x in cp["cards"]["ombudsman"]["categories"]}
+        for x in cp["cards"]["categories"]:
+            x["internal"]["not_responded_48h"] = (x["internal"]["not_responded_48h"] or 0) + reg.get(x["id"], 0)
         cp["v4"] = v4_period(inter, customers, pub, cards_complaints, w, labels)
+        # Fix brief B1: what the six business tiles do not place (digital, auto loans, wealth, SME, bank-wide), so
+        # the tiles plus this line reconcile with the bank totals.
+        six = [x for x in biz if x["id"] in BRIEF_BUSINESSES]
+        cp["brief"]["other"] = {
+            "public": external["volume"] - sum(x["external"]["volume"] for x in six),
+            "cases": internal["volume"] - sum(x["internal"]["volume"] for x in six),
+            "open": internal["open"] - sum(x["internal"]["open"] for x in six),
+            "store_reviews": external["responded"]["reviews"] - sum(x["external"]["responded"]["reviews"] for x in six),
+            "store_replied": external["responded"]["responded"] - sum(x["external"]["responded"]["responded"] for x in six),
+            "bank": {"public": external["volume"], "cases": internal["volume"], "open": internal["open"],
+                     "store_reviews": external["responded"]["reviews"], "store_replied": external["responded"]["responded"]},
+            "label": "Other and bank-wide: digital (app and NetBanking), auto loans and posts that name no business",
+        }
         item = omb.brief_item(cp["ombudsman"])
         if item:
             cp["brief"]["needs_you"] = [item, *cp["brief"]["needs_you"]][:3]
+        # Fix brief C6: an app whose store reviews go unanswered while the bank answers almost all of them.
+        lag = app_reply_outlier(pub, w)
+        if lag:
+            nd = cp["brief"]["needs_you"]
+            k = 1 if nd and nd[0].get("kind") == "ombudsman" else 0
+            cp["brief"]["needs_you"] = [*nd[:k], lag, *nd[k:]][:3]
         cp["brief"]["rules"] += (
             " An Ombudsman watch item leads What needs you when any complaint has 3 days or fewer to the 30-day reply "
             "limit, or more complaints are already eligible than at the previous period end.")

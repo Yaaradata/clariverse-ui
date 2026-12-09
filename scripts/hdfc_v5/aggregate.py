@@ -21,6 +21,7 @@ import method as M
 from classify import OWNER_BY_RT
 from method import stream_of
 from normalise import OUT, WORK
+from common import inr  # noqa: E402
 from taxonomy import THEMES
 
 T = {t["id"]: t for t in THEMES}
@@ -639,7 +640,10 @@ def main():
         "brief_time": BRIEF["time"],
         "window": {"start": W_START, "end": W_END},
         "provenance": {"public": "Public · live", "internal": "Internal · illustrative until discovery", "joined": "Joined · needs bank systems"},
-        "scope_note": "Bank-wide figures: HDFC Bank only, on-topic items in the window. HDFC Life, HDFC Securities and other group companies are kept in the data and excluded from bank-wide figures.",
+        # Fix brief B2: the footer states both counts, so 12,088 on screen reconciles with the 12,543 of the data brief.
+        "scope_note": (f"Bank-wide figures: HDFC Bank only, {inr(len(bank))} of {inr(len(bank) + len(group))} on-topic HDFC items "
+                       f"in the window; {inr(len(group))} group-company items (HDFC Life, HDFC Securities and others) are kept in "
+                       "the data and excluded from bank-wide figures."),
         "records": {
             "total": len(rows),
             "by_source": dict(collections.Counter(r["source"] if r["source"] != "forum" else f"forum:{r['subreddit']}" for r in rows)),

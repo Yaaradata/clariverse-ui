@@ -7,7 +7,7 @@ const HEADPHONES_ICON =
   "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎧</text></svg>";
 
 export const metadata: Metadata = {
-  title: "LisN · HDFC Bank",
+  title: "LiSN · HDFC Bank",
   description:
     "Customer Pulse: what customers are saying, where it is heading and who needs to act.",
   icons: { icon: HEADPHONES_ICON },

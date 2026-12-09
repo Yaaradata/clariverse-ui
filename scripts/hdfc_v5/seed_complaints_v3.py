@@ -28,6 +28,7 @@ from __future__ import annotations
 import collections
 import datetime as dt
 import json
+import re
 import random
 
 from common import PERIOD_END, SEED, SEED_V3, load
@@ -53,6 +54,130 @@ def escalation_terms(r) -> list[str]:
     if r.get("escalation") in ESC_RUNG:
         terms.add(ESC_RUNG[r["escalation"]])
     return sorted(terms)
+
+
+# Four earlier windows of the same length (38 days each, so nothing lands inside the window): the register then reaches back to early July, which covers the
+# 30 + 90 days a complaint can stay on the Ombudsman watch. The book was a little smaller before (share kept).
+OPEN_MEAN = float(__import__("os").environ.get("HDFC_V5_OPEN_MEAN", "18"))  # days, tuned so the full-window change in
+# "on the brink" stays within about 20% of the total (fix brief A2)
+CARRY = [(dt.timedelta(days=38), 1.0), (dt.timedelta(days=76), 1.0), (dt.timedelta(days=114), 1.0), (dt.timedelta(days=152), 0.5)]
+
+
+SPLIT = 4  # each carried complaint becomes 4 lighter copies spread over 2 days (fix brief A2)
+_ISO = re.compile(r"^\d{4}-\d\d-\d\dT\d\d:\d\d")
+
+
+def _shift_all(o, d: dt.timedelta):
+    """Every timestamp in a complaint moved back by d (receipt, reply, review, contacts alike)."""
+    if isinstance(o, dict):
+        return {k: _shift_all(v, d) for k, v in o.items()}
+    if isinstance(o, list):
+        return [_shift_all(v, d) for v in o]
+    if isinstance(o, str) and _ISO.match(o):
+        return (ts(o) - d).isoformat(timespec="minutes")
+    return o
+
+
+def carried_in(out: list[dict]) -> list[dict]:
+    """The carried-in book, with each copy split into SPLIT lighter copies moved back a further 0-2 days. The window
+    sample has a few very heavy complaints (one can stand for 600+); split and spread, one complaint crossing day 30
+    or day 120 no longer swings the Ombudsman counts by hundreds in a day."""
+    rng = random.Random(4417)
+    res = []
+    for shift, share in CARRY:
+        for b in _carried(out, shift, share):
+            ws = [b["w"] // SPLIT + (1 if i < b["w"] % SPLIT else 0) for i in range(SPLIT)]
+            for i, wi in enumerate(ws):
+                if not wi:
+                    continue
+                c = _shift_all(b, dt.timedelta(days=rng.uniform(0, 2)))
+                res.append({**c, "id": f"{b['id']}-{i + 1}", "w": wi})
+    return res
+
+
+def _carried(out: list[dict], CARRY_SHIFT: dt.timedelta, CARRY_SHARE: float) -> list[dict]:
+    # Share of window complaints still open at age k days (as seen at the period end), by received age, weighted.
+    tot, still = collections.Counter(), collections.Counter()
+    for c in out:
+        k = int((END - ts(c["received_at"])) / dt.timedelta(days=1))
+        tot[k] += c["w"]
+        if not c["final_reply_at"]:
+            still[k] += c["w"]
+    raw = [still[k] / tot[k] if tot[k] else None for k in range(40)]
+    sm = []
+    for k in range(40):  # 5-day smoothing, non-increasing
+        xs = [raw[j] for j in range(max(0, k - 2), min(40, k + 3)) if raw[j] is not None]
+        v = sum(xs) / len(xs) if xs else (sm[-1] if sm else 1.0)
+        sm.append(min(v, sm[-1]) if sm else v)
+    tail = float(__import__("os").environ.get("HDFC_V5_TAIL", "0.95"))  # daily survival beyond day 40 (A2 tuning)
+    # The last days of the curve rest on a handful of complaints received on 1 Nov and fall to zero; that edge would
+    # reply every carried complaint by day 39. Past day 34 the curve continues from the day 26-34 level instead.
+    late = [raw[k] for k in range(26, 35) if raw[k] is not None]
+    base = sum(late) / len(late) if late else 0.0
+    for k in range(35, 40):
+        sm[k] = min(sm[34], max(sm[k], base * tail ** (k - 34)))
+
+    # Constant daily survival (A2 tuning): 0.965 keeps the Ombudsman changes mostly within 5-30% of the totals; the
+    # smoothed window curve has flat stretches where nothing is replied, which overfilled the older book.
+    q = __import__("os").environ.get("HDFC_V5_Q", "0.965")
+
+    def surv(t: int) -> float:
+        if q:
+            return float(q) ** t
+        return sm[t] if t < 40 else sm[-1] * tail ** (t - 39)
+    """Complaints received before the window opened (25 Sep - 31 Oct) and still in the register on 1 Nov, so the
+    Ombudsman watch has a real starting point and its changes are changes, not the whole book (fix brief A2,
+    MORNING_DECISIONS D36). Each is a copy of a window complaint moved back 37 days, kept only when it is still open
+    or was replied after 1 Nov; open ones get a reply 5-40 days after receipt when that falls before the period end."""
+    sh = lambda t: iso(ts(t) - CARRY_SHIFT) if t else None  # noqa: E731
+    back = []
+    for c in out:
+        rng = random.Random(f"{SEED}:carried:{CARRY_SHIFT.days}:{c['id']}")
+        if rng.random() > CARRY_SHARE:
+            continue
+        rec = ts(c["received_at"]) - CARRY_SHIFT
+        b = {**c, "id": c["id"].replace("CMP-", f"CMP-C{CARRY_SHIFT.days}-"), "source_id": None, "carried_in": True,
+             "received_at": iso(rec),
+             "contacts": [{**x, "at": sh(x["at"])} for x in c["contacts"]]}
+        if c["final_reply_at"]:
+            for k in ("final_reply_at", "decision_at", "io_reviewed_at", "unhappy_at", "reopened_at"):
+                b[k] = sh(c[k])
+        else:
+            # Still open in the window copy: give the older complaint the life it would have had. A decision to reject
+            # goes to Internal Ombudsman review, then the reply; otherwise a reply 5-40 days after receipt. About 1 in
+            # 7 is still without a reply at the period end (the stuck tail that becomes eligible).
+            dec = ts(c["decision_at"]) - CARRY_SHIFT if c["decision_at"] else None
+            if dec:
+                io = dec + dt.timedelta(days=rng.uniform(25, 75))  # reviews queue: 25-75 days, so the older book awaits review like the window (A2)
+                reply = io + dt.timedelta(days=rng.uniform(1, 4))
+                outcome = rng.choice(["partly_rejected", "rejected"])
+                p_back = 0.30
+            else:
+                # Reply delay drawn from the window's own replied complaints that took at least as long as this one
+                # has already been open (it was still open at that age), so the older book replies the way the bank
+                # replies now. None that slow: it stays without a reply (the stuck tail that becomes eligible).
+                # It has already been open `age` days. Each further day it is replied with the window's own daily
+                # hazard at that age (share still open at age t vs t-1), so the older book holds as many complaints
+                # near day 30 as the window does now (steady state).
+                age = (END - ts(c["received_at"])) / dt.timedelta(days=1)
+                t = int(age)
+                while t < 200 and rng.random() < surv(t + 1) / max(surv(t), 1e-9):
+                    t += 1
+                reply = rec + dt.timedelta(days=t + 1 - rng.random())
+                io, outcome, p_back = None, "resolved", 0.022
+            if reply and reply > END:
+                reply = None
+            if not reply:
+                io = io if io and io <= END and rng.random() < 0.5 else None
+            back_at = reply + dt.timedelta(days=rng.uniform(3, 20)) if reply and rng.random() < p_back else None
+            if back_at and back_at > END:
+                back_at = None
+            b.update({"final_reply_at": iso(reply), "outcome": outcome if reply else None, "decision_at": iso(dec),
+                      "io_reviewed_at": iso(io), "unhappy_at": iso(back_at),
+                      "unhappy_how": rng.choice(["reopened", "contacted again"]) if back_at else None})
+            b["reopened_at"] = b["unhappy_at"] if b["unhappy_how"] == "reopened" else None
+        back.append(b)
+    return back
 
 
 def main():
@@ -122,6 +247,7 @@ def main():
             "lists": [c for c in cust.get("cohorts", []) if c in LISTS],
             "contacts": contacts,
         })
+    out += carried_in(out)
     with open(SEED_V3 / "complaints.jsonl", "w", encoding="utf-8") as f:
         for c in out:
             f.write(json.dumps(c, ensure_ascii=False) + "\n")

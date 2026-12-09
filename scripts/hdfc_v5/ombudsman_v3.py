@@ -26,7 +26,7 @@ RULES = (
     "to file (Reserve Bank – Integrated Ombudsman Scheme 2026, from 1 July 2026). The Ombudsman can award up to ₹30 "
     "lakh for financial loss plus up to ₹3 lakh for harassment and time lost, per complaint. A complaint the bank partly "
     "or fully rejects is reviewed by its Internal Ombudsman before the final reply; IO timeline: confirm with the bank. "
-    "Eligibility and risk only: LisN never predicts that a customer will file."
+    "Eligibility and risk only: LiSN never predicts that a customer will file."
 )
 
 
@@ -189,6 +189,8 @@ def cards_extra(cs: list[dict], w: dict, labels: dict) -> dict:
         cats.append({
             "id": k["id"], "label": k["label"],
             **{x: v for x, v in counts(xs).items() if x in ("at_risk", "brink", "eligible", "unhappy", "awaiting_io")},
+            # Fix brief B10: register complaints with no reply 48 hours after receipt (always >= on the brink).
+            "no_reply_48h": sum(c["w"] for c, s in xs if s["open"] and T - c["_received_at"] > dt.timedelta(hours=48)),
             "subcategories": [
                 {"id": th, "label": labels.get(th, th),
                  **{x: v for x, v in counts(v).items() if x in ("at_risk", "brink", "eligible", "unhappy", "awaiting_io")}}

@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Ask LisN, AI-first (30 Sep review, K5): a pinned question bar on every screen. On focus it offers about ten
+ * Ask LiSN, AI-first (30 Sep review, K5): a pinned question bar on every screen. On focus it offers about ten
  * questions for the current view and the recent ones. A suggested question is answered from the page's own period
  * figures (lib/hdfc-v3/askAnswers.ts): a short answer and a small table, tagged as precomputed. No live model call.
  * An answer can be pinned to "My view" for the session.
@@ -328,7 +328,7 @@ export function AskBar({
         ? createPortal(
             <button
               type="button"
-              aria-label="Close Ask LisN"
+              aria-label="Close Ask LiSN"
               onClick={() => setOpen(false)}
               style={{
                 position: "fixed",
@@ -374,8 +374,8 @@ export function AskBar({
             value={q}
             onChange={(e) => setQ(e.target.value)}
             onFocus={() => setOpen(true)}
-            aria-label="Ask LisN about your business"
-            placeholder="Ask LisN about your business"
+            aria-label="Ask LiSN about your business"
+            placeholder="Ask LiSN about your business"
             style={{
               flex: 1,
               minWidth: 0,
@@ -422,7 +422,7 @@ export function AskBar({
         {open ? (
           <div
             role="dialog"
-            aria-label="Ask LisN"
+            aria-label="Ask LiSN"
             data-testid="ask-panel"
             className="lisn-ask-panel"
             style={{
@@ -461,7 +461,7 @@ export function AskBar({
                   fontSize: 15,
                 }}
               >
-                <Sparkles size={16} color={C.brandInk} /> Ask LisN
+                <Sparkles size={16} color={C.brandInk} /> Ask LiSN
                 <span
                   style={{ fontWeight: 400, color: C.textMut, fontSize: 13 }}
                 >

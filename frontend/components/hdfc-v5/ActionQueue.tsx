@@ -2,7 +2,7 @@
 
 /**
  * A1 · Action queue: escalation email triage (B7 §1). Core = a static mock of 20 synthetic L2 emails in six buckets.
- * LisN recommends; people send. It never executes.
+ * LiSN recommends; people send. It never executes.
  */
 
 import { useState } from "react";
@@ -116,7 +116,7 @@ function EmailCard({ e }: { e: EscalationEmail }) {
                 <button
                   type="button"
                   disabled
-                  title="Mock: in the bank's system an agent approves, edits and sends. LisN never sends."
+                  title="Mock: in the bank's system an agent approves, edits and sends. LiSN never sends."
                   style={{
                     background: "transparent",
                     border: `1px solid ${C.border}`,
@@ -130,7 +130,7 @@ function EmailCard({ e }: { e: EscalationEmail }) {
                   Approve and send (agent)
                 </button>
                 <span style={{ fontSize: 12.5, color: C.textMut }}>
-                  Draft only: a person approves, edits and sends. LisN never
+                  Draft only: a person approves, edits and sends. LiSN never
                   sends.
                 </span>
               </div>
@@ -159,7 +159,7 @@ export function ActionQueue({ b }: { b: Bundle }) {
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
       <Tile prov="internal" accent tone="red">
-        <AnswerLine sub="Each email is read against its backend status and the deliverable clock, then sorted into one of six buckets. LisN recommends; people send. It never executes.">
+        <AnswerLine sub="Each email is read against its backend status and the deliverable clock, then sorted into one of six buckets. LiSN recommends; people send. It never executes.">
           {fmt(t.total)} escalation emails in the second-level escalation queue
           (received {receivedRange(emails)}):{" "}
           {t.buckets

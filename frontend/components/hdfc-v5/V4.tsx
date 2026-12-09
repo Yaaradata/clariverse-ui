@@ -355,7 +355,13 @@ export function InteractionHierarchy({
 
 /* ---------------------------------------------------------------- 4 · actions */
 
-function ActionControls({ id, overdue }: { id: string; overdue?: boolean }) {
+export function ActionControls({
+  id,
+  overdue,
+}: {
+  id: string;
+  overdue?: boolean;
+}) {
   const a = useActions();
   const team = useTeamRoles(OWNERS);
   const s = a.get(id);
@@ -512,8 +518,8 @@ function MailPreview({
           <div>To: {owner}</div>
           <div>Subject: Assigned to you: {id}</div>
           <div style={{ marginTop: 6, color: C.textSec }}>
-            {id} has been assigned to you in LisN. Please acknowledge and close
-            it within its limit. Open LisN to see the case and its status trail.
+            {id} has been assigned to you in LiSN. Please acknowledge and close
+            it within its limit. Open LiSN to see the case and its status trail.
           </div>
         </div>
         <MutedNote>
@@ -852,7 +858,7 @@ export function PrioritySlice({
                 label="Negative posts"
                 value={b.negative_mentions}
                 of="social inbox"
-                def="Negative posts in the social inbox, linked to the customer by the bank's own records. LisN never matches people from public data."
+                def="Negative posts in the social inbox, linked to the customer by the bank's own records. LiSN never matches people from public data."
               />
             </div>
           </div>
@@ -869,7 +875,7 @@ export function TodaysToClose({ rows }: { rows: CloseRow[] }) {
     <Tile
       id="to-close"
       title={`Today's ${rows.length} to close`}
-      sub="The open Cards items furthest past their limit. Assign each one and track it to Closed."
+      sub="Open Cards items: listed customers first (Ultra-sensitive, then Ultra-HNI), then the most times past their limit. Assign each one and track it to Closed."
       prov="internal"
       tone="amber"
     >
@@ -922,7 +928,7 @@ export function SocialOversight({ s, scope }: { s: Social; scope: string }) {
     <Tile
       id="social-oversight"
       title={`Social response oversight: ${scope}`}
-      sub="Did the bank answer public voice, and how fast? Daily, not monthly."
+      sub="Did the bank answer public voice, and how fast? Daily, not monthly. Play Store replies are collected; replies on every other source are simulated."
       prov="public"
       tone="cyan"
     >
@@ -1013,8 +1019,8 @@ export function SocialOversight({ s, scope }: { s: Social; scope: string }) {
             ))}
           </div>
           <MutedNote>
-            Median {medianText(s.response_time.median_hours)}, Play Store
-            replies only (the one source with reply times).
+            Median {medianText(s.response_time.median_hours)}, {scope} only,
+            Play Store replies (the one source with reply times).
           </MutedNote>
         </div>
       </div>
@@ -1072,6 +1078,7 @@ export function SocialOversight({ s, scope }: { s: Social; scope: string }) {
             {fmt(s.unanswered_negatives.count)}
           </span>
         </strong>
+        <MutedNote>{s.unanswered_negatives.rule}</MutedNote>
         <ActionList
           name="unanswered-negatives.csv"
           max={8}
@@ -1084,9 +1091,9 @@ export function SocialOversight({ s, scope }: { s: Social; scope: string }) {
               r.source,
               r.theme,
               r.age,
-              r.reach ? "High" : "—",
+              r.reach ? fmt(r.reach) : "—",
             ],
-            csv: [r.id, r.source, r.theme, r.age, r.reach ? "High" : ""],
+            csv: [r.id, r.source, r.theme, r.age, String(r.reach)],
           }))}
         />
       </div>
@@ -1260,13 +1267,16 @@ function TopRow({
 export function Phase2Note() {
   return (
     <MutedNote>
-      Actions stay inside LisN; nothing is sent.{" "}
-      <InfoTip text="Phase 1: assign, notify (in-app notice and email preview), export and the status trail work inside LisN only; nothing is sent. Phase 2: status writes back to CRM and social tools." />
+      Actions stay inside LiSN; nothing is sent.{" "}
+      <InfoTip text="Phase 1: assign, notify (in-app notice and email preview), export and the status trail work inside LiSN only; nothing is sent. Phase 2: status writes back to CRM and social tools." />
     </MutedNote>
   );
 }
 
 /* ---------------------------------------------------------------- P1 · service metrics teaser */
+
+// Fix brief B18: the illustrative tag sits directly under each number, at the caption's size.
+const ILLUS_TAG = { fontSize: 12, color: C.violet, fontWeight: 650 } as const;
 
 export function ServiceMetrics({
   s,
@@ -1301,6 +1311,9 @@ export function ServiceMetrics({
             tone={C.green}
             def="Same-day resolution: of the period's interactions, those closed on the calendar day they came in."
           />
+          <span data-testid="service-illustrative" style={ILLUS_TAG}>
+            Illustrative: definitions confirmed in discovery
+          </span>
         </div>
         <div style={box}>
           <Fig
@@ -1310,6 +1323,9 @@ export function ServiceMetrics({
             tone={C.green}
             def="First-time resolution: of the resolved, those closed with no repeat contact on the issue."
           />
+          <span style={ILLUS_TAG}>
+            Illustrative: definitions confirmed in discovery
+          </span>
         </div>
       </div>
       {businesses?.length ? (

@@ -117,7 +117,7 @@ export function AskLisN({
   return (
     <div
       role="dialog"
-      aria-label="Ask LisN"
+      aria-label="Ask LiSN"
       style={{
         position: "fixed",
         inset: 0,
@@ -172,7 +172,7 @@ export function AskLisN({
                 gap: 8,
               }}
             >
-              <Sparkles size={16} color={C.brandInk} /> Ask LisN
+              <Sparkles size={16} color={C.brandInk} /> Ask LiSN
             </div>
             <div style={{ fontSize: 13, color: C.textMut }}>
               Answers come from this demo&apos;s public data, with the items
@@ -182,7 +182,7 @@ export function AskLisN({
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close Ask LisN"
+            aria-label="Close Ask LiSN"
             style={{
               background: "transparent",
               border: "none",

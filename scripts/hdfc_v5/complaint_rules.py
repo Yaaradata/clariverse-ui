@@ -25,9 +25,9 @@ import random
 from common import PERIOD_END, SEED
 
 END = dt.datetime.fromisoformat(PERIOD_END)
-REJECT = {"base": 0.105, "negative": 0.123}  # share of replied complaints partly or fully rejected, before the two-day rule
+REJECT = {"base": 0.095, "negative": 0.11}  # share of replied complaints partly or fully rejected, before the two-day rule
 PARTLY_OF_REJECTED = 0.6
-OPEN_DECIDED = {"base": 0.105, "negative": 0.123}
+OPEN_DECIDED = {"base": 0.095, "negative": 0.11}
 UNHAPPY = {"resolved": 0.022, "partly_rejected": 0.30, "rejected": 0.30}
 REOPEN_OF_UNHAPPY = 0.4  # the rest contact the bank again on the same issue
 

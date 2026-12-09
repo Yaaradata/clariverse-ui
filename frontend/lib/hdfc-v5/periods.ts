@@ -104,7 +104,7 @@ export type SocialPost = {
   illustrative: boolean;
 };
 
-/** Social pulse (30 Sep review, K2): public voice only; what LisN adds beyond the bank's own systems. */
+/** Social pulse (30 Sep review, K2): public voice only; what LiSN adds beyond the bank's own systems. */
 export type SocialPulse = {
   mentions: number;
   mentions_series: { end: string; count: number }[];
@@ -122,6 +122,15 @@ export type SocialPulse = {
     pct: number | null;
     illustrative: boolean;
   }[];
+  /** The real reply figure: Play Store reviews replied, median reply time, redirect-only vs substantive replies. */
+  store_replies: {
+    reviews: number;
+    replied: number;
+    pct: number | null;
+    median_minutes: number | null;
+    redirect_only: number;
+    substantive: number;
+  };
   responded: number;
   response_pct: number | null;
   high_impact: number;
@@ -132,6 +141,8 @@ export type SocialPulse = {
   high_impact_peak: { date: string; count: number; posts: SocialPost[] } | null;
   high_impact_response_pct: number | null;
   posts: SocialPost[];
+  /** Fix brief C2: the most engaged unanswered post, pinned first with an owner; cut before any accusation. */
+  pinned?: (SocialPost & { owner: string; theme: string }) | null;
   good_response: {
     text: string;
     platform: string;
@@ -162,10 +173,12 @@ export type BriefItem = {
   /** A business id, or "bank" for the bank-wide Ombudsman watch item. */
   business: string;
   business_label: string;
-  kind?: "ombudsman";
+  kind?: "ombudsman" | "store_replies";
   issue?: string;
   status?: "improving" | "stable" | "watch";
   text: string;
+  /** A theme id: the item opens to its evidence on the signal page. */
+  signal?: string;
 };
 
 export type CategoryFigures = {
@@ -363,6 +376,15 @@ export type CardsOmbudsman = OmbudsmanBlock & {
     subcategories: ({ id: string; label: string } & OmbudsmanRisk)[];
   } & OmbudsmanRisk)[];
   save_list: SaveRow[];
+  /** Fix brief C5: one illustrative customer joined across channels. */
+  joined_case?: {
+    customer: string;
+    issue: string;
+    limit: string;
+    flagged_at: number;
+    steps: { at: string; channel: string; text: string }[];
+    note: string;
+  };
 };
 
 export type CardsPeriod = {
@@ -483,6 +505,22 @@ export type Period = {
   brief: {
     needs_you: BriefItem[];
     building: BriefItem[];
+    /** What the six business tiles do not place (fix brief B1). */
+    other?: {
+      public: number;
+      cases: number;
+      open: number;
+      store_reviews: number;
+      store_replied: number;
+      bank: {
+        public: number;
+        cases: number;
+        open: number;
+        store_reviews: number;
+        store_replied: number;
+      };
+      label: string;
+    };
     improving: BriefItem[];
     rules: string;
   };

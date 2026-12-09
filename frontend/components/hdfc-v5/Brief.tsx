@@ -43,10 +43,13 @@ function BriefColumn({
   title,
   items,
   color,
+  scroll = false,
 }: {
   title: string;
   items: BriefItem[];
   color: string;
+  /** Scrolls inside, so the column takes the height of its neighbours (user, 9 Dec). */
+  scroll?: boolean;
 }) {
   return (
     <div
@@ -64,50 +67,95 @@ function BriefColumn({
     >
       <strong style={{ fontSize: 15 }}>{title}</strong>
       {items.length ? (
-        items.map((it) => {
-          const head = (
-            <>
-              <span
-                style={{
-                  fontSize: 12,
-                  fontWeight: 700,
-                  textTransform: "uppercase",
-                  letterSpacing: "0.05em",
-                  color,
-                }}
-              >
-                {it.business_label}
-                {it.status ? ` · ${it.status}` : ""}
-              </span>
-              {it.issue ? (
-                <span
-                  style={{ fontSize: 14.5, fontWeight: 650, color: C.text }}
-                >
-                  {it.issue}
-                </span>
-              ) : null}
-              <span
-                style={{ fontSize: 13.5, color: C.textSec, lineHeight: 1.45 }}
-              >
-                {it.text}
-              </span>
-            </>
-          );
-          return (
-            <div
-              key={`${it.business}-${it.issue ?? ""}`}
-              style={{
+        <div
+          style={
+            scroll
+              ? { flex: 1, position: "relative", minHeight: 240 }
+              : { display: "contents" }
+          }
+        >
+          <div
+            data-testid={scroll ? "brief-scroll" : undefined}
+            style={
+              scroll
+                ? {
+                    position: "absolute",
+                    inset: 0,
+                    overflowY: "auto",
+                    paddingRight: 6,
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: 10,
+                  }
+                : { display: "contents" }
+            }
+          >
+            {items.map((it) => {
+              const head = (
+                <>
+                  <span
+                    style={{
+                      fontSize: 12,
+                      fontWeight: 700,
+                      textTransform: "uppercase",
+                      letterSpacing: "0.05em",
+                      color,
+                    }}
+                  >
+                    {it.business_label}
+                    {it.status ? ` · ${it.status}` : ""}
+                  </span>
+                  {it.issue ? (
+                    <span
+                      style={{ fontSize: 14.5, fontWeight: 650, color: C.text }}
+                    >
+                      {it.issue}
+                    </span>
+                  ) : null}
+                  <span
+                    style={{
+                      fontSize: 13.5,
+                      color: C.textSec,
+                      lineHeight: 1.45,
+                    }}
+                  >
+                    {it.text}
+                  </span>
+                </>
+              );
+              const box = {
                 display: "flex",
-                flexDirection: "column",
+                flexDirection: "column" as const,
                 gap: 3,
                 borderLeft: `2px solid ${tint(color, 0.5)}`,
                 paddingLeft: 10,
-              }}
-            >
-              {head}
-            </div>
-          );
-        })
+              };
+              return it.signal ? (
+                <Link
+                  key={`${it.business}-${it.issue ?? ""}`}
+                  href={`/hdfc-pulse/v5/signal/${it.signal}?from=mds-office`}
+                  data-testid="brief-signal"
+                  style={{ ...box, color: "inherit", textDecoration: "none" }}
+                >
+                  {head}
+                  <span
+                    style={{
+                      fontSize: 12.5,
+                      color: C.brandInk,
+                      fontWeight: 650,
+                    }}
+                  >
+                    See the evidence →
+                  </span>
+                </Link>
+              ) : (
+                <div key={`${it.business}-${it.issue ?? ""}`} style={box}>
+                  {head}
+                </div>
+              );
+            })}
+          </div>
+        </div>
       ) : (
         <span style={{ fontSize: 13.5, color: C.textMut }}>
           Nothing met the rule in this period.
@@ -180,7 +228,7 @@ function BusinessCard({ x, p }: { x: Business; p: Period }) {
             <SmallRing value={e.negative_share} color={C.red} size={92} />
             <span
               style={LINE}
-              title="Source-weighted: each source counts by its share of the period, so a burst in one source cannot move the figure."
+              title="Negative posts divided by all public posts for this business in the period."
             >
               of {fmt(e.volume)} public posts are negative ⓘ
             </span>
@@ -254,7 +302,7 @@ function BusinessCard({ x, p }: { x: Business; p: Period }) {
             </span>
           </>
         ) : (
-          "No customer complaint to quote in this period."
+          "No quote for this period."
         )}
       </div>
     </>
@@ -297,7 +345,7 @@ export function MorningBrief({ p }: { p: Period }) {
           gridTemplateColumns:
             "repeat(auto-fit, minmax(min(100%, 300px), 1fr))",
           gap: 10,
-          alignItems: "start",
+          alignItems: "stretch",
         }}
       >
         <BriefColumn
@@ -309,6 +357,7 @@ export function MorningBrief({ p }: { p: Period }) {
           title="Signals that are building"
           items={p.brief.building}
           color={C.amber}
+          scroll
         />
         <BriefColumn
           title="What's improving or stable"
@@ -328,6 +377,35 @@ export function MorningBrief({ p }: { p: Period }) {
           <BusinessCard key={x.id} x={x} p={p} />
         ))}
       </div>
+      {p.brief.other ? (
+        <span
+          data-testid="brief-other"
+          style={{ fontSize: 13, color: C.textSec, lineHeight: 1.5 }}
+        >
+          {p.brief.other.label}:{" "}
+          <strong style={{ fontFamily: MONO }}>
+            {fmt(p.brief.other.public)}
+          </strong>{" "}
+          public posts,{" "}
+          <strong style={{ fontFamily: MONO }}>
+            {fmt(p.brief.other.cases)}
+          </strong>{" "}
+          bank cases (
+          <strong style={{ fontFamily: MONO }}>
+            {fmt(p.brief.other.open)}
+          </strong>{" "}
+          open),{" "}
+          <strong style={{ fontFamily: MONO }}>
+            {fmt(p.brief.other.store_replied)} of{" "}
+            {fmt(p.brief.other.store_reviews)}
+          </strong>{" "}
+          store reviews replied. With the six tiles above they make the bank
+          totals: {fmt(p.brief.other.bank.public)} posts,{" "}
+          {fmt(p.brief.other.bank.cases)} cases, {fmt(p.brief.other.bank.open)}{" "}
+          open, {fmt(p.brief.other.bank.store_replied)} of{" "}
+          {fmt(p.brief.other.bank.store_reviews)} store reviews replied.
+        </span>
+      ) : null}
     </Tile>
   );
 }

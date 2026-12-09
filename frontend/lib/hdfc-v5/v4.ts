@@ -91,8 +91,11 @@ export type Social = {
       source: string;
       theme: string;
       age: string;
-      reach: boolean;
+      /** Engagement: likes, replies, reposts, upvotes and helpful votes. */
+      reach: number;
+      high_impact: boolean;
     }[];
+    rule: string;
   };
   daily: { date: string; negative: number; responded: number }[];
   note: string;

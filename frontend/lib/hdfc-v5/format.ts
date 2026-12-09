@@ -1,4 +1,4 @@
-/** Number and label formatting for the LisN HDFC demo. Indian digit grouping, rupees in lakh and crore. */
+/** Number and label formatting for the LiSN HDFC demo. Indian digit grouping, rupees in lakh and crore. */
 
 const IN = new Intl.NumberFormat("en-IN");
 

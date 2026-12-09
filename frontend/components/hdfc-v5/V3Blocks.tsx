@@ -783,7 +783,7 @@ export function CustomerMemory({ b, from }: { b: Bundle; from: View }) {
     <Tile
       id="customer-pulse"
       title="Customer pulse: one customer, every product"
-      sub="LisN remembers each customer across products and channels. A flag set in one product follows the customer into the next."
+      sub="LiSN remembers each customer across products and channels. A flag set in one product follows the customer into the next."
       prov="internal"
       tone="violet"
     >

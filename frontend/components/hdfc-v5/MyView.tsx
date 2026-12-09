@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * "My view" (30 Sep review, K5, stretch): the Ask LisN answers the user pinned, as panels. Session state only: held in
+ * "My view" (30 Sep review, K5, stretch): the Ask LiSN answers the user pinned, as panels. Session state only: held in
  * memory, never stored, cleared by a reload.
  */
 
@@ -18,7 +18,7 @@ export function MyView() {
     return (
       <Tile title="Nothing pinned yet" prov="internal">
         <MutedNote>
-          Ask LisN a question in the bar at the bottom of any screen, then
+          Ask LiSN a question in the bar at the bottom of any screen, then
           choose &ldquo;Pin to my view&rdquo;. Pinned answers appear here as
           panels for this session.
         </MutedNote>

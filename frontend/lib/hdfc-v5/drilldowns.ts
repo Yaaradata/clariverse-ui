@@ -5,7 +5,7 @@ export const DRILL_DOWNS: { id: DrillDownId; title: string; sub: string }[] = [
   {
     id: "happy",
     title: "Are my customers happy?",
-    sub: "Public voice about Cards, source-weighted; the bank's own Cards contacts by list and stage.",
+    sub: "Public voice about Cards; the bank's own Cards contacts by list and stage.",
   },
   {
     id: "market",

@@ -29,7 +29,7 @@ from common import (
     ROUTING,
     THEME_REQUEST_TYPE,
     DELIVERABLES,
-    NOW,
+    PERIOD_END,
     OUT_APP,
     PRODUCT_IDS,
     PRODUCT_LABEL,
@@ -46,7 +46,7 @@ from personas import BUCKETS, ESCALATION_EMAILS, PERSONAS
 
 rng = random.Random(SEED)
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
-NOW_DT = dt.datetime.fromisoformat(NOW)
+NOW_DT = dt.datetime.fromisoformat(PERIOD_END)  # the seed ends at the "as of" time (fix brief A1)
 START_DT = dt.datetime(2026, 11, 1, 0, 0, tzinfo=IST)
 N_CUSTOMERS = 5000
 N_INTERACTIONS = 13000  # V5: the 13-week sample density over 37 days
@@ -108,6 +108,17 @@ HOLD_P = {
 }
 # Hand-set mixes where public voice is too thin to follow (logged in the QA block).
 HAND_MIX = {
+    # Cards (fix brief A6, B11): a card service desk, not the public chatter. Disputes and chargebacks, fees and
+    # charges, statements and EMI, card blocks and fraud, and rewards are the large groups; upgrades stay under 10%.
+    # Only card themes (D38). Complaints closed without resolution is the formal-complaint contact: a larger share
+    # gives the Ombudsman register enough Cards complaints for steady counts (fix brief A2, B9).
+    "cards": {
+        "dispute_chargeback": 14, "refund_delay": 6, "failed_txn_reversal": 6, "unauthorised_txn": 5,
+        "card_fees_charges": 14, "statements_documents": 10, "fraud_scam": 5, "phishing": 3,
+        "device_security_block": 4, "rewards_value": 8, "reward_redemption": 6, "offers_deals": 2, "card_limit": 4,
+        "card_application": 4, "card_dispatch": 3, "closure_requests": 4, "card_variant_migration": 4,
+        "card_eligibility_upgrade": 4, "complaint_handling": 12, "care_unreachable": 2,
+    },
     "insurance": {
         "mis_selling": 30,
         "fees_charges_bank": 22,
@@ -221,7 +232,7 @@ def build_customers():
         elif "hni" in c["cohorts"]:
             c["proxy_contacts"] = 1 if rng.random() < 0.12 else 0
         if any(k in c["cohorts"] for k in ("priority_a", "priority_b")):
-            # Most were on the list before the window; a few added this week, by the bank or on a LisN suggestion.
+            # Most were on the list before the window; a few added this week, by the bank or on a LiSN suggestion.
             r = rng.random()
             if r < 0.05:
                 c["cohort_added_at"] = iso(dt.datetime(2026, 12, 2, 11, tzinfo=IST) + dt.timedelta(hours=rng.randint(0, 130)))
@@ -743,7 +754,7 @@ def aggregates(customers, inter, bot_calls, emails, themes, products_pub):
             f"customers and {len(inter):,} interactions over 13 weeks. Priority cohorts are over-sampled for the demo. These are "
             "not HDFC Bank figures."
         ),
-        "now": NOW,
+        "now": PERIOD_END,
         "window": {"start": "2026-11-01", "end": "2026-12-08"},
         "sample": {"customers": len(customers), "interactions": len(inter), "bot_calls": len(bot_calls)},
         "dials": overall,

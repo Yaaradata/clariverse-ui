@@ -93,7 +93,7 @@ function Nav({ view, collapsed }: { view: View; collapsed: boolean }) {
   ];
   return (
     <nav
-      aria-label="LisN screens"
+      aria-label="LiSN screens"
       style={{ display: "flex", flexDirection: "column", gap: 4 }}
     >
       {items.map((it) => {
@@ -139,11 +139,33 @@ function Nav({ view, collapsed }: { view: View; collapsed: boolean }) {
 function ThemeToggle() {
   const [theme, setTheme] = useState<ThemeName>("dark");
   useEffect(() => {
-    setTheme(
-      document.documentElement.getAttribute("data-lisn-theme") === "light"
-        ? "light"
-        : "dark",
-    );
+    // The saved choice wins on every page: re-apply it on mount and whenever something else rewrites
+    // <html> (another dashboard's theme switcher, a hard reload, hydration), so moving between views
+    // never drops a light theme back to dark.
+    const html = document.documentElement;
+    const saved = (): ThemeName | null => {
+      try {
+        const t = localStorage.getItem(THEME_KEY);
+        return t === "light" || t === "dark" ? t : null;
+      } catch {
+        return null;
+      }
+    };
+    const apply = () => {
+      const t = saved();
+      if (t && html.getAttribute("data-lisn-theme") !== t)
+        html.setAttribute("data-lisn-theme", t);
+      setTheme(
+        html.getAttribute("data-lisn-theme") === "light" ? "light" : "dark",
+      );
+    };
+    apply();
+    const obs = new MutationObserver(apply);
+    obs.observe(html, {
+      attributes: true,
+      attributeFilter: ["data-lisn-theme"],
+    });
+    return () => obs.disconnect();
   }, []);
   const next: ThemeName = theme === "dark" ? "light" : "dark";
   return (
@@ -402,7 +424,7 @@ function ShellInner({
                       letterSpacing: "0.02em",
                     }}
                   >
-                    LisN
+                    LiSN
                   </div>
                   <div style={{ fontSize: 12, color: C.textMut }}>
                     Customer Pulse · HDFC Bank
@@ -412,7 +434,7 @@ function ShellInner({
             </div>
             <Nav view={current} collapsed={!navHover} />
             <div style={{ marginTop: "auto" }}>
-              {/* Back to the HDFC role page (user, 9 Dec); Ask LisN stays in the header. */}
+              {/* Back to the HDFC role page (user, 9 Dec); Ask LiSN stays in the header. */}
               <Link
                 href="/role-based/hdfc"
                 data-testid="back-to-roles"
@@ -583,7 +605,7 @@ function ShellInner({
             >
               {meta.scope_note} Window{" "}
               {rangeLabel(meta.window.start, meta.window.end)}. Every action is
-              a recommendation routed to its owner; LisN does not execute,
+              a recommendation routed to its owner; LiSN does not execute,
               authorise or decide. Runs inside the bank, on the bank&apos;s
               approved models.
             </footer>

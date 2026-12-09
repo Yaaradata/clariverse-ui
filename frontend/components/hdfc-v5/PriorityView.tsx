@@ -135,7 +135,7 @@ export function PriorityView({ b }: { b: Bundle }) {
           sub={
             <>
               Flags prioritise service. They never restrict or downgrade it.
-              LisN reads the lists the bank already keeps; it never infers who a
+              LiSN reads the lists the bank already keeps; it never infers who a
               customer is from public data.
             </>
           }
@@ -227,11 +227,11 @@ export function PriorityView({ b }: { b: Bundle }) {
                 <>
                   Added to the list this week: {fmt(c.added_this_week)}
                   {c.added_this_week_by_lisn
-                    ? ` (${fmt(c.added_this_week_by_lisn)} suggested by LisN, confirmed by the bank)`
+                    ? ` (${fmt(c.added_this_week_by_lisn)} suggested by LiSN, confirmed by the bank)`
                     : ""}
                 </>
               ) : (
-                "A relationship tier from core banking. LisN reads it; it never adds anyone to a tier."
+                "A relationship tier from core banking. LiSN reads it; it never adds anyone to a tier."
               )}
             </div>
           </Tile>
@@ -378,7 +378,7 @@ export function PriorityView({ b }: { b: Bundle }) {
           style={{ flex: "2 1 300px" }}
           id="how-lists-work"
           title="How a customer gets on a list"
-          sub="The cohort is appendable: the bank adds to it, and LisN suggests additions as signals arrive."
+          sub="The cohort is appendable: the bank adds to it, and LiSN suggests additions as signals arrive."
           prov="internal"
           tone="violet"
         >
@@ -404,7 +404,7 @@ export function PriorityView({ b }: { b: Bundle }) {
                 The bank&apos;s priority lists
               </strong>{" "}
               (Ultra sensitive and RBI &amp; Government here): maintained by the
-              bank, for whatever reason the bank chooses. LisN reads the list;
+              bank, for whatever reason the bank chooses. LiSN reads the list;
               it does not store why a customer is on it.
             </li>
             <li>
@@ -414,12 +414,12 @@ export function PriorityView({ b }: { b: Bundle }) {
             </li>
             <li>
               <strong style={{ color: C.text }}>Suggestions</strong>: when a
-              complaint is high impact, LisN can suggest adding the customer to
+              complaint is high impact, LiSN can suggest adding the customer to
               a list. The bank confirms or declines.
             </li>
           </ol>
           <MutedNote>
-            LisN never labels a customer by occupation and never profiles a
+            LiSN never labels a customer by occupation and never profiles a
             named individual from public data.
           </MutedNote>
         </Tile>
@@ -619,7 +619,7 @@ function StepRow({
           )}
           {s.flag_set ? (
             <span style={{ color: C.violet, fontWeight: 700 }}>
-              <Flag size={12} style={{ verticalAlign: "-1px" }} /> LisN attaches
+              <Flag size={12} style={{ verticalAlign: "-1px" }} /> LiSN attaches
               the priority-list context here
             </span>
           ) : null}
@@ -667,7 +667,7 @@ export function CustomerTrail({ b, id }: { b: Bundle; id: string }) {
           sub={
             p.trail.length > 1 ? (
               <>
-                <strong style={{ color: C.red }}>Without LisN:</strong>{" "}
+                <strong style={{ color: C.red }}>Without LiSN:</strong>{" "}
                 {p.trail.length} touchpoints
                 {events
                   ? ` (${events} system ${events === 1 ? "event" : "events"} and ${p.trail.length - events} contacts)`
@@ -677,13 +677,13 @@ export function CustomerTrail({ b, id }: { b: Bundle; id: string }) {
                 {p.rm_alert_due && !p.rm_notified
                   ? "; the RM was not told."
                   : "."}{" "}
-                <strong style={{ color: C.green }}>With LisN:</strong> flagged
+                <strong style={{ color: C.green }}>With LiSN:</strong> flagged
                 at touchpoint {flagged}, the RM alerted, and every later contact
                 opens with the history.
               </>
             ) : (
               <>
-                One touchpoint so far. LisN holds it against the customer&apos;s
+                One touchpoint so far. LiSN holds it against the customer&apos;s
                 record, so the next contact, in any product, opens with this
                 history.
               </>
@@ -750,7 +750,7 @@ export function CustomerTrail({ b, id }: { b: Bundle; id: string }) {
 
       <Tile
         title="Signal trail: one customer, every channel"
-        sub="In time order, across products and teams. The priority-list context comes from the bank's own list; LisN attaches it once and it follows the customer into every product. It is never a new label on the person."
+        sub="In time order, across products and teams. The priority-list context comes from the bank's own list; LiSN attaches it once and it follows the customer into every product. It is never a new label on the person."
         prov="internal"
         tone="cyan"
       >
@@ -779,7 +779,7 @@ export function CustomerTrail({ b, id }: { b: Bundle; id: string }) {
             A public post appears in the trail only when it arrives through a
             channel the bank already links to the customer, such as a reply to
             the bank&apos;s own handle from a verified contact in the social
-            inbox. LisN does not search for a customer in public data.
+            inbox. LiSN does not search for a customer in public data.
           </MutedNote>
         ) : null}
         {hasProxy ? (
@@ -792,7 +792,7 @@ export function CustomerTrail({ b, id }: { b: Bundle; id: string }) {
 
       <Tile
         title="Recommended actions"
-        sub="LisN recommends; people act. Each goes to the owner's own system."
+        sub="LiSN recommends; people act. Each goes to the owner's own system."
         prov="internal"
         tone="red"
       >

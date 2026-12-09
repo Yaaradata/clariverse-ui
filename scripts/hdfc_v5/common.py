@@ -210,7 +210,7 @@ THEME_REQUEST_TYPE = {
     "loan_processing": "loan_disbursal",
 }
 
-# Overnight routing scenario (illustrative): what LisN routed to an owner's system and when the owner acknowledged it.
+# Overnight routing scenario (illustrative): what LiSN routed to an owner's system and when the owner acknowledged it.
 # One list feeds every acknowledgement on screen, so a theme never reads "Acknowledged" in one place and "Awaiting
 # owner" in another. acknowledged_at None = routed, not yet acknowledged.
 ROUTING = [
@@ -250,7 +250,7 @@ def dump(obj, path: Path, indent: int | None = 1):
 # ------------------------------------------------------------------ periods (30 Sep review, changes_30sep.md A1)
 # Every period ends at the last moment in the data (29 Sep 08:30), never at the real clock. The morning brief is
 # yesterday 08:30 to today 08:30 in data time.
-PERIOD_END = "2026-12-08T08:30:00+05:30"
+PERIOD_END = "2026-12-08T07:30:00+05:30"  # every "as of" stamp; before the 07:45 brief (fix brief A1)
 DATA_START = "2026-11-01T00:00:00+05:30"
 PERIODS = [
     {"id": "brief", "label": "Morning brief", "days": 1, "short": True},

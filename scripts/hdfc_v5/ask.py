@@ -1,4 +1,4 @@
-"""Stage 3b · Ask LisN answers (B4 §7): eight prompts answered from the Jul–Sep aggregates, each citing 2–4 evidence ids.
+"""Stage 3b · Ask LiSN answers (B4 §7): eight prompts answered from the Jul–Sep aggregates, each citing 2–4 evidence ids.
 
 Writes data/out/app_jul_sep/ask.json. Deterministic: templates filled from the aggregates, no live model.
 """
@@ -85,7 +85,7 @@ def main():
             "id": "seasonal",
             "prompt": f"Is the {riser['label'].lower()} spike seasonal or new?",
             "keywords": ["seasonal", "spike", "new", "trend", "baseline"] + riser["label"].lower().split()[:3],
-            "answer": f"{riser['label']}: {fmt(riser['count'])} items in the window, {trend(riser)}. First heard in this window on {riser['first_seen'][:10]}. The exports hold no history before July, so LisN shows the trend within the window and makes no baseline claim. Seasonal check: in discovery, using your history.",
+            "answer": f"{riser['label']}: {fmt(riser['count'])} items in the window, {trend(riser)}. First heard in this window on {riser['first_seen'][:10]}. The exports hold no history before July, so LiSN shows the trend within the window and makes no baseline claim. Seasonal check: in discovery, using your history.",
             "evidence": cite(riser["exemplars"]),
             "links": [{"label": f"Open {riser['label']}", "href": f"{BASE}/signal/{riser['id']}"}],
         })

@@ -35,3 +35,10 @@ Every reviewer comment becomes one testable rule here, so feedback is never give
 | FB-025 | 2026-12-02 | Reviewer (2 Dec call) | No unexplained context numbers or abbreviations: "1,200 on the list", "RMs alerted · 6 of 25 customers due an alert" | Visual check, customer-list cards | Active |
 | FB-026 | 2026-12-02 | Reviewer (2 Dec call) | Every screen gets a UX readability pass: say what each figure is, and name repeated elements to drop | `lisn-ux-readability` agent report per screen | Active |
 | FB-027 | 2026-12-02 | Usha (Developer) | Four list cards stay on one row at any laptop or desktop zoom (1920 at 150% = 1,280px wide); two per row only below 1,100px, one on a phone | Measure at 1280, 1707, 1920: four equal tops | Active |
+| FB-028 | 2026-12-09 | Reviewer (V5 fix brief) | Tiles show raw count ÷ base; source-weighting only on trend lines (Glossary says so once) | `check_fix_brief.py` D4 | Active |
+| FB-029 | 2026-12-09 | Reviewer (V5 fix brief) | One "open past its limit" definition everywhere; the brief quotes the business view's figure | `check_fix_brief.py` D5 | Active |
+| FB-030 | 2026-12-09 | Reviewer (V5 fix brief) | Nothing simulated under "Public · live": headline the real store-reply figure, mark other sources simulated | Visual check, External channels | Active |
+| FB-031 | 2026-12-09 | Reviewer (V5 fix brief) | A business view shows only its own themes; the catch-all never names a top issue | `check_fix_brief.py` D9 | Active |
+| FB-032 | 2026-12-09 | Reviewer (V5 fix brief) | Quotes: negative, on the tile's theme, 20–160 characters, a complete statement, no praise, no greetings; else "No quote for this period" | Visual check, business tiles | Active |
+| FB-033 | 2026-12-09 | Reviewer (V5 fix brief) | Run the 12 reconciliation checks (`scripts/hdfc_v5/check_fix_brief.py`) before every demo; no count trend includes X; brand is LiSN | `check_fix_brief.py` 0 failures | Active |
+| FB-034 | 2026-12-09 | Usha (Developer) | Morning-brief columns share one height; "Signals that are building" scrolls inside | Measure: three columns equal height | Active |

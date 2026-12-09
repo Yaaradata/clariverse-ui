@@ -1,5 +1,5 @@
 /**
- * Ask LisN session state (30 Sep review, K5): recent questions and the answers pinned to "My view". Held in memory for
+ * Ask LiSN session state (30 Sep review, K5): recent questions and the answers pinned to "My view". Held in memory for
  * the browser session only; nothing is stored or sent anywhere, and a reload clears it.
  */
 

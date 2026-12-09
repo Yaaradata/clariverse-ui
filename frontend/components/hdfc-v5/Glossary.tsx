@@ -47,6 +47,10 @@ const TERMS: [string, string][] = [
     "A complaint near or past day 30 without a reply, or a customer unhappy with the reply, within the 90 days they have to approach the RBI Ombudsman.",
   ],
   [
+    "Shares on tiles",
+    "Every percentage on a tile is its count divided by its base (for example 1,271 of 3,936 posts). Trend lines and changes in share of voice are source-weighted: each source counts by its share of the window, so one source's collection jump does not move the line.",
+  ],
+  [
     "Simulated / illustrative",
     "Internal figures are synthetic until discovery. Public figures are collected, except bank replies outside the Play Store, which are simulated.",
   ],

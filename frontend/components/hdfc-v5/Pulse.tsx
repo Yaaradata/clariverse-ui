@@ -38,6 +38,7 @@ import {
   Tile,
   tint,
 } from "./primitives";
+import { ActionControls } from "./V4";
 
 /* ---------------------------------------------------------------- period */
 
@@ -1085,7 +1086,7 @@ export function CustomerPulse({ p }: { p: Period }) {
     <Tile
       id="customer-pulse"
       title={titled("Customer pulse", p)}
-      sub="Listed customers on the bank's own channels, then public voice. The two are never added together."
+      sub="Listed customers on the bank's own channels, then public voice. Listed customers are counted on internal channels only."
       // Each block head carries its tag; the footer does not repeat them (Karthik, 7 Oct).
       prov={["internal", "public"]}
       inlineTags
@@ -1298,12 +1299,14 @@ function Headline({
 }
 
 const SPLIT_ROW = {
-  display: "grid",
-  // The gauge pair keeps at least 206px, so each gauge is 100px wide at every target size (rule 1).
-  gridTemplateColumns: "minmax(0, 1fr) minmax(206px, 1.2fr)",
+  // Figure on the left, gauge pair on the right; when the card is too narrow for both (1280-1400px
+  // screens, 125-150% scale) the gauges drop under the figure instead of running into it.
+  display: "flex",
+  flexWrap: "wrap" as const,
   gap: 14,
-  alignItems: "start",
+  alignItems: "flex-start",
 };
+const SPLIT_FIGURE = { flex: "1 1 104px", minWidth: 104 };
 
 /** The line under a card's gauges: a label, a figure and a bar. */
 function _CardFoot({
@@ -1369,6 +1372,9 @@ const GAUGE_PAIR = {
   display: "grid",
   gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
   gap: 6,
+  // The gauge pair keeps at least 206px, so each gauge is 100px wide at every size (rule 1).
+  flex: "1.2 1 206px",
+  minWidth: 0,
 };
 
 function ExternalBlock({ p }: { p: Period }) {
@@ -1442,17 +1448,19 @@ function ExternalBlock({ p }: { p: Period }) {
         >
           <ExternalCard title="Total mentions">
             <div style={SPLIT_ROW}>
-              <Headline
-                big={fmt(sp.mentions)}
-                chip={
-                  <TrendChip
-                    pct={ext.change_pct}
-                    label={`${p.compare_detail}, stores and forums`}
-                    compact
-                  />
-                }
-                caption="public posts and reviews"
-              />
+              <div style={SPLIT_FIGURE}>
+                <Headline
+                  big={fmt(sp.mentions)}
+                  chip={
+                    <TrendChip
+                      pct={ext.change_pct}
+                      label={`${p.compare_detail}, stores and forums`}
+                      compact
+                    />
+                  }
+                  caption="public posts and reviews"
+                />
+              </div>
               <div style={GAUGE_PAIR}>
                 <ArcGauge
                   value={ext.positive_share}
@@ -1504,38 +1512,76 @@ function ExternalBlock({ p }: { p: Period }) {
                   />
                 ))}
               </span>
+              <span
+                data-testid="source-legend"
+                style={{
+                  display: "flex",
+                  flexWrap: "wrap",
+                  gap: "2px 10px",
+                  fontSize: 11.5,
+                  color: C.textSec,
+                  lineHeight: 1.3,
+                }}
+              >
+                {sp.by_source.map((x, i) => (
+                  <span
+                    key={x.source}
+                    style={{
+                      display: "inline-flex",
+                      alignItems: "center",
+                      gap: 4,
+                    }}
+                  >
+                    <span
+                      aria-hidden
+                      style={{
+                        width: 8,
+                        height: 8,
+                        borderRadius: 2,
+                        background: SERIES[i % SERIES.length],
+                      }}
+                    />
+                    {x.label}{" "}
+                    <span style={{ fontFamily: MONO, color: C.textMut }}>
+                      {fmt(x.mentions)}
+                    </span>
+                  </span>
+                ))}
+              </span>
             </div>
           </ExternalCard>
 
           <ExternalCard title="High-impact mentions" tip={sp.rule}>
             <div style={SPLIT_ROW}>
-              <Headline
-                big={fmt(sp.high_impact)}
-                chip={
-                  <TrendChip
-                    pct={sp.high_impact_change_pct}
-                    label={p.compare_detail}
-                    compact
-                  />
-                }
-                caption={
-                  <>
-                    posts
-                    <br />
-                    <strong style={{ color: C.textSec }}>
-                      {fmt(ext.high_impact.escalation)}
-                    </strong>{" "}
-                    with escalation language
-                  </>
-                }
-              />
+              <div style={SPLIT_FIGURE}>
+                <Headline
+                  big={fmt(sp.high_impact)}
+                  chip={
+                    <TrendChip
+                      pct={sp.high_impact_change_pct}
+                      label={p.compare_detail}
+                      compact
+                    />
+                  }
+                  caption={
+                    <>
+                      posts
+                      <br />
+                      <strong style={{ color: C.textSec }}>
+                        {fmt(ext.high_impact.escalation)}
+                      </strong>{" "}
+                      of the {fmt(sp.high_impact)} with escalation language
+                    </>
+                  }
+                />
+              </div>
               <div style={GAUGE_PAIR}>
                 <ArcGauge
                   value={share(sp.high_impact_responded, sp.high_impact)}
                   color={C.green}
                   centre={fmt(sp.high_impact_responded)}
                   label="Responded"
-                  base={`of ${fmt(sp.high_impact)} posts`}
+                  base={`of ${fmt(sp.high_impact)} · simulated outside Play Store`}
                 />
                 <ArcGauge
                   value={share(ext.high_impact.negative, sp.high_impact)}
@@ -1591,78 +1637,120 @@ function ExternalBlock({ p }: { p: Period }) {
           </ExternalCard>
 
           <ExternalCard
-            title="Bank response · informational"
-            tip="Response here means acknowledged and routed to an official channel. Shown for information, not as a target."
+            title="Store reviews replied"
+            tip="Play Store replies are collected from the store. The other sources' replies were not collected; their rates are simulated and marked so. Shown for information, not as a target."
           >
-            {/* Figure first, one line (UX review, 2 Dec): "634 of 906 mentions · 70%". */}
+            {/* Fix brief A5 and C3: the real figure first, then replied vs answered; simulated rates marked as such. */}
             <Headline
-              big={fmt(sp.responded)}
+              big={fmt(sp.store_replies.replied)}
               chip={
                 <span style={{ fontSize: 13, color: C.textSec }}>
-                  of {fmt(sp.mentions)} mentions
-                  {sp.response_pct === null ? "" : ` · ${sp.response_pct}%`}
+                  of {fmt(sp.store_replies.reviews)} Play Store reviews
+                  {sp.store_replies.pct === null
+                    ? ""
+                    : ` · ${sp.store_replies.pct}%`}
                 </span>
               }
+              caption={
+                sp.store_replies.median_minutes === null
+                  ? undefined
+                  : `median reply ${fmt(sp.store_replies.median_minutes)} minutes`
+              }
             />
-            <div
-              data-testid="response-by-source"
-              style={{
-                flex: 1,
-                display: "flex",
-                flexDirection: "column",
-                justifyContent: "space-evenly",
-                gap: 4,
-              }}
-            >
-              {sp.by_source.map((x, i) => (
-                <div
-                  key={x.source}
-                  title={`${fmt(x.responded)} of ${fmt(x.mentions)}`}
+            {sp.store_replies.replied ? (
+              <div
+                data-testid="replied-split"
+                style={{ display: "flex", flexDirection: "column", gap: 4 }}
+              >
+                <span
+                  aria-hidden
                   style={{
-                    display: "grid",
-                    gridTemplateColumns: "66px minmax(0, 1fr) 36px",
-                    alignItems: "center",
+                    display: "flex",
+                    height: 8,
+                    borderRadius: 999,
+                    overflow: "hidden",
+                    gap: 2,
+                  }}
+                >
+                  <span
+                    style={{
+                      flex: `${sp.store_replies.substantive} 0 0`,
+                      background: C.green,
+                    }}
+                  />
+                  <span
+                    style={{
+                      flex: `${sp.store_replies.redirect_only} 0 0`,
+                      background: C.amber,
+                    }}
+                  />
+                </span>
+                <span
+                  style={{
+                    display: "flex",
+                    justifyContent: "space-between",
                     gap: 8,
+                    flexWrap: "wrap",
                     fontSize: 12,
-                    lineHeight: "14px",
                     color: C.textSec,
                   }}
                 >
-                  <span style={{ whiteSpace: "nowrap" }}>{x.label}</span>
-                  <span
-                    aria-hidden
-                    style={{
-                      height: 6,
-                      borderRadius: 999,
-                      background: C.inner,
-                      overflow: "hidden",
-                    }}
-                  >
-                    <span
-                      style={{
-                        display: "block",
-                        height: "100%",
-                        width: `${x.pct ?? 0}%`,
-                        background: SERIES[i % SERIES.length],
-                        borderRadius: 999,
-                      }}
-                    />
+                  <span>
+                    <strong style={{ fontFamily: MONO, color: C.green }}>
+                      {fmt(sp.store_replies.substantive)}
+                    </strong>{" "}
+                    answer the review
                   </span>
-                  <strong
+                  <span>
+                    <strong style={{ fontFamily: MONO, color: C.amber }}>
+                      {fmt(sp.store_replies.redirect_only)}
+                    </strong>{" "}
+                    redirect only
+                  </span>
+                </span>
+              </div>
+            ) : null}
+            <div
+              data-testid="response-by-source"
+              style={{
+                borderTop: `1px solid ${C.border}`,
+                paddingTop: 6,
+                display: "flex",
+                flexDirection: "column",
+                gap: 3,
+              }}
+            >
+              <span style={{ ...STAT_LABEL, lineHeight: "16px" }}>
+                Other sources · simulated, replies not collected
+              </span>
+              {sp.by_source
+                .filter((x) => x.illustrative)
+                .map((x) => (
+                  <div
+                    key={x.source}
+                    title={`Simulated: ${fmt(x.responded)} of ${fmt(x.mentions)}`}
                     style={{
-                      fontFamily: MONO,
-                      color: C.text,
-                      textAlign: "right",
+                      display: "flex",
+                      justifyContent: "space-between",
+                      gap: 8,
+                      fontSize: 12,
+                      lineHeight: "15px",
+                      color: C.textMut,
                     }}
                   >
-                    {x.pct === null ? "—" : `${x.pct}%`}
-                  </strong>
-                </div>
-              ))}
+                    <span>{x.label}</span>
+                    <span style={{ fontFamily: MONO }}>
+                      {x.pct === null ? "—" : `${x.pct}% simulated`}
+                    </span>
+                  </div>
+                ))}
             </div>
           </ExternalCard>
 
-          <ExternalCard title="High-priority mentions" tip={m.rule}>
+          <ExternalCard
+            title="Listed customers who tagged the bank"
+            tip={m.rule}
+          >
             {/* 3 Dec: the unanswered trend sits beside the figure; responded and unanswered gauges below it. */}
             <div
               style={{
@@ -1797,6 +1885,43 @@ function ExternalBlock({ p }: { p: Period }) {
                   </button>
                 ) : null}
               </div>
+              {sp.pinned && !onDay ? (
+                <div
+                  data-testid="pinned-post"
+                  style={{
+                    border: `1px solid ${tint(C.red, 0.45)}`,
+                    background: tint(C.red, 0.06),
+                    borderRadius: 10,
+                    padding: "8px 10px",
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: 6,
+                  }}
+                >
+                  <span
+                    style={{
+                      fontSize: 12,
+                      fontWeight: 700,
+                      color: C.red,
+                      textTransform: "uppercase",
+                      letterSpacing: "0.05em",
+                    }}
+                  >
+                    Pinned · most engaged, not responded · {sp.pinned.platform},{" "}
+                    {fmtDate(sp.pinned.date)}
+                  </span>
+                  <span style={{ fontSize: 13.5, lineHeight: 1.45 }}>
+                    &ldquo;{sp.pinned.text}&rdquo;
+                  </span>
+                  <span style={{ fontSize: 12.5, color: C.textSec }}>
+                    {Object.entries(sp.pinned.engagement)
+                      .map(([k, v]) => `${fmt(v)} ${k}`)
+                      .join(" · ")}{" "}
+                    · {sp.pinned.theme} · suggested owner: {sp.pinned.owner}
+                  </span>
+                  <ActionControls id="PINNED-POST" />
+                </div>
+              ) : null}
               {shown.length ? (
                 <div
                   style={{
@@ -1946,7 +2071,7 @@ function ExternalSet({
           color={C.green}
           big={`${fmt(f.positive)} / ${fmt(f.negative)}`}
           label="Positive / negative"
-          sub={`${fmtPct(f.positive_share)} positive · ${fmtPct(f.negative_share)} negative, source-weighted`}
+          sub={`${fmtPct(f.positive_share)} positive · ${fmtPct(f.negative_share)} negative`}
         />
         <Dial
           value={share(r.responded, r.reviews)}
@@ -2052,7 +2177,7 @@ export function CxPulse({ p }: { p: Period }) {
             value={share(i.open_too_long, i.open)}
             color={C.red}
             big={na ? "—" : fmt(i.open_too_long)}
-            label="Over 48 hours, one limit for all"
+            label="If one 48-hour limit applied to all"
             sub={na ? "needs 48 hours" : `of ${fmt(i.open)} open`}
           />
         </div>

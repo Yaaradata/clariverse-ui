@@ -40,11 +40,23 @@ def load():
     return [r for r in rows if W_START <= r["created_at"][:10] <= W_END and r["relevant"] == "on_topic" and r["entity"] == "hdfc_bank"]
 
 
+# A post the classifier filed under Cards whose main theme is not a card theme belongs to the business that owns that
+# theme (fix brief A6): a deposit-rate or debit-freeze post is Accounts, a UPI failure is PayZapp and UPI, an app or
+# NetBanking fault is Digital, a recovery-agent post is Loans. Debit card and ATM sits with Accounts.
+NOT_CARD = {
+    **dict.fromkeys(["deposits_rates", "account_freeze", "account_opening", "kyc_updates", "fees_charges_bank",
+                     "branch_service", "rm_service", "atm_debit_card", "nri_forex", "investments_wealth"], "accounts"),
+    "upi_failures": "payzapp",
+    **dict.fromkeys(["app_speed_crash", "app_usability", "login_mpin", "new_app_release", "netbanking"], "digital"),
+    **dict.fromkeys(["recovery_conduct", "loan_processing", "loan_servicing", "loan_closure_documents"], "personal_loans"),
+}
+
+
 def product_of(r) -> str | None:
     b = r["business"]
     text = f"{r.get('title') or ''} {r.get('text') or ''}"
     if b == "cards":
-        return "cards"
+        return NOT_CARD.get(r["themes"][0], "cards")
     if b == "payments":
         return "payzapp"
     if b == "loans":

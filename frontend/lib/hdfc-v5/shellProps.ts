@@ -1,7 +1,7 @@
 import type { ShellProps } from "@/components/hdfc-v5/Shell";
 import type { Bundle } from "./types";
 
-/** The slice of the bundle the shell needs (Ask LisN answers and the evidence they cite). */
+/** The slice of the bundle the shell needs (Ask LiSN answers and the evidence they cite). */
 export function shellProps(
   b: Bundle,
 ): Pick<ShellProps, "meta" | "ask" | "askEvidence"> {

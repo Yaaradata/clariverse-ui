@@ -3,7 +3,7 @@
 /**
  * Ombudsman watch (docs/demo-rebuild/ombudsman_watch_design.md). Internal · illustrative. A snapshot of the complaint
  * register as of the end of the selected period, compared with the end of the previous period; every figure comes from
- * periods.json. Eligibility and risk only: LisN flags and recommends, people act, and nothing contacts a customer.
+ * periods.json. Eligibility and risk only: LiSN flags and recommends, people act, and nothing contacts a customer.
  */
 
 import { Info, Scale } from "lucide-react";
@@ -400,7 +400,7 @@ export function SaveList({ o, p }: { o: CardsOmbudsman; p: Period }) {
       sub={
         <>
           The {o.save_list.length} Cards complaints most at risk as of{" "}
-          {fmtDateTime(o.as_of)}, each with why and who owns it. LisN
+          {fmtDateTime(o.as_of)}, each with why and who owns it. LiSN
           recommends; people call.{" "}
           <span
             role="img"
@@ -494,8 +494,83 @@ export function SaveList({ o, p }: { o: CardsOmbudsman; p: Period }) {
           );
         })}
       </ol>
+      {o.joined_case ? (
+        <div
+          data-testid="joined-case"
+          style={{
+            background: C.cardAlt,
+            border: `1px solid ${C.border}`,
+            borderLeft: `3px solid ${C.violet}`,
+            borderRadius: 10,
+            padding: "10px 12px",
+            display: "flex",
+            flexDirection: "column",
+            gap: 8,
+          }}
+        >
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "space-between",
+              gap: 8,
+              flexWrap: "wrap",
+            }}
+          >
+            <strong style={{ fontSize: 14 }}>
+              One customer, four channels: {o.joined_case.issue}
+            </strong>
+            <span style={{ fontSize: 12, fontWeight: 700, color: C.violet }}>
+              Illustrative · {o.joined_case.customer} · {o.joined_case.limit}
+            </span>
+          </div>
+          <ol
+            style={{
+              listStyle: "none",
+              margin: 0,
+              padding: 0,
+              display: "grid",
+              gridTemplateColumns:
+                "repeat(auto-fit, minmax(min(100%, 200px), 1fr))",
+              gap: 8,
+            }}
+          >
+            {o.joined_case.steps.map((st, i) => {
+              const flag = i === o.joined_case?.flagged_at;
+              return (
+                <li
+                  key={st.at}
+                  style={{
+                    border: `1px solid ${flag ? tint(C.red, 0.5) : C.border}`,
+                    background: flag ? tint(C.red, 0.06) : "transparent",
+                    borderRadius: 8,
+                    padding: "6px 8px",
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: 3,
+                    fontSize: 12.5,
+                  }}
+                >
+                  <span style={{ fontWeight: 700 }}>
+                    {i + 1}. {st.channel}
+                  </span>
+                  <span style={{ color: C.textMut }}>{fmtDateTime(st.at)}</span>
+                  <span style={{ color: C.textSec, lineHeight: 1.4 }}>
+                    {st.text}
+                  </span>
+                  {flag ? (
+                    <span style={{ color: C.red, fontWeight: 700 }}>
+                      LiSN flags here
+                    </span>
+                  ) : null}
+                </li>
+              );
+            })}
+          </ol>
+          <MutedNote>{o.joined_case.note}</MutedNote>
+        </div>
+      ) : null}
       <MutedNote>
-        Ordered by a points score from signals LisN already holds: days to the
+        Ordered by a points score from signals LiSN already holds: days to the
         limit or eligibility, an unhappy reply, repeat contacts, channels used,
         escalation language, the bank&apos;s lists and a public post that
         reached the social inbox. The score orders the list; it is not a

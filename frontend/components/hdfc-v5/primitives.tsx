@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * LisN · HDFC demo — global components (B4 §2), built once and used on every /hdfc-pulse/v5 screen.
+ * LiSN · HDFC demo — global components (B4 §2), built once and used on every /hdfc-pulse/v5 screen.
  * Visual language follows the Cards Portfolio v2 dashboard (dark canvas, inline styles, Outfit / JetBrains Mono)
  * Five colours, one meaning each, on every screen:
  *   red    critical / negative        amber  needs attention / rising
@@ -620,7 +620,7 @@ export function WeeklyBars({
       <ResponsiveContainer width="100%" height="100%">
         <BarChart
           data={rows}
-          margin={{ top: 8, right: 8, left: 0, bottom: 18 }}
+          margin={{ top: 8, right: 8, left: 8, bottom: 18 }}
         >
           <CartesianGrid stroke={C.border} vertical={false} />
           <XAxis
@@ -720,7 +720,7 @@ export function TrendLine({
       <ResponsiveContainer width="100%" height="100%">
         <LineChart
           data={data}
-          margin={{ top: 8, right: 12, left: 0, bottom: 18 }}
+          margin={{ top: 8, right: 12, left: 8, bottom: 18 }}
         >
           <CartesianGrid stroke={C.border} vertical={false} />
           <XAxis

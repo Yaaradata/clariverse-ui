@@ -139,11 +139,33 @@ function Nav({ view, collapsed }: { view: View; collapsed: boolean }) {
 function ThemeToggle() {
   const [theme, setTheme] = useState<ThemeName>("dark");
   useEffect(() => {
-    setTheme(
-      document.documentElement.getAttribute("data-lisn-theme") === "light"
-        ? "light"
-        : "dark",
-    );
+    // The saved choice wins on every page: re-apply it on mount and whenever something else rewrites
+    // <html> (another dashboard's theme switcher, a hard reload, hydration), so moving between views
+    // never drops a light theme back to dark.
+    const html = document.documentElement;
+    const saved = (): ThemeName | null => {
+      try {
+        const t = localStorage.getItem(THEME_KEY);
+        return t === "light" || t === "dark" ? t : null;
+      } catch {
+        return null;
+      }
+    };
+    const apply = () => {
+      const t = saved();
+      if (t && html.getAttribute("data-lisn-theme") !== t)
+        html.setAttribute("data-lisn-theme", t);
+      setTheme(
+        html.getAttribute("data-lisn-theme") === "light" ? "light" : "dark",
+      );
+    };
+    apply();
+    const obs = new MutationObserver(apply);
+    obs.observe(html, {
+      attributes: true,
+      attributeFilter: ["data-lisn-theme"],
+    });
+    return () => obs.disconnect();
   }, []);
   const next: ThemeName = theme === "dark" ? "light" : "dark";
   return (

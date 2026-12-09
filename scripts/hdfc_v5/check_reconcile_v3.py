@@ -18,7 +18,7 @@ from pathlib import Path
 
 from common import BANK_TAT_LABEL, NOW, OUT_APP, SEED_V3, load
 
-NOW_DT = dt.datetime.fromisoformat(NOW)
+NOW_DT = dt.datetime.fromisoformat(__import__("common").PERIOD_END)  # the seed is cut at the period end (A1)
 # Person-level flags are never allowed on a customer: impact belongs to a complaint (B7 §E2).
 PERSON_FLAG_KEYS = {"high_impact", "sensitive", "sensitivity", "vip", "official", "regulator", "celebrity", "flag", "flags"}
 # Theme-mix rule (B7 §2): internal share within ±20% (relative) of the target share, for themes with ≥ 5% target share.
@@ -352,17 +352,18 @@ def periods_checks(seed_dir, out_dir, inter, customers, ok):
         ok(sum(x["external"]["volume"] for x in biz) <= ext["volume"], f"[{pid}] product rows never exceed public voice (the rest is wealth, SME, corporate)")
         ids = {x["id"] for x in biz}
         items = p["brief"]["needs_you"] + p["brief"]["building"] + p["brief"]["improving"]
-        # The one exception is the bank-wide Ombudsman watch item, which names no single business.
-        ok(all(it["business"] in ids or (it["business"] == "bank" and it.get("kind") == "ombudsman") for it in items),
+        # Exceptions: the bank-wide Ombudsman watch item and the verified cross-business scenarios (fix brief C1).
+        ok(all(it["business"] in ids or (it["business"] == "bank" and (it.get("kind") == "ombudsman" or it in p["brief"]["building"])) for it in items),
            f"[{pid}] every brief item names a business on the cards")
         ok(sum(r["mails"] for r in p["md_mail"]["rows"]) <= p["md_mail"]["total"], f"[{pid}] MD-marked mail rows within the total")
-        # Short periods: when one source is more than the limit of public items, every public share must be weighted.
-        if p["short"]:
-            blocks = [p["cx_pulse"]["external"], p["cx_pulse"]["external"]["high_impact"], cv["external"]]
-            blocks += [x["external"] for x in biz]
-            dominant = max(p["cx_pulse"]["external"]["source_mix"].values(), default=0) > 100 * per["dominance_limit"]
-            unweighted = [blk for blk in blocks if blk.get("share_method") != "source_weighted"]
-            ok(not (dominant and unweighted), f"[{pid}] a dominant source (> {int(100 * per['dominance_limit'])}%) never leaves a share unweighted ({len(unweighted)} unweighted)")
+        # Every tile's share is its count over its base (fix brief A3): raw, never source-weighted.
+        blocks = [p["cx_pulse"]["external"], p["cx_pulse"]["external"]["high_impact"], cv["external"]]
+        blocks += [x["external"] for x in biz]
+        bad = [blk for blk in blocks if blk.get("volume") and blk.get("negative_share") is not None and (
+            blk.get("share_method") != "raw"
+            or abs(blk["negative_share"] - 100 * blk["negative"] / blk["volume"]) > 0.051
+            or abs(blk["positive_share"] - 100 * blk["positive"] / blk["volume"]) > 0.051)]
+        ok(not bad, f"[{pid}] every public tile's positive and negative share = count / base ({len(bad)} off)")
     # Across views (follow-up 5): the same status on every V2 screen. The older screens' dials count every channel; the
     # 30 Sep views leave the IVR bot out, so compare on the contacts both count.
     allp = per["periods"]["all"]["cx_pulse"]["internal"]
@@ -470,7 +471,18 @@ def ombudsman_checks(seed_dir, per, inter, ok):
     if not path.exists():
         ok(False, "complaints.jsonl exists")
         return
-    cs = [json.loads(line) for line in open(path, encoding="utf-8")]
+    cs_all = [json.loads(line) for line in open(path, encoding="utf-8")]
+    # The register = one complaint per formal complaint contact in the window, plus the carried-in book from the two
+    # earlier windows (received before 1 Nov; D36). Register checks run on the window part; the dials on all of it.
+    cs = [c for c in cs_all if not c.get("carried_in")]
+    carried = [c for c in cs_all if c.get("carried_in")]
+    ok(all(dt.datetime.fromisoformat(c["received_at"]) < dt.datetime(2026, 11, 1, tzinfo=dt.timezone(dt.timedelta(hours=5, minutes=30)))
+           and c["source_id"] is None for c in carried),
+       f"Ombudsman: the carried-in book ({len(carried)}) was received before the window opened and has no window contact")
+    T_ = lambda x: dt.datetime.fromisoformat(x) if x else None  # noqa: E731
+    ok(all(not c["final_reply_at"] or T_(c["received_at"]) <= T_(c["final_reply_at"]) for c in carried)
+       and all(not c["decision_at"] or (c["io_reviewed_at"] is None or T_(c["decision_at"]) < T_(c["io_reviewed_at"])) for c in carried),
+       "Ombudsman: the carried-in book keeps the order received <= reply and decision < IO review")
     src = {r["id"]: r for r in inter if r["deliverable"] == "complaint_resolution" and r["channel"] != "ivr_bot"}
     ok(len(cs) == len(src) and {c["source_id"] for c in cs} == set(src),
        f"Ombudsman: one complaint per formal complaint contact (IVR bot excluded) ({len(cs)} = {len(src)})")
@@ -514,7 +526,7 @@ def ombudsman_checks(seed_dir, per, inter, ok):
         if not o or not co:
             ok(False, f"[{pid}] Ombudsman blocks present")
             continue
-        for label, blk, scope in (("bank", o, cs), ("Cards", co, [c for c in cs if c["product"] == "cards"])):
+        for label, blk, scope in (("bank", o, cs_all), ("Cards", co, [c for c in cs_all if c["product"] == "cards"])):
             for when, at in (("now", blk["as_of"]), ("prev", blk["prev_as_of"])):
                 T = dt.datetime.fromisoformat(at)
                 pairs = [(c, s) for c in scope if (s := _omb_state(c, T))]
@@ -556,7 +568,7 @@ def ombudsman_checks(seed_dir, per, inter, ok):
            and all(sum(y["at_risk"] for y in x["subcategories"]) == x["at_risk"] for x in co["categories"]),
            f"[{pid}] Ombudsman: Cards categories and subcategories sum to the Cards totals")
         T = dt.datetime.fromisoformat(co["as_of"])
-        risky = {c["id"] for c in cs if c["product"] == "cards" and (s := _omb_state(c, T)) and s["at_risk"]}
+        risky = {c["id"] for c in cs_all if c["product"] == "cards" and (s := _omb_state(c, T)) and s["at_risk"]}
         sl = co["save_list"]
         ok(len(sl) <= 10 and {x["id"] for x in sl} <= risky and [x["score"] for x in sl] == sorted((x["score"] for x in sl), reverse=True),
            f"[{pid}] Ombudsman: save list is at most 10 at-risk Cards complaints, highest score first")

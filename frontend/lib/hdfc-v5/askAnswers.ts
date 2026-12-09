@@ -1,5 +1,5 @@
 /**
- * Ask LisN suggested questions (30 Sep review, K5). Each answer is built from the page's own period figures
+ * Ask LiSN suggested questions (30 Sep review, K5). Each answer is built from the page's own period figures
  * (periods.json), so it always matches the screen: a short answer plus a small table. No live model call.
  * One Cards question asks about another business and is refused, to show role-based access.
  */
@@ -47,7 +47,7 @@ function brinkQA(
   return {
     id,
     q,
-    answer: `As of ${fmtDateTime(o.as_of)}, ${fmt(n.brink)} ${scope} complaints have no reply and 10 days or fewer to the 30-day limit (${fmt(n.buckets["0-3"])} with 3 days or fewer). ${fmt(n.eligible)} are already eligible to approach the RBI Ombudsman with no reply, and ${fmt(n.unhappy)} more because the customer is unhappy with the reply. That is ${fmt(n.at_risk)} at risk of ${fmt(n.open)} open complaints, ${signed(o.delta.at_risk)} since ${fmtDateTime(o.prev_as_of)}. Eligibility only; LisN does not predict who will file.`,
+    answer: `As of ${fmtDateTime(o.as_of)}, ${fmt(n.brink)} ${scope} complaints have no reply and 10 days or fewer to the 30-day limit (${fmt(n.buckets["0-3"])} with 3 days or fewer). ${fmt(n.eligible)} are already eligible to approach the RBI Ombudsman with no reply, and ${fmt(n.unhappy)} more because the customer is unhappy with the reply. That is ${fmt(n.at_risk)} at risk of ${fmt(n.open)} open complaints, ${signed(o.delta.at_risk)} since ${fmtDateTime(o.prev_as_of)}. Eligibility only; LiSN does not predict who will file.`,
     table: {
       head: ["Measure", "Now", "Change"],
       rows: [
@@ -418,7 +418,7 @@ function mdBase(p: Period): AskQA[] {
       id: "md-negative",
       q: "Which business has the most negative public voice?",
       answer: byNeg[0]
-        ? `${byNeg[0].label}: ${fmtPct(byNeg[0].external.negative_share)} of its public voice is negative, source-weighted (${fmt(byNeg[0].external.volume)} items).`
+        ? `${byNeg[0].label}: ${fmtPct(byNeg[0].external.negative_share)} of its public voice is negative (${fmt(byNeg[0].external.volume)} items).`
         : "Too few public items in this period to compare.",
       table: {
         head: ["Business", "Public items", "Negative share", "Top issue"],
