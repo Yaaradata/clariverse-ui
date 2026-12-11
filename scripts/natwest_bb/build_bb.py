@@ -13,6 +13,7 @@ Run from the repo root:  python scripts/natwest_bb/build_bb.py
 from __future__ import annotations
 
 import collections
+import csv
 import datetime as dt
 import json
 import re
@@ -23,6 +24,9 @@ ROOT = Path(__file__).resolve().parents[2]
 RAW = ROOT / "data" / "raw" / "natwest" / "business_banking"
 CRAWL = RAW / "combined-data" / "natwest_v2_lisn_items_2026-11-07_2026-12-07.jsonl"
 TALLY = RAW / "data-crawl-build-reports" / "tally.json"
+# Brief 01 s.4 fixed documents, delivered 11 Dec 2026 (Demos / V5 - Business Banking / Data / fixed-documents).
+FIXED = RAW / "fixed-documents" / "fixed_documents.json"
+FOS = RAW / "fixed-documents" / "ombudsman_decisions.csv"
 OUT = ROOT / "data" / "out" / "natwest_bb" / "bundle.json"
 
 START = dt.date(2026, 11, 7)
@@ -291,10 +295,75 @@ def screen1(rows: list[dict], period: str) -> dict:
     }
 
 
+def fixed() -> dict[str, dict]:
+    """The fixed-documents capture, keyed by item number ("1" Mettle wait ... "7" Tyl)."""
+    d = json.loads(FIXED.read_text(encoding="utf-8"))
+    return {str(it["item"]): it for it in d["items"]}
+
+
+def mettle_stated(fx: dict[str, dict]) -> dict:
+    """2.2 What changed: Mettle's own published review time, verbatim, with page and capture dates (NW-D129)."""
+    it = fx["1"]
+    kv = it["key_values"]
+    faq = next(
+        v for u, v in kv["faq_articles"].items() if "how-long-does-it-take" in u
+    )
+    caps = sorted({c["captured_uk"][:10] for c in it["sub_captures"]} | {"2026-12-07"})
+    return {
+        "days": int(kv["onboarding_stated_days"]),
+        "sentence": kv["onboarding_sentence_verbatim"],
+        "notice": kv["onboarding_delay_notice_verbatim"],
+        "page": "Mettle, “Onboarding times” page",
+        "url": it["source_url"],
+        "faqSentence": faq["wait_sentence_verbatim"].split(" Your review")[0],
+        "faqPage": "Mettle help centre, “How long does it take until applications are reviewed?”",
+        "captured": [dlabel(day(c)) for c in caps],
+    }
+
+
+def fos_decisions() -> dict:
+    """3.3 Published decisions (NW-D129): decisions on NatWest or Mettle business accounts where a review led to a block
+    or restriction, decided in the last 24 months; upheld and not upheld alike, newest first, at most ten."""
+    with FOS.open(encoding="utf-8-sig", newline="") as f:
+        allrows = list(csv.DictReader(f))
+    picked = []
+    for r in allrows:
+        if r["in_window_since_2024_12"] != "yes":
+            continue
+        if not re.search(r"\breview\b", r["summary"], re.I):
+            continue
+        line = r["summary"].split(";")[0].split(", leading to")[0].strip().rstrip(".") + "."
+        picked.append(
+            {
+                "ref": r["reference"],
+                "date": dt.datetime.strptime(r["decision_date"], "%d %b %Y").date().isoformat(),
+                "dateLabel": r["decision_date"],
+                "upheld": r["outcome"] == "Upheld",
+                "outcome": r["outcome"],
+                "summary": line.replace("GBP ", "£"),
+                "url": r["link"],
+                "mettle": "mettle" in r["topics_matched"],
+            }
+        )
+    picked.sort(key=lambda x: x["date"], reverse=True)
+    picked = picked[:10]
+    assert 6 <= len(picked) <= 10, len(picked)
+    assert any(x["upheld"] for x in picked) and any(not x["upheld"] for x in picked)
+    return {
+        "rows": picked,
+        "shown": len(picked),
+        "upheld": sum(x["upheld"] for x in picked),
+        "found": len(allrows),
+        "foundUpheld": sum(r["outcome"] == "Upheld" for r in allrows),
+    }
+
+
 def build() -> dict:
     rows_all = load()
     rows = [r for r in rows_all if r["business_customer"] == "yes"]
     tally = json.loads(TALLY.read_text(encoding="utf-8"))
+    fx = fixed()
+    fos = fos_decisions()
 
     # ---- Pattern A: Mettle applicants waiting ----
     a_all = [r for r in rows if r["scenario"] == "A"]
@@ -317,7 +386,10 @@ def build() -> dict:
         {"step": "Account restricted", "evidence": "The app said the account was restricted because the review was not done."},
         {"step": "Customer contacts the bank", "evidence": None},
         {"step": "Complaint", "evidence": None},
-        {"step": "Ombudsman", "evidence": None},
+        {
+            "step": "Ombudsman",
+            "evidence": f"{fos['shown']} published decisions: {fos['upheld']} upheld, {fos['shown'] - fos['upheld']} not upheld.",
+        },
     ]
 
     # ---- D: tax deadline watch ----
@@ -439,13 +511,14 @@ def build() -> dict:
             "named": [{"name": k, "count": v} for k, v in sorted(named.items(), key=lambda kv: (-kv[1], kv[0]))],
             "namedItems": len(a_named),
             "left": len(a_left),
+            "stated": mettle_stated(fx),
         },
         "b": {
             "items": len(b),
             "builtFrom": sorted({SOURCE_LABEL[r["source"]] for r in b}),
             "quote": bq,
             "journey": journey,
-            "decisions": 0,
+            "decisions": fos,
         },
         "d": {
             "deadlines": [
@@ -458,6 +531,7 @@ def build() -> dict:
             "byDoor": dict(d_by_door),
             "quote": quote(sorted(d_items, key=lambda r: r["_d"])[0]) if d_items else None,
             "enough": len(d_items) >= 10,
+            "source": f"Dates from gov.uk, Making Tax Digital for Income Tax, captured {dlabel(day(fx['6']['captured_uk'][:10]))}",
         },
         "c": {"items": len(tally_items(rows, "C")), "shown": False},
         "featureTop": {"theme": ft, "items": fn, "shown": fn >= 5},
@@ -465,6 +539,12 @@ def build() -> dict:
         "internal": INTERNAL,
         "ask": {"shown": False},
     }
+
+    # ---- the deadline strip matches the gov.uk capture ----
+    gov = fx["6"]["key_values"]["quarterly_deadlines_2026_27"]
+    assert [x["label"] for x in bundle["d"]["deadlines"]] == [
+        dlabel(dt.datetime.strptime(gov[q].replace("By ", ""), "%d %B %Y").date()) for q in ("Q1", "Q2", "Q3", "Q4")
+    ], gov
 
     # ---- reconcile with the crawl's own tally ----
     assert len(rows) == tally["items_counted"], (len(rows), tally["items_counted"])

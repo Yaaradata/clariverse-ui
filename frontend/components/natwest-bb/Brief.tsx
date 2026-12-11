@@ -68,10 +68,14 @@ function NeedsYou() {
           </div>
           <h3>{PATTERNS.b.title}</h3>
           <p className="headfig">
-            <span className="mono">{s1.cards.b}</span>{" "}
-            {s1.cards.b === 1 ? "public review" : "public reviews"} describe
-            {s1.cards.b === 1 ? "s" : ""} a review, then a restriction, {when}
+            <span className="mono">{b.b.decisions.shown}</span> published
+            Financial Ombudsman Service decisions on a review, then a
+            restriction ({b.b.decisions.upheld} upheld)
           </p>
+          <div className="small">
+            Plus {s1.cards.b}{" "}
+            {s1.cards.b === 1 ? "public review" : "public reviews"} {when}
+          </div>
           <div className="small">
             Deadline-week contacts: {b.internal.b_weeks.at(-1)?.value} usual{" "}
             <span className="layer layer-internal layer-sm">
@@ -117,6 +121,7 @@ function TaxCard() {
             <Layer layer="public" />
           </div>
         </div>
+        <div className="xs muted">{d.source}</div>
         <ol className="dstrip" aria-label="Quarterly deadlines">
           {d.deadlines.map((x) => (
             <li key={x.date} className={x.highlight ? "hi" : undefined}>

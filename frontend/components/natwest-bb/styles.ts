@@ -38,6 +38,16 @@ export const BB_CSS = `
 .v3 .ratio .band{position:relative;height:14px;border-radius:7px;background:var(--track)}
 .v3 .ratio .band>span{position:absolute;top:0;bottom:0;border-radius:7px;background:repeating-linear-gradient(135deg,var(--grey),var(--grey) 5px,var(--mut) 5px,var(--mut) 10px)}
 .v3 .ratio .usual{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--text)}
+.v3 .stated{display:flex;flex-direction:column;gap:8px;border-left:4px solid var(--accent);padding:4px 0 4px 14px}
+.v3 .tscroll{overflow-x:auto}
+.v3 .dtable{width:100%;border-collapse:collapse;font-size:15px}
+.v3 .dtable th{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);padding:8px;text-align:left;border-bottom:1px solid var(--border2);font-weight:600}
+.v3 .dtable td{padding:10px 8px;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.4}
+.v3 .dtable .nowrap{white-space:nowrap}
+.v3 .oc{font-weight:700;white-space:nowrap}
+.v3 .oc.up{color:var(--accent-ink)}
+.v3 .oc.not{color:var(--sec)}
+@media (max-width:760px){.v3 .dtable,.v3 .dtable tbody{display:block;font-size:14px}.v3 .dtable thead{display:none}.v3 .dtable tr{display:flex;flex-wrap:wrap;gap:4px 12px;padding:10px 0;border-bottom:1px solid var(--border)}.v3 .dtable td{border:0;padding:0}.v3 .dtable td.sum{flex-basis:100%}}
 .v3 .wtable{width:100%;border-collapse:collapse;font-size:16px}
 .v3 .wtable th{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);padding:8px;text-align:center;border-bottom:1px solid var(--border2);font-weight:600}
 .v3 .wtable th:first-child,.v3 .wtable td:first-child{text-align:left}

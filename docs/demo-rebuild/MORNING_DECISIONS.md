@@ -1495,7 +1495,7 @@ Numbered from NW-D45: NW-D40 to NW-D44 were already used by Pass 2 (§8–11 and
   provider (HSBC) and says they have gone elsewhere. The first quote is a refusal the crawl tags as an application wait;
   quotes stay verbatim (one ends in "!", the customer's own words). Operations view and Walk me through are hidden. 2.6
   and 2.8 as the brief; Accept adds a row to 1.7 for the session.
-- **NW-D123 · Pattern B (Screen 3) on 1 review.** The crawl has no ombudsman decisions, so 3.3 "Published decisions" is
+- **NW-D123 · Pattern B (Screen 3) on 1 review.** (3.3 restored by NW-D129.) The crawl has no ombudsman decisions, so 3.3 "Published decisions" is
   removed and the scenario step "open one decision link" cannot be shown; "Built from" names only what returned items.
   The journey lights step 1 (review email the customer says never arrived) and step 3 (restricted) from the one
   Trustpilot review (1 Dec 2026); the other four steps are grey. 3.5 reads the §6 values as rising towards the deadline:
@@ -1515,6 +1515,15 @@ Numbered from NW-D45: NW-D40 to NW-D44 were already used by Pass 2 (§8–11 and
 - **NW-D128 · Quotes and removed brands.** Five Tyl praise reviews name Ulster Bank staff; none is quoted, and the check
   fails any removed brand on screen. Customer refs and names do not appear; quotes are two sentences or fewer, each with
   source and date.
+- **NW-D129 · Fixed documents added (11 Dec 2026).** Ranjith BK delivered brief 01 s.4 into Demos / V5 - Business
+  Banking / Data / fixed-documents. The posts and reviews file is unchanged (102 items, 94 business): Smart Money People
+  had 0 in the window, AccountingWeb and UK Business Forums blocked the crawler, so A 3, B 1, C 0, D 2 stand and
+  NW-D124, NW-D125 and NW-D127 stay. Added: 2.2 "What changed" on Pattern A, Mettle's onboarding page verbatim ("5 days
+  on average", high-volume notice; captured 7 and 11 Dec, unchanged) with its help centre's "around 72 hours"; 3.3
+  "Published decisions" on Pattern B, 8 of the 24 decisions delivered (3 upheld, 5 not upheld): those since Dec 2024
+  whose summary names a review, newest first; step 6 of the journey now cites them; card B's headline is that count;
+  card D's dates are checked against the gov.uk capture. Summaries are cut at the first ";" (redress is in the outcome
+  column). Ipsos survey, service incidents and Tyl terms have no panel in brief 02 and are not shown.
 - **IV-70 · IndusInd pulse V3: the HDFC V4 changes applied (user request, 2 Dec).** Source: the "LisN HDFC Bank demo
   review" session.
   - Karthik's 7 Oct review: Ask LisN pinned in the header with a white input; one "Public · live" tag per block.

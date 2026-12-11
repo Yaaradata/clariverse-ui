@@ -9,6 +9,17 @@ export type Quote = {
   job?: string;
 };
 
+export type Decision = {
+  ref: string;
+  date: string;
+  dateLabel: string;
+  upheld: boolean;
+  outcome: string;
+  summary: string;
+  url: string;
+  mettle: boolean;
+};
+
 export type Week = { id: string; label: string; full: boolean; count: number };
 
 export type Cell = {
@@ -101,13 +112,29 @@ export type Bundle = {
     named: { name: string; count: number }[];
     namedItems: number;
     left: number;
+    stated: {
+      days: number;
+      sentence: string;
+      notice: string;
+      page: string;
+      url: string;
+      faqSentence: string;
+      faqPage: string;
+      captured: string[];
+    };
   };
   b: {
     items: number;
     builtFrom: string[];
     quote: Quote;
     journey: { step: string; evidence: string | null }[];
-    decisions: number;
+    decisions: {
+      rows: Decision[];
+      shown: number;
+      upheld: number;
+      found: number;
+      foundUpheld: number;
+    };
   };
   d: {
     deadlines: { date: string; label: string; highlight?: boolean }[];
@@ -115,6 +142,7 @@ export type Bundle = {
     byDoor: Record<string, number>;
     quote: Quote | null;
     enough: boolean;
+    source: string;
   };
   register: RegisterRow[];
   internal: {

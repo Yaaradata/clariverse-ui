@@ -41,6 +41,24 @@ export function PatternA() {
         />
       </div>
 
+      <Panel title="What changed" layers={["public"]}>
+        <div className="stated">
+          <p className="sentence">
+            “{a.stated.sentence} {a.stated.notice}”
+          </p>
+          <div className="small muted">
+            <a href={a.stated.url} target="_blank" rel="noreferrer">
+              {a.stated.page}
+            </a>
+            , captured {a.stated.captured.join(" and again ")}, unchanged.
+          </div>
+          <div className="small">
+            Its help centre still says: “{a.stated.faqSentence}” (
+            {a.stated.faqPage}).
+          </div>
+        </div>
+      </Panel>
+
       <Panel
         title="Since when"
         layers={["public"]}
@@ -151,17 +169,18 @@ export function PatternA() {
   );
 }
 
-/** Screen 3: Pattern B, the case file. No ombudsman decisions in the crawl, so 3.3 is out (NW-D126). */
+/** Screen 3: Pattern B, the case file. 3.3 reads the published decisions delivered on 11 Dec (NW-D129). */
 export function PatternB() {
   const { b } = useBB();
   const p = b.b;
   const ia = b.internal;
+  const fos = p.decisions;
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
       <div>
         <Head
           title={PATTERNS.b.title}
-          builtFrom={`public reviews (${p.builtFrom.join(", ")}); (illustrative) review cohort file, contact summaries`}
+          builtFrom={`published Financial Ombudsman Service decisions; public reviews (${p.builtFrom.join(", ")}); (illustrative) review cohort file, contact summaries`}
         />
       </div>
 
@@ -182,8 +201,52 @@ export function PatternB() {
           ))}
         </ol>
         <div className="xs muted">
-          Lit steps come from one public review ({p.quote.source},{" "}
-          {p.quote.dateLabel}).
+          Steps 1 and 3 come from one public review ({p.quote.source},{" "}
+          {p.quote.dateLabel}); step 6 from the published decisions below.
+        </div>
+      </Panel>
+
+      <Panel
+        title="Published decisions"
+        layers={["public"]}
+        count={<Count n={fos.shown} what="decisions" />}
+      >
+        <div className="tscroll">
+          <table className="dtable">
+            <thead>
+              <tr>
+                <th>Reference</th>
+                <th>Decided</th>
+                <th>Outcome</th>
+                <th>What happened</th>
+              </tr>
+            </thead>
+            <tbody>
+              {fos.rows.map((r) => (
+                <tr key={r.ref}>
+                  <td className="mono nowrap">
+                    <a href={r.url} target="_blank" rel="noreferrer">
+                      {r.ref}
+                    </a>
+                  </td>
+                  <td className="mono nowrap">{r.dateLabel}</td>
+                  <td>
+                    <span className={r.upheld ? "oc up" : "oc not"}>
+                      {r.outcome}
+                    </span>
+                  </td>
+                  <td className="sum">{r.summary}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div className="xs muted">
+          Decisions on NatWest and Mettle business accounts where a review led
+          to a block or restriction, from the last 24 months. {fos.shown} of{" "}
+          {fos.found} decisions found ({fos.foundUpheld} upheld overall). Each
+          reference opens the decision on the Financial Ombudsman Service
+          website.
         </div>
       </Panel>
 

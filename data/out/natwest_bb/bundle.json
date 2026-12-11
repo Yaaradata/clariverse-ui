@@ -1,0 +1,1277 @@
+{
+ "meta": {
+  "product": "LiSN",
+  "headerLeft": "LiSN: Customer Signal Brief",
+  "maker": "by YaaraLabs",
+  "headerCentre": "NatWest Business Banking",
+  "dateLabel": "Mon 7 Dec 2026, 07:45 GMT",
+  "windowStart": "2026-11-07",
+  "windowEnd": "2026-12-07",
+  "banner": "Public voice is real, collected 7 November to 7 December 2026. Internal figures are illustrative ratios until discovery. Not NatWest internal data.",
+  "footer": "LiSN recommends. People decide. It does not contact customers, execute or authorise.",
+  "periods": [
+   {
+    "id": "7d",
+    "label": "Last 7 days"
+   },
+   {
+    "id": "full",
+    "label": "Full window (7 Nov to 7 Dec)"
+   }
+  ],
+  "defaultPeriod": "full",
+  "items": 94,
+  "itemsAll": 102,
+  "bySource": {
+   "Trustpilot": 57,
+   "Google Play": 16,
+   "App Store": 10,
+   "Reddit": 8,
+   "X": 3
+  },
+  "ownersNote": "(replace with yours)",
+  "thisWeek": "1 Dec to 7 Dec",
+  "prevWeeks": "10 Nov to 30 Nov"
+ },
+ "doors": [
+  {
+   "id": "natwest",
+   "label": "NatWest business account and app",
+   "long": "NatWest business account and app"
+  },
+  {
+   "id": "mettle",
+   "label": "Mettle",
+   "long": "Mettle"
+  },
+  {
+   "id": "tyl",
+   "label": "Tyl",
+   "long": "Tyl"
+  },
+  {
+   "id": "freeagent",
+   "label": "FreeAgent",
+   "long": "FreeAgent"
+  },
+  {
+   "id": "service",
+   "label": "Service",
+   "long": "Service (phone, chat, branch, relationship manager)"
+  }
+ ],
+ "jobs": [
+  {
+   "id": "open",
+   "label": "Open an account"
+  },
+  {
+   "id": "paid",
+   "label": "Get paid"
+  },
+  {
+   "id": "pay",
+   "label": "Pay and move money"
+  },
+  {
+   "id": "compliant",
+   "label": "Stay compliant (tax and reviews)"
+  },
+  {
+   "id": "help",
+   "label": "Get help"
+  }
+ ],
+ "owners": [
+  "Onboarding lead",
+  "Customer due diligence lead",
+  "Tyl operations lead",
+  "Digital lead",
+  "Service lead",
+  "Business Banking product lead"
+ ],
+ "weeks": [
+  {
+   "id": "w1",
+   "label": "7 Nov to 9 Nov",
+   "full": false
+  },
+  {
+   "id": "w2",
+   "label": "10 Nov to 16 Nov",
+   "full": true
+  },
+  {
+   "id": "w3",
+   "label": "17 Nov to 23 Nov",
+   "full": true
+  },
+  {
+   "id": "w4",
+   "label": "24 Nov to 30 Nov",
+   "full": true
+  },
+  {
+   "id": "w5",
+   "label": "1 Dec to 7 Dec",
+   "full": true
+  }
+ ],
+ "periods": {
+  "full": {
+   "items": 94,
+   "grid": [
+    {
+     "job": "open",
+     "label": "Open an account",
+     "cells": [
+      {
+       "door": "natwest",
+       "items": 2,
+       "negative": 1,
+       "state": "quiet",
+       "public": true,
+       "internal": false,
+       "topTheme": "application wait",
+       "topThemeCount": 2,
+       "pattern": null
+      },
+      {
+       "door": "mettle",
+       "items": 7,
+       "negative": 2,
+       "state": "quiet",
+       "public": true,
+       "internal": true,
+       "topTheme": "application wait",
+       "topThemeCount": 4,
+       "pattern": "a"
+      },
+      {
+       "door": "tyl",
+       "items": 0,
+       "negative": 0,
+       "state": "quiet",
+       "public": false,
+       "internal": false,
+       "topTheme": "",
+       "topThemeCount": 0,
+       "pattern": null
+      },
+      {
+       "door": "freeagent",
+       "items": 0,
+       "negative": 0,
+       "state": "quiet",
+       "public": false,
+       "internal": false,
+       "topTheme": "",
+       "topThemeCount": 0,
+       "pattern": null
+      },
+      {
+       "door": "service",
+       "items": 0,
+       "negative": 0,
+       "state": "quiet",
+       "public": false,
+       "internal": false,
+       "topTheme": "",
+       "topThemeCount": 0,
+       "pattern": null
+      }
+     ]
+    },
+    {
+     "job": "paid",
+     "label": "Get paid",
+     "cells": [
+      {
+       "door": "natwest",
+       "items": 1,
+       "negative": 0,
+       "state": "quiet",
+       "public": true,
+       "internal": false,
+       "topTheme": "recommendation",
+       "topThemeCount": 1,
+       "pattern": null
+      },
+      {
+       "door": "mettle",
+       "items": 5,
+       "negative": 2,
+       "state": "building",
+       "public": true,
+       "internal": false,
+       "topTheme": "easy to use",
+       "topThemeCount": 3,
+       "pattern": null
+      },
+      {
+       "door": "tyl",
+       "items": 7,
+       "negative": 0,
+       "state": "good",
+       "public": true,
+       "internal": false,
+       "topTheme": "helpful support",
+       "topThemeCount": 5,
+       "pattern": null
+      },
+      {
+       "door": "freeagent",
+       "items": 1,
+       "negative": 0,
+       "state": "quiet",
+       "public": true,
+       "internal": false,
+       "topTheme": "easy to use",
+       "topThemeCount": 1,
+       "pattern": null
+      },
+      {
+       "door": "service",
+       "items": 0,
+       "negative": 0,
+       "state": "quiet",
+       "public": false,
+       "internal": false,
+       "topTheme": "",
+       "topThemeCount": 0,
+       "pattern": null
+      }
+     ]
+    },
+    {
+     "job": "pay",
+     "label": "Pay and move money",
+     "cells": [
+      {
+       "door": "natwest",
+       "items": 5,
+       "negative": 2,
+       "state": "building",
+       "public": true,
+       "internal": false,
+       "topTheme": "app outage",
+       "topThemeCount": 1,
+       "pattern": null
+      },
+      {
+       "door": "mettle",
+       "items": 10,
+       "negative": 3,
+       "state": "building",
+       "public": true,
+       "internal": false,
+       "topTheme": "easy to use",
+       "topThemeCount": 4,
+       "pattern": null
+      },
+      {
+       "door": "tyl",
+       "items": 0,
+       "negative": 0,
+       "state": "quiet",
+       "public": false,
+       "internal": false,
+       "topTheme": "",
+       "topThemeCount": 0,
+       "pattern": null
+      },
+      {
+       "door": "freeagent",
+       "items": 0,
+       "negative": 0,
+       "state": "quiet",
+       "public": false,
+       "internal": false,
+       "topTheme": "",
+       "topThemeCount": 0,
+       "pattern": null
+      },
+      {
+       "door": "service",
+       "items": 0,
+       "negative": 0,
+       "state": "quiet",
+       "public": false,
+       "internal": false,
+       "topTheme": "",
+       "topThemeCount": 0,
+       "pattern": null
+      }
+     ]
+    },
+    {
+     "job": "compliant",
+     "label": "Stay compliant (tax and reviews)",
+     "cells": [
+      {
+       "door": "natwest",
+       "items": 2,
+       "negative": 1,
+       "state": "quiet",
+       "public": true,
+       "internal": true,
+       "topTheme": "account restricted or closed",
+       "topThemeCount": 1,
+       "pattern": "b"
+      },
+      {
+       "door": "mettle",
+       "items": 4,
+       "negative": 0,
+       "state": "quiet",
+       "public": true,
+       "internal": false,
+       "topTheme": "general praise",
+       "topThemeCount": 2,
+       "pattern": null
+      },
+      {
+       "door": "tyl",
+       "items": 0,
+       "negative": 0,
+       "state": "quiet",
+       "public": false,
+       "internal": false,
+       "topTheme": "",
+       "topThemeCount": 0,
+       "pattern": null
+      },
+      {
+       "door": "freeagent",
+       "items": 29,
+       "negative": 3,
+       "state": "good",
+       "public": true,
+       "internal": false,
+       "topTheme": "easy to use",
+       "topThemeCount": 12,
+       "pattern": "d"
+      },
+      {
+       "door": "service",
+       "items": 0,
+       "negative": 0,
+       "state": "quiet",
+       "public": false,
+       "internal": false,
+       "topTheme": "",
+       "topThemeCount": 0,
+       "pattern": null
+      }
+     ]
+    },
+    {
+     "job": "help",
+     "label": "Get help",
+     "cells": [
+      {
+       "door": "natwest",
+       "items": 1,
+       "negative": 0,
+       "state": "quiet",
+       "public": true,
+       "internal": false,
+       "topTheme": "login problems",
+       "topThemeCount": 1,
+       "pattern": null
+      },
+      {
+       "door": "mettle",
+       "items": 5,
+       "negative": 0,
+       "state": "good",
+       "public": true,
+       "internal": false,
+       "topTheme": "fraud handling",
+       "topThemeCount": 5,
+       "pattern": null
+      },
+      {
+       "door": "tyl",
+       "items": 0,
+       "negative": 0,
+       "state": "quiet",
+       "public": false,
+       "internal": false,
+       "topTheme": "",
+       "topThemeCount": 0,
+       "pattern": null
+      },
+      {
+       "door": "freeagent",
+       "items": 11,
+       "negative": 1,
+       "state": "good",
+       "public": true,
+       "internal": false,
+       "topTheme": "helpful support",
+       "topThemeCount": 9,
+       "pattern": null
+      },
+      {
+       "door": "service",
+       "items": 3,
+       "negative": 2,
+       "state": "quiet",
+       "public": true,
+       "internal": false,
+       "topTheme": "poor service",
+       "topThemeCount": 2,
+       "pattern": null
+      }
+     ]
+    }
+   ],
+   "voice": [
+    {
+     "door": "natwest",
+     "items": 11,
+     "toned": 8,
+     "negative": 4,
+     "negReplyBase": 2,
+     "negReplied": 0,
+     "topTheme": "application wait",
+     "topThemeCount": 2
+    },
+    {
+     "door": "mettle",
+     "items": 31,
+     "toned": 31,
+     "negative": 7,
+     "negReplyBase": 4,
+     "negReplied": 3,
+     "topTheme": "easy to use",
+     "topThemeCount": 8
+    },
+    {
+     "door": "tyl",
+     "items": 7,
+     "toned": 7,
+     "negative": 0,
+     "negReplyBase": 0,
+     "negReplied": 0,
+     "topTheme": "helpful support",
+     "topThemeCount": 5
+    },
+    {
+     "door": "freeagent",
+     "items": 42,
+     "toned": 42,
+     "negative": 5,
+     "negReplyBase": 3,
+     "negReplied": 3,
+     "topTheme": "easy to use",
+     "topThemeCount": 14
+    },
+    {
+     "door": "service",
+     "items": 3,
+     "toned": 3,
+     "negative": 2,
+     "negReplyBase": 2,
+     "negReplied": 0,
+     "topTheme": "poor service",
+     "topThemeCount": 2
+    }
+   ],
+   "busiest": {
+    "label": "17 Nov to 23 Nov",
+    "count": 26,
+    "of": 84
+   },
+   "stable": {
+    "theme": "easy to use",
+    "count": 23,
+    "positive": 62,
+    "door": "FreeAgent",
+    "doorCount": 14
+   },
+   "cards": {
+    "a": 3,
+    "b": 1,
+    "d": 2
+   }
+  },
+  "7d": {
+   "items": 20,
+   "grid": [
+    {
+     "job": "open",
+     "label": "Open an account",
+     "cells": [
+      {
+       "door": "natwest",
+       "items": 1,
+       "negative": 0,
+       "state": "quiet",
+       "public": true,
+       "internal": false,
+       "topTheme": "application wait",
+       "topThemeCount": 1,
+       "pattern": null
+      },
+      {
+       "door": "mettle",
+       "items": 3,
+       "negative": 0,
+       "state": "quiet",
+       "public": true,
+       "internal": true,
+       "topTheme": "application wait",
+       "topThemeCount": 2,
+       "pattern": "a"
+      },
+      {
+       "door": "tyl",
+       "items": 0,
+       "negative": 0,
+       "state": "quiet",
+       "public": false,
+       "internal": false,
+       "topTheme": "",
+       "topThemeCount": 0,
+       "pattern": null
+      },
+      {
+       "door": "freeagent",
+       "items": 0,
+       "negative": 0,
+       "state": "quiet",
+       "public": false,
+       "internal": false,
+       "topTheme": "",
+       "topThemeCount": 0,
+       "pattern": null
+      },
+      {
+       "door": "service",
+       "items": 0,
+       "negative": 0,
+       "state": "quiet",
+       "public": false,
+       "internal": false,
+       "topTheme": "",
+       "topThemeCount": 0,
+       "pattern": null
+      }
+     ]
+    },
+    {
+     "job": "paid",
+     "label": "Get paid",
+     "cells": [
+      {
+       "door": "natwest",
+       "items": 1,
+       "negative": 0,
+       "state": "quiet",
+       "public": true,
+       "internal": false,
+       "topTheme": "recommendation",
+       "topThemeCount": 1,
+       "pattern": null
+      },
+      {
+       "door": "mettle",
+       "items": 1,
+       "negative": 1,
+       "state": "quiet",
+       "public": true,
+       "internal": false,
+       "topTheme": "account restricted or closed",
+       "topThemeCount": 1,
+       "pattern": null
+      },
+      {
+       "door": "tyl",
+       "items": 0,
+       "negative": 0,
+       "state": "quiet",
+       "public": false,
+       "internal": false,
+       "topTheme": "",
+       "topThemeCount": 0,
+       "pattern": null
+      },
+      {
+       "door": "freeagent",
+       "items": 0,
+       "negative": 0,
+       "state": "quiet",
+       "public": false,
+       "internal": false,
+       "topTheme": "",
+       "topThemeCount": 0,
+       "pattern": null
+      },
+      {
+       "door": "service",
+       "items": 0,
+       "negative": 0,
+       "state": "quiet",
+       "public": false,
+       "internal": false,
+       "topTheme": "",
+       "topThemeCount": 0,
+       "pattern": null
+      }
+     ]
+    },
+    {
+     "job": "pay",
+     "label": "Pay and move money",
+     "cells": [
+      {
+       "door": "natwest",
+       "items": 1,
+       "negative": 0,
+       "state": "quiet",
+       "public": true,
+       "internal": false,
+       "topTheme": "app outage",
+       "topThemeCount": 1,
+       "pattern": null
+      },
+      {
+       "door": "mettle",
+       "items": 1,
+       "negative": 1,
+       "state": "quiet",
+       "public": true,
+       "internal": false,
+       "topTheme": "payment or card not working",
+       "topThemeCount": 1,
+       "pattern": null
+      },
+      {
+       "door": "tyl",
+       "items": 0,
+       "negative": 0,
+       "state": "quiet",
+       "public": false,
+       "internal": false,
+       "topTheme": "",
+       "topThemeCount": 0,
+       "pattern": null
+      },
+      {
+       "door": "freeagent",
+       "items": 0,
+       "negative": 0,
+       "state": "quiet",
+       "public": false,
+       "internal": false,
+       "topTheme": "",
+       "topThemeCount": 0,
+       "pattern": null
+      },
+      {
+       "door": "service",
+       "items": 0,
+       "negative": 0,
+       "state": "quiet",
+       "public": false,
+       "internal": false,
+       "topTheme": "",
+       "topThemeCount": 0,
+       "pattern": null
+      }
+     ]
+    },
+    {
+     "job": "compliant",
+     "label": "Stay compliant (tax and reviews)",
+     "cells": [
+      {
+       "door": "natwest",
+       "items": 1,
+       "negative": 1,
+       "state": "quiet",
+       "public": true,
+       "internal": true,
+       "topTheme": "account restricted or closed",
+       "topThemeCount": 1,
+       "pattern": "b"
+      },
+      {
+       "door": "mettle",
+       "items": 1,
+       "negative": 0,
+       "state": "quiet",
+       "public": true,
+       "internal": false,
+       "topTheme": "feature request: statement export",
+       "topThemeCount": 1,
+       "pattern": null
+      },
+      {
+       "door": "tyl",
+       "items": 0,
+       "negative": 0,
+       "state": "quiet",
+       "public": false,
+       "internal": false,
+       "topTheme": "",
+       "topThemeCount": 0,
+       "pattern": null
+      },
+      {
+       "door": "freeagent",
+       "items": 7,
+       "negative": 1,
+       "state": "good",
+       "public": true,
+       "internal": false,
+       "topTheme": "easy to use",
+       "topThemeCount": 5,
+       "pattern": "d"
+      },
+      {
+       "door": "service",
+       "items": 0,
+       "negative": 0,
+       "state": "quiet",
+       "public": false,
+       "internal": false,
+       "topTheme": "",
+       "topThemeCount": 0,
+       "pattern": null
+      }
+     ]
+    },
+    {
+     "job": "help",
+     "label": "Get help",
+     "cells": [
+      {
+       "door": "natwest",
+       "items": 0,
+       "negative": 0,
+       "state": "quiet",
+       "public": false,
+       "internal": false,
+       "topTheme": "",
+       "topThemeCount": 0,
+       "pattern": null
+      },
+      {
+       "door": "mettle",
+       "items": 0,
+       "negative": 0,
+       "state": "quiet",
+       "public": false,
+       "internal": false,
+       "topTheme": "",
+       "topThemeCount": 0,
+       "pattern": null
+      },
+      {
+       "door": "tyl",
+       "items": 0,
+       "negative": 0,
+       "state": "quiet",
+       "public": false,
+       "internal": false,
+       "topTheme": "",
+       "topThemeCount": 0,
+       "pattern": null
+      },
+      {
+       "door": "freeagent",
+       "items": 2,
+       "negative": 0,
+       "state": "quiet",
+       "public": true,
+       "internal": false,
+       "topTheme": "helpful support",
+       "topThemeCount": 2,
+       "pattern": null
+      },
+      {
+       "door": "service",
+       "items": 1,
+       "negative": 1,
+       "state": "quiet",
+       "public": true,
+       "internal": false,
+       "topTheme": "poor service",
+       "topThemeCount": 1,
+       "pattern": null
+      }
+     ]
+    }
+   ],
+   "voice": [
+    {
+     "door": "natwest",
+     "items": 4,
+     "toned": 2,
+     "negative": 1,
+     "negReplyBase": 1,
+     "negReplied": 0,
+     "topTheme": "account restricted or closed",
+     "topThemeCount": 1
+    },
+    {
+     "door": "mettle",
+     "items": 6,
+     "toned": 6,
+     "negative": 2,
+     "negReplyBase": 1,
+     "negReplied": 1,
+     "topTheme": "application wait",
+     "topThemeCount": 2
+    },
+    {
+     "door": "tyl",
+     "items": 0,
+     "toned": 0,
+     "negative": 0,
+     "negReplyBase": 0,
+     "negReplied": 0,
+     "topTheme": "",
+     "topThemeCount": 0
+    },
+    {
+     "door": "freeagent",
+     "items": 9,
+     "toned": 9,
+     "negative": 1,
+     "negReplyBase": 0,
+     "negReplied": 0,
+     "topTheme": "easy to use",
+     "topThemeCount": 5
+    },
+    {
+     "door": "service",
+     "items": 1,
+     "toned": 1,
+     "negative": 1,
+     "negReplyBase": 1,
+     "negReplied": 0,
+     "topTheme": "poor service",
+     "topThemeCount": 1
+    }
+   ],
+   "busiest": null,
+   "stable": {
+    "theme": "easy to use",
+    "count": 5,
+    "positive": 8,
+    "door": "FreeAgent",
+    "doorCount": 5
+   },
+   "cards": {
+    "a": 1,
+    "b": 1,
+    "d": 1
+   }
+  }
+ },
+ "a": {
+  "items": 3,
+  "itemsPositive": 1,
+  "positiveQuote": {
+   "text": "It took about 4/5 days to be approved.",
+   "source": "Reddit",
+   "date": "2026-12-06",
+   "dateLabel": "6 Dec 2026",
+   "url": "https://www.reddit.com/r/smallbusinessuk/comments/1yek3is/does_mettle_accept_a_new_ltd_not_trading_yet/19tqe5vixue83/"
+  },
+  "builtFrom": [
+   "App Store",
+   "Reddit",
+   "Trustpilot"
+  ],
+  "weekly": [
+   {
+    "id": "w1",
+    "label": "7 Nov to 9 Nov",
+    "full": false,
+    "count": 0
+   },
+   {
+    "id": "w2",
+    "label": "10 Nov to 16 Nov",
+    "full": true,
+    "count": 2
+   },
+   {
+    "id": "w3",
+    "label": "17 Nov to 23 Nov",
+    "full": true,
+    "count": 0
+   },
+   {
+    "id": "w4",
+    "label": "24 Nov to 30 Nov",
+    "full": true,
+    "count": 0
+   },
+   {
+    "id": "w5",
+    "label": "1 Dec to 7 Dec",
+    "full": true,
+    "count": 1
+   }
+  ],
+  "rising": {
+   "this": 1,
+   "prevAvg": 0.7,
+   "rising": true
+  },
+  "quotes": [
+   {
+    "text": "Applied for an account, refused and given 0 information as to why - it's not this, it's not that meaning 'we just don't like you' which is ridiculous and pathetic!",
+    "source": "Trustpilot",
+    "date": "2026-11-11",
+    "dateLabel": "11 Nov 2026",
+    "url": "https://www.trustpilot.com/reviews/6af4739224b320154562fe31"
+   },
+   {
+    "text": "They kept asking me the same questions repeatedly without making any progress.",
+    "source": "App Store",
+    "date": "2026-11-15",
+    "dateLabel": "15 Nov 2026",
+    "url": "https://apps.apple.com/gb/app/mettle-business-bank-account/id1411976870"
+   },
+   {
+    "text": "However after 2 days they asked for proof of trading, explaining what the business does and who the customers are and how I came to the yearly turnover figure.",
+    "source": "Reddit",
+    "date": "2026-12-06",
+    "dateLabel": "6 Dec 2026",
+    "url": "https://www.reddit.com/r/smallbusinessuk/comments/1yek3is/does_mettle_accept_a_new_ltd_not_trading_yet/"
+   }
+  ],
+  "named": [
+   {
+    "name": "HSBC",
+    "count": 1
+   }
+  ],
+  "namedItems": 1,
+  "left": 1,
+  "stated": {
+   "days": 5,
+   "sentence": "Currently it takes 5 days on average for applications to be reviewed.",
+   "notice": "We're currently receiving a high number of account applications, so it might take us longer than usual to review yours.",
+   "page": "Mettle, “Onboarding times” page",
+   "url": "https://www.mettle.co.uk/onboarding/",
+   "faqSentence": "It takes us around 72 hours for us to review your application.",
+   "faqPage": "Mettle help centre, “How long does it take until applications are reviewed?”",
+   "captured": [
+    "7 Dec 2026",
+    "11 Dec 2026"
+   ]
+  }
+ },
+ "b": {
+  "items": 1,
+  "builtFrom": [
+   "Trustpilot"
+  ],
+  "quote": {
+   "text": "tried to login through the app and it said the account was restricted because an email (that I never received) asking for details review was not done, but that I could access the account through the desktop.",
+   "source": "Trustpilot",
+   "date": "2026-12-01",
+   "dateLabel": "1 Dec 2026",
+   "url": "https://www.trustpilot.com/reviews/6b0e9e19f6650a8b42f0ce06",
+   "job": "Stay compliant (tax and reviews)"
+  },
+  "journey": [
+   {
+    "step": "Letter or prompt sent",
+    "evidence": "An email asking for a details review, which the customer says never arrived."
+   },
+   {
+    "step": "Deadline",
+    "evidence": null
+   },
+   {
+    "step": "Account restricted",
+    "evidence": "The app said the account was restricted because the review was not done."
+   },
+   {
+    "step": "Customer contacts the bank",
+    "evidence": null
+   },
+   {
+    "step": "Complaint",
+    "evidence": null
+   },
+   {
+    "step": "Ombudsman",
+    "evidence": "8 published decisions: 3 upheld, 5 not upheld."
+   }
+  ],
+  "decisions": {
+   "rows": [
+    {
+     "ref": "DRN-6655466",
+     "date": "2026-10-19",
+     "dateLabel": "19 Oct 2026",
+     "upheld": true,
+     "outcome": "Upheld",
+     "summary": "NatWest suspended a limited company's business account in July 2025 after an online review was not completed.",
+     "url": "https://www.financial-ombudsman.org.uk/decision/DRN-6655466.pdf",
+     "mettle": false
+    },
+    {
+     "ref": "DRN-6298092",
+     "date": "2026-09-23",
+     "dateLabel": "23 Sep 2026",
+     "upheld": false,
+     "outcome": "Not upheld",
+     "summary": "NatWest blocked a business's accounts after a large incoming payment and an attempted transfer to a supplier, pending an account review.",
+     "url": "https://www.financial-ombudsman.org.uk/decision/DRN-6298092.pdf",
+     "mettle": false
+    },
+    {
+     "ref": "DRN-6512451",
+     "date": "2026-08-20",
+     "dateLabel": "20 Aug 2026",
+     "upheld": false,
+     "outcome": "Not upheld",
+     "summary": "NatWest put a stop on a limited company's business current account (31 Mar - 10 Apr 2025) when a regulatory business profile review was not completed, and later closed its accounts and called in its Bounce Back Loan.",
+     "url": "https://www.financial-ombudsman.org.uk/decision/DRN-6512451.pdf",
+     "mettle": false
+    },
+    {
+     "ref": "DRN-6088595",
+     "date": "2026-01-19",
+     "dateLabel": "19 Jan 2026",
+     "upheld": false,
+     "outcome": "Not upheld",
+     "summary": "NatWest suspended a company's account access for two days in April 2025 after business review letters.",
+     "url": "https://www.financial-ombudsman.org.uk/decision/DRN-6088595.pdf",
+     "mettle": false
+    },
+    {
+     "ref": "DRN-5975114",
+     "date": "2025-11-25",
+     "dateLabel": "25 Nov 2025",
+     "upheld": true,
+     "outcome": "Upheld",
+     "summary": "NatWest froze a property partnership's account twice in 2022 during a third-party review.",
+     "url": "https://www.financial-ombudsman.org.uk/decision/DRN-5975114.pdf",
+     "mettle": false
+    },
+    {
+     "ref": "DRN-5811223",
+     "date": "2025-10-01",
+     "dateLabel": "1 Oct 2025",
+     "upheld": true,
+     "outcome": "Upheld",
+     "summary": "Mettle kept restrictions on a limited company's account after a review that began around January 2025.",
+     "url": "https://www.financial-ombudsman.org.uk/decision/DRN-5811223.pdf",
+     "mettle": true
+    },
+    {
+     "ref": "DRN-5171830",
+     "date": "2025-06-25",
+     "dateLabel": "25 Jun 2025",
+     "upheld": false,
+     "outcome": "Not upheld",
+     "summary": "NatWest blocked and then closed a company's business account after a review from January 2024 requesting further information.",
+     "url": "https://www.financial-ombudsman.org.uk/decision/DRN-5171830.pdf",
+     "mettle": false
+    },
+    {
+     "ref": "DRN-5114402",
+     "date": "2025-03-20",
+     "dateLabel": "20 Mar 2025",
+     "upheld": false,
+     "outcome": "Not upheld",
+     "summary": "NatWest blocked a limited company's account at times during a 2024 review while requesting information.",
+     "url": "https://www.financial-ombudsman.org.uk/decision/DRN-5114402.pdf",
+     "mettle": false
+    }
+   ],
+   "shown": 8,
+   "upheld": 3,
+   "found": 24,
+   "foundUpheld": 4
+  }
+ },
+ "d": {
+  "deadlines": [
+   {
+    "date": "2026-08-07",
+    "label": "7 Aug 2026"
+   },
+   {
+    "date": "2026-11-07",
+    "label": "7 Nov 2026"
+   },
+   {
+    "date": "2027-02-07",
+    "label": "7 Feb 2027",
+    "highlight": true
+   },
+   {
+    "date": "2027-05-07",
+    "label": "7 May 2027"
+   }
+  ],
+  "items": 2,
+  "byDoor": {
+   "FreeAgent": 2
+  },
+  "quote": {
+   "text": "Up until now I have just sent totals into HMRC but with the MTD thresholds I have had to adopt a digital platform.",
+   "source": "Reddit",
+   "date": "2026-11-23",
+   "dateLabel": "23 Nov 2026",
+   "url": "https://www.reddit.com/r/ContractorUK/comments/1y3p2k1/question_about_recording_pension_contributions_in/"
+  },
+  "enough": false,
+  "source": "Dates from gov.uk, Making Tax Digital for Income Tax, captured 7 Dec 2026"
+ },
+ "c": {
+  "items": 0,
+  "shown": false
+ },
+ "featureTop": {
+  "theme": "feature request: auto VAT pot",
+  "items": 1,
+  "shown": false
+ },
+ "register": [
+  {
+   "id": "a",
+   "title": "Mettle applicants are waiting",
+   "job": "open",
+   "door": "mettle",
+   "weekly": [
+    0,
+    2,
+    0,
+    0,
+    1
+   ],
+   "since": "11 Nov 2026",
+   "status": "Needs you",
+   "owner": "Onboarding lead",
+   "layer": "public",
+   "items": 3,
+   "href": "/signal-brief-bb/pattern/a"
+  },
+  {
+   "id": "b",
+   "title": "A business profile review ends with an account restricted",
+   "job": "compliant",
+   "door": "natwest",
+   "weekly": [
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "since": "1 Dec 2026",
+   "status": "Needs you",
+   "owner": "Customer due diligence lead",
+   "layer": "both",
+   "items": 1,
+   "href": "/signal-brief-bb/pattern/b"
+  },
+  {
+   "id": "d",
+   "title": "Tax deadline 7 February: what to watch",
+   "job": "compliant",
+   "door": "freeagent",
+   "weekly": [
+    0,
+    0,
+    1,
+    0,
+    1
+   ],
+   "since": "23 Nov 2026",
+   "status": "Watching",
+   "owner": "Service lead",
+   "layer": "public",
+   "items": 2,
+   "href": "/signal-brief-bb#tax"
+  },
+  {
+   "id": "good",
+   "title": "FreeAgent customers say it is easy to use",
+   "job": null,
+   "door": "freeagent",
+   "weekly": [
+    0,
+    3,
+    4,
+    2,
+    5
+   ],
+   "since": "10 Nov 2026",
+   "status": "Good news",
+   "owner": "Business Banking product lead",
+   "layer": "public",
+   "items": 14,
+   "href": null,
+   "recommendation": "Tell the FreeAgent product team which features the praise names, so they stay in the next release?",
+   "watch": "“easy to use” stays the most common praise each week."
+  }
+ ],
+ "internal": {
+  "a_contacts": {
+   "label": "“Where is my application” contacts",
+   "value": "1.6 times usual",
+   "ratio": 1.6
+  },
+  "a_switch": {
+   "label": "Applicants waiting over 10 days who then open another NatWest Group business account",
+   "value": "between 1 in 20 and 1 in 10",
+   "lo": 0.05,
+   "hi": 0.1
+  },
+  "b_weeks": [
+   {
+    "label": "4 weeks before",
+    "value": "1.1x",
+    "ratio": 1.1
+   },
+   {
+    "label": "3 weeks before",
+    "value": "1.3x",
+    "ratio": 1.3
+   },
+   {
+    "label": "2 weeks before",
+    "value": "1.9x",
+    "ratio": 1.9
+   },
+   {
+    "label": "Deadline week",
+    "value": "2.4x",
+    "ratio": 2.4
+   }
+  ],
+  "b_share": "about half",
+  "decisions": [
+   {
+    "decision": "Day-5 status message tested for applicants.",
+    "owner": "Onboarding lead",
+    "result": "Status contacts back within usual range two weeks later.",
+    "pattern": "a"
+   },
+   {
+    "decision": "Two review-form questions reworded.",
+    "owner": "Customer due diligence lead",
+    "result": "Reports at the next deadline week.",
+    "pattern": "b"
+   }
+  ]
+ },
+ "ask": {
+  "shown": false
+ }
+}
