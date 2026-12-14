@@ -25,11 +25,7 @@ export const BASE = "/signal-brief-bb";
 
 const NAV: [string, string, ReactNode][] = [
   [BASE, "Business Banking brief", <Activity key="a" size={16} />],
-  [
-    `${BASE}/pattern/a`,
-    "Mettle applicants waiting",
-    <Clock key="c" size={16} />,
-  ],
+  [`${BASE}/pattern/m`, "Outgrowing Mettle", <Clock key="c" size={16} />],
   [
     `${BASE}/pattern/b`,
     "Profile review, then restricted",

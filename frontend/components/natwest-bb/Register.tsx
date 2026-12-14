@@ -47,7 +47,7 @@ function Seg({
 }
 
 function rowCopy(r: RegisterRow) {
-  if (r.id === "a" || r.id === "b")
+  if (r.id === "m" || r.id === "b")
     return { question: PATTERNS[r.id].question, watch: PATTERNS[r.id].watch };
   if (r.id === "d")
     return {
@@ -57,7 +57,7 @@ function rowCopy(r: RegisterRow) {
   return { question: r.recommendation ?? "", watch: r.watch ?? "" };
 }
 
-/** Screen 5: the patterns register. Four rows: A, B, D and good news (change list 03 removed the feature row). */
+/** Screen 5: the patterns register. Four rows: M (doc 04), B, D and good news. */
 export function Register() {
   const { b, door } = useBB();
   const [fd, setFd] = useState<string | null>(null);
@@ -70,7 +70,10 @@ export function Register() {
     (r) =>
       (!fd || r.door === fd) &&
       (!fj || r.job === fj) &&
-      (!fl || r.layer === fl || r.layer === "both"),
+      (!fl ||
+        r.layer === fl ||
+        r.layer === "both" ||
+        (r.layer === "public+synthetic" && fl === "public")),
   );
   return (
     <div>
@@ -173,9 +176,12 @@ export function Register() {
                         {r.layer === "internal" ? null : (
                           <Layer layer="public" />
                         )}
-                        {r.layer === "public" ? null : (
+                        {r.layer === "internal" || r.layer === "both" ? (
                           <Layer layer="internal" />
-                        )}
+                        ) : null}
+                        {r.layer === "public+synthetic" ? (
+                          <Layer layer="synthetic" />
+                        ) : null}
                       </div>
                     </td>
                   </tr>

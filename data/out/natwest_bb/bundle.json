@@ -7,7 +7,7 @@
   "dateLabel": "Mon 7 Dec 2026, 07:45 GMT",
   "windowStart": "2026-11-07",
   "windowEnd": "2026-12-07",
-  "banner": "Public voice is real, collected 7 November to 7 December 2026. Internal figures are illustrative ratios until discovery. Not NatWest internal data.",
+  "banner": "Public voice is real, collected 7 November to 7 December 2026. Panels marked SYNTHETIC EXAMPLE show the shape of a view, not data. Not NatWest internal data.",
   "footer": "LiSN recommends. People decide. It does not contact customers, execute or authorise.",
   "periods": [
    {
@@ -156,12 +156,12 @@
        "door": "mettle",
        "items": 7,
        "negative": 2,
-       "state": "pattern",
+       "state": "quiet",
        "public": true,
        "internal": true,
        "topTheme": "application wait",
        "topThemeCount": 4,
-       "pattern": "a",
+       "pattern": null,
        "quotes": [
         {
          "text": "They kept asking me the same questions repeatedly without making any progress.",
@@ -245,12 +245,12 @@
        "door": "mettle",
        "items": 5,
        "negative": 2,
-       "state": "building",
+       "state": "pattern",
        "public": true,
        "internal": false,
        "topTheme": "easy to use",
        "topThemeCount": 3,
-       "pattern": null,
+       "pattern": "m",
        "quotes": [
         {
          "text": "The issue is that the only other business account I currently have is Mettle, which I'd rather not risk having frozen as well.",
@@ -364,12 +364,12 @@
        "door": "mettle",
        "items": 10,
        "negative": 3,
-       "state": "building",
+       "state": "pattern",
        "public": true,
        "internal": false,
        "topTheme": "easy to use",
        "topThemeCount": 4,
-       "pattern": null,
+       "pattern": "m",
        "quotes": [
         {
          "text": "They stopped my card despite its expiry date being 02/29 and sent me a new card. The old card no longer works and the new card doesn't work yet either.",
@@ -709,7 +709,8 @@
    "cards": {
     "a": 3,
     "b": 1,
-    "d": 2
+    "d": 2,
+    "m": 1
    }
   },
   "7d": {
@@ -743,12 +744,12 @@
        "door": "mettle",
        "items": 3,
        "negative": 0,
-       "state": "pattern",
+       "state": "quiet",
        "public": true,
        "internal": true,
        "topTheme": "application wait",
        "topThemeCount": 2,
-       "pattern": "a",
+       "pattern": null,
        "quotes": [
         {
          "text": "However after 2 days they asked for proof of trading, explaining what the business does and who the customers are and how I came to the yearly turnover figure.",
@@ -832,12 +833,12 @@
        "door": "mettle",
        "items": 1,
        "negative": 1,
-       "state": "quiet",
+       "state": "pattern",
        "public": true,
        "internal": false,
        "topTheme": "account restricted or closed",
        "topThemeCount": 1,
-       "pattern": null,
+       "pattern": "m",
        "quotes": [
         {
          "text": "The issue is that the only other business account I currently have is Mettle, which I'd rather not risk having frozen as well.",
@@ -914,12 +915,12 @@
        "door": "mettle",
        "items": 1,
        "negative": 1,
-       "state": "quiet",
+       "state": "pattern",
        "public": true,
        "internal": false,
        "topTheme": "payment or card not working",
        "topThemeCount": 1,
-       "pattern": null,
+       "pattern": "m",
        "quotes": [
         {
          "text": "They stopped my card despite its expiry date being 02/29 and sent me a new card. The old card no longer works and the new card doesn't work yet either.",
@@ -1210,7 +1211,8 @@
    "cards": {
     "a": 1,
     "b": 1,
-    "d": 1
+    "d": 1,
+    "m": 1
    }
   }
  },
@@ -1313,6 +1315,106 @@
    ],
    "rechecked": "14 Dec 2026"
   }
+ },
+ "m": {
+  "items": 1,
+  "builtFrom": [
+   "Reddit"
+  ],
+  "limits": [
+   {
+    "title": "Sole traders and limited companies with up to two owners; one owner has access",
+    "text": "Mettle is for sole traders and limited companies with up to two owners. Only one owner can access the account.",
+    "page": "NatWest, Mettle mobile account",
+    "url": "https://www.natwest.com/business/bank-accounts/mettle-mobile-account.html",
+    "captured": "2026-12-14",
+    "capturedLabel": "14 Dec 2026"
+   },
+   {
+    "title": "No outbound international payments",
+    "text": "We don’t currently offer outbound international payments",
+    "page": "Mettle help centre, “Can I send an international payment?”",
+    "url": "https://faqs.mettle.co.uk/en/articles/16296621-can-i-send-an-international-payment",
+    "captured": "2026-12-14",
+    "capturedLabel": "14 Dec 2026"
+   }
+  ],
+  "waits": {
+   "days": 5,
+   "faqHours": 72
+  },
+  "quotes": [
+   {
+    "text": "Hi all, I'm looking for advice or recommendations on business bank accounts that are suitable for receiving large international payments for my recently formed Ltd company.",
+    "source": "Reddit",
+    "date": "2026-12-06",
+    "dateLabel": "6 Dec 2026",
+    "url": "https://www.reddit.com/r/smallbusinessuk/comments/1yecxih/business_bank_account_suggestions_for_large_usd/"
+   }
+  ],
+  "named": [
+   {
+    "name": "Starling",
+    "count": 2
+   },
+   {
+    "name": "HSBC",
+    "count": 1
+   },
+   {
+    "name": "Monzo",
+    "count": 1
+   },
+   {
+    "name": "Wise",
+    "count": 1
+   }
+  ],
+  "signs": [
+   {
+    "label": "Asks about paying a supplier abroad",
+    "value": "about 1 in 20",
+    "share": 0.05
+   },
+   {
+    "label": "Starts taking card payments",
+    "value": "about 1 in 25",
+    "share": 0.04
+   },
+   {
+    "label": "Asks for a second account",
+    "value": "about 1 in 30",
+    "share": 0.03333333333333333
+   },
+   {
+    "label": "Changes from sole trader to limited company",
+    "value": "about 1 in 40",
+    "share": 0.025
+   },
+   {
+    "label": "Adds a third owner",
+    "value": "about 1 in 100",
+    "share": 0.01
+   }
+  ],
+  "next90": [
+   {
+    "label": "Move up to a NatWest business account",
+    "value": "about 1 in 10",
+    "share": 0.1
+   },
+   {
+    "label": "Stay, with activity falling away",
+    "value": "about 4 in 10",
+    "share": 0.4
+   },
+   {
+    "label": "Stay, unchanged",
+    "value": "about 5 in 10",
+    "share": 0.5
+   }
+  ],
+  "caption": "Synthetic example to show the shape of this view. Not Mettle or NatWest data. Replaced by measured figures in the test."
  },
  "b": {
   "items": 1,
@@ -1599,24 +1701,24 @@
  },
  "register": [
   {
-   "id": "a",
-   "title": "Mettle's two published waits disagree",
-   "job": "open",
+   "id": "m",
+   "title": "Outgrowing Mettle: move up, or move out?",
+   "job": "pay",
    "door": "mettle",
    "weekly": [
     0,
-    2,
+    0,
     0,
     0,
     1
    ],
-   "since": "11 Nov 2026",
+   "since": "6 Dec 2026",
    "until": "6 Dec 2026",
    "status": "Worth a look",
-   "owner": "Onboarding lead",
-   "layer": "public",
-   "items": 3,
-   "href": "/signal-brief-bb/pattern/a"
+   "owner": "Business Banking product lead",
+   "layer": "public+synthetic",
+   "items": 1,
+   "href": "/signal-brief-bb/pattern/m"
   },
   {
    "id": "b",
@@ -1717,12 +1819,6 @@
   ],
   "b_share": "about half",
   "decisions": [
-   {
-    "decision": "Day-5 status message tested for applicants.",
-    "owner": "Onboarding lead",
-    "result": "Status contacts back within usual range two weeks later.",
-    "pattern": "a"
-   },
    {
     "decision": "Two review-form questions reworded.",
     "owner": "Customer due diligence lead",

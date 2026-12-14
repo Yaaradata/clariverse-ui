@@ -68,6 +68,24 @@ export const BB_CSS = `
 .v3 .barline{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:10px;align-items:end}
 @media (max-width:1100px){.v3 .lookgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:760px){.v3 .lookgrid{grid-template-columns:1fr}.v3 .barline{grid-template-columns:1fr}}
+.v3 .layer-synthetic{color:#92400E;border:1.5px dashed #B45309;background:#FFFBEB;border-radius:6px;padding:1px 8px}
+.v3[data-theme=dark] .layer-synthetic{background:transparent;color:#FCD34D;border-color:#FCD34D}
+.v3 .synthcap{font-size:13px;color:#92400E;border-left:3px dashed #B45309;padding-left:10px}
+.v3[data-theme=dark] .synthcap{color:#FCD34D;border-color:#FCD34D}
+.v3 .mtable{display:flex;flex-direction:column;gap:10px}
+.v3 .mhead,.v3 .mrow{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) 120px;gap:12px;align-items:center}
+.v3 .mhead span:last-child{grid-column:2/4;font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+.v3 .mbar{height:10px;border-radius:999px;background:var(--track);overflow:hidden}
+.v3 .mbar i{display:block;height:100%;background:repeating-linear-gradient(45deg,#B45309 0 6px,#F59E0B 6px 12px)}
+.v3 .mval{font-weight:600;text-align:right}
+.v3 .stack{display:flex;height:40px;border-radius:10px;overflow:hidden;border:1.5px dashed #B45309}
+.v3 .stack .seg{display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:#1F2937}
+.v3 .seg.s0{background:#F59E0B}.v3 .seg.s1{background:#FCD34D}.v3 .seg.s2{background:#FEF3C7}
+.v3 .stackkey{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px}
+.v3 .stackkey i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px}
+.v3 .emptyframe{border:1.5px dashed var(--border2);border-radius:10px;min-height:72px;display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:13px}
+@media (max-width:760px){.v3 .mhead,.v3 .mrow{grid-template-columns:1fr 90px}.v3 .mrow .mbar{grid-column:1/-1;order:3}.v3 .mhead span:last-child{grid-column:1/-1}.v3 .lookgrid{grid-template-columns:1fr}}
+.v3 .lookgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
 .v3 .stated{display:flex;flex-direction:column;gap:8px;border-left:4px solid var(--accent);padding:4px 0 4px 14px}
 .v3 .tscroll{overflow-x:auto}
 .v3 .dtable{width:100%;border-collapse:collapse;font-size:15px}

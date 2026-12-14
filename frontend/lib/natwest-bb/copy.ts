@@ -1,6 +1,35 @@
 /** Fixed copy from brief 02 (7 Dec 2026), §3. Figures never live here: they come from the bundle. */
 
 export const PATTERNS = {
+  m: {
+    title: "Outgrowing Mettle: move up, or move out?",
+    short: "Outgrowing Mettle",
+    line: "Mettle is built for sole traders and companies with up to two owners. What happens when a business grows past it?",
+    door: "mettle",
+    job: "Pay and move money",
+    owner: "Business Banking product lead",
+    question:
+      "Offer a guided move to a NatWest business account at the moment a business reaches a limit, with its details carried across?",
+    watch: "Share who move up; fewer going quiet after reaching a limit.",
+    logged:
+      "Guided move to a NatWest business account offered when a business reaches a Mettle limit.",
+    twelve: [
+      {
+        title: "Mettle chat summaries",
+        body: "Which limits businesses ask about.",
+      },
+      {
+        title: "Mettle account activity, group-level",
+        body: "Who is going quiet.",
+      },
+      {
+        title: "NatWest business account openings by date",
+        body: "Who moved up.",
+      },
+    ],
+    twelveLine:
+      "Measuring who moved up needs one match between Mettle and NatWest records. It is the only join this test asks for. Runs in your environment. Read-only.",
+  },
   a: {
     title: "Mettle's own pages give applicants two different waits.",
     short: "Mettle applicants waiting",
@@ -62,6 +91,11 @@ export const STATE_NOTE: Record<string, string> = {
 export const LOOK_FIRST = {
   lead: "Pick one. It tells us where to point LiSN in the test.",
   tiles: [
+    {
+      id: "growing",
+      title: "Growing businesses",
+      line: "Who is ready to move up from Mettle.",
+    },
     {
       id: "applications",
       title: "Applications",

@@ -81,12 +81,6 @@ INTERNAL = {
     "b_share": "about half",
     "decisions": [
         {
-            "decision": "Day-5 status message tested for applicants.",
-            "owner": "Onboarding lead",
-            "result": "Status contacts back within usual range two weeks later.",
-            "pattern": "a",
-        },
-        {
             "decision": "Two review-form questions reworded.",
             "owner": "Customer due diligence lead",
             "result": "Reports at the next deadline week.",
@@ -221,7 +215,12 @@ def cell_state(items: list[dict]) -> str:
     return "quiet"
 
 
-PATTERN_CELL = {("open", "mettle"): "a", ("compliant", "natwest"): "b", ("compliant", "freeagent"): "d"}
+PATTERN_CELL = {
+    ("paid", "mettle"): "m",
+    ("pay", "mettle"): "m",
+    ("compliant", "natwest"): "b",
+    ("compliant", "freeagent"): "d",
+}
 INTERNAL_CELL = {("open", "mettle"), ("compliant", "natwest")}
 
 
@@ -240,7 +239,7 @@ def screen1(rows: list[dict], period: str) -> dict:
                     "door": did,
                     "items": len(items),
                     "negative": len(neg),
-                    "state": "pattern" if PATTERN_CELL.get((jid, did)) in ("a", "b") else cell_state(items),
+                    "state": "pattern" if PATTERN_CELL.get((jid, did)) in ("m", "b") else cell_state(items),
                     "public": len(items) > 0,
                     "internal": (jid, did) in INTERNAL_CELL,
                     "topTheme": t,
@@ -287,6 +286,7 @@ def screen1(rows: list[dict], period: str) -> dict:
     a = tally_items(rs, "A")
     b = tally_items(rs, "B")
     d = tally_items(rs, "D")
+    m = [r for r in rs if r["door"] == "Mettle" and LIMIT_RE.search(r["text"])]
     return {
         "items": len(rs),
         "grid": grid,
@@ -297,7 +297,7 @@ def screen1(rows: list[dict], period: str) -> dict:
             else None
         ),
         "stable": {"theme": pt, "count": pn, "positive": len(pos), "door": pdoor, "doorCount": pdn},
-        "cards": {"a": len(a), "b": len(b), "d": len(d)},
+        "cards": {"a": len(a), "b": len(b), "d": len(d), "m": len(m)},
     }
 
 
@@ -371,6 +371,52 @@ def fos_decisions() -> dict:
 
 # Change list 03 (14 Dec 2026): no SYNTHETIC panel anywhere. Card D's example, the feature row and the synthetic Ask
 # answers are gone; the Ask bar is hidden (it cannot answer brief 02's pre-loaded question).
+
+# Pattern M, "Outgrowing Mettle: move up, or move out?" (doc 04, Ranjith M, 14 Dec 2026). Replaces change 3 (the
+# Mettle waits row); the waits become one line inside M2. Every M2 tile is copied word for word from a page, with its
+# capture date; a limit not found on the pages is left out (doc 04 §5). Checked live on 14 Dec 2026: "one account per
+# person" is contradicted ("Up to five accounts can be opened per person"), and "NatWest products not available" has
+# no verbatim sentence, so both tiles are out.
+METTLE_LIMITS = [
+    {
+        "title": "Sole traders and limited companies with up to two owners; one owner has access",
+        "text": "Mettle is for sole traders and limited companies with up to two owners. Only one owner can access the account.",
+        "page": "NatWest, Mettle mobile account",
+        "url": "https://www.natwest.com/business/bank-accounts/mettle-mobile-account.html",
+        "fixed": "2",  # the 11 Dec capture holds the same sentence (who_it_is_for_verbatim)
+        "captured": "2026-12-14",
+    },
+    {
+        "title": "No outbound international payments",
+        "text": "We don’t currently offer outbound international payments",
+        "page": "Mettle help centre, “Can I send an international payment?”",
+        "url": "https://faqs.mettle.co.uk/en/articles/16296621-can-i-send-an-international-payment",
+        "captured": "2026-12-14",
+    },
+]
+# Doc 04 §5 M3: items where the theme is a Mettle limit (paying abroad, a second account, changing to a limited
+# company, adding an owner). Matched on the item text, Mettle door, business customers only.
+LIMIT_RE = re.compile(
+    r"international payment|paying abroad|pay(?:ing)? a supplier abroad|foreign currenc|\b(?:USD|EUR)\b|"
+    r"second (?:business )?account|incorporated as a Ltd|from sole trader to (?:a )?limited|add(?:ing)? an? (?:owner|director)",
+    re.I,
+)
+# Doc 04 §6: the only synthetic values allowed, shares only, word for word.
+M_SYNTH_CAPTION = (
+    "Synthetic example to show the shape of this view. Not Mettle or NatWest data. Replaced by measured figures in the test."
+)
+M_SIGNS = [
+    {"label": "Asks about paying a supplier abroad", "value": "about 1 in 20", "share": 1 / 20},
+    {"label": "Starts taking card payments", "value": "about 1 in 25", "share": 1 / 25},
+    {"label": "Asks for a second account", "value": "about 1 in 30", "share": 1 / 30},
+    {"label": "Changes from sole trader to limited company", "value": "about 1 in 40", "share": 1 / 40},
+    {"label": "Adds a third owner", "value": "about 1 in 100", "share": 1 / 100},
+]
+M_NEXT90 = [
+    {"label": "Move up to a NatWest business account", "value": "about 1 in 10", "share": 0.1},
+    {"label": "Stay, with activity falling away", "value": "about 4 in 10", "share": 0.4},
+    {"label": "Stay, unchanged", "value": "about 5 in 10", "share": 0.5},
+]
 
 # Mettle's two pages, opened again live on the day of the change list (change 12): both still read as captured.
 METTLE_LIVE_RECHECK = "2026-12-14"
@@ -543,6 +589,22 @@ def build() -> dict:
     a_quotes = [quote(r) for r in sorted(a, key=lambda r: r["_d"])][:3]
     a_weekly = weekly(a)
 
+    # ---- Pattern M: outgrowing Mettle (doc 04) ----
+    m_all = [r for r in rows if r["door"] == "Mettle"]
+    m_items = sorted((r for r in m_all if LIMIT_RE.search(r["text"])), key=lambda r: r["_d"])
+
+    def limit_quote(r: dict) -> dict:
+        """The sentence of the item that names the limit, as written (doc 04 M3: two sentences at most)."""
+        sent = next(x for x in re.split(r"(?<=[.!?])\s+", r["text"].strip()) if LIMIT_RE.search(x))
+        q = quote(r)
+        q["text"] = re.sub(r"\s+", " ", sent).strip()
+        assert sentences(q["text"]) <= 2 and not REMOVED.search(q["text"]), r["id"]
+        return q
+
+    m_named = collections.Counter(
+        n.strip() for r in m_all if r["competitor_named"] for n in r["competitor_named"].split(",")
+    )
+
     # ---- Pattern B: business profile review, then restricted ----
     b = tally_items(rows, "B")
     assert len(b) == 1, "B is one review in this crawl; the journey strip below is written for that"
@@ -606,18 +668,18 @@ def build() -> dict:
 
     register = [
         {
-            "id": "a",
-            "title": "Mettle's two published waits disagree",
-            "job": "open",
+            "id": "m",
+            "title": "Outgrowing Mettle: move up, or move out?",
+            "job": "pay",
             "door": "mettle",
-            "weekly": [w["count"] for w in a_weekly],
-            "since": first(a),
-            "until": last(a),
+            "weekly": [w["count"] for w in weekly(m_items)],
+            "since": first(m_items),
+            "until": last(m_items),
             "status": "Worth a look",
-            "owner": "Onboarding lead",
-            "layer": "public",
-            "items": len(a),
-            "href": "/signal-brief-bb/pattern/a",
+            "owner": "Business Banking product lead",
+            "layer": "public+synthetic",
+            "items": len(m_items),
+            "href": "/signal-brief-bb/pattern/m",
         },
         {
             "id": "b",
@@ -680,7 +742,7 @@ def build() -> dict:
             "windowEnd": END.isoformat(),
             "banner": (
                 f"Public voice is real, collected {START.day} {START.strftime('%B')} to {END.day} {END.strftime('%B')} 2026. "
-                "Internal figures are illustrative ratios until discovery. Not NatWest internal data."
+                "Panels marked SYNTHETIC EXAMPLE show the shape of a view, not data. Not NatWest internal data."
             ),
             "footer": "LiSN recommends. People decide. It does not contact customers, execute or authorise.",
             "periods": [
@@ -712,6 +774,24 @@ def build() -> dict:
             "namedItems": len(a_named),
             "left": len(a_left),
             "stated": mettle_stated(fx),
+        },
+        "m": {
+            "items": len(m_items),
+            "builtFrom": sorted({SOURCE_LABEL[r["source"]] for r in m_items}),
+            "limits": [
+                {
+                    k: v
+                    for k, v in {**t, "capturedLabel": dlabel(day(t["captured"]))}.items()
+                    if k != "fixed"
+                }
+                for t in METTLE_LIMITS
+            ],
+            "waits": {"days": mettle_stated(fx)["days"], "faqHours": mettle_stated(fx)["faqHours"]},
+            "quotes": [limit_quote(r) for r in m_items][:3],
+            "named": [{"name": k, "count": v} for k, v in sorted(m_named.items(), key=lambda kv: (-kv[1], kv[0]))],
+            "signs": M_SIGNS,
+            "next90": M_NEXT90,
+            "caption": M_SYNTH_CAPTION,
         },
         "b": {
             "items": len(b),

@@ -27,6 +27,12 @@ function NeedsYou() {
       ? "in the last 7 days"
       : `from ${b.meta.periods.find((p) => p.id === "full")?.label.replace(/^Full window \((.*)\)$/, "$1")}`;
   const fos = b.b.decisions;
+  const win =
+    period === "7d"
+      ? (b.meta.periods.find((p) => p.id === "7d")?.label ?? "")
+      : (b.meta.periods
+          .find((p) => p.id === "full")
+          ?.label.replace(/^Full window \((.*)\)$/, "$1") ?? "");
   return (
     <>
       <div className="col-h" style={{ marginTop: 12 }}>
@@ -35,69 +41,75 @@ function NeedsYou() {
           Owners are roles {b.meta.ownersNote}
         </span>
       </div>
-      <article
-        className="bcard lp-public"
-        data-testid="card-b"
-        style={{ marginTop: 8 }}
-      >
-        <div className="cardtop">
-          <span className="pill1">Worth a look</span>
-          <span className="metaline">
-            {PATTERNS.b.job} · {b.doors.find((d) => d.id === "natwest")?.label}
-          </span>
-        </div>
-        <div className="chips">
-          <Layer layer="public" />
-          <Layer layer="internal" />
-        </div>
-        <h3>{PATTERNS.b.title}</h3>
-        <p className="headfig">
-          Contacts rise to{" "}
-          <span className="mono">{b.internal.b_weeks.at(-1)?.value}</span> usual
-          in deadline week (illustrative)
-        </p>
-        <div className="small">
-          {fos.shown} published Financial Ombudsman Service decisions:{" "}
-          {fos.upheld} upheld, {fos.shown - fos.upheld} not upheld
-        </div>
-        <div className="small">
-          Plus {s1.cards.b}{" "}
-          {s1.cards.b === 1 ? "public review" : "public reviews"} {when}
-        </div>
-        <div className="small">Owner: {PATTERNS.b.owner}</div>
-        <div className="ask-q">{PATTERNS.b.question}</div>
-        <div className="expo">
-          <Link
-            className="btn small"
-            href={`${BASE}/pattern/b`}
-            style={{ marginLeft: "auto" }}
-          >
-            Open
-          </Link>
-        </div>
-      </article>
-      <section
-        className="panel arow"
-        data-testid="card-a"
-        style={{ marginTop: 8 }}
-      >
-        <span className="pill1">Worth a look</span>
-        <div className="arow-t">
-          <b>{PATTERNS.a.row}</b>
-          <div className="small muted">
-            {s1.cards.a} public{" "}
-            {s1.cards.a === 1 ? "item describes" : "items describe"} a stalled
-            or refused application, {when} · Owner: {PATTERNS.a.owner}
+      <div className="grid2" style={{ marginTop: 8 }}>
+        <article className="bcard lp-public" data-testid="card-b">
+          <div className="cardtop">
+            <span className="pill1">Worth a look</span>
+            <span className="metaline">
+              {PATTERNS.b.job} ·{" "}
+              {b.doors.find((d) => d.id === "natwest")?.label}
+            </span>
           </div>
-        </div>
-        <span className="mono arow-f">
-          {b.a.stated.days} days vs {b.a.stated.faqHours} hours
-        </span>
-        <Layer layer="public" />
-        <Link className="btn small" href={`${BASE}/pattern/a`}>
-          Open
-        </Link>
-      </section>
+          <div className="chips">
+            <Layer layer="public" />
+            <Layer layer="internal" />
+          </div>
+          <h3>{PATTERNS.b.title}</h3>
+          <p className="headfig">
+            Contacts rise to{" "}
+            <span className="mono">{b.internal.b_weeks.at(-1)?.value}</span>{" "}
+            usual in deadline week (illustrative)
+          </p>
+          <div className="small">
+            {fos.shown} published Financial Ombudsman Service decisions:{" "}
+            {fos.upheld} upheld, {fos.shown - fos.upheld} not upheld
+          </div>
+          <div className="small">
+            Plus {s1.cards.b}{" "}
+            {s1.cards.b === 1 ? "public review" : "public reviews"} {when}
+          </div>
+          <div className="small">Owner: {PATTERNS.b.owner}</div>
+          <div className="ask-q">{PATTERNS.b.question}</div>
+          <div className="expo">
+            <Link
+              className="btn small"
+              href={`${BASE}/pattern/b`}
+              style={{ marginLeft: "auto" }}
+            >
+              Open
+            </Link>
+          </div>
+        </article>
+        <article className="bcard lp-public" data-testid="card-m">
+          <div className="cardtop">
+            <span className="pill1">Worth a look</span>
+            <span className="metaline">
+              {PATTERNS.m.job} · {b.doors.find((d) => d.id === "mettle")?.label}
+            </span>
+          </div>
+          <div className="chips">
+            <Layer layer="public" />
+            <Layer layer="synthetic" />
+          </div>
+          <h3>{PATTERNS.m.title}</h3>
+          <div className="small">{PATTERNS.m.line}</div>
+          <div className="small">
+            {s1.cards.m}{" "}
+            {s1.cards.m === 1 ? "public item mentions" : "public items mention"}{" "}
+            a Mettle limit, {win}
+          </div>
+          <div className="small">Owner: {PATTERNS.m.owner}</div>
+          <div className="expo">
+            <Link
+              className="btn small"
+              href={`${BASE}/pattern/m`}
+              style={{ marginLeft: "auto" }}
+            >
+              Open
+            </Link>
+          </div>
+        </article>
+      </div>
     </>
   );
 }
@@ -242,7 +254,7 @@ function DoorsGrid() {
                       {r.cells.map((c) => {
                         const key = `${r.job}:${c.door}`;
                         const href =
-                          c.pattern === "a" || c.pattern === "b"
+                          c.pattern === "m" || c.pattern === "b"
                             ? `${BASE}/pattern/${c.pattern}`
                             : c.pattern === "d"
                               ? `${BASE}#tax`
@@ -442,7 +454,7 @@ function Voice() {
 /** 1.7 Decisions: the two §6 examples, with this session's choices on top. */
 export function Decisions() {
   const { b, choices } = useBB();
-  const session = (["a", "b"] as const).filter(
+  const session = (["m", "b"] as const).filter(
     (id) => choices[id] === "accepted",
   );
   return (

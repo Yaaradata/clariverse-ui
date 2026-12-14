@@ -39,7 +39,6 @@ BANNED = [
     (r"Financial Ombudsman(?! Service)", "Financial Ombudsman never stands alone"),
     (r"\b286 themes|\b11 patterns", "removed status strip"),
     (r"Needs you", "change list 03: the chip reads Worth a look"),
-    (r"Synthetic example|\bSYNTHETIC\b", "change list 03: no SYNTHETIC tag anywhere"),
 ]
 
 INTERNAL_EXPECTED = {
@@ -101,18 +100,29 @@ def check_bundle(b: dict) -> list[str]:
     if b["c"]["shown"] or any(r["id"] == "c" for r in b["register"]):
         errs.append("C is on screen with fewer than ten real items")
     # change list 03 (14 Dec 2026), section 4 checklist
-    if any(r["layer"] not in ("public", "internal", "both") for r in b["register"]):
+    if any(r["layer"] not in ("public", "internal", "both", "public+synthetic") for r in b["register"]):
         errs.append("register row with a layer other than public, internal or both")
     if b["featureTop"]["shown"] and b["featureTop"]["items"] < 5:
         errs.append("feature row shown with fewer than five items (brief 5.3)")
-    if [r["id"] for r in b["register"]] != ["a", "b", "d", "good"]:
+    if [r["id"] for r in b["register"]] != ["m", "b", "d", "good"]:
         errs.append(f"register rows changed: {[r['id'] for r in b['register']]}")
+    m = b["m"]
+    if not m["limits"] or any(not (t["url"] and t["captured"]) for t in m["limits"]):
+        errs.append("M2 tile without a source page or capture date")
+    allowed = {"about 1 in 20", "about 1 in 25", "about 1 in 30", "about 1 in 40", "about 1 in 100",
+               "about 1 in 10", "about 4 in 10", "about 5 in 10"}
+    if {r["value"] for r in m["signs"] + m["next90"]} != allowed:
+        errs.append("Pattern M synthetic values differ from doc 04 section 6")
+    if m["items"] and not m["quotes"]:
+        errs.append("M3: items but no quote")
+    if [r["layer"] for r in b["register"] if "synthetic" in r["layer"]] != ["public+synthetic"] or b["register"][0]["id"] != "m":
+        errs.append("synthetic layer outside the Pattern M register row")
     if "synthetic" in b["d"]:
         errs.append("Card D still carries a synthetic example")
     for pid, per in b["periods"].items():
         for row in per["grid"]:
             for c in row["cells"]:
-                if c["pattern"] in ("a", "b") and c["state"] != "pattern":
+                if c["pattern"] in ("m", "b") and c["state"] != "pattern":
                     errs.append(f"{pid}: a lead pattern sits in a {c['state']} cell ({row['job']} x {c['door']})")
                 if c["state"] == "building" and not c["pattern"] and not c["quotes"]:
                     errs.append(f"{pid}: Building cell with nothing to open ({row['job']} x {c['door']})")
@@ -148,7 +158,6 @@ def selftest() -> int:
         "Premier customers",
         "Ask LisN",
         "Needs you",
-        "SYNTHETIC EXAMPLE",
     ]
     bad = [t for t in must_fail if not lint_text("fixture", t)]
     clean = lint_text("fixture", "LiSN: Customer Signal Brief. Financial Ombudsman Service decision.")
@@ -162,7 +171,7 @@ def selftest() -> int:
     b5 = json.loads(json.dumps(b))
     b5["ask"]["shown"] = True
     b6 = json.loads(json.dumps(b))
-    b6["periods"]["full"]["grid"][0]["cells"][1]["state"] = "quiet"
+    b6["periods"]["full"]["grid"][1]["cells"][1]["state"] = "quiet"
     for name, x in (("internal changed", b2), ("date outside window", b3), ("figure typed", b4), ("ask shown", b5),
                     ("lead pattern in a quiet cell", b6)):
         if not check_bundle(x):
@@ -185,6 +194,11 @@ def main() -> int:
     for f in pages:
         text = re.sub(r"<script.*?</script>", "", f.read_text(encoding="utf-8"), flags=re.S)
         errs += lint_text(str(f.relative_to(ROOT)), text)
+        # doc 04: SYNTHETIC EXAMPLE only on Pattern M, its brief card and its register row
+        if f.stem in ("b", "more") and re.search(r"Synthetic example|SYNTHETIC EXAMPLE", text, re.I):
+            errs.append(f"{f.relative_to(ROOT)}: synthetic tag outside Pattern M")
+    if any(p.stem == "a" and p.parent.name == "pattern" for p in pages):
+        errs.append("old Pattern A page is still built (doc 04: not reachable)")
     for e in errs:
         print("FAIL", e)
     print(f"check_bb: {len(SOURCES)} sources, {len(pages)} built pages, {len(errs)} problems")

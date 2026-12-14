@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 
-import { PATTERNS, TWELVE_WEEKS } from "@/lib/natwest-bb/copy";
+import { PATTERNS } from "@/lib/natwest-bb/copy";
 
 import { BASE } from "./Frame";
 import { useBB } from "./state";
@@ -40,185 +40,172 @@ function Head({
   );
 }
 
-/** Screen 2: Pattern A, Mettle applicants waiting. Thin data: counts as sentences, not charts (NW-D125). */
-export function PatternA() {
-  const { b } = useBB();
-  const a = b.a;
-  const ia = b.internal;
-  const named = a.named.map(
-    (n) => `${n.name}${n.count > 1 ? ` (${n.count})` : ""}`,
-  );
+/** Doc 04 (14 Dec 2026): Pattern M, "Outgrowing Mettle". The only screen with SYNTHETIC EXAMPLE panels. */
+export function PatternM() {
+  const { b, period } = useBB();
+  const m = b.m;
+  const full = b.meta.periods.find((p) => p.id === "full")?.label;
+  const win = full?.replace(/^Full window \((.*)\)$/, "$1") ?? "";
+  const synthCap = <div className="synthcap">{m.caption}</div>;
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
       <div>
         <Head
-          title={PATTERNS.a.title}
-          builtFrom={`Mettle's own pages (2); ${plural(a.items, "public item")} (${a.builtFrom.join(", ")})`}
+          title={PATTERNS.m.title}
+          builtFrom={`Mettle's published account terms; ${plural(m.items, "public item")}; a synthetic example of account behaviour.`}
         />
       </div>
 
       <Panel
-        title="What Mettle's own pages say"
+        title="The limits, as Mettle publishes them"
         layers={["public"]}
-        count={<Count n={2} what="Mettle pages" />}
+        count={<Count n={m.limits.length} what="pages" />}
       >
         <div className="grid2">
-          <div className="stated">
-            <div className="bigfig">{a.stated.days} days on average</div>
-            <p className="small">“{a.stated.sentence}”</p>
-            <a
-              className="small"
-              href={a.stated.url}
-              target="_blank"
-              rel="noreferrer"
-            >
-              {a.stated.page}
-            </a>
-          </div>
-          <div className="stated">
-            <div className="bigfig">around {a.stated.faqHours} hours</div>
-            <p className="small">“{a.stated.faqSentence}”</p>
-            <a
-              className="small"
-              href={a.stated.faqUrl}
-              target="_blank"
-              rel="noreferrer"
-            >
-              {a.stated.faqPage}
-            </a>
-          </div>
+          {m.limits.map((t) => (
+            <div key={t.url} className="stated">
+              <b style={{ fontSize: 17 }}>{t.title}</b>
+              <p className="sentence">“{t.text}”</p>
+              <div className="xs muted">
+                <a href={t.url} target="_blank" rel="noreferrer">
+                  {t.page}
+                </a>
+                , captured {t.capturedLabel}
+              </div>
+            </div>
+          ))}
         </div>
         <div className="small">
-          The onboarding page also says: “{a.stated.notice}”
-        </div>
-        <div className="xs muted">
-          Captured {a.stated.captured[0]}; opened again {a.stated.rechecked},
-          unchanged.
+          Mettle&apos;s own pages also give two different application review
+          times: {m.waits.days} days and {m.waits.faqHours} hours.
         </div>
       </Panel>
 
       <Panel
-        title="Since when"
+        title="What businesses say when they reach a limit"
         layers={["public"]}
-        count={<Count n={a.items} />}
+        count={<Count n={m.items} />}
       >
-        <div
-          className="wbars"
-          role="img"
-          aria-label="Items about application waits, by week"
-        >
-          {a.weekly.map((w) => (
-            <div key={w.id} className={`wb${w.count ? "" : " zero"}`}>
-              <b>{w.count}</b>
-              <i
-                style={{
-                  height: `${(w.count / Math.max(1, ...a.weekly.map((x) => x.count))) * 60}px`,
-                }}
-              />
-              <span>{w.label}</span>
-            </div>
-          ))}
-        </div>
-        <p className="sentence">
-          {plural(a.items, "item")} in the 30-day window: too few to call a
-          trend. The 12-week test measures the wait from the application file.
-        </p>
-        {a.positiveQuote ? (
-          <div className="small muted">
-            A reply in the same {a.positiveQuote.source} thread says approval
-            took about four to five days ({a.positiveQuote.dateLabel}).
+        {m.quotes.length ? (
+          <div className={m.quotes.length > 1 ? "grid3" : undefined}>
+            {m.quotes.map((q) => (
+              <QuoteCard key={q.url + q.text} q={q} />
+            ))}
           </div>
+        ) : (
+          <p className="sentence">No public items in this 30-day window.</p>
+        )}
+        {m.items > 0 && m.items < 3 ? (
+          <div className="small muted">Few public items in 30 days.</div>
+        ) : null}
+        {period === "7d" ? (
+          <div className="xs muted">Quotes are from the full window.</div>
         ) : null}
       </Panel>
 
       <Panel
-        title="What applicants say"
-        layers={["public"]}
-        count={<Count n={a.items} />}
+        title="Signs a business is outgrowing the account"
+        layers={["synthetic"]}
       >
-        <div className="grid3">
-          {a.quotes.map((q) => (
-            <QuoteCard key={q.url + q.text} q={q} />
+        <div className="mtable">
+          <div className="mhead">
+            <span />
+            <span>Share of active customers in a quarter</span>
+          </div>
+          {m.signs.map((r) => (
+            <div key={r.label} className="mrow">
+              <span>{r.label}</span>
+              <span className="mbar">
+                <i style={{ width: `${r.share * 100 * 15}%` }} />
+              </span>
+              <span className="mval">{r.value}</span>
+            </div>
           ))}
         </div>
+        {synthCap}
       </Panel>
 
-      <Panel
-        title="Where they say they are going"
-        layers={["public"]}
-        count={<Count n={a.items} />}
-      >
+      <Panel title="What they do in the next 90 days" layers={["synthetic"]}>
+        <div className="small">For businesses showing two or more signs.</div>
+        <div className="stack" role="img" aria-label="Next 90 days, synthetic">
+          {m.next90.map((r, k) => (
+            <span
+              key={r.label}
+              className={`seg s${k}`}
+              style={{ flex: r.share }}
+            >
+              {r.value}
+            </span>
+          ))}
+        </div>
+        <div className="stackkey">
+          {m.next90.map((r, k) => (
+            <span key={r.label}>
+              <i className={`seg s${k}`} /> {r.label}: {r.value}
+            </span>
+          ))}
+        </div>
         <p className="sentence">
-          {a.namedItems
-            ? a.namedItems === 1 && a.left === 1
-              ? `1 of the ${a.items} names another provider: they say they have already moved to ${named.join(", ")}.`
-              : `${a.namedItems} of the ${a.items} name another provider (${named.join(", ")}), and ${a.left} ${a.left === 1 ? "says they have" : "say they have"} already gone elsewhere.`
-            : `None of the ${a.items} names another provider.`}
+          The bank cannot see where a business went. It can see activity fall.
+          Public voice names the destinations.
         </p>
-      </Panel>
-
-      <Panel title="What they did next" layers={["internal"]}>
-        <div className="grid2">
-          <div className="ratio">
-            <div className="small">{ia.a_contacts.label}</div>
-            <div className="band" aria-hidden="true">
-              <span
-                style={{
-                  left: 0,
-                  width: `${(ia.a_contacts.ratio / 2) * 100}%`,
-                  background:
-                    "linear-gradient(90deg,var(--accent2),var(--accent))",
-                }}
-              />
-              <span className="usual" style={{ left: "50%" }} />
-            </div>
-            <div className="rv">{ia.a_contacts.value}</div>
-            <div className="xs muted">The line marks usual.</div>
+        {m.named.length ? (
+          <div className="small">
+            Providers named in Mettle items, {win}:{" "}
+            {m.named.map((n) => `${n.name} ${n.count}`).join(" · ")}{" "}
+            <Layer layer="public" />
           </div>
-          <div className="ratio">
-            <div className="small">{ia.a_switch.label}</div>
-            <div className="band" aria-hidden="true">
-              <span
-                style={{
-                  left: `${ia.a_switch.lo * 100 * 4}%`,
-                  width: `${(ia.a_switch.hi - ia.a_switch.lo) * 100 * 4}%`,
-                }}
-              />
-            </div>
-            <div className="rv">{ia.a_switch.value}</div>
-            <div className="xs muted">The bar runs from none to 1 in 4.</div>
-          </div>
-        </div>
-        <div className="ia-cap">
-          Association, not proof of cause. Measured in the test from your
-          application file.
-        </div>
+        ) : null}
+        {synthCap}
       </Panel>
 
       <Recommendation
-        id="a"
-        question={PATTERNS.a.question}
-        owner={PATTERNS.a.owner}
-        watch={PATTERNS.a.watch}
+        id="m"
+        question={PATTERNS.m.question}
+        owner={PATTERNS.m.owner}
+        watch={PATTERNS.m.watch}
       />
+
+      <Panel title="Who sees what" layers={["synthetic"]}>
+        <div className="grid3">
+          <div className="tile">
+            <div className="lbl">Managing director</div>
+            <div className="small">Businesses ready to move up this month</div>
+            <div className="bigfig">–</div>
+            <div className="xs muted">from your data</div>
+          </div>
+          <div className="tile">
+            <div className="lbl">Mettle product lead</div>
+            <div className="small">Which limit businesses reach most</div>
+            <ul className="watch">
+              {m.signs.map((r) => (
+                <li key={r.label}>{r.label}</li>
+              ))}
+            </ul>
+          </div>
+          <div className="tile">
+            <div className="lbl">Business Banking onboarding lead</div>
+            <div className="small">Businesses to contact this week</div>
+            <div className="emptyframe">built in the test</div>
+          </div>
+        </div>
+        {synthCap}
+      </Panel>
 
       <Panel title="What twelve weeks adds" layers={[]}>
         <div className="xtiles">
-          {TWELVE_WEEKS.tiles.map((t) => (
+          {PATTERNS.m.twelve.map((t) => (
             <div key={t.title} className="xtile">
               <b>{t.title}</b>
               <span className="small muted">{t.body}</span>
             </div>
           ))}
         </div>
-        <div className="small">{TWELVE_WEEKS.line}</div>
-      </Panel>
-
-      <div>
-        <SectionLink className="btn ghost" href={`${BASE}#decisions`}>
+        <div className="small">{PATTERNS.m.twelveLine}</div>
+        <SectionLink href={`${BASE}#decisions`}>
           ← Decisions on the brief
         </SectionLink>
-      </div>
+      </Panel>
     </div>
   );
 }

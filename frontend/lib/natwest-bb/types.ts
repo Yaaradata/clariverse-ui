@@ -20,7 +20,7 @@ export type Decision = {
   mettle: boolean;
 };
 
-export type LayerId = "public" | "internal";
+export type LayerId = "public" | "internal" | "synthetic";
 
 export type AskIntent = {
   id: string;
@@ -72,7 +72,7 @@ export type Screen1 = {
     door: string;
     doorCount: number;
   };
-  cards: { a: number; b: number; d: number };
+  cards: { a: number; b: number; d: number; m: number };
 };
 
 export type RegisterRow = {
@@ -85,7 +85,7 @@ export type RegisterRow = {
   until: string;
   status: string;
   owner: string;
-  layer: "public" | "internal" | "both";
+  layer: "public" | "internal" | "both" | "public+synthetic";
   items: number;
   href: string | null;
   recommendation?: string;
@@ -141,6 +141,24 @@ export type Bundle = {
       faqPage: string;
       captured: string[];
     };
+  };
+  m: {
+    items: number;
+    builtFrom: string[];
+    limits: {
+      title: string;
+      text: string;
+      page: string;
+      url: string;
+      captured: string;
+      capturedLabel: string;
+    }[];
+    waits: { days: number; faqHours: number };
+    quotes: Quote[];
+    named: { name: string; count: number }[];
+    signs: { label: string; value: string; share: number }[];
+    next90: { label: string; value: string; share: number }[];
+    caption: string;
   };
   b: {
     items: number;
