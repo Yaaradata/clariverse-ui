@@ -48,7 +48,7 @@ function Seg({
 }
 
 function rowCopy(r: RegisterRow) {
-  if (r.id === "a" || r.id === "b" || r.id === "c")
+  if (r.id === "a" || r.id === "b")
     return { question: PATTERNS[r.id].question, watch: PATTERNS[r.id].watch };
   if (r.id === "d")
     return {

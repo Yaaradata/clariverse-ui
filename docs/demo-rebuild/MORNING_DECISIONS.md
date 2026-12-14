@@ -1547,6 +1547,12 @@ Numbered from NW-D45: NW-D40 to NW-D44 were already used by Pass 2 (§8–11 and
   written for this build. Register: six rows (A, B, C, D, feature, good news); the two synthetic rows show their real
   count and a synthetic weekly line; Layer filter gains "Synthetic". `check_bb.py` fails if either real count reaches
   its brief threshold (C 10, feature 5) while the synthetic version is still shown.
+- **NW-D132 · Card A reworded, Pattern C out of the run (user request, 14 Dec 2026).** Overrides the Pattern C part of
+  NW-D131. Card A now reads "Mettle applicants are waiting longer than Mettle's own pages say." (the old "saying where
+  they will go instead" rested on 1 item). Pattern C (Tyl payouts held, 0 real items) goes: Screen 4, its rail link, the
+  Building row and the register row; brief 02's rule (below 10, remove C) applies again. The real Tyl answer stays in Ask
+  LiSN. `check_bb.py` fails if C is on screen below ten real items. Steelman and run order for the viewer, by role only:
+  `docs/natwest/BB_STEELMAN_AND_RUN.md`.
 - **IV-70 · IndusInd pulse V3: the HDFC V4 changes applied (user request, 2 Dec).** Source: the "LisN HDFC Bank demo
   review" session.
   - Karthik's 7 Oct review: Ask LisN pinned in the header with a white input; one "Public · live" tag per block.

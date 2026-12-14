@@ -99,7 +99,7 @@ function NeedsYou() {
   );
 }
 
-/** 1.3 Building: row C (a synthetic example, NW-D131), then row D, the tax deadline watch, as its card. */
+/** 1.3 Building: row D, the tax deadline watch, as its card. Row C is out of the run (NW-D132: 0 real items). */
 function TaxCard() {
   const { b } = useBB();
   const d = b.d;
@@ -107,29 +107,8 @@ function TaxCard() {
     <>
       <div className="col-h hot-h" style={{ marginTop: 16 }}>
         <h2>Building</h2>
-        <span className="small muted">2 patterns</span>
+        <span className="small muted">1 pattern</span>
       </div>
-      <section
-        className="panel crow"
-        data-testid="row-c"
-        style={{ marginTop: 8 }}
-      >
-        <div className="panel-h">
-          <div>
-            <h3>{PATTERNS.c.title}</h3>
-            <div className="small muted" style={{ marginTop: 4 }}>
-              Owner: {PATTERNS.c.owner} · Status: Building · Real items in the
-              window: {b.c.items}
-            </div>
-          </div>
-          <div className="chips">
-            <Layer layer="synthetic" />
-            <Link className="btn small" href={`${BASE}/pattern/c`}>
-              Open
-            </Link>
-          </div>
-        </div>
-      </section>
       <section className="panel dcard" id="tax" style={{ marginTop: 8 }}>
         <div className="panel-h">
           <div>
@@ -450,7 +429,7 @@ function Voice() {
 /** 1.7 Decisions: the two §6 examples, with this session's choices on top. */
 export function Decisions() {
   const { b, choices } = useBB();
-  const session = (["a", "b", "c"] as const).filter(
+  const session = (["a", "b"] as const).filter(
     (id) => choices[id] === "accepted",
   );
   return (

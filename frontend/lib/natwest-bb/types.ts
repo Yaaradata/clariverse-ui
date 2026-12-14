@@ -163,21 +163,7 @@ export type Bundle = {
       note: string;
     };
   };
-  c: {
-    items: number;
-    shown: boolean;
-    synthetic: boolean;
-    tylItems: number;
-    tylPositive: number;
-    promise: string;
-    promiseFaq: string;
-    promiseCaptured: string;
-    promiseUrl: string;
-    weekly: number[];
-    weeks: string[];
-    says: string[];
-    lands: { label: string; share: number; value: string }[];
-  };
+  c: { items: number; shown: boolean };
   featureTop: {
     theme: string;
     items: number;

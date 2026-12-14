@@ -370,20 +370,8 @@ D_SYNTHETIC = {
 }
 
 
-# Pattern C and the feature-request row as synthetic examples (NW-D131, user request 14 Dec 2026). The crawl has 0
-# items about held Tyl payouts and the top feature request has 1 item, under the brief's thresholds (10 and 5). The
-# real counts stay on screen beside every synthetic figure; synthetic lines carry no source, date or customer name.
-C_SYNTHETIC = {
-    "weekly": [0, 1, 2, 2, 4],
-    "says": [
-        "Payout held for three days with no reason given and no date for release.",
-        "Card machine takings are not in the account, and the NatWest app shows nothing pending.",
-    ],
-    "lands": [
-        {"label": "Posted on Tyl's own pages", "share": 0.4, "value": "about two in five"},
-        {"label": "Posted on NatWest's pages, naming Tyl", "share": 0.6, "value": "about three in five"},
-    ],
-}
+# The feature-request row as a synthetic example (NW-D131): the top request has 1 item, under the brief's 5.
+# Pattern C was a synthetic example too, and is out of the run since NW-D132.
 FEATURE_SYNTHETIC_WEEKLY = [1, 1, 2, 1, 2]
 
 
@@ -663,22 +651,6 @@ def build() -> dict:
             "watch": f"“{pt}” stays the most common praise each week.",
         },
     ]
-    register.insert(
-        2,
-        {
-            "id": "c",
-            "title": "Tyl payouts held: merchants take it to NatWest",
-            "job": "paid",
-            "door": "tyl",
-            "weekly": C_SYNTHETIC["weekly"],
-            "since": dlabel(WEEKS[1]["start"]),
-            "status": "Building",
-            "owner": "Tyl operations lead",
-            "layer": "synthetic",
-            "items": len(tally_items(rows, "C")),
-            "href": "/signal-brief-bb/pattern/c",
-        },
-    )
     feat_item = next(r for r in rows if r["theme"] == ft)
     feat_title = ft.replace("feature request: ", "").replace("auto ", "automatic ")
     register.insert(
@@ -770,19 +742,7 @@ def build() -> dict:
             "synthetic": D_SYNTHETIC,
             "source": f"Dates from gov.uk, Making Tax Digital for Income Tax, captured {dlabel(day(fx['6']['captured_uk'][:10]))}",
         },
-        "c": {
-            "items": len(tally_items(rows, "C")),
-            "shown": True,
-            "synthetic": True,
-            "tylItems": len([r for r in rows if r["door"] == "Tyl"]),
-            "tylPositive": len([r for r in rows if r["door"] == "Tyl" and r["tone"] == "positive"]),
-            "promise": fx["7"]["key_values"]["settlement_promise_home_verbatim"],
-            "promiseFaq": fx["7"]["key_values"]["settlement_faq_verbatim"],
-            "promiseCaptured": dlabel(day(fx["7"]["captured_uk"][:10])),
-            "promiseUrl": "https://www.tylbynatwest.com/help-and-support/card-machines/receiving-your-funds",
-            **C_SYNTHETIC,
-            "weeks": [w["label"] for w in WEEKS],
-        },
+        "c": {"items": len(tally_items(rows, "C")), "shown": False},  # NW-D132: out of the run below ten items
         "featureTop": {"theme": ft, "items": fn, "shown": True, "synthetic": fn < 5},
         "register": register,
         "internal": INTERNAL,
