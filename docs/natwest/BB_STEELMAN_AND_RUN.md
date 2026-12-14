@@ -36,16 +36,21 @@ Source: brief 02 (7 Dec 2026), the bundle at `data/out/natwest_bb/bundle.json`, 
 | "Where are they going instead?" | One applicant names HSBC and says they have gone. Card A no longer claims a trend; the drill-down says it as one sentence. |
 | "The Ombudsman sides with the bank most of the time." | It does: 5 of 8 not upheld, and we show them. The 3 upheld are the cost of getting the process wrong; the fix is the process, not the review. |
 | "Your internal numbers are made up." | Yes, labelled INTERNAL ILLUSTRATIVE, ratios only. The test replaces them. |
+| "Are all 8 really profile reviews?" | No: they are account reviews that led to a block or restriction. Two were triggered by a large payment or a third party, not the periodic profile review; say so if he opens them. |
 | "Do you track one customer across brands?" | No, by design. Patterns join by theme and date only. |
 | "What about Tyl?" | Not in this window: 0 public items about held payouts; all 7 Tyl items are positive. Ask LiSN answers this from the crawl. |
 
 ## Changes made for this viewer (NW-D132)
 
-- Card A headline: "Mettle applicants are waiting longer than Mettle's own pages say." (was "…and saying where they will
-  go instead", which 1 item could not carry).
+- Card A headline: "Mettle's own pages give applicants two different waits." with the figure "5 days vs 72 hours" (was
+  "…and saying where they will go instead", which 1 item could not carry; none of the 3 items shows a wait longer than
+  the pages say, so the claim is the pages' disagreement, not the wait).
 - Pattern C (Tyl payouts held) is out of the run: no Screen 4, no row on the brief, no register row. Brief 02's own rule
   (below 10 items, remove C). The real Tyl answer stays in Ask LiSN.
-- Ask LiSN: real answers first; the three synthetic answers stay tagged and off the spoken path.
+- Ask LiSN: real answers first on every page; synthetic answers sort last and need a closer keyword match.
+- UI/UX pass: Pattern A leads with the two published waits side by side, both linked; Pattern B states the 21 decisions
+  in the window (3 upheld) above the 8 shown, and puts "The review itself is a legal requirement" under the title; Card B
+  shows "3 upheld, 5 not upheld"; the brief names the source counts.
 
 ## Run order (about six and a half minutes)
 

@@ -42,7 +42,7 @@ export const BB_CSS = `
 .v3[data-theme=dark] .layer-synthetic{background:transparent;color:#FCD34D;border-color:#FCD34D}
 .v3 .journey li .lt{margin-top:auto}
 .v3 .journey li .lt .layer{font-size:10px;padding:2px 6px}
-.v3 .wbars{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;align-items:end;height:170px;margin:4px 0 8px}
+.v3 .wbars{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;align-items:end;height:100px;margin:4px 0 8px}
 .v3 .wbars .wb{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;height:100%}
 .v3 .wbars .wb b{font-family:var(--font-mono),monospace;font-size:18px}
 .v3 .wbars .wb i{display:block;width:70%;max-width:64px;background:var(--accent);border-radius:6px 6px 0 0;min-height:3px}
@@ -53,6 +53,14 @@ export const BB_CSS = `
 .v3 .sbar .tr i{display:block;height:100%;background:repeating-linear-gradient(45deg,#B45309 0 6px,#F59E0B 6px 12px)}
 @media (max-width:760px){.v3 .sbar{grid-template-columns:1fr auto}.v3 .sbar>span:first-child{grid-column:1/-1}}
 .v3 .synth{border:1.5px dotted #B45309;border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.v3 .hsub{font-size:16px;color:var(--sec);margin-top:6px}
+.v3 .bigfig{font-family:var(--font-mono),monospace;font-size:32px;font-weight:600;line-height:1.1}
+.v3 .pill.wrap{white-space:normal;line-height:1.25}
+.v3 .layer.layer-sm{font-size:12px}
+@media (max-width:1300px){.v3 .hdr-c{display:none}}
+@media (max-width:760px){.v3 .hdr{position:static}.v3 table.pg td:first-child,.v3 table.pg th:first-child{position:sticky;left:0;background:var(--surface);z-index:1}}
+.v3 .linkbtn.small{font-size:13px}
+@media (max-width:768px){.v3 table.regt,.v3 .regt tbody{display:block;overflow:visible}.v3 .regt thead{display:none}.v3 .regt tr.reg-row{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;padding:12px;border-bottom:1px solid var(--border)}.v3 .regt tr.reg-row td{display:block;padding:0;border:0}.v3 .regt tr.reg-row td:first-child{grid-column:1/-1}.v3 .regt tr.reg-detail td{display:block}.v3 .hdr-in{padding-left:14px;padding-right:14px}}
 .v3 .stated{display:flex;flex-direction:column;gap:8px;border-left:4px solid var(--accent);padding:4px 0 4px 14px}
 .v3 .tscroll{overflow-x:auto}
 .v3 .dtable{width:100%;border-collapse:collapse;font-size:15px}

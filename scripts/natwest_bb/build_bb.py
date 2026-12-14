@@ -316,6 +316,8 @@ def mettle_stated(fx: dict[str, dict]) -> dict:
         "page": "Mettle, “Onboarding times” page",
         "url": it["source_url"],
         "faqSentence": faq["wait_sentence_verbatim"].split(" Your review")[0],
+        "faqHours": int(re.search(r"(\d+) hours", faq["wait_sentence_verbatim"]).group(1)),
+        "faqUrl": next(u for u in kv["faq_articles"] if "how-long-does-it-take" in u),
         "faqPage": "Mettle help centre, “How long does it take until applications are reviewed?”",
         "captured": [dlabel(day(c)) for c in caps],
     }
@@ -355,6 +357,8 @@ def fos_decisions() -> dict:
         "upheld": sum(x["upheld"] for x in picked),
         "found": len(allrows),
         "foundUpheld": sum(r["outcome"] == "Upheld" for r in allrows),
+        "inWindow": sum(r["in_window_since_2024_12"] == "yes" for r in allrows),
+        "inWindowUpheld": sum(r["in_window_since_2024_12"] == "yes" and r["outcome"] == "Upheld" for r in allrows),
     }
 
 
@@ -406,8 +410,8 @@ def ask_intents(rows: list[dict], a: list[dict], fos: dict, fx: dict, stated: di
             "keywords": ["mettle", "applicants", "application", "wait", "waiting", "unhappy", "apply"],
             "layer": "public",
             "answer": (
-                f"{len(a)} public items describe a slow, stalled or refused Mettle application. "
-                f"Mettle's own page says {stated['days']} days on average and warns of high volumes."
+                f"Mettle's onboarding page says {stated['days']} days on average; its help centre says around "
+                f"{stated['faqHours']} hours. {len(a)} public items describe a slow, stalled or refused application."
             ),
             "points": [],
             "quotes": [quote(r) for r in sorted(a, key=lambda r: r["_d"])][:2],
@@ -431,7 +435,7 @@ def ask_intents(rows: list[dict], a: list[dict], fos: dict, fx: dict, stated: di
         {
             "id": "praise",
             "question": "What do business customers praise most?",
-            "keywords": ["praise", "like", "love", "positive", "good", "best", "happy"],
+            "keywords": ["praise", "love", "positive", "praised"],
             "layer": "public",
             "answer": f"“{pt}”, in {pn} of {len(pos)} positive items; {pdn} of them are about {pdoor}.",
             "points": [f"{t}: {n}" for t, n in praise],
@@ -442,10 +446,10 @@ def ask_intents(rows: list[dict], a: list[dict], fos: dict, fx: dict, stated: di
         {
             "id": "door",
             "question": "Which door has the highest share of negative items?",
-            "keywords": ["door", "negative", "worst", "complaints", "share", "most"],
+            "keywords": ["door", "negative", "worst", "complaints"],
             "layer": "public",
             "answer": f"{worst[1]}: {worst[2]} of {worst[3]} items with a tone are negative.",
-            "points": [f"Most common complaint themes: " + ", ".join(f"{t} ({n})" for t, n in neg)],
+            "points": ["Across all doors, the most common complaint themes: " + ", ".join(f"{t} ({n})" for t, n in neg)],
             "quotes": [],
             "builtFrom": "posts and reviews, 7 Nov to 7 Dec 2026 (doors with five or more items)",
             "link": None,
@@ -453,7 +457,7 @@ def ask_intents(rows: list[dict], a: list[dict], fos: dict, fx: dict, stated: di
         {
             "id": "tyl",
             "question": "Are Tyl merchants complaining about held payouts?",
-            "keywords": ["tyl", "payout", "payouts", "held", "settlement", "merchants", "card machine"],
+            "keywords": ["tyl", "payout", "payouts", "held", "settlement", "merchants", "card machine", "complaining"],
             "layer": "public",
             "answer": (
                 f"Not in this window: {tyl_c} public items about held payouts. "
@@ -467,7 +471,7 @@ def ask_intents(rows: list[dict], a: list[dict], fos: dict, fx: dict, stated: di
         {
             "id": "s_form",
             "question": "Which review-form questions cause most contacts?",
-            "keywords": ["form", "questions", "contacts", "cause", "review form"],
+            "keywords": ["form", "review form", "form questions", "contacts"],
             "layer": "synthetic",
             "answer": (
                 "Synthetic example: two questions, on what the business does and its expected turnover, would carry "
@@ -481,7 +485,7 @@ def ask_intents(rows: list[dict], a: list[dict], fos: dict, fx: dict, stated: di
         {
             "id": "s_chase",
             "question": "When do applicants start chasing their application?",
-            "keywords": ["chase", "chasing", "when", "day", "status"],
+            "keywords": ["chase", "chasing", "status message"],
             "layer": "synthetic",
             "answer": (
                 "Synthetic example: most “where is my application” contacts would arrive between day 5 and day 10, "
@@ -495,7 +499,7 @@ def ask_intents(rows: list[dict], a: list[dict], fos: dict, fx: dict, stated: di
         {
             "id": "s_test",
             "question": "Where would a 12-week test start?",
-            "keywords": ["test", "12", "twelve", "weeks", "start", "pilot"],
+            "keywords": ["test", "twelve", "12 week", "pilot"],
             "layer": "synthetic",
             "answer": (
                 "Synthetic example: with the next review deadline week, where contacts run at "
@@ -513,8 +517,8 @@ def ask_intents(rows: list[dict], a: list[dict], fos: dict, fx: dict, stated: di
         "intents": intents,
         "pages": {
             "brief": ["mettle", "fos", "praise", "door"],
-            "a": ["mettle", "s_chase", "s_test"],
-            "b": ["fos", "s_form", "s_test"],
+            "a": ["mettle", "fos", "tyl"],
+            "b": ["fos", "mettle", "tyl"],
             "register": ["door", "praise", "tyl"],
         },
     }
@@ -567,8 +571,8 @@ def build() -> dict:
         },
         {
             "step": "Complaint",
-            "evidence": "About half of complaints would quote the same two form questions.",
-            "layer": "synthetic",
+            "evidence": f"Each of the {fos['shown']} decisions below began as a complaint to the bank.",
+            "layer": "public",
         },
         {
             "step": "Ombudsman",
@@ -598,7 +602,7 @@ def build() -> dict:
     register = [
         {
             "id": "a",
-            "title": "Mettle applicants are waiting",
+            "title": "Mettle's two published waits disagree",
             "job": "open",
             "door": "mettle",
             "weekly": [w["count"] for w in a_weekly],
@@ -661,7 +665,7 @@ def build() -> dict:
             "job": {label: jid for jid, label in JOBS}[feat_item["job"]],
             "door": {name: did for did, name, _ in DOORS}[feat_item["door"]],
             "weekly": FEATURE_SYNTHETIC_WEEKLY,
-            "since": dlabel(WEEKS[0]["start"]),
+            "since": first([r for r in rows if r["theme"] == ft]),
             "status": "Request, with the product owner",
             "owner": "Business Banking product lead",
             "layer": "public" if fn >= 5 else "synthetic",

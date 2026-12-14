@@ -38,10 +38,15 @@ function NeedsYou() {
           </div>
           <h3>{PATTERNS.a.title}</h3>
           <p className="headfig">
-            <span className="mono">{s1.cards.a}</span>{" "}
-            {s1.cards.a === 1 ? "public item" : "public items"} about
-            application waits, {when}
+            <span className="mono">
+              {b.a.stated.days} days vs {b.a.stated.faqHours} hours
+            </span>
           </p>
+          <div className="small">
+            {s1.cards.a} public{" "}
+            {s1.cards.a === 1 ? "item describes" : "items describe"} a slow,
+            stalled or refused application, {when}
+          </div>
           <div className="small">Owner: {PATTERNS.a.owner}</div>
           <div className="ask-q">{PATTERNS.a.question}</div>
           <div className="expo">
@@ -64,13 +69,13 @@ function NeedsYou() {
           </div>
           <div className="chips">
             <Layer layer="public" />
-            <Layer layer="internal" />
           </div>
           <h3>{PATTERNS.b.title}</h3>
           <p className="headfig">
             <span className="mono">{b.b.decisions.shown}</span> published
             Financial Ombudsman Service decisions on a review, then a
-            restriction ({b.b.decisions.upheld} upheld)
+            restriction: {b.b.decisions.upheld} upheld,{" "}
+            {b.b.decisions.shown - b.b.decisions.upheld} not upheld
           </p>
           <div className="small">
             Plus {s1.cards.b}{" "}
@@ -106,8 +111,7 @@ function TaxCard() {
   return (
     <>
       <div className="col-h hot-h" style={{ marginTop: 16 }}>
-        <h2>Building</h2>
-        <span className="small muted">1 pattern</span>
+        <h2>Coming up</h2>
       </div>
       <section className="panel dcard" id="tax" style={{ marginTop: 8 }}>
         <div className="panel-h">
@@ -178,7 +182,6 @@ function TaxCard() {
                 <li key={w}>{w}</li>
               ))}
             </ul>
-            <div className="small muted">Owner: {PATTERNS.d.owner}</div>
           </div>
         </div>
       </section>
@@ -224,7 +227,9 @@ function DoorsGrid() {
     </>
   );
   const title = (job: string, c: Cell) =>
-    `${job} · ${door(c.door)}: ${STATE_LABEL[c.state]}. ${plural(c.items, "public item")}${c.internal ? "; internal illustrative evidence" : ""}.`;
+    c.pattern
+      ? `${job} · ${door(c.door)}: ${plural(c.items, "public item")}${c.topTheme ? `; ${c.topThemeCount} about ${c.topTheme}` : ""}. Opens the pattern.`
+      : `${job} · ${door(c.door)}: ${STATE_LABEL[c.state]}. ${plural(c.items, "public item")}${c.internal ? "; internal illustrative evidence" : ""}.`;
   return (
     <section className="sec" id="doors">
       <div className="sec-h">
@@ -347,8 +352,9 @@ function DoorsGrid() {
             ))}
         </div>
         <div className="xs muted">
-          P = public evidence · I = internal illustrative evidence. A dashed
-          outline marks a cell that opens a pattern.
+          P = public evidence · I = internal illustrative evidence. Dashed cells
+          open a pattern. A pattern can sit in a Quiet cell: it rests on
+          published documents, not volume.
         </div>
       </div>
     </section>
@@ -377,7 +383,7 @@ function Voice() {
               <th>Door</th>
               <th className="n">Items</th>
               <th className="n">Negative</th>
-              <th className="n">Negative with a company reply</th>
+              <th className="n">Negative answered by the company</th>
               <th>Top theme</th>
             </tr>
           </thead>
@@ -385,32 +391,51 @@ function Voice() {
             {s1.voice.map((v) => (
               <tr key={v.door}>
                 <td>{door(v.door)}</td>
-                <td className="n">{v.items}</td>
-                <td className="n">
-                  {v.toned ? (
-                    `${v.negative} of ${v.toned}`
-                  ) : (
-                    <span className="txt">No toned items</span>
-                  )}
-                </td>
-                <td className="n">
-                  {v.negReplyBase ? (
-                    `${v.negReplied} of ${v.negReplyBase}`
-                  ) : v.negative ? (
-                    <span className="txt">Source shows no replies</span>
-                  ) : (
-                    <span className="txt">No negative items</span>
-                  )}
-                </td>
-                <td>
-                  {v.topTheme
-                    ? `${v.topTheme} (${v.topThemeCount})`
-                    : "No items"}
-                </td>
+                {v.items === 0 ? (
+                  <td colSpan={4} className="txt small muted">
+                    No items in this period
+                  </td>
+                ) : (
+                  <>
+                    <td className="n">{v.items}</td>
+                    <td className="n">
+                      {v.toned ? (
+                        `${v.negative} of ${v.toned}`
+                      ) : (
+                        <span className="txt">No toned items</span>
+                      )}
+                    </td>
+                    <td className="n">
+                      {v.negReplyBase ? (
+                        `${v.negReplied} of ${v.negReplyBase}`
+                      ) : v.negative ? (
+                        <span className="txt">Source shows no replies</span>
+                      ) : (
+                        <span className="txt">No negative items</span>
+                      )}
+                    </td>
+                    <td>
+                      {v.topTheme
+                        ? `${v.topTheme} (${v.topThemeCount})`
+                        : "No items"}
+                    </td>
+                  </>
+                )}
               </tr>
             ))}
           </tbody>
         </table>
+        <div className="small">
+          {b.meta.items} public items,{" "}
+          {b.meta.periods
+            .find((p) => p.id === "full")
+            ?.label.replace(/^Full window \((.*)\)$/, "$1")}
+          :{" "}
+          {Object.entries(b.meta.bySource)
+            .map(([src, n]) => `${src} ${n}`)
+            .join(" · ")}
+          .
+        </div>
         <div className="xs muted">
           Negative is counted among items with a tone (posts on X carry none).
           Replies are counted where the source shows them.
@@ -418,7 +443,7 @@ function Voice() {
         {busiest ? (
           <div className="small">
             Busiest week in the full window: {busiest.label}, with{" "}
-            {busiest.count} of the {busiest.of} items posted in full weeks.
+            {busiest.count} items.
           </div>
         ) : null}
       </div>
@@ -435,7 +460,9 @@ export function Decisions() {
   return (
     <section className="sec" id="decisions">
       <Panel title="Decisions, and what happened next" layers={["internal"]}>
-        <div className="small muted">Example of how a decision is logged</div>
+        <div className="sentence" style={{ fontSize: 15 }}>
+          Example of how a decision is logged
+        </div>
         <table className="t">
           <thead>
             <tr>
@@ -457,13 +484,15 @@ export function Decisions() {
                 <td className="small">Watching: {PATTERNS[id].watch}</td>
               </tr>
             ))}
-            {b.internal.decisions.map((r) => (
-              <tr key={r.decision}>
-                <td>{r.decision}</td>
-                <td className="small">{r.owner}</td>
-                <td className="small">{r.result}</td>
-              </tr>
-            ))}
+            {b.internal.decisions
+              .filter((r) => choices[r.pattern] !== "accepted")
+              .map((r) => (
+                <tr key={r.decision}>
+                  <td>{r.decision}</td>
+                  <td className="small">{r.owner}</td>
+                  <td className="small">{r.result}</td>
+                </tr>
+              ))}
           </tbody>
         </table>
       </Panel>

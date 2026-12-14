@@ -83,6 +83,13 @@ export function Decide({ id }: { id: string }) {
         <span className={`pill${c === "accepted" ? " is-fixed" : ""}`}>
           {CHOICE_LABEL[c]}
         </span>
+        <button
+          type="button"
+          className="linkbtn small"
+          onClick={() => decide(id, null)}
+        >
+          Change
+        </button>
       </div>
     );
   return (

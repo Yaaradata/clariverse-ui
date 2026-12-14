@@ -2,7 +2,7 @@
 
 export const PATTERNS = {
   a: {
-    title: "Mettle applicants are waiting longer than Mettle's own pages say.",
+    title: "Mettle's own pages give applicants two different waits.",
     short: "Mettle applicants waiting",
     door: "mettle",
     job: "Open an account",
@@ -52,7 +52,7 @@ export const STATE_NOTE: Record<string, string> = {
   strain:
     "Under strain: half or more of the items are negative, and more this week than the three weeks before.",
   building: "Building: three in ten or more of the items are negative.",
-  quiet: "Quiet: fewer than five public items, or mostly questions.",
+  quiet: "Quiet: fewer than five public items, or no clear lean.",
   good: "Good: half or more of the items are positive.",
 };
 

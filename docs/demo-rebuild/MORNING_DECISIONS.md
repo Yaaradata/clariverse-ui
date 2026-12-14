@@ -1553,6 +1553,17 @@ Numbered from NW-D45: NW-D40 to NW-D44 were already used by Pass 2 (§8–11 and
   Building row and the register row; brief 02's rule (below 10, remove C) applies again. The real Tyl answer stays in Ask
   LiSN. `check_bb.py` fails if C is on screen below ten real items. Steelman and run order for the viewer, by role only:
   `docs/natwest/BB_STEELMAN_AND_RUN.md`.
+- **NW-D133 · QA and UI/UX pass for the MD Business Banking call (14 Dec 2026).** Card A: "Mettle's own pages give
+  applicants two different waits." with "5 days vs 72 hours" as the figure (none of the 3 items shows a wait longer than
+  the pages, so the claim is the pages' disagreement). Pattern A leads with both pages side by side, both linked, captured
+  7 Dec only; the "rising" sentence (1 vs 0.7) is replaced by "too few to call a trend". Pattern B: the fixed legal line
+  under the title, 21 decisions in the 24-month window (3 upheld) stated above the 8 shown, column "Published", journey
+  step 5 now public (each decision began as a complaint). Card B shows "3 upheld, 5 not upheld". Brief: source counts,
+  pattern-cell tooltips match the drill-downs, accepted examples leave the log, "Building" heading is "Coming up".
+  Register: Synthetic filter no longer shows B, empty filters say so, rows stack on phones, raw weekly counts under ten
+  items, feature row "Since" is the real date. Ask LiSN: synthetic answers sort last and need a closer match, a door name
+  outweighs generic words. Decisions can be changed after a click. Kept by user decision: Card D's synthetic example and
+  the synthetic feature row (NW-D130/131); no tax question in Ask (NW-D130).
 - **IV-70 · IndusInd pulse V3: the HDFC V4 changes applied (user request, 2 Dec).** Source: the "LisN HDFC Bank demo
   review" session.
   - Karthik's 7 Oct review: Ask LisN pinned in the header with a white input; one "Public · live" tag per block.

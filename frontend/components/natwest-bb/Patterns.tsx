@@ -8,13 +8,22 @@ import { BASE } from "./Frame";
 import { useBB } from "./state";
 import { Count, Layer, Panel, plural, QuoteCard, Recommendation } from "./ui";
 
-function Head({ title, builtFrom }: { title: string; builtFrom: string }) {
+function Head({
+  title,
+  builtFrom,
+  sub,
+}: {
+  title: string;
+  builtFrom: string;
+  sub?: string;
+}) {
   return (
     <>
       <div className="crumb">
         <Link href={BASE}>← Back to Business Banking brief</Link>
       </div>
       <h1>{title}</h1>
+      {sub ? <div className="hsub">{sub}</div> : null}
       <div className="builtfrom">Built from: {builtFrom}</div>
       <div className="tabs">
         <span aria-current="page">Customer view</span>
@@ -28,7 +37,6 @@ export function PatternA() {
   const { b } = useBB();
   const a = b.a;
   const ia = b.internal;
-  const weeks = a.weekly.filter((w) => w.count > 0);
   const named = a.named.map(
     (n) => `${n.name}${n.count > 1 ? ` (${n.count})` : ""}`,
   );
@@ -37,30 +45,45 @@ export function PatternA() {
       <div>
         <Head
           title={PATTERNS.a.title}
-          builtFrom={`${a.builtFrom.join(", ")} (public)`}
+          builtFrom={`Mettle's own pages (2); ${plural(a.items, "public item")} (${a.builtFrom.join(", ")})`}
         />
       </div>
 
       <Panel
-        title="What changed"
+        title="What Mettle's own pages say"
         layers={["public"]}
         count={<Count n={2} what="Mettle pages" />}
       >
-        <div className="stated">
-          <p className="sentence">
-            “{a.stated.sentence} {a.stated.notice}”
-          </p>
-          <div className="small muted">
-            <a href={a.stated.url} target="_blank" rel="noreferrer">
+        <div className="grid2">
+          <div className="stated">
+            <div className="bigfig">{a.stated.days} days on average</div>
+            <p className="small">“{a.stated.sentence}”</p>
+            <a
+              className="small"
+              href={a.stated.url}
+              target="_blank"
+              rel="noreferrer"
+            >
               {a.stated.page}
             </a>
-            , captured {a.stated.captured.join(" and again ")}, unchanged.
           </div>
-          <div className="small">
-            Its help centre still says: “{a.stated.faqSentence}” (
-            {a.stated.faqPage}).
+          <div className="stated">
+            <div className="bigfig">around {a.stated.faqHours} hours</div>
+            <p className="small">“{a.stated.faqSentence}”</p>
+            <a
+              className="small"
+              href={a.stated.faqUrl}
+              target="_blank"
+              rel="noreferrer"
+            >
+              {a.stated.faqPage}
+            </a>
           </div>
         </div>
+        <div className="small">
+          The onboarding page also says: “{a.stated.notice}”
+        </div>
+        <div className="xs muted">Captured {a.stated.captured[0]}.</div>
       </Panel>
 
       <Panel
@@ -78,7 +101,7 @@ export function PatternA() {
               <b>{w.count}</b>
               <i
                 style={{
-                  height: `${(w.count / Math.max(1, ...a.weekly.map((x) => x.count))) * 110}px`,
+                  height: `${(w.count / Math.max(1, ...a.weekly.map((x) => x.count))) * 60}px`,
                 }}
               />
               <span>{w.label}</span>
@@ -86,11 +109,8 @@ export function PatternA() {
           ))}
         </div>
         <p className="sentence">
-          {plural(a.items, "public item")} in the window describe a slow,
-          stalled or refused application:{" "}
-          {weeks.map((w) => `${w.count} in the week ${w.label}`).join(", ")}.
-          This week ({b.meta.thisWeek}) has {a.rising.this}, against an average
-          of {a.rising.prevAvg} a week in the three weeks before.
+          {plural(a.items, "item")} in five weeks: too few to call a trend. The
+          12-week test measures the wait from the application file.
         </p>
         {a.positiveQuote ? (
           <div className="small muted">
@@ -119,7 +139,9 @@ export function PatternA() {
       >
         <p className="sentence">
           {a.namedItems
-            ? `${a.namedItems} of the ${a.items} names another provider (${named.join(", ")}), and ${a.left} ${a.left === 1 ? "says they have" : "say they have"} already gone elsewhere.`
+            ? a.namedItems === 1 && a.left === 1
+              ? `1 of the ${a.items} names another provider: they say they have already moved to ${named.join(", ")}.`
+              : `${a.namedItems} of the ${a.items} name another provider (${named.join(", ")}), and ${a.left} ${a.left === 1 ? "says they have" : "say they have"} already gone elsewhere.`
             : `None of the ${a.items} names another provider.`}
         </p>
       </Panel>
@@ -201,13 +223,14 @@ export function PatternB() {
       <div>
         <Head
           title={PATTERNS.b.title}
-          builtFrom={`published Financial Ombudsman Service decisions; public reviews (${p.builtFrom.join(", ")}); (illustrative) review cohort file, contact summaries`}
+          sub={PATTERNS.b.fixed}
+          builtFrom={`${fos.shown} published Financial Ombudsman Service decisions; ${plural(p.items, "public review")} (${p.builtFrom.join(", ")}); illustrative contact ratios`}
         />
       </div>
 
       <Panel
         title="The journey"
-        layers={["public", "internal", "synthetic"]}
+        layers={[]}
         count={<Count n={p.items} what="reviews" />}
       >
         <ol className="journey">
@@ -225,9 +248,8 @@ export function PatternB() {
           ))}
         </ol>
         <div className="xs muted">
-          Steps 1 and 3 come from one public review ({p.quote.source},{" "}
-          {p.quote.dateLabel}); steps 2 and 6 from the published decisions
-          below. Each step carries its own tag.
+          Steps 1 and 3: the review quoted below; steps 2, 5 and 6: the
+          decisions below.
         </div>
       </Panel>
 
@@ -236,12 +258,18 @@ export function PatternB() {
         layers={["public"]}
         count={<Count n={fos.shown} what="decisions" />}
       >
+        <p className="sentence" style={{ fontSize: 16 }}>
+          {fos.inWindow} published decisions on NatWest and Mettle business
+          accounts in the last 24 months; {fos.inWindowUpheld} upheld. These{" "}
+          {fos.shown} are the ones where a review led to a block or restriction:{" "}
+          {fos.upheld} upheld, {fos.shown - fos.upheld} not upheld.
+        </p>
         <div className="tscroll">
           <table className="dtable">
             <thead>
               <tr>
                 <th>Reference</th>
-                <th>Decided</th>
+                <th>Published</th>
                 <th>Outcome</th>
                 <th>What happened</th>
               </tr>
@@ -267,10 +295,7 @@ export function PatternB() {
           </table>
         </div>
         <div className="xs muted">
-          Decisions on NatWest and Mettle business accounts where a review led
-          to a block or restriction, from the last 24 months. {fos.shown} of{" "}
-          {fos.found} decisions found ({fos.foundUpheld} upheld overall).
-          Decision dates are when the Financial Ombudsman Service published each
+          Dates are when the Financial Ombudsman Service published each
           decision, so they fall before the 7 Nov to 7 Dec posts window. Each
           reference opens the decision on its website.
         </div>

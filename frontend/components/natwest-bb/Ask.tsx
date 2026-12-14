@@ -13,6 +13,9 @@ import { Layer, QuoteCard } from "./ui";
 const norm = (t: string) =>
   ` ${t.toLowerCase().replace(/[^a-z0-9' ]+/g, " ")} `.replace(/\s+/g, " ");
 
+/** A door named in the question outweighs generic words like "complaints". */
+const BRANDS = ["mettle", "tyl", "freeagent", "natwest"];
+
 /** Keyword match to the closest prepared question. No model call, no network. */
 function match(q: string, intents: AskIntent[]): AskIntent | null {
   const t = norm(q);
@@ -21,16 +24,20 @@ function match(q: string, intents: AskIntent[]): AskIntent | null {
   let best: AskIntent | null = null;
   let score = 0;
   for (const i of intents) {
-    const s = i.keywords.reduce(
-      (n, k) => n + (t.includes(` ${k} `) ? k.split(" ").length + 1 : 0),
-      0,
-    );
+    const s =
+      i.keywords.reduce(
+        (n, k) => n + (t.includes(` ${k} `) ? k.split(" ").length + 1 : 0),
+        0,
+      ) +
+      BRANDS.filter((br) => t.includes(` ${br} `) && i.keywords.includes(br))
+        .length *
+        3;
     if (s > score) {
       best = i;
       score = s;
     }
   }
-  return score >= 2 ? best : null;
+  return score >= (best?.layer === "synthetic" ? 4 : 2) ? best : null;
 }
 
 function pageOf(path: string) {
@@ -109,7 +116,11 @@ export function AskBar() {
     ...intents.map((i) => i.id).filter((id) => !first.includes(id)),
   ]
     .map((id) => intents.find((i) => i.id === id))
-    .filter((i): i is AskIntent => Boolean(i));
+    .filter((i): i is AskIntent => Boolean(i))
+    .sort(
+      (x, y) =>
+        Number(x.layer === "synthetic") - Number(y.layer === "synthetic"),
+    );
   const hit = asked ? match(asked, intents) : null;
   const ask = (q: string) => {
     setText(q);

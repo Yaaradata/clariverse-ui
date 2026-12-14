@@ -58,7 +58,7 @@ function rowCopy(r: RegisterRow) {
   return { question: r.recommendation ?? "", watch: r.watch ?? "" };
 }
 
-/** Screen 5: the patterns register. Six rows: A, B, C (synthetic), D, the feature row (synthetic) and good news. */
+/** Screen 5: the patterns register. Five rows: A, B, D, the feature row (synthetic) and good news. C is out (NW-D132). */
 export function Register() {
   const { b, door } = useBB();
   const [fd, setFd] = useState<string | null>(null);
@@ -71,7 +71,7 @@ export function Register() {
     (r) =>
       (!fd || r.door === fd) &&
       (!fj || r.job === fj) &&
-      (!fl || r.layer === fl || r.layer === "both"),
+      (!fl || r.layer === fl || (r.layer === "both" && fl !== "synthetic")),
   );
   return (
     <div>
@@ -94,7 +94,7 @@ export function Register() {
         <Seg label="Layer" value={fl} set={setFl} opts={LAYERS} />
       </div>
       <div className="panel" style={{ padding: 0 }}>
-        <table className="t">
+        <table className="t regt">
           <thead>
             <tr>
               <th>Pattern</th>
@@ -108,6 +108,15 @@ export function Register() {
             </tr>
           </thead>
           <tbody>
+            {rows.length === 0 ? (
+              <tr>
+                <td colSpan={8} className="small muted">
+                  {fd === "tyl"
+                    ? `No pattern for Tyl: ${b.c.items} public items about held payouts in the window.`
+                    : "No pattern for this filter in the window."}
+                </td>
+              </tr>
+            ) : null}
             {rows.map((r) => {
               const c = rowCopy(r);
               return (
@@ -129,8 +138,12 @@ export function Register() {
                       <div>
                         {r.layer === "synthetic" ? (
                           <span className="count">
-                            real: {r.items} {r.items === 1 ? "item" : "items"};
-                            weekly line is a synthetic example
+                            {`real: ${r.items} ${r.items === 1 ? "item" : "items"}; weekly line is a synthetic example`}
+                          </span>
+                        ) : r.id === "b" ? (
+                          <span className="count">
+                            {b.b.decisions.shown} decisions, {r.items}{" "}
+                            {r.items === 1 ? "review" : "reviews"}
                           </span>
                         ) : (
                           <Count n={r.items} />
@@ -140,12 +153,18 @@ export function Register() {
                     <td className="small">{jobLabel(r.job)}</td>
                     <td className="small">{door(r.door)}</td>
                     <td>
-                      <Spark data={r.weekly} />
+                      {r.items < 10 && r.layer !== "synthetic" ? (
+                        <span className="mono small" title="Items each week">
+                          {r.weekly.join(" · ")}
+                        </span>
+                      ) : (
+                        <Spark data={r.weekly} />
+                      )}
                     </td>
                     <td className="since-c">{r.since}</td>
                     <td>
                       <span
-                        className={`pill${r.status === "Good news" ? " good" : ""}`}
+                        className={`pill wrap${r.status === "Good news" ? " good" : ""}`}
                       >
                         {r.status}
                       </span>

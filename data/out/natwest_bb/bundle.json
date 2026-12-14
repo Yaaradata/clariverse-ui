@@ -963,6 +963,8 @@
    "page": "Mettle, “Onboarding times” page",
    "url": "https://www.mettle.co.uk/onboarding/",
    "faqSentence": "It takes us around 72 hours for us to review your application.",
+   "faqHours": 72,
+   "faqUrl": "https://faqs.mettle.co.uk/en/articles/14664900-how-long-does-it-take-until-applications-are-reviewed",
    "faqPage": "Mettle help centre, “How long does it take until applications are reviewed?”",
    "captured": [
     "7 Dec 2026",
@@ -1006,8 +1008,8 @@
    },
    {
     "step": "Complaint",
-    "evidence": "About half of complaints would quote the same two form questions.",
-    "layer": "synthetic"
+    "evidence": "Each of the 8 decisions below began as a complaint to the bank.",
+    "layer": "public"
    },
    {
     "step": "Ombudsman",
@@ -1101,7 +1103,9 @@
    "shown": 8,
    "upheld": 3,
    "found": 24,
-   "foundUpheld": 4
+   "foundUpheld": 4,
+   "inWindow": 21,
+   "inWindowUpheld": 3
   }
  },
  "d": {
@@ -1172,7 +1176,7 @@
  "register": [
   {
    "id": "a",
-   "title": "Mettle applicants are waiting",
+   "title": "Mettle's two published waits disagree",
    "job": "open",
    "door": "mettle",
    "weekly": [
@@ -1260,7 +1264,7 @@
     1,
     2
    ],
-   "since": "7 Nov 2026",
+   "since": "29 Nov 2026",
    "status": "Request, with the product owner",
    "owner": "Business Banking product lead",
    "layer": "synthetic",
@@ -1336,7 +1340,7 @@
      "apply"
     ],
     "layer": "public",
-    "answer": "3 public items describe a slow, stalled or refused Mettle application. Mettle's own page says 5 days on average and warns of high volumes.",
+    "answer": "Mettle's onboarding page says 5 days on average; its help centre says around 72 hours. 3 public items describe a slow, stalled or refused application.",
     "points": [],
     "quotes": [
      {
@@ -1386,12 +1390,9 @@
     "question": "What do business customers praise most?",
     "keywords": [
      "praise",
-     "like",
      "love",
      "positive",
-     "good",
-     "best",
-     "happy"
+     "praised"
     ],
     "layer": "public",
     "answer": "“easy to use”, in 23 of 62 positive items; 14 of them are about FreeAgent.",
@@ -1426,14 +1427,12 @@
      "door",
      "negative",
      "worst",
-     "complaints",
-     "share",
-     "most"
+     "complaints"
     ],
     "layer": "public",
     "answer": "NatWest business account and app: 4 of 8 items with a tone are negative.",
     "points": [
-     "Most common complaint themes: poor service (4), application wait (3), login problems (2)"
+     "Across all doors, the most common complaint themes: poor service (4), application wait (3), login problems (2)"
     ],
     "quotes": [],
     "builtFrom": "posts and reviews, 7 Nov to 7 Dec 2026 (doors with five or more items)",
@@ -1449,7 +1448,8 @@
      "held",
      "settlement",
      "merchants",
-     "card machine"
+     "card machine",
+     "complaining"
     ],
     "layer": "public",
     "answer": "Not in this window: 0 public items about held payouts. 7 of the 7 Tyl items are positive. Tyl's site promises “Next business day settlements”.",
@@ -1463,10 +1463,9 @@
     "question": "Which review-form questions cause most contacts?",
     "keywords": [
      "form",
-     "questions",
-     "contacts",
-     "cause",
-     "review form"
+     "review form",
+     "form questions",
+     "contacts"
     ],
     "layer": "synthetic",
     "answer": "Synthetic example: two questions, on what the business does and its expected turnover, would carry about half of review contacts.",
@@ -1483,9 +1482,7 @@
     "keywords": [
      "chase",
      "chasing",
-     "when",
-     "day",
-     "status"
+     "status message"
     ],
     "layer": "synthetic",
     "answer": "Synthetic example: most “where is my application” contacts would arrive between day 5 and day 10, which is where the recommended status messages sit.",
@@ -1501,10 +1498,8 @@
     "question": "Where would a 12-week test start?",
     "keywords": [
      "test",
-     "12",
      "twelve",
-     "weeks",
-     "start",
+     "12 week",
      "pilot"
     ],
     "layer": "synthetic",
@@ -1526,13 +1521,13 @@
    ],
    "a": [
     "mettle",
-    "s_chase",
-    "s_test"
+    "fos",
+    "tyl"
    ],
    "b": [
     "fos",
-    "s_form",
-    "s_test"
+    "mettle",
+    "tyl"
    ],
    "register": [
     "door",

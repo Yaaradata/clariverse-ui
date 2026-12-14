@@ -133,6 +133,8 @@ export type Bundle = {
       page: string;
       url: string;
       faqSentence: string;
+      faqHours: number;
+      faqUrl: string;
       faqPage: string;
       captured: string[];
     };
@@ -146,6 +148,8 @@ export type Bundle = {
       rows: Decision[];
       shown: number;
       upheld: number;
+      inWindow: number;
+      inWindowUpheld: number;
       found: number;
       foundUpheld: number;
     };

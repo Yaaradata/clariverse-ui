@@ -23,7 +23,7 @@ type BB = {
   theme: Theme;
   setTheme: (t: Theme) => void;
   choices: Record<string, Choice>;
-  decide: (id: string, c: Choice) => void;
+  decide: (id: string, c: Choice | null) => void;
   door: (id: string) => string;
 };
 
@@ -86,7 +86,13 @@ export function BBProvider({
       theme,
       setTheme,
       choices,
-      decide: (id, c) => setChoices((x) => ({ ...x, [id]: c })),
+      decide: (id, c) =>
+        setChoices((x) => {
+          const n = { ...x };
+          if (c) n[id] = c;
+          else delete n[id];
+          return n;
+        }),
       door: (id) => doors.get(id) ?? id,
     };
   }, [bundle, period, setPeriod, theme, setTheme, choices]);
