@@ -6,6 +6,7 @@ import {
   Clock,
   FileWarning,
   Headphones,
+  LayoutGrid,
   ListChecks,
 } from "lucide-react";
 import Link from "next/link";
@@ -35,6 +36,7 @@ const NAV: [string, string, ReactNode][] = [
     <FileWarning key="f" size={16} />,
   ],
   [`${BASE}/register`, "Patterns register", <ListChecks key="l" size={16} />],
+  [`${BASE}/more`, "More views we can build", <LayoutGrid key="m" size={16} />],
 ];
 
 /** The V4 rail: 72px of icons, 280px with labels on hover; "Back to roles" at the foot. */

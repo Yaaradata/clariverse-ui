@@ -3,108 +3,106 @@
 import Link from "next/link";
 import { Fragment, useState } from "react";
 
-import { PATTERNS, STATE_LABEL, STATE_NOTE } from "@/lib/natwest-bb/copy";
+import {
+  LOOK_FIRST,
+  PATTERNS,
+  STATE_LABEL,
+  STATE_NOTE,
+  TWELVE_WEEKS,
+} from "@/lib/natwest-bb/copy";
 import type { Cell } from "@/lib/natwest-bb/types";
 
 import { BASE } from "./Frame";
 import { useBB } from "./state";
-import { Count, Layer, Panel, plural, useScrollTarget } from "./ui";
+import { Count, Layer, Panel, plural, QuoteCard, useScrollTarget } from "./ui";
 
-/** Screen 1, 1.2: the two "What needs you" cards (V4 breaking cards, one headline figure each). */
+/**
+ * Screen 1, 1.2 (change list 03, changes 1 to 3): "What 30 days of public voice shows". The business profile review
+ * leads, with the illustrative deadline-week ratio as its headline; the Mettle gap is one row under it.
+ */
 function NeedsYou() {
   const { b, s1, period } = useBB();
   const when =
     period === "7d"
       ? "in the last 7 days"
       : `from ${b.meta.periods.find((p) => p.id === "full")?.label.replace(/^Full window \((.*)\)$/, "$1")}`;
+  const fos = b.b.decisions;
   return (
     <>
       <div className="col-h" style={{ marginTop: 12 }}>
-        <h2 className="flagged">What needs you</h2>
+        <h2 className="flagged">What 30 days of public voice shows</h2>
         <span className="owners-note">
           Owners are roles {b.meta.ownersNote}
         </span>
       </div>
-      <div className="grid2" style={{ marginTop: 8 }}>
-        <article className="bcard lp-public" data-testid="card-a">
-          <div className="cardtop">
-            <span className="pill1">Needs you</span>
-            <span className="metaline">
-              {PATTERNS.a.job} · {b.doors.find((d) => d.id === "mettle")?.label}
-            </span>
-          </div>
-          <div className="chips">
-            <Layer layer="public" />
-          </div>
-          <h3>{PATTERNS.a.title}</h3>
-          <p className="headfig">
-            <span className="mono">
-              {b.a.stated.days} days vs {b.a.stated.faqHours} hours
-            </span>
-          </p>
-          <div className="small">
+      <article
+        className="bcard lp-public"
+        data-testid="card-b"
+        style={{ marginTop: 8 }}
+      >
+        <div className="cardtop">
+          <span className="pill1">Worth a look</span>
+          <span className="metaline">
+            {PATTERNS.b.job} · {b.doors.find((d) => d.id === "natwest")?.label}
+          </span>
+        </div>
+        <div className="chips">
+          <Layer layer="public" />
+          <Layer layer="internal" />
+        </div>
+        <h3>{PATTERNS.b.title}</h3>
+        <p className="headfig">
+          Contacts rise to{" "}
+          <span className="mono">{b.internal.b_weeks.at(-1)?.value}</span> usual
+          in deadline week (illustrative)
+        </p>
+        <div className="small">
+          {fos.shown} published Financial Ombudsman Service decisions:{" "}
+          {fos.upheld} upheld, {fos.shown - fos.upheld} not upheld
+        </div>
+        <div className="small">
+          Plus {s1.cards.b}{" "}
+          {s1.cards.b === 1 ? "public review" : "public reviews"} {when}
+        </div>
+        <div className="small">Owner: {PATTERNS.b.owner}</div>
+        <div className="ask-q">{PATTERNS.b.question}</div>
+        <div className="expo">
+          <Link
+            className="btn small"
+            href={`${BASE}/pattern/b`}
+            style={{ marginLeft: "auto" }}
+          >
+            Open
+          </Link>
+        </div>
+      </article>
+      <section
+        className="panel arow"
+        data-testid="card-a"
+        style={{ marginTop: 8 }}
+      >
+        <span className="pill1">Worth a look</span>
+        <div className="arow-t">
+          <b>{PATTERNS.a.row}</b>
+          <div className="small muted">
             {s1.cards.a} public{" "}
-            {s1.cards.a === 1 ? "item describes" : "items describe"} a slow,
-            stalled or refused application, {when}
+            {s1.cards.a === 1 ? "item describes" : "items describe"} a stalled
+            or refused application, {when} · Owner: {PATTERNS.a.owner}
           </div>
-          <div className="small">Owner: {PATTERNS.a.owner}</div>
-          <div className="ask-q">{PATTERNS.a.question}</div>
-          <div className="expo">
-            <Link
-              className="btn small"
-              href={`${BASE}/pattern/a`}
-              style={{ marginLeft: "auto" }}
-            >
-              Open
-            </Link>
-          </div>
-        </article>
-        <article className="bcard lp-public" data-testid="card-b">
-          <div className="cardtop">
-            <span className="pill1">Needs you</span>
-            <span className="metaline">
-              {PATTERNS.b.job} ·{" "}
-              {b.doors.find((d) => d.id === "natwest")?.label}
-            </span>
-          </div>
-          <div className="chips">
-            <Layer layer="public" />
-          </div>
-          <h3>{PATTERNS.b.title}</h3>
-          <p className="headfig">
-            <span className="mono">{b.b.decisions.shown}</span> published
-            Financial Ombudsman Service decisions on a review, then a
-            restriction: {b.b.decisions.upheld} upheld,{" "}
-            {b.b.decisions.shown - b.b.decisions.upheld} not upheld
-          </p>
-          <div className="small">
-            Plus {s1.cards.b}{" "}
-            {s1.cards.b === 1 ? "public review" : "public reviews"} {when}
-          </div>
-          <div className="small">
-            Deadline-week contacts: {b.internal.b_weeks.at(-1)?.value} usual{" "}
-            <span className="layer layer-internal layer-sm">
-              Internal illustrative
-            </span>
-          </div>
-          <div className="small">Owner: {PATTERNS.b.owner}</div>
-          <div className="ask-q">{PATTERNS.b.question}</div>
-          <div className="expo">
-            <Link
-              className="btn small"
-              href={`${BASE}/pattern/b`}
-              style={{ marginLeft: "auto" }}
-            >
-              Open
-            </Link>
-          </div>
-        </article>
-      </div>
+        </div>
+        <span className="mono arow-f">
+          {b.a.stated.days} days vs {b.a.stated.faqHours} hours
+        </span>
+        <Layer layer="public" />
+        <Link className="btn small" href={`${BASE}/pattern/a`}>
+          Open
+        </Link>
+      </section>
     </>
   );
 }
 
-/** 1.3 Building: row D, the tax deadline watch, as its card. Row C is out of the run (NW-D132: 0 real items). */
+/** 1.3 Coming up: row D, the tax deadline watch (change 4: strip and "What LiSN would watch" only). */
 function TaxCard() {
   const { b } = useBB();
   const d = b.d;
@@ -137,44 +135,18 @@ function TaxCard() {
             </li>
           ))}
         </ol>
-        <div className="grid2">
-          <div className="tile">
-            <div className="lbl">What was said around 7 November</div>
-            {d.enough ? (
-              <>
-                <div className="small">
-                  {Object.entries(d.byDoor)
-                    .map(([door, n]) => `${door} ${n}`)
-                    .join(" · ")}
-                </div>
-                <Count n={d.items} />
-              </>
-            ) : (
-              <>
-                <p className="sentence">
-                  {PATTERNS.d.tooFew} <Count n={d.items} />
-                </p>
-                <div className="synth">
-                  <div className="panel-h">
-                    <div className="small" style={{ fontWeight: 600 }}>
-                      {d.synthetic.title}
-                    </div>
-                    <Layer layer="synthetic" />
-                  </div>
-                  {d.synthetic.rows.map((r) => (
-                    <div key={r.label} className="sbar">
-                      <span>{r.label}</span>
-                      <span className="tr">
-                        <i style={{ width: `${r.share * 100}%` }} />
-                      </span>
-                      <span className="small">{r.value}</span>
-                    </div>
-                  ))}
-                  <div className="xs muted">{d.synthetic.note}</div>
-                </div>
-              </>
-            )}
-          </div>
+        <div className={d.enough ? "grid2" : undefined}>
+          {d.enough ? (
+            <div className="tile">
+              <div className="lbl">What was said around 7 November</div>
+              <div className="small">
+                {Object.entries(d.byDoor)
+                  .map(([door, n]) => `${door} ${n}`)
+                  .join(" · ")}
+              </div>
+              <Count n={d.items} />
+            </div>
+          ) : null}
           <div className="tile">
             <div className="lbl">What LiSN would watch</div>
             <ul className="watch">
@@ -339,6 +311,13 @@ function DoorsGrid() {
                                 ? `. Most common theme: ${oc.topTheme} (${oc.topThemeCount}).`
                                 : "."}
                             </div>
+                            {oc.quotes.length ? (
+                              <div className="grid2">
+                                {oc.quotes.map((q) => (
+                                  <QuoteCard key={q.url + q.text} q={q} />
+                                ))}
+                              </div>
+                            ) : null}
                             <div className="xs muted">
                               {STATE_NOTE[oc.state]}
                             </div>
@@ -361,8 +340,7 @@ function DoorsGrid() {
         </div>
         <div className="xs muted">
           P = public evidence · I = internal illustrative evidence. Dashed cells
-          open a pattern. A pattern can sit in a Quiet cell: it rests on
-          published documents, not volume.
+          open a pattern; every other cell opens its items and quotes.
         </div>
       </div>
     </section>
@@ -391,7 +369,9 @@ function Voice() {
               <th>Door</th>
               <th className="n">Items</th>
               <th className="n">Negative</th>
-              <th className="n">Negative answered by the company</th>
+              <th className="n">
+                Negative items answered (where the site shows replies)
+              </th>
               <th>Top theme</th>
             </tr>
           </thead>
@@ -508,6 +488,58 @@ export function Decisions() {
   );
 }
 
+/** Change 13: the last panel, "Where should LiSN look first?". Picking a tile shows the three test extracts. */
+function LookFirst() {
+  const [pick, setPick] = useState<string | null>(null);
+  const [other, setOther] = useState("");
+  return (
+    <section className="sec" id="look-first">
+      <Panel title="Where should LiSN look first?" layers={[]}>
+        <div className="small muted">{LOOK_FIRST.lead}</div>
+        <div className="lookgrid">
+          {LOOK_FIRST.tiles.map((t) => (
+            <button
+              key={t.id}
+              type="button"
+              className="looktile"
+              aria-pressed={pick === t.id}
+              onClick={() => setPick(pick === t.id ? null : t.id)}
+            >
+              <b>{t.title}</b>
+              <span className="small muted">{t.line}</span>
+            </button>
+          ))}
+        </div>
+        {pick === "other" ? (
+          <input
+            className="lookinput"
+            aria-label="Where else should LiSN look?"
+            placeholder="Type where LiSN should look"
+            value={other}
+            onChange={(e) => setOther(e.target.value)}
+          />
+        ) : null}
+        {pick ? (
+          <div className="lookout">
+            <div className="small" style={{ fontWeight: 600 }}>
+              What the test would use
+            </div>
+            <div className="xtiles">
+              {TWELVE_WEEKS.tiles.map((t) => (
+                <div key={t.title} className="xtile">
+                  <b>{t.title}</b>
+                  <span className="small muted">{t.body}</span>
+                </div>
+              ))}
+            </div>
+            <div className="small">{TWELVE_WEEKS.line}</div>
+          </div>
+        ) : null}
+      </Panel>
+    </section>
+  );
+}
+
 export function Brief() {
   const { b } = useBB();
   useScrollTarget();
@@ -527,6 +559,7 @@ export function Brief() {
       <DoorsGrid />
       <Voice />
       <Decisions />
+      <LookFirst />
       <section className="sec">
         <Link className="btn ghost" href={`${BASE}/register`}>
           Patterns register ({b.register.length}) ›

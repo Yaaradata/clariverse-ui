@@ -13,7 +13,6 @@ import { Count, Decide, Layer, SectionLink, Spark } from "./ui";
 const LAYERS = [
   { id: "public", label: "Public" },
   { id: "internal", label: "Internal" },
-  { id: "synthetic", label: "Synthetic" },
 ];
 
 function Seg({
@@ -58,7 +57,7 @@ function rowCopy(r: RegisterRow) {
   return { question: r.recommendation ?? "", watch: r.watch ?? "" };
 }
 
-/** Screen 5: the patterns register. Five rows: A, B, D, the feature row (synthetic) and good news. C is out (NW-D132). */
+/** Screen 5: the patterns register. Four rows: A, B, D and good news (change list 03 removed the feature row). */
 export function Register() {
   const { b, door } = useBB();
   const [fd, setFd] = useState<string | null>(null);
@@ -71,7 +70,7 @@ export function Register() {
     (r) =>
       (!fd || r.door === fd) &&
       (!fj || r.job === fj) &&
-      (!fl || r.layer === fl || (r.layer === "both" && fl !== "synthetic")),
+      (!fl || r.layer === fl || r.layer === "both"),
   );
   return (
     <div>
@@ -136,11 +135,7 @@ export function Register() {
                         </button>
                       )}
                       <div>
-                        {r.layer === "synthetic" ? (
-                          <span className="count">
-                            {`real: ${r.items} ${r.items === 1 ? "item" : "items"}; weekly line is a synthetic example`}
-                          </span>
-                        ) : r.id === "b" ? (
+                        {r.id === "b" ? (
                           <span className="count">
                             {b.b.decisions.shown} decisions, {r.items}{" "}
                             {r.items === 1 ? "review" : "reviews"}
@@ -153,9 +148,12 @@ export function Register() {
                     <td className="small">{jobLabel(r.job)}</td>
                     <td className="small">{door(r.door)}</td>
                     <td>
-                      {r.items < 10 && r.layer !== "synthetic" ? (
-                        <span className="mono small" title="Items each week">
-                          {r.weekly.join(" · ")}
+                      {r.items < 10 ? (
+                        <span className="small">
+                          {r.items} {r.items === 1 ? "item" : "items"},{" "}
+                          {r.since === r.until
+                            ? r.since
+                            : `${r.since.replace(/ \d{4}$/, "")} to ${r.until.replace(/ \d{4}$/, "")}`}
                         </span>
                       ) : (
                         <Spark data={r.weekly} />
@@ -172,17 +170,11 @@ export function Register() {
                     <td className="small">{r.owner}</td>
                     <td>
                       <div className="chips">
-                        {r.layer === "synthetic" ? (
-                          <Layer layer="synthetic" />
-                        ) : (
-                          <>
-                            {r.layer === "internal" ? null : (
-                              <Layer layer="public" />
-                            )}
-                            {r.layer === "public" ? null : (
-                              <Layer layer="internal" />
-                            )}
-                          </>
+                        {r.layer === "internal" ? null : (
+                          <Layer layer="public" />
+                        )}
+                        {r.layer === "public" ? null : (
+                          <Layer layer="internal" />
                         )}
                       </div>
                     </td>

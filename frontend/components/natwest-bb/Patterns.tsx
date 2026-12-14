@@ -91,7 +91,10 @@ export function PatternA() {
         <div className="small">
           The onboarding page also says: “{a.stated.notice}”
         </div>
-        <div className="xs muted">Captured {a.stated.captured[0]}.</div>
+        <div className="xs muted">
+          Captured {a.stated.captured[0]}; opened again {a.stated.rechecked},
+          unchanged.
+        </div>
       </Panel>
 
       <Panel
@@ -117,19 +120,19 @@ export function PatternA() {
           ))}
         </div>
         <p className="sentence">
-          {plural(a.items, "item")} in five weeks: too few to call a trend. The
-          12-week test measures the wait from the application file.
+          {plural(a.items, "item")} in the 30-day window: too few to call a
+          trend. The 12-week test measures the wait from the application file.
         </p>
         {a.positiveQuote ? (
           <div className="small muted">
-            One more item says approval took about four to five days (
-            {a.positiveQuote.source}, {a.positiveQuote.dateLabel}).
+            A reply in the same {a.positiveQuote.source} thread says approval
+            took about four to five days ({a.positiveQuote.dateLabel}).
           </div>
         ) : null}
       </Panel>
 
       <Panel
-        title="What they say"
+        title="What applicants say"
         layers={["public"]}
         count={<Count n={a.items} />}
       >
@@ -256,8 +259,75 @@ export function PatternB() {
           ))}
         </ol>
         <div className="xs muted">
-          Steps 1 and 3: the review quoted below; steps 2, 5 and 6: the
+          Steps 1 and 3: the one review quoted below; steps 2, 5 and 6: the
           decisions below.
+        </div>
+      </Panel>
+
+      <Panel title="Reviews due, by deadline week" layers={["internal"]}>
+        <table className="wtable">
+          <thead>
+            <tr>
+              <th>Before the deadline</th>
+              {ia.b_weeks.map((w) => (
+                <th key={w.label}>{w.label}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Contact rate against usual</td>
+              {ia.b_weeks.map((w, i) => (
+                <td
+                  key={w.label}
+                  className={`r${i === ia.b_weeks.length - 1 ? " hot" : ""}`}
+                >
+                  {w.value}
+                </td>
+              ))}
+            </tr>
+            <tr>
+              <td>Share quoting the same two form questions</td>
+              <td colSpan={ia.b_weeks.length}>{ia.b_share}</td>
+            </tr>
+          </tbody>
+        </table>
+        <div className="ia-cap">
+          Deadlines are known in advance. This is where the test would look
+          first.
+        </div>
+      </Panel>
+
+      <Recommendation
+        id="b"
+        question={PATTERNS.b.question}
+        owner={PATTERNS.b.owner}
+        watch={PATTERNS.b.watch}
+        extra={<div className="fixed-line">{PATTERNS.b.fixed}</div>}
+      />
+      <Panel title="Who sees what" layers={["internal"]}>
+        <div className="grid3">
+          <div className="tile">
+            <div className="lbl">Managing director</div>
+            <div className="small">
+              One line a week: the deadline weeks running hot, with the deadline
+              week at {ia.b_weeks.at(-1)?.value} usual.
+            </div>
+          </div>
+          <div className="tile">
+            <div className="lbl">Customer due diligence lead</div>
+            <div className="small">
+              The cohort table by deadline week, and the two form questions that{" "}
+              {ia.b_share} of contacts quote.
+            </div>
+          </div>
+          <div className="tile">
+            <div className="lbl">Service lead</div>
+            <div className="small">
+              Expected contact uplift by week, for staffing:{" "}
+              {ia.b_weeks.map((w) => w.value).join(", ")}.
+            </div>
+          </div>
         </div>
       </Panel>
 
@@ -268,9 +338,14 @@ export function PatternB() {
       >
         <p className="sentence" style={{ fontSize: 16 }}>
           {fos.inWindow} published decisions on NatWest and Mettle business
-          accounts in the last 24 months; {fos.inWindowUpheld} upheld. These{" "}
-          {fos.shown} are the ones where a review led to a block or restriction:{" "}
-          {fos.upheld} upheld, {fos.shown - fos.upheld} not upheld.
+          accounts in the last 24 months. In {fos.shown} of them a review led to
+          a block or restriction: {fos.upheld} upheld, {fos.shown - fos.upheld}{" "}
+          not upheld.
+        </p>
+        <p className="sentence" style={{ fontSize: 16, fontWeight: 600 }}>
+          The bank was found to have acted fairly in {fos.shown - fos.upheld} of
+          these {fos.shown}. In all {fos.shown} the business lost full use of
+          its account.
         </p>
         <div className="tscroll">
           <table className="dtable">
@@ -316,48 +391,6 @@ export function PatternB() {
       >
         <QuoteCard q={p.quote} tag={p.quote.job} />
       </Panel>
-
-      <Panel title="Reviews due, by deadline week" layers={["internal"]}>
-        <table className="wtable">
-          <thead>
-            <tr>
-              <th>Before the deadline</th>
-              {ia.b_weeks.map((w) => (
-                <th key={w.label}>{w.label}</th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Contact rate against usual</td>
-              {ia.b_weeks.map((w, i) => (
-                <td
-                  key={w.label}
-                  className={`r${i === ia.b_weeks.length - 1 ? " hot" : ""}`}
-                >
-                  {w.value}
-                </td>
-              ))}
-            </tr>
-            <tr>
-              <td>Share quoting the same two form questions</td>
-              <td colSpan={ia.b_weeks.length}>{ia.b_share}</td>
-            </tr>
-          </tbody>
-        </table>
-        <div className="ia-cap">
-          Deadlines are known in advance. This is where the test would look
-          first.
-        </div>
-      </Panel>
-
-      <Recommendation
-        id="b"
-        question={PATTERNS.b.question}
-        owner={PATTERNS.b.owner}
-        watch={PATTERNS.b.watch}
-        extra={<div className="fixed-line">{PATTERNS.b.fixed}</div>}
-      />
     </div>
   );
 }

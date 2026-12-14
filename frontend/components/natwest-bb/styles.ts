@@ -38,8 +38,6 @@ export const BB_CSS = `
 .v3 .ratio .band{position:relative;height:14px;border-radius:7px;background:var(--track)}
 .v3 .ratio .band>span{position:absolute;top:0;bottom:0;border-radius:7px;background:repeating-linear-gradient(135deg,var(--grey),var(--grey) 5px,var(--mut) 5px,var(--mut) 10px)}
 .v3 .ratio .usual{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--text)}
-.v3 .layer-synthetic{background:#FFFBEB;color:#92400E;border:1.5px dotted #B45309}
-.v3[data-theme=dark] .layer-synthetic{background:transparent;color:#FCD34D;border-color:#FCD34D}
 .v3 .journey li .lt{margin-top:auto}
 .v3 .journey li .lt .layer{font-size:10px;padding:2px 6px}
 .v3 .wbars{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;align-items:end;height:100px;margin:4px 0 8px}
@@ -48,11 +46,6 @@ export const BB_CSS = `
 .v3 .wbars .wb i{display:block;width:70%;max-width:64px;background:var(--accent);border-radius:6px 6px 0 0;min-height:3px}
 .v3 .wbars .wb.zero i{background:var(--border2)}
 .v3 .wbars .wb span{font-size:12px;color:var(--mut);text-align:center;line-height:1.2}
-.v3 .sbar{display:grid;grid-template-columns:1fr 2fr auto;gap:10px;align-items:center;font-size:14px}
-.v3 .sbar .tr{height:10px;background:var(--alt);border-radius:999px;overflow:hidden}
-.v3 .sbar .tr i{display:block;height:100%;background:repeating-linear-gradient(45deg,#B45309 0 6px,#F59E0B 6px 12px)}
-@media (max-width:760px){.v3 .sbar{grid-template-columns:1fr auto}.v3 .sbar>span:first-child{grid-column:1/-1}}
-.v3 .synth{border:1.5px dotted #B45309;border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;margin-top:8px}
 .v3 .hsub{font-size:16px;color:var(--sec);margin-top:6px}
 .v3 .bigfig{font-family:var(--font-mono),monospace;font-size:32px;font-weight:600;line-height:1.1}
 .v3 .pill.wrap{white-space:normal;line-height:1.25}
@@ -61,6 +54,20 @@ export const BB_CSS = `
 @media (max-width:760px){.v3 .hdr{position:static}.v3 table.pg td:first-child,.v3 table.pg th:first-child{position:sticky;left:0;background:var(--surface);z-index:1}}
 .v3 .linkbtn.small{font-size:13px}
 @media (max-width:768px){.v3 table.regt,.v3 .regt tbody{display:block;overflow:visible}.v3 .regt thead{display:none}.v3 .regt tr.reg-row{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;padding:12px;border-bottom:1px solid var(--border)}.v3 .regt tr.reg-row td{display:block;padding:0;border:0}.v3 .regt tr.reg-row td:first-child{grid-column:1/-1}.v3 .regt tr.reg-detail td{display:block}.v3 .hdr-in{padding-left:14px;padding-right:14px}}
+.v3 .panel.arow{flex-direction:row;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 18px}
+.v3 .arow .layer,.v3 .arow .btn,.v3 .arow .pill1{flex:0 0 auto}
+.v3 .arow-t{flex:1 1 320px;display:flex;flex-direction:column;gap:4px}
+.v3 .arow-f{font-size:20px;font-weight:700;white-space:nowrap}
+.v3 .lookgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.v3 .looktile{display:flex;flex-direction:column;gap:6px;text-align:left;padding:12px;border-radius:12px;border:1.5px solid var(--border2);background:var(--surface);color:var(--text);cursor:pointer;font:inherit}
+.v3 .looktile[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)}
+.v3 .lookinput{width:100%;max-width:520px;padding:10px 12px;border-radius:10px;border:1.5px solid var(--border2);background:var(--surface);color:var(--text);font:inherit}
+.v3 .lookout{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--border);padding-top:12px}
+.v3 .morebanner{margin-top:8px;padding:10px 14px;border-radius:10px;border:1.5px dashed var(--accent);font-weight:600}
+.v3 .bars{display:flex;flex-direction:column;gap:10px}
+.v3 .barline{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:10px;align-items:end}
+@media (max-width:1100px){.v3 .lookgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.v3 .lookgrid{grid-template-columns:1fr}.v3 .barline{grid-template-columns:1fr}}
 .v3 .stated{display:flex;flex-direction:column;gap:8px;border-left:4px solid var(--accent);padding:4px 0 4px 14px}
 .v3 .tscroll{overflow-x:auto}
 .v3 .dtable{width:100%;border-collapse:collapse;font-size:15px}

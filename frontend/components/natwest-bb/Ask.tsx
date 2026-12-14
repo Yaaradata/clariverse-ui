@@ -37,7 +37,7 @@ function match(q: string, intents: AskIntent[]): AskIntent | null {
       score = s;
     }
   }
-  return score >= (best?.layer === "synthetic" ? 4 : 2) ? best : null;
+  return score >= 2 ? best : null;
 }
 
 function pageOf(path: string) {
@@ -85,7 +85,7 @@ function Answer({ i }: { i: AskIntent }) {
 
 /**
  * Ask LiSN (NW-D130): type in the bar under the header; a panel drops down with the answer and the prepared questions.
- * Real answers come from the crawl and the fixed documents; the rest are tagged Synthetic example.
+ * Answers come from the crawl and the fixed documents. Hidden since change list 03 (bundle ask.shown = false).
  */
 export function AskBar() {
   const { b } = useBB();
@@ -116,11 +116,7 @@ export function AskBar() {
     ...intents.map((i) => i.id).filter((id) => !first.includes(id)),
   ]
     .map((id) => intents.find((i) => i.id === id))
-    .filter((i): i is AskIntent => Boolean(i))
-    .sort(
-      (x, y) =>
-        Number(x.layer === "synthetic") - Number(y.layer === "synthetic"),
-    );
+    .filter((i): i is AskIntent => Boolean(i));
   const hit = asked ? match(asked, intents) : null;
   const ask = (q: string) => {
     setText(q);
@@ -196,18 +192,12 @@ export function AskBar() {
                   onClick={() => ask(s.question)}
                 >
                   {s.question}
-                  {s.layer === "synthetic" ? (
-                    <>
-                      {" "}
-                      <Layer layer="synthetic" />
-                    </>
-                  ) : null}
                 </button>
               ))}
             </div>
             <div className="xs muted">
               Prepared from the crawl (7 Nov to 7 Dec 2026) and the published
-              documents; synthetic answers are marked. No live model call.
+              documents. No live model call.
             </div>
           </section>
         </>

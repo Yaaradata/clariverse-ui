@@ -134,18 +134,50 @@
        "internal": false,
        "topTheme": "application wait",
        "topThemeCount": 2,
-       "pattern": null
+       "pattern": null,
+       "quotes": [
+        {
+         "text": "Terrible service couldn't open a business account with everything they needed, a decent turn over and I wanted no overdraft but wouldn't open me an account. Next main stream bank no issues at all.",
+         "source": "Trustpilot",
+         "date": "2026-11-27",
+         "dateLabel": "27 Nov 2026",
+         "url": "https://www.trustpilot.com/reviews/6b098d4a9eef74e8b70fb6c8"
+        },
+        {
+         "text": "I applied on line to swap my business account to NatWest - it’s now been two months, I’ve replied to emails filled in all the forms and nothing - what is going on?",
+         "source": "X",
+         "date": "2026-12-02",
+         "dateLabel": "2 Dec 2026",
+         "url": "https://x.com/i/status/2128084204483494094"
+        }
+       ]
       },
       {
        "door": "mettle",
        "items": 7,
        "negative": 2,
-       "state": "quiet",
+       "state": "pattern",
        "public": true,
        "internal": true,
        "topTheme": "application wait",
        "topThemeCount": 4,
-       "pattern": "a"
+       "pattern": "a",
+       "quotes": [
+        {
+         "text": "They kept asking me the same questions repeatedly without making any progress.",
+         "source": "App Store",
+         "date": "2026-11-15",
+         "dateLabel": "15 Nov 2026",
+         "url": "https://apps.apple.com/gb/app/mettle-business-bank-account/id1411976870"
+        },
+        {
+         "text": "Applied for an account, refused and given 0 information as to why - it's not this, it's not that meaning 'we just don't like you' which is ridiculous and pathetic!",
+         "source": "Trustpilot",
+         "date": "2026-11-11",
+         "dateLabel": "11 Nov 2026",
+         "url": "https://www.trustpilot.com/reviews/6af4739224b320154562fe31"
+        }
+       ]
       },
       {
        "door": "tyl",
@@ -156,7 +188,8 @@
        "internal": false,
        "topTheme": "",
        "topThemeCount": 0,
-       "pattern": null
+       "pattern": null,
+       "quotes": []
       },
       {
        "door": "freeagent",
@@ -167,7 +200,8 @@
        "internal": false,
        "topTheme": "",
        "topThemeCount": 0,
-       "pattern": null
+       "pattern": null,
+       "quotes": []
       },
       {
        "door": "service",
@@ -178,7 +212,8 @@
        "internal": false,
        "topTheme": "",
        "topThemeCount": 0,
-       "pattern": null
+       "pattern": null,
+       "quotes": []
       }
      ]
     },
@@ -195,7 +230,16 @@
        "internal": false,
        "topTheme": "recommendation",
        "topThemeCount": 1,
-       "pattern": null
+       "pattern": null,
+       "quotes": [
+        {
+         "text": "We’ve a Natwest bankline account for this",
+         "source": "Reddit",
+         "date": "2026-12-06",
+         "dateLabel": "6 Dec 2026",
+         "url": "https://www.reddit.com/r/smallbusinessuk/comments/1yecxih/business_bank_account_suggestions_for_large_usd/19tq449cjmfsz/"
+        }
+       ]
       },
       {
        "door": "mettle",
@@ -206,7 +250,23 @@
        "internal": false,
        "topTheme": "easy to use",
        "topThemeCount": 3,
-       "pattern": null
+       "pattern": null,
+       "quotes": [
+        {
+         "text": "The issue is that the only other business account I currently have is Mettle, which I'd rather not risk having frozen as well.",
+         "source": "Reddit",
+         "date": "2026-12-06",
+         "dateLabel": "6 Dec 2026",
+         "url": "https://www.reddit.com/r/smallbusinessuk/comments/1yecxih/business_bank_account_suggestions_for_large_usd/"
+        },
+        {
+         "text": "Had a client try to pay me and after the client was on the phone for 3 hours to their bank, the bank refused to make the payment to me at any cost!",
+         "source": "Trustpilot",
+         "date": "2026-11-25",
+         "dateLabel": "25 Nov 2026",
+         "url": "https://www.trustpilot.com/reviews/6b07321e985afbb4e11aa2a0"
+        }
+       ]
       },
       {
        "door": "tyl",
@@ -217,7 +277,23 @@
        "internal": false,
        "topTheme": "helpful support",
        "topThemeCount": 5,
-       "pattern": null
+       "pattern": null,
+       "quotes": [
+        {
+         "text": "Excellent card, excellent services",
+         "source": "Trustpilot",
+         "date": "2026-11-26",
+         "dateLabel": "26 Nov 2026",
+         "url": "https://www.trustpilot.com/reviews/6b08188964d59568f770b36d"
+        },
+        {
+         "text": "great price of rates in comparison to our pervious card provider Use them for business banking also and never had any issue",
+         "source": "Trustpilot",
+         "date": "2026-11-18",
+         "dateLabel": "18 Nov 2026",
+         "url": "https://www.trustpilot.com/reviews/6afdcd9d4cd1a35d2730000c"
+        }
+       ]
       },
       {
        "door": "freeagent",
@@ -228,7 +304,16 @@
        "internal": false,
        "topTheme": "easy to use",
        "topThemeCount": 1,
-       "pattern": null
+       "pattern": null,
+       "quotes": [
+        {
+         "text": "It is super easy to use, straightforward and makes managing invoices, expenses and day-to-day finances much less of a headache.",
+         "source": "Trustpilot",
+         "date": "2026-11-22",
+         "dateLabel": "22 Nov 2026",
+         "url": "https://www.trustpilot.com/reviews/6b034dda9b72387adf3c275f"
+        }
+       ]
       },
       {
        "door": "service",
@@ -239,7 +324,8 @@
        "internal": false,
        "topTheme": "",
        "topThemeCount": 0,
-       "pattern": null
+       "pattern": null,
+       "quotes": []
       }
      ]
     },
@@ -256,7 +342,23 @@
        "internal": false,
        "topTheme": "app outage",
        "topThemeCount": 1,
-       "pattern": null
+       "pattern": null,
+       "quotes": [
+        {
+         "text": "Such a terrible app. Bankline generally is awful for how non user - friendly it is.",
+         "source": "Google Play",
+         "date": "2026-11-08",
+         "dateLabel": "8 Nov 2026",
+         "url": "https://play.google.com/store/apps/details?id=com.rbs.banklinemobile.natwest&hl=en&gl=gb"
+        },
+        {
+         "text": "Bankline is down , online banking and mobile app are down for many customers across multiple regions (5+ reports).",
+         "source": "X",
+         "date": "2026-12-04",
+         "dateLabel": "4 Dec 2026",
+         "url": "https://x.com/i/status/2128782577138127190"
+        }
+       ]
       },
       {
        "door": "mettle",
@@ -267,7 +369,23 @@
        "internal": false,
        "topTheme": "easy to use",
        "topThemeCount": 4,
-       "pattern": null
+       "pattern": null,
+       "quotes": [
+        {
+         "text": "They stopped my card despite its expiry date being 02/29 and sent me a new card. The old card no longer works and the new card doesn't work yet either.",
+         "source": "Trustpilot",
+         "date": "2026-12-02",
+         "dateLabel": "2 Dec 2026",
+         "url": "https://www.trustpilot.com/reviews/6b101cf542a402efa87a05c5"
+        },
+        {
+         "text": "average, lost an additional star for not following Android design guidelines and deliberately blocking the system back button.",
+         "source": "Google Play",
+         "date": "2026-11-25",
+         "dateLabel": "25 Nov 2026",
+         "url": "https://play.google.com/store/apps/details?id=uk.co.mettle.app&hl=en&gl=gb"
+        }
+       ]
       },
       {
        "door": "tyl",
@@ -278,7 +396,8 @@
        "internal": false,
        "topTheme": "",
        "topThemeCount": 0,
-       "pattern": null
+       "pattern": null,
+       "quotes": []
       },
       {
        "door": "freeagent",
@@ -289,7 +408,8 @@
        "internal": false,
        "topTheme": "",
        "topThemeCount": 0,
-       "pattern": null
+       "pattern": null,
+       "quotes": []
       },
       {
        "door": "service",
@@ -300,7 +420,8 @@
        "internal": false,
        "topTheme": "",
        "topThemeCount": 0,
-       "pattern": null
+       "pattern": null,
+       "quotes": []
       }
      ]
     },
@@ -312,12 +433,21 @@
        "door": "natwest",
        "items": 2,
        "negative": 1,
-       "state": "quiet",
+       "state": "pattern",
        "public": true,
        "internal": true,
        "topTheme": "account restricted or closed",
        "topThemeCount": 1,
-       "pattern": "b"
+       "pattern": "b",
+       "quotes": [
+        {
+         "text": "My previous bank account allowed me to have saving pots that would automatically extract a percentage of anything coming into my account. Like 20% for VAT.",
+         "source": "App Store",
+         "date": "2026-11-29",
+         "dateLabel": "29 Nov 2026",
+         "url": "https://apps.apple.com/gb/app/natwest-mobile-banking/id334855322"
+        }
+       ]
       },
       {
        "door": "mettle",
@@ -328,7 +458,23 @@
        "internal": false,
        "topTheme": "general praise",
        "topThemeCount": 2,
-       "pattern": null
+       "pattern": null,
+       "quotes": [
+        {
+         "text": "good for the basics. needs more flexibility for statement generation",
+         "source": "Google Play",
+         "date": "2026-12-02",
+         "dateLabel": "2 Dec 2026",
+         "url": "https://play.google.com/store/apps/details?id=uk.co.mettle.app&hl=en&gl=gb"
+        },
+        {
+         "text": "Seemlessly connected to FreeAgent Has a lot of functionality",
+         "source": "Trustpilot",
+         "date": "2026-11-30",
+         "dateLabel": "30 Nov 2026",
+         "url": "https://www.trustpilot.com/reviews/6b0d8388372dafc059030c83"
+        }
+       ]
       },
       {
        "door": "tyl",
@@ -339,7 +485,8 @@
        "internal": false,
        "topTheme": "",
        "topThemeCount": 0,
-       "pattern": null
+       "pattern": null,
+       "quotes": []
       },
       {
        "door": "freeagent",
@@ -350,7 +497,23 @@
        "internal": false,
        "topTheme": "easy to use",
        "topThemeCount": 12,
-       "pattern": "d"
+       "pattern": "d",
+       "quotes": [
+        {
+         "text": "Not as polished as other apps. Have to put totals manually",
+         "source": "App Store",
+         "date": "2026-12-05",
+         "dateLabel": "5 Dec 2026",
+         "url": "https://apps.apple.com/gb/app/freeagent-mobile-accounting/id975591071"
+        },
+        {
+         "text": "Receipt photos and emailed PDF’s (like from Screwfix and Curry’s) both get stuck buffering endlessly in the app. I’m forced to log and categorise every expense manually, which takes ages.",
+         "source": "App Store",
+         "date": "2026-11-22",
+         "dateLabel": "22 Nov 2026",
+         "url": "https://apps.apple.com/gb/app/freeagent-mobile-accounting/id975591071"
+        }
+       ]
       },
       {
        "door": "service",
@@ -361,7 +524,8 @@
        "internal": false,
        "topTheme": "",
        "topThemeCount": 0,
-       "pattern": null
+       "pattern": null,
+       "quotes": []
       }
      ]
     },
@@ -378,7 +542,16 @@
        "internal": false,
        "topTheme": "login problems",
        "topThemeCount": 1,
-       "pattern": null
+       "pattern": null,
+       "quotes": [
+        {
+         "text": "New phone, managed to get one business account uploaded but won’t do my other business account. Tried to get help and Cora is as useless as a chocolate teapot!",
+         "source": "X",
+         "date": "2026-11-25",
+         "dateLabel": "25 Nov 2026",
+         "url": "https://x.com/i/status/2125564134318321882"
+        }
+       ]
       },
       {
        "door": "mettle",
@@ -389,7 +562,23 @@
        "internal": false,
        "topTheme": "fraud handling",
        "topThemeCount": 5,
-       "pattern": null
+       "pattern": null,
+       "quotes": [
+        {
+         "text": "I was alerted, the transactions were reviewed, card blocked&cancelled, and I was refunded and issued a new card on the same day. Very efficient and great customer service and communication throughout.",
+         "source": "Trustpilot",
+         "date": "2026-11-13",
+         "dateLabel": "13 Nov 2026",
+         "url": "https://www.trustpilot.com/reviews/6af713197c64c692e5b05d8b"
+        },
+        {
+         "text": "I reported one transaction and within 24hrs was refunded. Exceptional service thank you!",
+         "source": "Trustpilot",
+         "date": "2026-11-10",
+         "dateLabel": "10 Nov 2026",
+         "url": "https://www.trustpilot.com/reviews/6af363ace433e5735dce4d29"
+        }
+       ]
       },
       {
        "door": "tyl",
@@ -400,7 +589,8 @@
        "internal": false,
        "topTheme": "",
        "topThemeCount": 0,
-       "pattern": null
+       "pattern": null,
+       "quotes": []
       },
       {
        "door": "freeagent",
@@ -411,7 +601,23 @@
        "internal": false,
        "topTheme": "helpful support",
        "topThemeCount": 9,
-       "pattern": null
+       "pattern": null,
+       "quotes": [
+        {
+         "text": "Very helpful staff. Pity that the issue could not be resolved.",
+         "source": "Trustpilot",
+         "date": "2026-12-02",
+         "dateLabel": "2 Dec 2026",
+         "url": "https://www.trustpilot.com/reviews/6b1031cc071e5cdcadb16669"
+        },
+        {
+         "text": "I find the support service to be really swift and helpful.",
+         "source": "Trustpilot",
+         "date": "2026-12-01",
+         "dateLabel": "1 Dec 2026",
+         "url": "https://www.trustpilot.com/reviews/6b0eb0d5f5f316f5ab2db30e"
+        }
+       ]
       },
       {
        "door": "service",
@@ -422,7 +628,16 @@
        "internal": false,
        "topTheme": "poor service",
        "topThemeCount": 2,
-       "pattern": null
+       "pattern": null,
+       "quotes": [
+        {
+         "text": "The chatbot Cora is worse than useless as it never resolves issues and you have to wait for hours in front of a computer to even get a proper chat going .",
+         "source": "Trustpilot",
+         "date": "2026-12-01",
+         "dateLabel": "1 Dec 2026",
+         "url": "https://www.trustpilot.com/reviews/6b0ed88e65ae446373db87da"
+        }
+       ]
       }
      ]
     }
@@ -513,18 +728,43 @@
        "internal": false,
        "topTheme": "application wait",
        "topThemeCount": 1,
-       "pattern": null
+       "pattern": null,
+       "quotes": [
+        {
+         "text": "I applied on line to swap my business account to NatWest - it’s now been two months, I’ve replied to emails filled in all the forms and nothing - what is going on?",
+         "source": "X",
+         "date": "2026-12-02",
+         "dateLabel": "2 Dec 2026",
+         "url": "https://x.com/i/status/2128084204483494094"
+        }
+       ]
       },
       {
        "door": "mettle",
        "items": 3,
        "negative": 0,
-       "state": "quiet",
+       "state": "pattern",
        "public": true,
        "internal": true,
        "topTheme": "application wait",
        "topThemeCount": 2,
-       "pattern": "a"
+       "pattern": "a",
+       "quotes": [
+        {
+         "text": "However after 2 days they asked for proof of trading, explaining what the business does and who the customers are and how I came to the yearly turnover figure.",
+         "source": "Reddit",
+         "date": "2026-12-06",
+         "dateLabel": "6 Dec 2026",
+         "url": "https://www.reddit.com/r/smallbusinessuk/comments/1yek3is/does_mettle_accept_a_new_ltd_not_trading_yet/"
+        },
+        {
+         "text": "It took about 4/5 days to be approved.",
+         "source": "Reddit",
+         "date": "2026-12-06",
+         "dateLabel": "6 Dec 2026",
+         "url": "https://www.reddit.com/r/smallbusinessuk/comments/1yek3is/does_mettle_accept_a_new_ltd_not_trading_yet/19tqe5vixue83/"
+        }
+       ]
       },
       {
        "door": "tyl",
@@ -535,7 +775,8 @@
        "internal": false,
        "topTheme": "",
        "topThemeCount": 0,
-       "pattern": null
+       "pattern": null,
+       "quotes": []
       },
       {
        "door": "freeagent",
@@ -546,7 +787,8 @@
        "internal": false,
        "topTheme": "",
        "topThemeCount": 0,
-       "pattern": null
+       "pattern": null,
+       "quotes": []
       },
       {
        "door": "service",
@@ -557,7 +799,8 @@
        "internal": false,
        "topTheme": "",
        "topThemeCount": 0,
-       "pattern": null
+       "pattern": null,
+       "quotes": []
       }
      ]
     },
@@ -574,7 +817,16 @@
        "internal": false,
        "topTheme": "recommendation",
        "topThemeCount": 1,
-       "pattern": null
+       "pattern": null,
+       "quotes": [
+        {
+         "text": "We’ve a Natwest bankline account for this",
+         "source": "Reddit",
+         "date": "2026-12-06",
+         "dateLabel": "6 Dec 2026",
+         "url": "https://www.reddit.com/r/smallbusinessuk/comments/1yecxih/business_bank_account_suggestions_for_large_usd/19tq449cjmfsz/"
+        }
+       ]
       },
       {
        "door": "mettle",
@@ -585,7 +837,16 @@
        "internal": false,
        "topTheme": "account restricted or closed",
        "topThemeCount": 1,
-       "pattern": null
+       "pattern": null,
+       "quotes": [
+        {
+         "text": "The issue is that the only other business account I currently have is Mettle, which I'd rather not risk having frozen as well.",
+         "source": "Reddit",
+         "date": "2026-12-06",
+         "dateLabel": "6 Dec 2026",
+         "url": "https://www.reddit.com/r/smallbusinessuk/comments/1yecxih/business_bank_account_suggestions_for_large_usd/"
+        }
+       ]
       },
       {
        "door": "tyl",
@@ -596,7 +857,8 @@
        "internal": false,
        "topTheme": "",
        "topThemeCount": 0,
-       "pattern": null
+       "pattern": null,
+       "quotes": []
       },
       {
        "door": "freeagent",
@@ -607,7 +869,8 @@
        "internal": false,
        "topTheme": "",
        "topThemeCount": 0,
-       "pattern": null
+       "pattern": null,
+       "quotes": []
       },
       {
        "door": "service",
@@ -618,7 +881,8 @@
        "internal": false,
        "topTheme": "",
        "topThemeCount": 0,
-       "pattern": null
+       "pattern": null,
+       "quotes": []
       }
      ]
     },
@@ -635,7 +899,16 @@
        "internal": false,
        "topTheme": "app outage",
        "topThemeCount": 1,
-       "pattern": null
+       "pattern": null,
+       "quotes": [
+        {
+         "text": "Bankline is down , online banking and mobile app are down for many customers across multiple regions (5+ reports).",
+         "source": "X",
+         "date": "2026-12-04",
+         "dateLabel": "4 Dec 2026",
+         "url": "https://x.com/i/status/2128782577138127190"
+        }
+       ]
       },
       {
        "door": "mettle",
@@ -646,7 +919,16 @@
        "internal": false,
        "topTheme": "payment or card not working",
        "topThemeCount": 1,
-       "pattern": null
+       "pattern": null,
+       "quotes": [
+        {
+         "text": "They stopped my card despite its expiry date being 02/29 and sent me a new card. The old card no longer works and the new card doesn't work yet either.",
+         "source": "Trustpilot",
+         "date": "2026-12-02",
+         "dateLabel": "2 Dec 2026",
+         "url": "https://www.trustpilot.com/reviews/6b101cf542a402efa87a05c5"
+        }
+       ]
       },
       {
        "door": "tyl",
@@ -657,7 +939,8 @@
        "internal": false,
        "topTheme": "",
        "topThemeCount": 0,
-       "pattern": null
+       "pattern": null,
+       "quotes": []
       },
       {
        "door": "freeagent",
@@ -668,7 +951,8 @@
        "internal": false,
        "topTheme": "",
        "topThemeCount": 0,
-       "pattern": null
+       "pattern": null,
+       "quotes": []
       },
       {
        "door": "service",
@@ -679,7 +963,8 @@
        "internal": false,
        "topTheme": "",
        "topThemeCount": 0,
-       "pattern": null
+       "pattern": null,
+       "quotes": []
       }
      ]
     },
@@ -691,12 +976,13 @@
        "door": "natwest",
        "items": 1,
        "negative": 1,
-       "state": "quiet",
+       "state": "pattern",
        "public": true,
        "internal": true,
        "topTheme": "account restricted or closed",
        "topThemeCount": 1,
-       "pattern": "b"
+       "pattern": "b",
+       "quotes": []
       },
       {
        "door": "mettle",
@@ -707,7 +993,16 @@
        "internal": false,
        "topTheme": "feature request: statement export",
        "topThemeCount": 1,
-       "pattern": null
+       "pattern": null,
+       "quotes": [
+        {
+         "text": "good for the basics. needs more flexibility for statement generation",
+         "source": "Google Play",
+         "date": "2026-12-02",
+         "dateLabel": "2 Dec 2026",
+         "url": "https://play.google.com/store/apps/details?id=uk.co.mettle.app&hl=en&gl=gb"
+        }
+       ]
       },
       {
        "door": "tyl",
@@ -718,7 +1013,8 @@
        "internal": false,
        "topTheme": "",
        "topThemeCount": 0,
-       "pattern": null
+       "pattern": null,
+       "quotes": []
       },
       {
        "door": "freeagent",
@@ -729,7 +1025,23 @@
        "internal": false,
        "topTheme": "easy to use",
        "topThemeCount": 5,
-       "pattern": "d"
+       "pattern": "d",
+       "quotes": [
+        {
+         "text": "Not as polished as other apps. Have to put totals manually",
+         "source": "App Store",
+         "date": "2026-12-05",
+         "dateLabel": "5 Dec 2026",
+         "url": "https://apps.apple.com/gb/app/freeagent-mobile-accounting/id975591071"
+        },
+        {
+         "text": "Very easy to use and to setup Links up with bank account easily and running reports requires little knowledge or skill",
+         "source": "Trustpilot",
+         "date": "2026-12-06",
+         "dateLabel": "6 Dec 2026",
+         "url": "https://www.trustpilot.com/reviews/6b15a3ed21405a7eadc72bd5"
+        }
+       ]
       },
       {
        "door": "service",
@@ -740,7 +1052,8 @@
        "internal": false,
        "topTheme": "",
        "topThemeCount": 0,
-       "pattern": null
+       "pattern": null,
+       "quotes": []
       }
      ]
     },
@@ -757,7 +1070,8 @@
        "internal": false,
        "topTheme": "",
        "topThemeCount": 0,
-       "pattern": null
+       "pattern": null,
+       "quotes": []
       },
       {
        "door": "mettle",
@@ -768,7 +1082,8 @@
        "internal": false,
        "topTheme": "",
        "topThemeCount": 0,
-       "pattern": null
+       "pattern": null,
+       "quotes": []
       },
       {
        "door": "tyl",
@@ -779,7 +1094,8 @@
        "internal": false,
        "topTheme": "",
        "topThemeCount": 0,
-       "pattern": null
+       "pattern": null,
+       "quotes": []
       },
       {
        "door": "freeagent",
@@ -790,7 +1106,23 @@
        "internal": false,
        "topTheme": "helpful support",
        "topThemeCount": 2,
-       "pattern": null
+       "pattern": null,
+       "quotes": [
+        {
+         "text": "Very helpful staff. Pity that the issue could not be resolved.",
+         "source": "Trustpilot",
+         "date": "2026-12-02",
+         "dateLabel": "2 Dec 2026",
+         "url": "https://www.trustpilot.com/reviews/6b1031cc071e5cdcadb16669"
+        },
+        {
+         "text": "I find the support service to be really swift and helpful.",
+         "source": "Trustpilot",
+         "date": "2026-12-01",
+         "dateLabel": "1 Dec 2026",
+         "url": "https://www.trustpilot.com/reviews/6b0eb0d5f5f316f5ab2db30e"
+        }
+       ]
       },
       {
        "door": "service",
@@ -801,7 +1133,16 @@
        "internal": false,
        "topTheme": "poor service",
        "topThemeCount": 1,
-       "pattern": null
+       "pattern": null,
+       "quotes": [
+        {
+         "text": "The chatbot Cora is worse than useless as it never resolves issues and you have to wait for hours in front of a computer to even get a proper chat going .",
+         "source": "Trustpilot",
+         "date": "2026-12-01",
+         "dateLabel": "1 Dec 2026",
+         "url": "https://www.trustpilot.com/reviews/6b0ed88e65ae446373db87da"
+        }
+       ]
       }
      ]
     }
@@ -969,7 +1310,8 @@
    "captured": [
     "7 Dec 2026",
     "11 Dec 2026"
-   ]
+   ],
+   "rechecked": "14 Dec 2026"
   }
  },
  "b": {
@@ -988,7 +1330,7 @@
   "journey": [
    {
     "step": "Letter or prompt sent",
-    "evidence": "An email asking for a details review, which the customer says never arrived.",
+    "evidence": "An email asking for a details review, which the customer says never arrived (one review).",
     "layer": "public"
    },
    {
@@ -1140,27 +1482,6 @@
    "url": "https://www.reddit.com/r/ContractorUK/comments/1y3p2k1/question_about_recording_pension_contributions_in/"
   },
   "enough": false,
-  "synthetic": {
-   "title": "What a fuller crawl around 7 November could show",
-   "rows": [
-    {
-     "label": "Bank-feed questions",
-     "share": 0.45,
-     "value": "about half"
-    },
-    {
-     "label": "First-time filers asking for help",
-     "share": 0.35,
-     "value": "about a third"
-    },
-    {
-     "label": "Lost free accounting software",
-     "share": 0.2,
-     "value": "about one in five"
-    }
-   ],
-   "note": "Synthetic example to show the panel's shape. Not from the crawl; replaced by the count once ten items arrive."
-  },
   "source": "Dates from gov.uk, Making Tax Digital for Income Tax, captured 7 Dec 2026"
  },
  "c": {
@@ -1170,8 +1491,111 @@
  "featureTop": {
   "theme": "feature request: auto VAT pot",
   "items": 1,
-  "shown": true,
-  "synthetic": true
+  "shown": false
+ },
+ "more": {
+  "banner": "Example layouts. Illustrative. Built from your data in the test.",
+  "channels": {
+   "title": "How are businesses reaching us, by channel",
+   "rows": [
+    {
+     "label": "Phone",
+     "share": 38,
+     "vsUsual": "1.1x usual"
+    },
+    {
+     "label": "Cora chat",
+     "share": 21,
+     "vsUsual": "1.3x usual"
+    },
+    {
+     "label": "Mettle in-app chat",
+     "share": 14,
+     "vsUsual": "1.6x usual"
+    },
+    {
+     "label": "Secure message",
+     "share": 12,
+     "vsUsual": "about usual"
+    },
+    {
+     "label": "Relationship manager",
+     "share": 9,
+     "vsUsual": "about usual"
+    },
+    {
+     "label": "Branch and business centre",
+     "share": 6,
+     "vsUsual": "0.9x usual"
+    }
+   ],
+   "note": "Share of business contacts by channel this week, against the average of the three weeks before."
+  },
+  "repeat": {
+   "title": "Which issues bring businesses back",
+   "rows": [
+    {
+     "label": "Business profile review",
+     "share": 34
+    },
+    {
+     "label": "Application status",
+     "share": 29
+    },
+    {
+     "label": "Payments held or returned",
+     "share": 22
+    },
+    {
+     "label": "Online banking access",
+     "share": 15
+    }
+   ],
+   "note": "Share of contacts on each issue that are a repeat within 7 days."
+  },
+  "ages": {
+   "title": "Complaints by age",
+   "rows": [
+    {
+     "label": "Under 2 weeks",
+     "share": 46
+    },
+    {
+     "label": "2 to 4 weeks",
+     "share": 31
+    },
+    {
+     "label": "4 to 8 weeks",
+     "share": 17
+    },
+    {
+     "label": "Over 8 weeks",
+     "share": 6
+    }
+   ],
+   "note": "Share of open business complaints by age."
+  },
+  "call": {
+   "title": "Businesses to call today",
+   "rows": [
+    {
+     "group": "Review deadline in 7 days, form not started",
+     "share": "about 1 in 3 of those due",
+     "owner": "Customer due diligence lead"
+    },
+    {
+     "group": "Applied over 10 days ago, no decision",
+     "share": "about 1 in 8 of applicants",
+     "owner": "Onboarding lead"
+    },
+    {
+     "group": "Card payout held over 2 days",
+     "share": "about 1 in 50 of merchants",
+     "owner": "Tyl operations lead"
+    }
+   ],
+   "note": "Groups, not names: the test produces the list inside your environment."
+  }
  },
  "register": [
   {
@@ -1187,7 +1611,8 @@
     1
    ],
    "since": "11 Nov 2026",
-   "status": "Needs you",
+   "until": "6 Dec 2026",
+   "status": "Worth a look",
    "owner": "Onboarding lead",
    "layer": "public",
    "items": 3,
@@ -1206,7 +1631,8 @@
     1
    ],
    "since": "1 Dec 2026",
-   "status": "Needs you",
+   "until": "1 Dec 2026",
+   "status": "Worth a look",
    "owner": "Customer due diligence lead",
    "layer": "both",
    "items": 1,
@@ -1225,6 +1651,7 @@
     1
    ],
    "since": "23 Nov 2026",
+   "until": "5 Dec 2026",
    "status": "Watching",
    "owner": "Service lead",
    "layer": "public",
@@ -1244,6 +1671,7 @@
     5
    ],
    "since": "10 Nov 2026",
+   "until": "6 Dec 2026",
    "status": "Good news",
    "owner": "Business Banking product lead",
    "layer": "public",
@@ -1251,27 +1679,6 @@
    "href": null,
    "recommendation": "Tell the FreeAgent product team which features the praise names, so they stay in the next release?",
    "watch": "“easy to use” stays the most common praise each week."
-  },
-  {
-   "id": "feature",
-   "title": "Request: Automatic VAT pot",
-   "job": "compliant",
-   "door": "natwest",
-   "weekly": [
-    1,
-    1,
-    2,
-    1,
-    2
-   ],
-   "since": "29 Nov 2026",
-   "status": "Request, with the product owner",
-   "owner": "Business Banking product lead",
-   "layer": "synthetic",
-   "items": 1,
-   "href": null,
-   "recommendation": "Share the request with the product owner, with the posts that ask for it?",
-   "watch": "The request count each week; whether a second door starts asking for it."
   }
  ],
  "internal": {
@@ -1325,7 +1732,7 @@
   ]
  },
  "ask": {
-  "shown": true,
+  "shown": false,
   "intents": [
    {
     "id": "mettle",
@@ -1456,59 +1863,6 @@
     "points": [],
     "quotes": [],
     "builtFrom": "posts and reviews, 7 Nov to 7 Dec 2026; Tyl by NatWest home page",
-    "link": null
-   },
-   {
-    "id": "s_form",
-    "question": "Which review-form questions cause most contacts?",
-    "keywords": [
-     "form",
-     "review form",
-     "form questions",
-     "contacts"
-    ],
-    "layer": "synthetic",
-    "answer": "Synthetic example: two questions, on what the business does and its expected turnover, would carry about half of review contacts.",
-    "points": [
-     "The test would measure this from contact-reason summaries."
-    ],
-    "quotes": [],
-    "builtFrom": "synthetic example, not NatWest data",
-    "link": "/signal-brief-bb/pattern/b"
-   },
-   {
-    "id": "s_chase",
-    "question": "When do applicants start chasing their application?",
-    "keywords": [
-     "chase",
-     "chasing",
-     "status message"
-    ],
-    "layer": "synthetic",
-    "answer": "Synthetic example: most “where is my application” contacts would arrive between day 5 and day 10, which is where the recommended status messages sit.",
-    "points": [
-     "The test would measure this from the application file by date."
-    ],
-    "quotes": [],
-    "builtFrom": "synthetic example, not NatWest data",
-    "link": "/signal-brief-bb/pattern/a"
-   },
-   {
-    "id": "s_test",
-    "question": "Where would a 12-week test start?",
-    "keywords": [
-     "test",
-     "twelve",
-     "12 week",
-     "pilot"
-    ],
-    "layer": "synthetic",
-    "answer": "Synthetic example: with the next review deadline week, where contacts run at 2.4x usual, and with Mettle applicants past day 5.",
-    "points": [
-     "Runs in your environment. Read-only. Group-level."
-    ],
-    "quotes": [],
-    "builtFrom": "synthetic example, not NatWest data",
     "link": null
    }
   ],

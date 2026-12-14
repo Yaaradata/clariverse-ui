@@ -240,12 +240,18 @@ def screen1(rows: list[dict], period: str) -> dict:
                     "door": did,
                     "items": len(items),
                     "negative": len(neg),
-                    "state": cell_state(items),
+                    "state": "pattern" if PATTERN_CELL.get((jid, did)) in ("a", "b") else cell_state(items),
                     "public": len(items) > 0,
                     "internal": (jid, did) in INTERNAL_CELL,
                     "topTheme": t,
                     "topThemeCount": tn,
                     "pattern": PATTERN_CELL.get((jid, did)),
+                    # change 8: the side panel's quotes, negative first, newest first, at most two sentences
+                    "quotes": [
+                        quote(r)
+                        for r in sorted(items, key=lambda r: (r["tone"] != "negative", -r["_d"].toordinal()))
+                        if sentences(r["quote"]) <= 2 and 25 <= len(r["quote"]) <= 200 and not REMOVED.search(r["quote"])
+                    ][:2],
                 }
             )
         grid.append({"job": jid, "label": jlabel, "cells": cells})
@@ -320,6 +326,7 @@ def mettle_stated(fx: dict[str, dict]) -> dict:
         "faqUrl": next(u for u in kv["faq_articles"] if "how-long-does-it-take" in u),
         "faqPage": "Mettle help centre, “How long does it take until applications are reviewed?”",
         "captured": [dlabel(day(c)) for c in caps],
+        "rechecked": dlabel(day(METTLE_LIVE_RECHECK)),
     }
 
 
@@ -362,21 +369,58 @@ def fos_decisions() -> dict:
     }
 
 
-# Card D when the public count is under ten (NW-D130): shares only, tagged Synthetic example, never quotes.
-D_SYNTHETIC = {
-    "title": "What a fuller crawl around 7 November could show",
-    "rows": [
-        {"label": "Bank-feed questions", "share": 0.45, "value": "about half"},
-        {"label": "First-time filers asking for help", "share": 0.35, "value": "about a third"},
-        {"label": "Lost free accounting software", "share": 0.2, "value": "about one in five"},
-    ],
-    "note": "Synthetic example to show the panel's shape. Not from the crawl; replaced by the count once ten items arrive.",
+# Change list 03 (14 Dec 2026): no SYNTHETIC panel anywhere. Card D's example, the feature row and the synthetic Ask
+# answers are gone; the Ask bar is hidden (it cannot answer brief 02's pre-loaded question).
+
+# Mettle's two pages, opened again live on the day of the change list (change 12): both still read as captured.
+METTLE_LIVE_RECHECK = "2026-12-14"
+
+# "More views we can build" (change 15): example layouts, illustrative ratios and shares only, no counts, no pounds,
+# no case references. Shown behind a banner on a screen reached from the rail only.
+MORE_VIEWS = {
+    "banner": "Example layouts. Illustrative. Built from your data in the test.",
+    "channels": {
+        "title": "How are businesses reaching us, by channel",
+        "rows": [
+            {"label": "Phone", "share": 38, "vsUsual": "1.1x usual"},
+            {"label": "Cora chat", "share": 21, "vsUsual": "1.3x usual"},
+            {"label": "Mettle in-app chat", "share": 14, "vsUsual": "1.6x usual"},
+            {"label": "Secure message", "share": 12, "vsUsual": "about usual"},
+            {"label": "Relationship manager", "share": 9, "vsUsual": "about usual"},
+            {"label": "Branch and business centre", "share": 6, "vsUsual": "0.9x usual"},
+        ],
+        "note": "Share of business contacts by channel this week, against the average of the three weeks before.",
+    },
+    "repeat": {
+        "title": "Which issues bring businesses back",
+        "rows": [
+            {"label": "Business profile review", "share": 34},
+            {"label": "Application status", "share": 29},
+            {"label": "Payments held or returned", "share": 22},
+            {"label": "Online banking access", "share": 15},
+        ],
+        "note": "Share of contacts on each issue that are a repeat within 7 days.",
+    },
+    "ages": {
+        "title": "Complaints by age",
+        "rows": [
+            {"label": "Under 2 weeks", "share": 46},
+            {"label": "2 to 4 weeks", "share": 31},
+            {"label": "4 to 8 weeks", "share": 17},
+            {"label": "Over 8 weeks", "share": 6},
+        ],
+        "note": "Share of open business complaints by age.",
+    },
+    "call": {
+        "title": "Businesses to call today",
+        "rows": [
+            {"group": "Review deadline in 7 days, form not started", "share": "about 1 in 3 of those due", "owner": "Customer due diligence lead"},
+            {"group": "Applied over 10 days ago, no decision", "share": "about 1 in 8 of applicants", "owner": "Onboarding lead"},
+            {"group": "Card payout held over 2 days", "share": "about 1 in 50 of merchants", "owner": "Tyl operations lead"},
+        ],
+        "note": "Groups, not names: the test produces the list inside your environment.",
+    },
 }
-
-
-# The feature-request row as a synthetic example (NW-D131): the top request has 1 item, under the brief's 5.
-# Pattern C was a synthetic example too, and is out of the run since NW-D132.
-FEATURE_SYNTHETIC_WEEKLY = [1, 1, 2, 1, 2]
 
 
 def ask_intents(rows: list[dict], a: list[dict], fos: dict, fx: dict, stated: dict) -> dict:
@@ -468,52 +512,10 @@ def ask_intents(rows: list[dict], a: list[dict], fos: dict, fx: dict, stated: di
             "builtFrom": "posts and reviews, 7 Nov to 7 Dec 2026; Tyl by NatWest home page",
             "link": None,
         },
-        {
-            "id": "s_form",
-            "question": "Which review-form questions cause most contacts?",
-            "keywords": ["form", "review form", "form questions", "contacts"],
-            "layer": "synthetic",
-            "answer": (
-                "Synthetic example: two questions, on what the business does and its expected turnover, would carry "
-                f"{INTERNAL['b_share']} of review contacts."
-            ),
-            "points": ["The test would measure this from contact-reason summaries."],
-            "quotes": [],
-            "builtFrom": "synthetic example, not NatWest data",
-            "link": "/signal-brief-bb/pattern/b",
-        },
-        {
-            "id": "s_chase",
-            "question": "When do applicants start chasing their application?",
-            "keywords": ["chase", "chasing", "status message"],
-            "layer": "synthetic",
-            "answer": (
-                "Synthetic example: most “where is my application” contacts would arrive between day 5 and day 10, "
-                "which is where the recommended status messages sit."
-            ),
-            "points": ["The test would measure this from the application file by date."],
-            "quotes": [],
-            "builtFrom": "synthetic example, not NatWest data",
-            "link": "/signal-brief-bb/pattern/a",
-        },
-        {
-            "id": "s_test",
-            "question": "Where would a 12-week test start?",
-            "keywords": ["test", "twelve", "12 week", "pilot"],
-            "layer": "synthetic",
-            "answer": (
-                "Synthetic example: with the next review deadline week, where contacts run at "
-                f"{INTERNAL['b_weeks'][-1]['value']} usual, and with Mettle applicants past day 5."
-            ),
-            "points": ["Runs in your environment. Read-only. Group-level."],
-            "quotes": [],
-            "builtFrom": "synthetic example, not NatWest data",
-            "link": None,
-        },
     ]
     assert not any("tax" in i["question"].lower() for i in intents)
     return {
-        "shown": True,
+        "shown": False,  # change 10: hidden; it cannot answer brief 02's pre-loaded question
         "intents": intents,
         "pages": {
             "brief": ["mettle", "fos", "praise", "door"],
@@ -551,7 +553,7 @@ def build() -> dict:
     journey = [
         {
             "step": "Letter or prompt sent",
-            "evidence": "An email asking for a details review, which the customer says never arrived.",
+            "evidence": "An email asking for a details review, which the customer says never arrived (one review).",
             "layer": "public",
         },
         {
@@ -599,6 +601,9 @@ def build() -> dict:
     def first(items: list[dict]) -> str:
         return dlabel(min(r["_d"] for r in items)) if items else ""
 
+    def last(items: list[dict]) -> str:
+        return dlabel(max(r["_d"] for r in items)) if items else ""
+
     register = [
         {
             "id": "a",
@@ -607,7 +612,8 @@ def build() -> dict:
             "door": "mettle",
             "weekly": [w["count"] for w in a_weekly],
             "since": first(a),
-            "status": "Needs you",
+            "until": last(a),
+            "status": "Worth a look",
             "owner": "Onboarding lead",
             "layer": "public",
             "items": len(a),
@@ -620,7 +626,8 @@ def build() -> dict:
             "door": "natwest",
             "weekly": [w["count"] for w in weekly(b)],
             "since": first(b),
-            "status": "Needs you",
+            "until": last(b),
+            "status": "Worth a look",
             "owner": "Customer due diligence lead",
             "layer": "both",
             "items": len(b),
@@ -633,6 +640,7 @@ def build() -> dict:
             "door": "freeagent",
             "weekly": [w["count"] for w in weekly(d_items)],
             "since": first(d_items),
+            "until": last(d_items),
             "status": "Watching",
             "owner": "Service lead",
             "layer": "public",
@@ -646,6 +654,7 @@ def build() -> dict:
             "door": {name: did for did, name, _ in DOORS}[pdoor],
             "weekly": [w["count"] for w in weekly(good)],
             "since": first(good),
+            "until": last(good),
             "status": "Good news",
             "owner": "Business Banking product lead",
             "layer": "public",
@@ -655,27 +664,6 @@ def build() -> dict:
             "watch": f"“{pt}” stays the most common praise each week.",
         },
     ]
-    feat_item = next(r for r in rows if r["theme"] == ft)
-    feat_title = ft.replace("feature request: ", "").replace("auto ", "automatic ")
-    register.insert(
-        4,
-        {
-            "id": "feature",
-            "title": f"Request: {feat_title[0].upper()}{feat_title[1:]}",
-            "job": {label: jid for jid, label in JOBS}[feat_item["job"]],
-            "door": {name: did for did, name, _ in DOORS}[feat_item["door"]],
-            "weekly": FEATURE_SYNTHETIC_WEEKLY,
-            "since": first([r for r in rows if r["theme"] == ft]),
-            "status": "Request, with the product owner",
-            "owner": "Business Banking product lead",
-            "layer": "public" if fn >= 5 else "synthetic",
-            "items": fn,
-            "href": None,
-            "recommendation": "Share the request with the product owner, with the posts that ask for it?",
-            "watch": "The request count each week; whether a second door starts asking for it.",
-        },
-    )
-
     ask = ask_intents(rows, a, fos, fx, mettle_stated(fx))
 
     sources_a = sorted({SOURCE_LABEL[r["source"]] for r in a_all})
@@ -743,11 +731,11 @@ def build() -> dict:
             "byDoor": dict(d_by_door),
             "quote": quote(sorted(d_items, key=lambda r: r["_d"])[0]) if d_items else None,
             "enough": len(d_items) >= 10,
-            "synthetic": D_SYNTHETIC,
             "source": f"Dates from gov.uk, Making Tax Digital for Income Tax, captured {dlabel(day(fx['6']['captured_uk'][:10]))}",
         },
         "c": {"items": len(tally_items(rows, "C")), "shown": False},  # NW-D132: out of the run below ten items
-        "featureTop": {"theme": ft, "items": fn, "shown": True, "synthetic": fn < 5},
+        "featureTop": {"theme": ft, "items": fn, "shown": False},  # change 5: under brief 02's five items
+        "more": MORE_VIEWS,
         "register": register,
         "internal": INTERNAL,
         "ask": ask,

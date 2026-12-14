@@ -20,7 +20,7 @@ export type Decision = {
   mettle: boolean;
 };
 
-export type LayerId = "public" | "internal" | "synthetic";
+export type LayerId = "public" | "internal";
 
 export type AskIntent = {
   id: string;
@@ -40,12 +40,13 @@ export type Cell = {
   door: string;
   items: number;
   negative: number;
-  state: "strain" | "building" | "quiet" | "good";
+  state: "strain" | "building" | "quiet" | "good" | "pattern";
   public: boolean;
   internal: boolean;
   topTheme: string;
   topThemeCount: number;
   pattern: string | null;
+  quotes: Quote[];
 };
 
 export type Voice = {
@@ -81,9 +82,10 @@ export type RegisterRow = {
   door: string;
   weekly: number[];
   since: string;
+  until: string;
   status: string;
   owner: string;
-  layer: "public" | "internal" | "both" | "synthetic";
+  layer: "public" | "internal" | "both";
   items: number;
   href: string | null;
   recommendation?: string;
@@ -135,6 +137,7 @@ export type Bundle = {
       faqSentence: string;
       faqHours: number;
       faqUrl: string;
+      rechecked: string;
       faqPage: string;
       captured: string[];
     };
@@ -161,19 +164,14 @@ export type Bundle = {
     quote: Quote | null;
     enough: boolean;
     source: string;
-    synthetic: {
-      title: string;
-      rows: { label: string; share: number; value: string }[];
-      note: string;
-    };
   };
   c: { items: number; shown: boolean };
   featureTop: {
     theme: string;
     items: number;
     shown: boolean;
-    synthetic: boolean;
   };
+  more: MoreViews;
   register: RegisterRow[];
   internal: {
     a_contacts: { label: string; value: string; ratio: number };
@@ -191,5 +189,19 @@ export type Bundle = {
     shown: boolean;
     intents: AskIntent[];
     pages: Record<string, string[]>;
+  };
+};
+
+export type ShareRow = { label: string; share: number; vsUsual?: string };
+
+export type MoreViews = {
+  banner: string;
+  channels: { title: string; rows: ShareRow[]; note: string };
+  repeat: { title: string; rows: ShareRow[]; note: string };
+  ages: { title: string; rows: ShareRow[]; note: string };
+  call: {
+    title: string;
+    rows: { group: string; share: string; owner: string }[];
+    note: string;
   };
 };

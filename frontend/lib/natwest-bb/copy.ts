@@ -4,6 +4,7 @@ export const PATTERNS = {
   a: {
     title: "Mettle's own pages give applicants two different waits.",
     short: "Mettle applicants waiting",
+    row: "A small one your team can fix this week: Mettle's two pages give different review times.",
     door: "mettle",
     job: "Open an account",
     owner: "Onboarding lead",
@@ -37,7 +38,6 @@ export const PATTERNS = {
       "Customers who lost free accounting software.",
     ],
     highlightNote: "inside a January to March test",
-    tooFew: "Too few public items in this window to show.",
   },
 } as const;
 
@@ -46,6 +46,7 @@ export const STATE_LABEL: Record<string, string> = {
   building: "Building",
   quiet: "Quiet",
   good: "Good",
+  pattern: "Pattern",
 };
 
 export const STATE_NOTE: Record<string, string> = {
@@ -54,6 +55,35 @@ export const STATE_NOTE: Record<string, string> = {
   building: "Building: three in ten or more of the items are negative.",
   quiet: "Quiet: fewer than five public items, or no clear lean.",
   good: "Good: half or more of the items are positive.",
+  pattern: "Pattern: rests on published documents, not volume.",
+};
+
+/** Change 13: the last panel on the brief. Selecting a tile shows the three test extracts; nothing else happens. */
+export const LOOK_FIRST = {
+  lead: "Pick one. It tells us where to point LiSN in the test.",
+  tiles: [
+    {
+      id: "applications",
+      title: "Applications",
+      line: "Who is waiting and where they go.",
+    },
+    {
+      id: "reviews",
+      title: "Business profile reviews",
+      line: "Contact before the deadline, not after.",
+    },
+    {
+      id: "payouts",
+      title: "Card payouts",
+      line: "When funds are held.",
+    },
+    {
+      id: "tax",
+      title: "Tax deadline, 7 February",
+      line: "What businesses ask for.",
+    },
+    { id: "other", title: "Something else", line: "Type it." },
+  ],
 };
 
 export const TWELVE_WEEKS = {

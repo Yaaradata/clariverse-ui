@@ -1564,6 +1564,23 @@ Numbered from NW-D45: NW-D40 to NW-D44 were already used by Pass 2 (§8–11 and
   items, feature row "Since" is the real date. Ask LiSN: synthetic answers sort last and need a closer match, a door name
   outweighs generic words. Decisions can be changed after a click. Kept by user decision: Card D's synthetic example and
   the synthetic feature row (NW-D130/131); no tax question in Ask (NW-D130).
+- **NW-D134 · Change list 03 from Ranjith M (14 Dec 2026), P1 to P3.** Overrides NW-D130 and NW-D131 (Ask LiSN back,
+  synthetic Card D, synthetic feature row) and parts of NW-D133. Brief: heading "What 30 days of public voice shows",
+  chip "Worth a look"; the business profile review card leads with "Contacts rise to 2.4x usual in deadline week
+  (illustrative)", the decisions line second; Mettle is one row under it ("A small one your team can fix this week…",
+  5 days vs 72 hours, owner, Open). Card D keeps the strip and "What LiSN would watch" only. Grid: new state "Pattern"
+  for Open an account x Mettle and Stay compliant x NatWest; every other cell opens its count, negatives, top theme and
+  up to two quotes. Ask LiSN hidden (cannot answer brief 02's pre-loaded question). Register: four rows, no Synthetic
+  filter, counts under ten read "3 items, 11 Nov to 6 Dec". Pattern B order: journey, deadline weeks, recommendation,
+  "Who sees what" (new, internal, existing ratios only), decisions (with "The bank was found to have acted fairly in 5
+  of these 8. In all 8 the business lost full use of its account."), quote. New last panel on the brief "Where should
+  LiSN look first?". New screen `/signal-brief-bb/more` "More views we can build", rail only, banner, shares and
+  ratios only. No new crawl in Drive, so dates stay at 7 Dec (change 11). Mettle pages opened again 14 Dec: still 5 days
+  and around 72 hours, so the Mettle row stays (change 12). Figure checks: (A) door tags are right: "application wait"
+  is 4 Mettle items (3 in the pattern plus the positive reply) and 2 NatWest business account items, one an X post about
+  a two-month wait to switch to NatWest; (B) "4/5 days" is a different post, a reply in the same Reddit thread, positive,
+  so the pattern stays at 3 and the line says so; (C) closed by change 4; (D) the 23rd "easy to use" item is the
+  NatWest business account (14 FreeAgent, 8 Mettle, 1 NatWest). Rules FB-031 to FB-036.
 - **IV-70 · IndusInd pulse V3: the HDFC V4 changes applied (user request, 2 Dec).** Source: the "LisN HDFC Bank demo
   review" session.
   - Karthik's 7 Oct review: Ask LisN pinned in the header with a white input; one "Public · live" tag per block.

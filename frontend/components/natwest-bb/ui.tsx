@@ -10,10 +10,9 @@ import { type Choice, useBB } from "./state";
 export const LAYER_TEXT = {
   public: "Public real",
   internal: "Internal illustrative",
-  synthetic: "Synthetic example",
 } as const;
 
-/** The layer tags of brief §2 (solid public, dashed internal) plus a dotted tag for synthetic examples (NW-D130). */
+/** The layer tags of brief §2: solid for public, dashed for internal. No synthetic tag since change list 03. */
 export function Layer({ layer }: { layer: LayerId }) {
   return <span className={`layer layer-${layer}`}>{LAYER_TEXT[layer]}</span>;
 }

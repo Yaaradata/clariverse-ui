@@ -38,6 +38,8 @@ BANNED = [
     (r"highest day in 90 days|the 30% line", "removed rising rule"),
     (r"Financial Ombudsman(?! Service)", "Financial Ombudsman never stands alone"),
     (r"\b286 themes|\b11 patterns", "removed status strip"),
+    (r"Needs you", "change list 03: the chip reads Worth a look"),
+    (r"Synthetic example|\bSYNTHETIC\b", "change list 03: no SYNTHETIC tag anywhere"),
 ]
 
 INTERNAL_EXPECTED = {
@@ -93,31 +95,44 @@ def check_bundle(b: dict) -> list[str]:
     if json.dumps(fresh, sort_keys=True) != json.dumps(b, sort_keys=True):
         errs.append("bundle is stale: rerun scripts/natwest_bb/build_bb.py")
     # brief decision rules
-    # C and the feature row are synthetic examples while the real counts stay under the brief's thresholds (NW-D131)
     # C is out of the run below ten real items (brief decision rule, NW-D132)
     if b["c"]["items"] >= 10:
         errs.append("C tally reached 10: revisit the Screen 4 decision rule")
     if b["c"]["shown"] or any(r["id"] == "c" for r in b["register"]):
         errs.append("C is on screen with fewer than ten real items")
-    if b["featureTop"]["items"] >= 5 and b["featureTop"]["synthetic"]:
-        errs.append("feature row has five or more real items: show the real row, not the synthetic one")
-    for r in b["register"]:
-        if r["id"] == "feature" and r["items"] < 5 and r["layer"] != "synthetic":
-            errs.append(f"register row {r['id']} is below its threshold and not tagged synthetic")
-    # Ask LiSN (NW-D130): no Making Tax Digital question; synthetic answers say so in words and in the tag
+    # change list 03 (14 Dec 2026), section 4 checklist
+    if any(r["layer"] not in ("public", "internal", "both") for r in b["register"]):
+        errs.append("register row with a layer other than public, internal or both")
+    if b["featureTop"]["shown"] and b["featureTop"]["items"] < 5:
+        errs.append("feature row shown with fewer than five items (brief 5.3)")
+    if [r["id"] for r in b["register"]] != ["a", "b", "d", "good"]:
+        errs.append(f"register rows changed: {[r['id'] for r in b['register']]}")
+    if "synthetic" in b["d"]:
+        errs.append("Card D still carries a synthetic example")
+    for pid, per in b["periods"].items():
+        for row in per["grid"]:
+            for c in row["cells"]:
+                if c["pattern"] in ("a", "b") and c["state"] != "pattern":
+                    errs.append(f"{pid}: a lead pattern sits in a {c['state']} cell ({row['job']} x {c['door']})")
+                if c["state"] == "building" and not c["pattern"] and not c["quotes"]:
+                    errs.append(f"{pid}: Building cell with nothing to open ({row['job']} x {c['door']})")
+                for q in c["quotes"]:
+                    if not start <= dt.date.fromisoformat(q["date"]) <= end or build_bb.sentences(q["text"]) > 2:
+                        errs.append(f"cell quote out of window or over two sentences: {q['text'][:50]}")
+    if b["ask"]["shown"] and not any(re.search(r"tax digital", i["question"], re.I) for i in b["ask"]["intents"]):
+        errs.append("Ask bar shown but cannot answer brief 02's pre-loaded question (change 10)")
     for i in b["ask"]["intents"]:
-        if re.search(r"tax digital|\bMTD\b|\btax\b", i["question"], re.I):
-            errs.append(f"Ask offers a tax question: {i['question']}")
-        if i["layer"] == "synthetic" and not i["answer"].startswith("Synthetic example"):
-            errs.append(f"synthetic Ask answer not marked: {i['id']}")
-        if i["layer"] not in ("public", "internal", "synthetic"):
-            errs.append(f"Ask answer without a layer: {i['id']}")
+        if i["layer"] not in ("public", "internal"):
+            errs.append(f"Ask answer with a layer other than public or internal: {i['id']}")
         for q in i["quotes"]:
             if not start <= dt.date.fromisoformat(q["date"]) <= end or build_bb.sentences(q["text"]) > 2:
                 errs.append(f"Ask quote out of window or over two sentences: {q['text'][:50]}")
     for st in b["b"]["journey"]:
-        if st["layer"] not in ("public", "internal", "synthetic"):
-            errs.append(f"journey step without a layer: {st['step']}")
+        if st["layer"] not in ("public", "internal"):
+            errs.append(f"journey step without a public or internal layer: {st['step']}")
+    more = json.dumps(b["more"], ensure_ascii=False)
+    if re.search(r"£|\b(DRN|case|ref)[- ]?\d", more, re.I):
+        errs.append("More views carries pounds or a case reference")
     errs += lint_text("bundle", json.dumps(b, ensure_ascii=False))
     return errs
 
@@ -132,6 +147,8 @@ def selftest() -> int:
         "286 themes",
         "Premier customers",
         "Ask LisN",
+        "Needs you",
+        "SYNTHETIC EXAMPLE",
     ]
     bad = [t for t in must_fail if not lint_text("fixture", t)]
     clean = lint_text("fixture", "LiSN: Customer Signal Brief. Financial Ombudsman Service decision.")
@@ -143,11 +160,11 @@ def selftest() -> int:
     b4 = json.loads(json.dumps(b))
     b4["periods"]["full"]["cards"]["a"] = 9
     b5 = json.loads(json.dumps(b))
-    b5["ask"]["intents"][0]["question"] = "What are sole traders saying about Making Tax Digital this month?"
+    b5["ask"]["shown"] = True
     b6 = json.loads(json.dumps(b))
-    next(i for i in b6["ask"]["intents"] if i["layer"] == "synthetic")["answer"] = "Two questions carry about half."
-    for name, x in (("internal changed", b2), ("date outside window", b3), ("figure typed", b4), ("tax question", b5),
-                    ("synthetic unmarked", b6)):
+    b6["periods"]["full"]["grid"][0]["cells"][1]["state"] = "quiet"
+    for name, x in (("internal changed", b2), ("date outside window", b3), ("figure typed", b4), ("ask shown", b5),
+                    ("lead pattern in a quiet cell", b6)):
         if not check_bundle(x):
             bad.append(name)
     if bad or clean:
