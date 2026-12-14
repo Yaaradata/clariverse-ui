@@ -195,7 +195,7 @@ def main() -> int:
         text = re.sub(r"<script.*?</script>", "", f.read_text(encoding="utf-8"), flags=re.S)
         errs += lint_text(str(f.relative_to(ROOT)), text)
         # doc 04: SYNTHETIC EXAMPLE only on Pattern M, its brief card and its register row
-        if f.stem in ("b", "more") and re.search(r"Synthetic example|SYNTHETIC EXAMPLE", text, re.I):
+        if f.stem in ("b", "more") and re.search(r"Synthetic example|SYNTHETIC EXAMPLE", text.replace("Panels marked SYNTHETIC EXAMPLE", ""), re.I):
             errs.append(f"{f.relative_to(ROOT)}: synthetic tag outside Pattern M")
     if any(p.stem == "a" and p.parent.name == "pattern" for p in pages):
         errs.append("old Pattern A page is still built (doc 04: not reachable)")

@@ -1564,6 +1564,14 @@ Numbered from NW-D45: NW-D40 to NW-D44 were already used by Pass 2 (§8–11 and
   items, feature row "Since" is the real date. Ask LiSN: synthetic answers sort last and need a closer match, a door name
   outweighs generic words. Decisions can be changed after a click. Kept by user decision: Card D's synthetic example and
   the synthetic feature row (NW-D130/131); no tax question in Ask (NW-D130).
+- **NW-D135 · Doc 04 from Ranjith M (14 Dec 2026): Pattern M, "Outgrowing Mettle: move up, or move out?".** Replaces
+  change 3: the Mettle waits row and Pattern A are gone (pattern/a returns 404); the waits are one line in M2. Brief card
+  beside the profile review card (public count only); grid Get paid x Mettle and Pay and move money x Mettle open it;
+  register row M; first "Where should LiSN look first?" tile. SYNTHETIC EXAMPLE tag only on M, its card and its row;
+  doc 04 section 6 values word for word. M2 tiles checked live 14 Dec: "one account per person" is contradicted (up to
+  five per person) and "NatWest products not available" has no verbatim sentence, so both are out; the payments tile
+  quotes "We don't currently offer outbound international payments" (inbound international is accepted). 1 public
+  item mentions a Mettle limit in the window. Banner reworded for SYNTHETIC EXAMPLE panels.
 - **NW-D134 · Change list 03 from Ranjith M (14 Dec 2026), P1 to P3.** Overrides NW-D130 and NW-D131 (Ask LiSN back,
   synthetic Card D, synthetic feature row) and parts of NW-D133. Brief: heading "What 30 days of public voice shows",
   chip "Worth a look"; the business profile review card leads with "Contacts rise to 2.4x usual in deadline week
