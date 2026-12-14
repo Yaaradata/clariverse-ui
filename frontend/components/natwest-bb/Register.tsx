@@ -13,6 +13,7 @@ import { Count, Decide, Layer, Spark } from "./ui";
 const LAYERS = [
   { id: "public", label: "Public" },
   { id: "internal", label: "Internal" },
+  { id: "synthetic", label: "Synthetic" },
 ];
 
 function Seg({
@@ -47,7 +48,7 @@ function Seg({
 }
 
 function rowCopy(r: RegisterRow) {
-  if (r.id === "a" || r.id === "b")
+  if (r.id === "a" || r.id === "b" || r.id === "c")
     return { question: PATTERNS[r.id].question, watch: PATTERNS[r.id].watch };
   if (r.id === "d")
     return {
@@ -57,7 +58,7 @@ function rowCopy(r: RegisterRow) {
   return { question: r.recommendation ?? "", watch: r.watch ?? "" };
 }
 
-/** Screen 5: the patterns register. Four rows: A, B, D and the good-news row (C and the feature row are out). */
+/** Screen 5: the patterns register. Six rows: A, B, C (synthetic), D, the feature row (synthetic) and good news. */
 export function Register() {
   const { b, door } = useBB();
   const [fd, setFd] = useState<string | null>(null);
@@ -126,7 +127,14 @@ export function Register() {
                         </button>
                       )}
                       <div>
-                        <Count n={r.items} />
+                        {r.layer === "synthetic" ? (
+                          <span className="count">
+                            real: {r.items} {r.items === 1 ? "item" : "items"};
+                            weekly line is a synthetic example
+                          </span>
+                        ) : (
+                          <Count n={r.items} />
+                        )}
                       </div>
                     </td>
                     <td className="small">{jobLabel(r.job)}</td>
@@ -145,11 +153,17 @@ export function Register() {
                     <td className="small">{r.owner}</td>
                     <td>
                       <div className="chips">
-                        {r.layer === "internal" ? null : (
-                          <Layer layer="public" />
-                        )}
-                        {r.layer === "public" ? null : (
-                          <Layer layer="internal" />
+                        {r.layer === "synthetic" ? (
+                          <Layer layer="synthetic" />
+                        ) : (
+                          <>
+                            {r.layer === "internal" ? null : (
+                              <Layer layer="public" />
+                            )}
+                            {r.layer === "public" ? null : (
+                              <Layer layer="internal" />
+                            )}
+                          </>
                         )}
                       </div>
                     </td>

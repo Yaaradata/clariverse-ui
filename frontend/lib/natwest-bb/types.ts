@@ -83,7 +83,7 @@ export type RegisterRow = {
   since: string;
   status: string;
   owner: string;
-  layer: "public" | "internal" | "both";
+  layer: "public" | "internal" | "both" | "synthetic";
   items: number;
   href: string | null;
   recommendation?: string;
@@ -162,6 +162,27 @@ export type Bundle = {
       rows: { label: string; share: number; value: string }[];
       note: string;
     };
+  };
+  c: {
+    items: number;
+    shown: boolean;
+    synthetic: boolean;
+    tylItems: number;
+    tylPositive: number;
+    promise: string;
+    promiseFaq: string;
+    promiseCaptured: string;
+    promiseUrl: string;
+    weekly: number[];
+    weeks: string[];
+    says: string[];
+    lands: { label: string; share: number; value: string }[];
+  };
+  featureTop: {
+    theme: string;
+    items: number;
+    shown: boolean;
+    synthetic: boolean;
   };
   register: RegisterRow[];
   internal: {

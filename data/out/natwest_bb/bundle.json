@@ -1161,12 +1161,50 @@
  },
  "c": {
   "items": 0,
-  "shown": false
+  "shown": true,
+  "synthetic": true,
+  "tylItems": 7,
+  "tylPositive": 7,
+  "promise": "Next business day settlements",
+  "promiseFaq": "You should get your daily settlement by the end of the business day, the day after the transactions took place.",
+  "promiseCaptured": "7 Dec 2026",
+  "promiseUrl": "https://www.tylbynatwest.com/help-and-support/card-machines/receiving-your-funds",
+  "weekly": [
+   0,
+   1,
+   2,
+   2,
+   4
+  ],
+  "says": [
+   "Payout held for three days with no reason given and no date for release.",
+   "Card machine takings are not in the account, and the NatWest app shows nothing pending."
+  ],
+  "lands": [
+   {
+    "label": "Posted on Tyl's own pages",
+    "share": 0.4,
+    "value": "about two in five"
+   },
+   {
+    "label": "Posted on NatWest's pages, naming Tyl",
+    "share": 0.6,
+    "value": "about three in five"
+   }
+  ],
+  "weeks": [
+   "7 Nov to 9 Nov",
+   "10 Nov to 16 Nov",
+   "17 Nov to 23 Nov",
+   "24 Nov to 30 Nov",
+   "1 Dec to 7 Dec"
+  ]
  },
  "featureTop": {
   "theme": "feature request: auto VAT pot",
   "items": 1,
-  "shown": false
+  "shown": true,
+  "synthetic": true
  },
  "register": [
   {
@@ -1208,6 +1246,25 @@
    "href": "/signal-brief-bb/pattern/b"
   },
   {
+   "id": "c",
+   "title": "Tyl payouts held: merchants take it to NatWest",
+   "job": "paid",
+   "door": "tyl",
+   "weekly": [
+    0,
+    1,
+    2,
+    2,
+    4
+   ],
+   "since": "10 Nov 2026",
+   "status": "Building",
+   "owner": "Tyl operations lead",
+   "layer": "synthetic",
+   "items": 0,
+   "href": "/signal-brief-bb/pattern/c"
+  },
+  {
    "id": "d",
    "title": "Tax deadline 7 February: what to watch",
    "job": "compliant",
@@ -1225,6 +1282,27 @@
    "layer": "public",
    "items": 2,
    "href": "/signal-brief-bb#tax"
+  },
+  {
+   "id": "feature",
+   "title": "Request: Automatic VAT pot",
+   "job": "compliant",
+   "door": "natwest",
+   "weekly": [
+    1,
+    1,
+    2,
+    1,
+    2
+   ],
+   "since": "7 Nov 2026",
+   "status": "Request, with the product owner",
+   "owner": "Business Banking product lead",
+   "layer": "synthetic",
+   "items": 1,
+   "href": null,
+   "recommendation": "Share the request with the product owner, with the posts that ask for it?",
+   "watch": "The request count each week; whether a second door starts asking for it."
   },
   {
    "id": "good",

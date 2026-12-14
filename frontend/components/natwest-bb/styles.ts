@@ -52,6 +52,8 @@ export const BB_CSS = `
 .v3 .sbar .tr{height:10px;background:var(--alt);border-radius:999px;overflow:hidden}
 .v3 .sbar .tr i{display:block;height:100%;background:repeating-linear-gradient(45deg,#B45309 0 6px,#F59E0B 6px 12px)}
 @media (max-width:760px){.v3 .sbar{grid-template-columns:1fr auto}.v3 .sbar>span:first-child{grid-column:1/-1}}
+.v3 .crow{border-left:4px dotted #B45309}
+.v3 .crow .chips{align-items:center}
 .v3 .synth{border:1.5px dotted #B45309;border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;margin-top:8px}
 .v3 .stated{display:flex;flex-direction:column;gap:8px;border-left:4px solid var(--accent);padding:4px 0 4px 14px}
 .v3 .tscroll{overflow-x:auto}

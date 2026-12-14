@@ -7,6 +7,7 @@ import {
   FileWarning,
   Headphones,
   ListChecks,
+  Wallet,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -34,6 +35,7 @@ const NAV: [string, string, ReactNode][] = [
     "Profile review, then restricted",
     <FileWarning key="f" size={16} />,
   ],
+  [`${BASE}/pattern/c`, "Tyl payouts held", <Wallet key="w" size={16} />],
   [`${BASE}/register`, "Patterns register", <ListChecks key="l" size={16} />],
 ];
 

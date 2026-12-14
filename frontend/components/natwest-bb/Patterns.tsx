@@ -328,3 +328,111 @@ export function PatternB() {
     </div>
   );
 }
+
+/** Screen 4: Pattern C, Tyl payouts held, as a synthetic example (NW-D131). Real counts stay beside it: the crawl has
+ * no items about held payouts, and Tyl's own settlement promise is quoted from its site. */
+export function PatternC() {
+  const { b } = useBB();
+  const c = b.c;
+  const max = Math.max(1, ...c.weekly);
+  return (
+    <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
+      <div>
+        <Head
+          title={PATTERNS.c.title}
+          builtFrom="synthetic example, not from the crawl; Tyl by NatWest help pages (public)"
+        />
+      </div>
+
+      <div className="synth" data-testid="c-banner">
+        <div className="panel-h">
+          <b>Synthetic example of this pattern</b>
+          <Layer layer="synthetic" />
+        </div>
+        <div className="small">
+          The crawl has {plural(c.items, "public item")} about held payouts in
+          the window; all {c.tylPositive} of the {c.tylItems} Tyl items are
+          positive. The panels below show what LiSN would show once the pattern
+          appears.
+        </div>
+      </div>
+
+      <Panel title="What Tyl promises" layers={["public"]}>
+        <div className="stated">
+          <p className="sentence">
+            “{c.promise}.” “{c.promiseFaq}”
+          </p>
+          <div className="small muted">
+            <a href={c.promiseUrl} target="_blank" rel="noreferrer">
+              Tyl by NatWest help pages
+            </a>
+            , captured {c.promiseCaptured}.
+          </div>
+        </div>
+      </Panel>
+
+      <Panel title="Since when" layers={["synthetic"]}>
+        <div
+          className="wbars"
+          role="img"
+          aria-label="Synthetic items about held payouts, by week"
+        >
+          {c.weekly.map((n, i) => (
+            <div key={c.weeks[i]} className={`wb${n ? "" : " zero"}`}>
+              <b>{n}</b>
+              <i
+                style={{
+                  height: `${(n / max) * 110}px`,
+                  background: n
+                    ? "repeating-linear-gradient(45deg,#B45309 0 6px,#F59E0B 6px 12px)"
+                    : undefined,
+                }}
+              />
+              <span>{c.weeks[i]}</span>
+            </div>
+          ))}
+        </div>
+        <div className="xs muted">
+          Synthetic weekly counts. The real count for each week is 0.
+        </div>
+      </Panel>
+
+      <Panel title="What they say" layers={["synthetic"]}>
+        <div className="grid2">
+          {c.says.map((t) => (
+            <figure key={t} className="quote" style={{ margin: 0 }}>
+              <q>{t}</q>
+              <figcaption className="small muted">
+                Synthetic example, not a real post
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </Panel>
+
+      <Panel title="Where the complaint lands" layers={["synthetic"]}>
+        <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+          {c.lands.map((r) => (
+            <div key={r.label} className="sbar">
+              <span>{r.label}</span>
+              <span className="tr">
+                <i style={{ width: `${r.share * 100}%` }} />
+              </span>
+              <span className="small">{r.value}</span>
+            </div>
+          ))}
+        </div>
+        <div className="xs muted">
+          The point the panel makes: the bank brand carries the complaint.
+        </div>
+      </Panel>
+
+      <Recommendation
+        id="c"
+        question={PATTERNS.c.question}
+        owner={PATTERNS.c.owner}
+        watch={PATTERNS.c.watch}
+      />
+    </div>
+  );
+}

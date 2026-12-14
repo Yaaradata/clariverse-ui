@@ -1537,6 +1537,16 @@ Numbered from NW-D45: NW-D40 to NW-D44 were already used by Pass 2 (§8–11 and
   shows the weekly bars with real counts. Card D keeps the real "too few" line with its count and adds a synthetic
   example of the panel's shape (shares only). Pattern C and the feature-request row stay out under the brief's rules.
   `check_bb.py` fails any tax question in Ask and any synthetic answer not marked as such.
+- **NW-D131 · Pattern C and the feature-request row as synthetic examples (user request, 14 Dec 2026).** Overrides
+  NW-D124 and the feature-row part of NW-D126. The real counts stay on screen: 0 items about held Tyl payouts (all 7
+  Tyl items positive) and 1 item for the top request ("auto VAT pot", NatWest business account). Screen 1 "Building"
+  gets row C (SYNTHETIC EXAMPLE, real count shown, Open). New Screen 4 `/signal-brief-bb/pattern/c`: a synthetic banner
+  with the real counts; "What Tyl promises" (public, verbatim from the Tyl help pages, captured 7 Dec 2026); "Since
+  when", "What they say" and "Where the complaint lands" as synthetic examples (striped amber, statements marked "not a
+  real post", no source or date); recommendation from brief 4.4, owner Tyl operations lead, with a what-to-watch line
+  written for this build. Register: six rows (A, B, C, D, feature, good news); the two synthetic rows show their real
+  count and a synthetic weekly line; Layer filter gains "Synthetic". `check_bb.py` fails if either real count reaches
+  its brief threshold (C 10, feature 5) while the synthetic version is still shown.
 - **IV-70 · IndusInd pulse V3: the HDFC V4 changes applied (user request, 2 Dec).** Source: the "LisN HDFC Bank demo
   review" session.
   - Karthik's 7 Oct review: Ask LisN pinned in the header with a white input; one "Public · live" tag per block.

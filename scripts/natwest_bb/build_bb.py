@@ -370,6 +370,23 @@ D_SYNTHETIC = {
 }
 
 
+# Pattern C and the feature-request row as synthetic examples (NW-D131, user request 14 Dec 2026). The crawl has 0
+# items about held Tyl payouts and the top feature request has 1 item, under the brief's thresholds (10 and 5). The
+# real counts stay on screen beside every synthetic figure; synthetic lines carry no source, date or customer name.
+C_SYNTHETIC = {
+    "weekly": [0, 1, 2, 2, 4],
+    "says": [
+        "Payout held for three days with no reason given and no date for release.",
+        "Card machine takings are not in the account, and the NatWest app shows nothing pending.",
+    ],
+    "lands": [
+        {"label": "Posted on Tyl's own pages", "share": 0.4, "value": "about two in five"},
+        {"label": "Posted on NatWest's pages, naming Tyl", "share": 0.6, "value": "about three in five"},
+    ],
+}
+FEATURE_SYNTHETIC_WEEKLY = [1, 1, 2, 1, 2]
+
+
 def ask_intents(rows: list[dict], a: list[dict], fos: dict, fx: dict, stated: dict) -> dict:
     """Ask LiSN (NW-D130): prepared questions, keyword-matched in the browser, no model call. Real answers are computed
     from the crawl and the fixed documents; where neither can answer, the answer is a labelled synthetic example. The
@@ -646,8 +663,42 @@ def build() -> dict:
             "watch": f"“{pt}” stays the most common praise each week.",
         },
     ]
-    if fn >= 5:  # brief 5.3: the feature row only when the top request has five or more items
-        register.insert(3, {"id": "feature", "title": ft, "items": fn})
+    register.insert(
+        2,
+        {
+            "id": "c",
+            "title": "Tyl payouts held: merchants take it to NatWest",
+            "job": "paid",
+            "door": "tyl",
+            "weekly": C_SYNTHETIC["weekly"],
+            "since": dlabel(WEEKS[1]["start"]),
+            "status": "Building",
+            "owner": "Tyl operations lead",
+            "layer": "synthetic",
+            "items": len(tally_items(rows, "C")),
+            "href": "/signal-brief-bb/pattern/c",
+        },
+    )
+    feat_item = next(r for r in rows if r["theme"] == ft)
+    feat_title = ft.replace("feature request: ", "").replace("auto ", "automatic ")
+    register.insert(
+        4,
+        {
+            "id": "feature",
+            "title": f"Request: {feat_title[0].upper()}{feat_title[1:]}",
+            "job": {label: jid for jid, label in JOBS}[feat_item["job"]],
+            "door": {name: did for did, name, _ in DOORS}[feat_item["door"]],
+            "weekly": FEATURE_SYNTHETIC_WEEKLY,
+            "since": dlabel(WEEKS[0]["start"]),
+            "status": "Request, with the product owner",
+            "owner": "Business Banking product lead",
+            "layer": "public" if fn >= 5 else "synthetic",
+            "items": fn,
+            "href": None,
+            "recommendation": "Share the request with the product owner, with the posts that ask for it?",
+            "watch": "The request count each week; whether a second door starts asking for it.",
+        },
+    )
 
     ask = ask_intents(rows, a, fos, fx, mettle_stated(fx))
 
@@ -719,8 +770,20 @@ def build() -> dict:
             "synthetic": D_SYNTHETIC,
             "source": f"Dates from gov.uk, Making Tax Digital for Income Tax, captured {dlabel(day(fx['6']['captured_uk'][:10]))}",
         },
-        "c": {"items": len(tally_items(rows, "C")), "shown": False},
-        "featureTop": {"theme": ft, "items": fn, "shown": fn >= 5},
+        "c": {
+            "items": len(tally_items(rows, "C")),
+            "shown": True,
+            "synthetic": True,
+            "tylItems": len([r for r in rows if r["door"] == "Tyl"]),
+            "tylPositive": len([r for r in rows if r["door"] == "Tyl" and r["tone"] == "positive"]),
+            "promise": fx["7"]["key_values"]["settlement_promise_home_verbatim"],
+            "promiseFaq": fx["7"]["key_values"]["settlement_faq_verbatim"],
+            "promiseCaptured": dlabel(day(fx["7"]["captured_uk"][:10])),
+            "promiseUrl": "https://www.tylbynatwest.com/help-and-support/card-machines/receiving-your-funds",
+            **C_SYNTHETIC,
+            "weeks": [w["label"] for w in WEEKS],
+        },
+        "featureTop": {"theme": ft, "items": fn, "shown": True, "synthetic": fn < 5},
         "register": register,
         "internal": INTERNAL,
         "ask": ask,

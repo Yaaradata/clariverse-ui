@@ -28,6 +28,19 @@ export const PATTERNS = {
     logged:
       "Two review-form questions to be reworded; calls in the week before each deadline.",
   },
+  c: {
+    title: "Tyl payouts held: merchants take it to NatWest.",
+    short: "Tyl payouts held",
+    door: "tyl",
+    job: "Get paid",
+    owner: "Tyl operations lead",
+    question:
+      "Give the merchant a named contact and a date at the moment funds are held?",
+    watch:
+      "Fewer merchants posting about held funds on NatWest's pages; a named contact given at every hold.",
+    logged:
+      "A named contact and a release date given to the merchant when funds are held, as a test.",
+  },
   d: {
     title: "Tax deadline 7 February: what to watch.",
     owner: "Service lead",

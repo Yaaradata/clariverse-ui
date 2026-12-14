@@ -93,10 +93,16 @@ def check_bundle(b: dict) -> list[str]:
     if json.dumps(fresh, sort_keys=True) != json.dumps(b, sort_keys=True):
         errs.append("bundle is stale: rerun scripts/natwest_bb/build_bb.py")
     # brief decision rules
-    if b["c"]["items"] >= 10 or b["c"]["shown"]:
-        errs.append("C tally changed: revisit the Screen 4 decision rule")
-    if b["featureTop"]["items"] >= 5 and not b["featureTop"]["shown"]:
-        errs.append("feature row should show (top request has five or more items)")
+    # C and the feature row are synthetic examples while the real counts stay under the brief's thresholds (NW-D131)
+    if b["c"]["items"] >= 10:
+        errs.append("C tally reached 10: replace the synthetic Screen 4 with the real one (brief decision rule)")
+    if b["c"]["shown"] and not b["c"]["synthetic"]:
+        errs.append("C shown without its synthetic flag")
+    if b["featureTop"]["items"] >= 5 and b["featureTop"]["synthetic"]:
+        errs.append("feature row has five or more real items: show the real row, not the synthetic one")
+    for r in b["register"]:
+        if r["id"] in ("c", "feature") and r["items"] < (10 if r["id"] == "c" else 5) and r["layer"] != "synthetic":
+            errs.append(f"register row {r['id']} is below its threshold and not tagged synthetic")
     # Ask LiSN (NW-D130): no Making Tax Digital question; synthetic answers say so in words and in the tag
     for i in b["ask"]["intents"]:
         if re.search(r"tax digital|\bMTD\b|\btax\b", i["question"], re.I):
