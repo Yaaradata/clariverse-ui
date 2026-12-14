@@ -146,7 +146,29 @@ function TaxCard() {
                 <Count n={d.items} />
               </>
             ) : (
-              <p className="sentence">{PATTERNS.d.tooFew}</p>
+              <>
+                <p className="sentence">
+                  {PATTERNS.d.tooFew} <Count n={d.items} />
+                </p>
+                <div className="synth">
+                  <div className="panel-h">
+                    <div className="small" style={{ fontWeight: 600 }}>
+                      {d.synthetic.title}
+                    </div>
+                    <Layer layer="synthetic" />
+                  </div>
+                  {d.synthetic.rows.map((r) => (
+                    <div key={r.label} className="sbar">
+                      <span>{r.label}</span>
+                      <span className="tr">
+                        <i style={{ width: `${r.share * 100}%` }} />
+                      </span>
+                      <span className="small">{r.value}</span>
+                    </div>
+                  ))}
+                  <div className="xs muted">{d.synthetic.note}</div>
+                </div>
+              </>
             )}
           </div>
           <div className="tile">

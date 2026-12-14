@@ -6,7 +6,7 @@ import { PATTERNS, TWELVE_WEEKS } from "@/lib/natwest-bb/copy";
 
 import { BASE } from "./Frame";
 import { useBB } from "./state";
-import { Count, Panel, plural, QuoteCard, Recommendation } from "./ui";
+import { Count, Layer, Panel, plural, QuoteCard, Recommendation } from "./ui";
 
 function Head({ title, builtFrom }: { title: string; builtFrom: string }) {
   return (
@@ -41,7 +41,11 @@ export function PatternA() {
         />
       </div>
 
-      <Panel title="What changed" layers={["public"]}>
+      <Panel
+        title="What changed"
+        layers={["public"]}
+        count={<Count n={2} what="Mettle pages" />}
+      >
         <div className="stated">
           <p className="sentence">
             “{a.stated.sentence} {a.stated.notice}”
@@ -64,6 +68,23 @@ export function PatternA() {
         layers={["public"]}
         count={<Count n={a.items} />}
       >
+        <div
+          className="wbars"
+          role="img"
+          aria-label="Items about application waits, by week"
+        >
+          {a.weekly.map((w) => (
+            <div key={w.id} className={`wb${w.count ? "" : " zero"}`}>
+              <b>{w.count}</b>
+              <i
+                style={{
+                  height: `${(w.count / Math.max(1, ...a.weekly.map((x) => x.count))) * 110}px`,
+                }}
+              />
+              <span>{w.label}</span>
+            </div>
+          ))}
+        </div>
         <p className="sentence">
           {plural(a.items, "public item")} in the window describe a slow,
           stalled or refused application:{" "}
@@ -186,7 +207,7 @@ export function PatternB() {
 
       <Panel
         title="The journey"
-        layers={["public"]}
+        layers={["public", "internal", "synthetic"]}
         count={<Count n={p.items} what="reviews" />}
       >
         <ol className="journey">
@@ -197,12 +218,16 @@ export function PatternB() {
               <span className="ev">
                 {s.evidence ?? "No public evidence in this window"}
               </span>
+              <span className="lt">
+                <Layer layer={s.layer} />
+              </span>
             </li>
           ))}
         </ol>
         <div className="xs muted">
           Steps 1 and 3 come from one public review ({p.quote.source},{" "}
-          {p.quote.dateLabel}); step 6 from the published decisions below.
+          {p.quote.dateLabel}); steps 2 and 6 from the published decisions
+          below. Each step carries its own tag.
         </div>
       </Panel>
 
@@ -244,9 +269,10 @@ export function PatternB() {
         <div className="xs muted">
           Decisions on NatWest and Mettle business accounts where a review led
           to a block or restriction, from the last 24 months. {fos.shown} of{" "}
-          {fos.found} decisions found ({fos.foundUpheld} upheld overall). Each
-          reference opens the decision on the Financial Ombudsman Service
-          website.
+          {fos.found} decisions found ({fos.foundUpheld} upheld overall).
+          Decision dates are when the Financial Ombudsman Service published each
+          decision, so they fall before the 7 Nov to 7 Dec posts window. Each
+          reference opens the decision on its website.
         </div>
       </Panel>
 

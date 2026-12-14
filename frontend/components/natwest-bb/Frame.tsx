@@ -16,6 +16,7 @@ import { V3_CSS } from "@/components/natwest-v4/styles";
 import { YaaraMark } from "@/components/natwest-v4/ui";
 import type { Bundle } from "@/lib/natwest-bb/types";
 
+import { AskBar } from "./Ask";
 import { BBProvider, useBB } from "./state";
 import { BB_CSS } from "./styles";
 
@@ -133,6 +134,9 @@ function Header() {
             ))}
           </div>
         </div>
+      </div>
+      <div className="wrap askbar">
+        <AskBar />
       </div>
     </header>
   );

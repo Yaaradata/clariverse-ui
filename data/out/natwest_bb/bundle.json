@@ -986,27 +986,33 @@
   "journey": [
    {
     "step": "Letter or prompt sent",
-    "evidence": "An email asking for a details review, which the customer says never arrived."
+    "evidence": "An email asking for a details review, which the customer says never arrived.",
+    "layer": "public"
    },
    {
     "step": "Deadline",
-    "evidence": null
+    "evidence": "DRN-6512451: account stopped when the review was not completed.",
+    "layer": "public"
    },
    {
     "step": "Account restricted",
-    "evidence": "The app said the account was restricted because the review was not done."
+    "evidence": "The app said the account was restricted because the review was not done.",
+    "layer": "public"
    },
    {
     "step": "Customer contacts the bank",
-    "evidence": null
+    "evidence": "Deadline-week contacts 2.4x usual.",
+    "layer": "internal"
    },
    {
     "step": "Complaint",
-    "evidence": null
+    "evidence": "About half of complaints would quote the same two form questions.",
+    "layer": "synthetic"
    },
    {
     "step": "Ombudsman",
-    "evidence": "8 published decisions: 3 upheld, 5 not upheld."
+    "evidence": "DRN-6655466 (upheld, 19 Oct 2026) and 7 more: 3 upheld, 5 not upheld.",
+    "layer": "public"
    }
   ],
   "decisions": {
@@ -1130,6 +1136,27 @@
    "url": "https://www.reddit.com/r/ContractorUK/comments/1y3p2k1/question_about_recording_pension_contributions_in/"
   },
   "enough": false,
+  "synthetic": {
+   "title": "What a fuller crawl around 7 November could show",
+   "rows": [
+    {
+     "label": "Bank-feed questions",
+     "share": 0.45,
+     "value": "about half"
+    },
+    {
+     "label": "First-time filers asking for help",
+     "share": 0.35,
+     "value": "about a third"
+    },
+    {
+     "label": "Lost free accounting software",
+     "share": 0.2,
+     "value": "about one in five"
+    }
+   ],
+   "note": "Synthetic example to show the panel's shape. Not from the crawl; replaced by the count once ten items arrive."
+  },
   "source": "Dates from gov.uk, Making Tax Digital for Income Tax, captured 7 Dec 2026"
  },
  "c": {
@@ -1272,6 +1299,224 @@
   ]
  },
  "ask": {
-  "shown": false
+  "shown": true,
+  "intents": [
+   {
+    "id": "mettle",
+    "question": "Why are Mettle applicants unhappy?",
+    "keywords": [
+     "mettle",
+     "applicants",
+     "application",
+     "wait",
+     "waiting",
+     "unhappy",
+     "apply"
+    ],
+    "layer": "public",
+    "answer": "3 public items describe a slow, stalled or refused Mettle application. Mettle's own page says 5 days on average and warns of high volumes.",
+    "points": [],
+    "quotes": [
+     {
+      "text": "Applied for an account, refused and given 0 information as to why - it's not this, it's not that meaning 'we just don't like you' which is ridiculous and pathetic!",
+      "source": "Trustpilot",
+      "date": "2026-11-11",
+      "dateLabel": "11 Nov 2026",
+      "url": "https://www.trustpilot.com/reviews/6af4739224b320154562fe31"
+     },
+     {
+      "text": "They kept asking me the same questions repeatedly without making any progress.",
+      "source": "App Store",
+      "date": "2026-11-15",
+      "dateLabel": "15 Nov 2026",
+      "url": "https://apps.apple.com/gb/app/mettle-business-bank-account/id1411976870"
+     }
+    ],
+    "builtFrom": "posts and reviews, 7 Nov to 7 Dec 2026; Mettle onboarding page",
+    "link": "/signal-brief-bb/pattern/a"
+   },
+   {
+    "id": "fos",
+    "question": "What do Financial Ombudsman Service decisions say about business profile reviews?",
+    "keywords": [
+     "ombudsman",
+     "decisions",
+     "fos",
+     "review",
+     "reviews",
+     "profile",
+     "restricted",
+     "upheld"
+    ],
+    "layer": "public",
+    "answer": "8 of 24 published decisions on NatWest and Mettle business accounts involve a review, then a block or restriction: 3 upheld, 5 not upheld.",
+    "points": [
+     "DRN-6655466 · 19 Oct 2026 · Upheld",
+     "DRN-6298092 · 23 Sep 2026 · Not upheld",
+     "DRN-6512451 · 20 Aug 2026 · Not upheld"
+    ],
+    "quotes": [],
+    "builtFrom": "Financial Ombudsman Service published decisions",
+    "link": "/signal-brief-bb/pattern/b"
+   },
+   {
+    "id": "praise",
+    "question": "What do business customers praise most?",
+    "keywords": [
+     "praise",
+     "like",
+     "love",
+     "positive",
+     "good",
+     "best",
+     "happy"
+    ],
+    "layer": "public",
+    "answer": "“easy to use”, in 23 of 62 positive items; 14 of them are about FreeAgent.",
+    "points": [
+     "easy to use: 23",
+     "general praise: 17",
+     "helpful support: 14"
+    ],
+    "quotes": [
+     {
+      "text": "easier to use than other platforms we have used",
+      "source": "Trustpilot",
+      "date": "2026-12-02",
+      "dateLabel": "2 Dec 2026",
+      "url": "https://www.trustpilot.com/reviews/6b0ff379f30d58a01ba3745d"
+     },
+     {
+      "text": "Very easy to use and to setup Links up with bank account easily and running reports requires little knowledge or skill",
+      "source": "Trustpilot",
+      "date": "2026-12-06",
+      "dateLabel": "6 Dec 2026",
+      "url": "https://www.trustpilot.com/reviews/6b15a3ed21405a7eadc72bd5"
+     }
+    ],
+    "builtFrom": "posts and reviews, 7 Nov to 7 Dec 2026",
+    "link": null
+   },
+   {
+    "id": "door",
+    "question": "Which door has the highest share of negative items?",
+    "keywords": [
+     "door",
+     "negative",
+     "worst",
+     "complaints",
+     "share",
+     "most"
+    ],
+    "layer": "public",
+    "answer": "NatWest business account and app: 4 of 8 items with a tone are negative.",
+    "points": [
+     "Most common complaint themes: poor service (4), application wait (3), login problems (2)"
+    ],
+    "quotes": [],
+    "builtFrom": "posts and reviews, 7 Nov to 7 Dec 2026 (doors with five or more items)",
+    "link": null
+   },
+   {
+    "id": "tyl",
+    "question": "Are Tyl merchants complaining about held payouts?",
+    "keywords": [
+     "tyl",
+     "payout",
+     "payouts",
+     "held",
+     "settlement",
+     "merchants",
+     "card machine"
+    ],
+    "layer": "public",
+    "answer": "Not in this window: 0 public items about held payouts. 7 of the 7 Tyl items are positive. Tyl's site promises “Next business day settlements”.",
+    "points": [],
+    "quotes": [],
+    "builtFrom": "posts and reviews, 7 Nov to 7 Dec 2026; Tyl by NatWest home page",
+    "link": null
+   },
+   {
+    "id": "s_form",
+    "question": "Which review-form questions cause most contacts?",
+    "keywords": [
+     "form",
+     "questions",
+     "contacts",
+     "cause",
+     "review form"
+    ],
+    "layer": "synthetic",
+    "answer": "Synthetic example: two questions, on what the business does and its expected turnover, would carry about half of review contacts.",
+    "points": [
+     "The test would measure this from contact-reason summaries."
+    ],
+    "quotes": [],
+    "builtFrom": "synthetic example, not NatWest data",
+    "link": "/signal-brief-bb/pattern/b"
+   },
+   {
+    "id": "s_chase",
+    "question": "When do applicants start chasing their application?",
+    "keywords": [
+     "chase",
+     "chasing",
+     "when",
+     "day",
+     "status"
+    ],
+    "layer": "synthetic",
+    "answer": "Synthetic example: most “where is my application” contacts would arrive between day 5 and day 10, which is where the recommended status messages sit.",
+    "points": [
+     "The test would measure this from the application file by date."
+    ],
+    "quotes": [],
+    "builtFrom": "synthetic example, not NatWest data",
+    "link": "/signal-brief-bb/pattern/a"
+   },
+   {
+    "id": "s_test",
+    "question": "Where would a 12-week test start?",
+    "keywords": [
+     "test",
+     "12",
+     "twelve",
+     "weeks",
+     "start",
+     "pilot"
+    ],
+    "layer": "synthetic",
+    "answer": "Synthetic example: with the next review deadline week, where contacts run at 2.4x usual, and with Mettle applicants past day 5.",
+    "points": [
+     "Runs in your environment. Read-only. Group-level."
+    ],
+    "quotes": [],
+    "builtFrom": "synthetic example, not NatWest data",
+    "link": null
+   }
+  ],
+  "pages": {
+   "brief": [
+    "mettle",
+    "fos",
+    "praise",
+    "door"
+   ],
+   "a": [
+    "mettle",
+    "s_chase",
+    "s_test"
+   ],
+   "b": [
+    "fos",
+    "s_form",
+    "s_test"
+   ],
+   "register": [
+    "door",
+    "praise",
+    "tyl"
+   ]
+  }
  }
 }

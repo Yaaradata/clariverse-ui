@@ -1524,6 +1524,19 @@ Numbered from NW-D45: NW-D40 to NW-D44 were already used by Pass 2 (§8–11 and
   whose summary names a review, newest first; step 6 of the journey now cites them; card B's headline is that count;
   card D's dates are checked against the gov.uk capture. Summaries are cut at the first ";" (redress is in the outcome
   column). Ipsos survey, service incidents and Tyl terms have no panel in brief 02 and are not shown.
+- **NW-D130 · Ask LiSN back, synthetic where the data is thin (user request, 14 Dec 2026).** Overrides NW-D127 and
+  the brief's Ask decision rule. The bar is under the header on every Business Banking screen, keyword-matched, no
+  model call. The Making Tax Digital question is not offered (the crawl cannot answer it; typed, it gets "no prepared
+  answer"). Five real answers are computed in `build_bb.py` from the crawl and the fixed documents: Mettle applicants,
+  Financial Ombudsman Service decisions, top praise, the door with the highest negative share, Tyl payouts. Three
+  questions the data cannot answer get synthetic answers that open with "Synthetic example" and carry a dotted amber
+  SYNTHETIC EXAMPLE tag; they use only the brief §6 ratios and ranges, no counts, no quotes. Smaller fixes: journey step
+  6 names DRN-6655466 plus the count; step 2 cites DRN-6512451; step 4 shows the §6 deadline-week ratio (internal
+  illustrative); step 5 is a synthetic example; each step carries its own tag. "What changed" shows "from 2 Mettle
+  pages"; the decisions caption explains why decision dates fall before the posts window. Pattern A "Since when" now
+  shows the weekly bars with real counts. Card D keeps the real "too few" line with its count and adds a synthetic
+  example of the panel's shape (shares only). Pattern C and the feature-request row stay out under the brief's rules.
+  `check_bb.py` fails any tax question in Ask and any synthetic answer not marked as such.
 - **IV-70 · IndusInd pulse V3: the HDFC V4 changes applied (user request, 2 Dec).** Source: the "LisN HDFC Bank demo
   review" session.
   - Karthik's 7 Oct review: Ask LisN pinned in the header with a white input; one "Public · live" tag per block.

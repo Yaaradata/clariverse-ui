@@ -20,6 +20,20 @@ export type Decision = {
   mettle: boolean;
 };
 
+export type LayerId = "public" | "internal" | "synthetic";
+
+export type AskIntent = {
+  id: string;
+  question: string;
+  keywords: string[];
+  layer: LayerId;
+  answer: string;
+  points: string[];
+  quotes: Quote[];
+  builtFrom: string;
+  link: string | null;
+};
+
 export type Week = { id: string; label: string; full: boolean; count: number };
 
 export type Cell = {
@@ -127,7 +141,7 @@ export type Bundle = {
     items: number;
     builtFrom: string[];
     quote: Quote;
-    journey: { step: string; evidence: string | null }[];
+    journey: { step: string; evidence: string | null; layer: LayerId }[];
     decisions: {
       rows: Decision[];
       shown: number;
@@ -143,6 +157,11 @@ export type Bundle = {
     quote: Quote | null;
     enough: boolean;
     source: string;
+    synthetic: {
+      title: string;
+      rows: { label: string; share: number; value: string }[];
+      note: string;
+    };
   };
   register: RegisterRow[];
   internal: {
@@ -157,5 +176,9 @@ export type Bundle = {
       pattern: string;
     }[];
   };
-  ask: { shown: boolean };
+  ask: {
+    shown: boolean;
+    intents: AskIntent[];
+    pages: Record<string, string[]>;
+  };
 };

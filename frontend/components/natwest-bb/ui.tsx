@@ -2,17 +2,18 @@
 
 import type { ReactNode } from "react";
 
-import type { Quote } from "@/lib/natwest-bb/types";
+import type { LayerId, Quote } from "@/lib/natwest-bb/types";
 
 import { type Choice, useBB } from "./state";
 
 export const LAYER_TEXT = {
   public: "Public real",
   internal: "Internal illustrative",
+  synthetic: "Synthetic example",
 } as const;
 
-/** The two layer tags of brief §2, on every row and panel: solid for public, dashed for internal. */
-export function Layer({ layer }: { layer: "public" | "internal" }) {
+/** The layer tags of brief §2 (solid public, dashed internal) plus a dotted tag for synthetic examples (NW-D130). */
+export function Layer({ layer }: { layer: LayerId }) {
   return <span className={`layer layer-${layer}`}>{LAYER_TEXT[layer]}</span>;
 }
 
@@ -33,7 +34,7 @@ export function Panel({
   id,
 }: {
   title: string;
-  layers: ("public" | "internal")[];
+  layers: LayerId[];
   count?: ReactNode;
   children: ReactNode;
   id?: string;

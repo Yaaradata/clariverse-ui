@@ -38,7 +38,6 @@ BANNED = [
     (r"highest day in 90 days|the 30% line", "removed rising rule"),
     (r"Financial Ombudsman(?! Service)", "Financial Ombudsman never stands alone"),
     (r"\b286 themes|\b11 patterns", "removed status strip"),
-    (r"\bAsk Lis[nN]\b", "Ask bar is hidden (brief decision rule)"),
 ]
 
 INTERNAL_EXPECTED = {
@@ -98,8 +97,20 @@ def check_bundle(b: dict) -> list[str]:
         errs.append("C tally changed: revisit the Screen 4 decision rule")
     if b["featureTop"]["items"] >= 5 and not b["featureTop"]["shown"]:
         errs.append("feature row should show (top request has five or more items)")
-    if b["ask"]["shown"]:
-        errs.append("Ask bar must stay hidden unless it can answer the MTD question")
+    # Ask LiSN (NW-D130): no Making Tax Digital question; synthetic answers say so in words and in the tag
+    for i in b["ask"]["intents"]:
+        if re.search(r"tax digital|\bMTD\b|\btax\b", i["question"], re.I):
+            errs.append(f"Ask offers a tax question: {i['question']}")
+        if i["layer"] == "synthetic" and not i["answer"].startswith("Synthetic example"):
+            errs.append(f"synthetic Ask answer not marked: {i['id']}")
+        if i["layer"] not in ("public", "internal", "synthetic"):
+            errs.append(f"Ask answer without a layer: {i['id']}")
+        for q in i["quotes"]:
+            if not start <= dt.date.fromisoformat(q["date"]) <= end or build_bb.sentences(q["text"]) > 2:
+                errs.append(f"Ask quote out of window or over two sentences: {q['text'][:50]}")
+    for st in b["b"]["journey"]:
+        if st["layer"] not in ("public", "internal", "synthetic"):
+            errs.append(f"journey step without a layer: {st['step']}")
     errs += lint_text("bundle", json.dumps(b, ensure_ascii=False))
     return errs
 
@@ -124,13 +135,18 @@ def selftest() -> int:
     b3["b"]["quote"]["date"] = "2026-10-01"
     b4 = json.loads(json.dumps(b))
     b4["periods"]["full"]["cards"]["a"] = 9
-    for name, x in (("internal changed", b2), ("date outside window", b3), ("figure typed", b4)):
+    b5 = json.loads(json.dumps(b))
+    b5["ask"]["intents"][0]["question"] = "What are sole traders saying about Making Tax Digital this month?"
+    b6 = json.loads(json.dumps(b))
+    next(i for i in b6["ask"]["intents"] if i["layer"] == "synthetic")["answer"] = "Two questions carry about half."
+    for name, x in (("internal changed", b2), ("date outside window", b3), ("figure typed", b4), ("tax question", b5),
+                    ("synthetic unmarked", b6)):
         if not check_bundle(x):
             bad.append(name)
     if bad or clean:
         print("SELFTEST FAIL:", bad, clean)
         return 1
-    print(f"selftest ok: {len(must_fail)} text fixtures and 3 bundle fixtures fail as they should; clean text passes")
+    print(f"selftest ok: {len(must_fail)} text fixtures and 5 bundle fixtures fail as they should; clean text passes")
     return 0
 
 

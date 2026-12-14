@@ -358,6 +358,163 @@ def fos_decisions() -> dict:
     }
 
 
+# Card D when the public count is under ten (NW-D130): shares only, tagged Synthetic example, never quotes.
+D_SYNTHETIC = {
+    "title": "What a fuller crawl around 7 November could show",
+    "rows": [
+        {"label": "Bank-feed questions", "share": 0.45, "value": "about half"},
+        {"label": "First-time filers asking for help", "share": 0.35, "value": "about a third"},
+        {"label": "Lost free accounting software", "share": 0.2, "value": "about one in five"},
+    ],
+    "note": "Synthetic example to show the panel's shape. Not from the crawl; replaced by the count once ten items arrive.",
+}
+
+
+def ask_intents(rows: list[dict], a: list[dict], fos: dict, fx: dict, stated: dict) -> dict:
+    """Ask LiSN (NW-D130): prepared questions, keyword-matched in the browser, no model call. Real answers are computed
+    from the crawl and the fixed documents; where neither can answer, the answer is a labelled synthetic example. The
+    Making Tax Digital question is not offered: the crawl cannot answer it."""
+    toned = collections.defaultdict(lambda: [0, 0])
+    for r in rows:
+        if r["tone"]:
+            toned[r["door"]][0] += 1
+            toned[r["door"]][1] += r["tone"] == "negative"
+    worst = sorted(((n / t, d, n, t) for d, (t, n) in toned.items() if t >= 5), reverse=True)[0]
+    pos = [r for r in rows if r["tone"] == "positive"]
+    praise = collections.Counter(r["theme"] for r in pos if r["theme"]).most_common(3)
+    pt, pn = praise[0]
+    pdoor, pdn = top(collections.Counter(r["door"] for r in pos if r["theme"] == pt))
+    good_q = [
+        quote(r)
+        for r in sorted(pos, key=lambda r: r["_d"])
+        if r["theme"] == pt and r["door"] == pdoor and 40 <= len(r["quote"]) <= 160 and sentences(r["quote"]) <= 2
+    ][-2:]
+    tyl = [r for r in rows if r["door"] == "Tyl"]
+    tyl_pos = sum(r["tone"] == "positive" for r in tyl)
+    tyl_c = len(tally_items(rows, "C"))
+    settle = fx["7"]["key_values"]["settlement_promise_home_verbatim"]
+    neg = collections.Counter(r["theme"] for r in rows if r["tone"] == "negative" and r["theme"]).most_common(3)
+    intents = [
+        {
+            "id": "mettle",
+            "question": "Why are Mettle applicants unhappy?",
+            "keywords": ["mettle", "applicants", "application", "wait", "waiting", "unhappy", "apply"],
+            "layer": "public",
+            "answer": (
+                f"{len(a)} public items describe a slow, stalled or refused Mettle application. "
+                f"Mettle's own page says {stated['days']} days on average and warns of high volumes."
+            ),
+            "points": [],
+            "quotes": [quote(r) for r in sorted(a, key=lambda r: r["_d"])][:2],
+            "builtFrom": "posts and reviews, 7 Nov to 7 Dec 2026; Mettle onboarding page",
+            "link": "/signal-brief-bb/pattern/a",
+        },
+        {
+            "id": "fos",
+            "question": "What do Financial Ombudsman Service decisions say about business profile reviews?",
+            "keywords": ["ombudsman", "decisions", "fos", "review", "reviews", "profile", "restricted", "upheld"],
+            "layer": "public",
+            "answer": (
+                f"{fos['shown']} of {fos['found']} published decisions on NatWest and Mettle business accounts involve a "
+                f"review, then a block or restriction: {fos['upheld']} upheld, {fos['shown'] - fos['upheld']} not upheld."
+            ),
+            "points": [f"{x['ref']} · {x['dateLabel']} · {x['outcome']}" for x in fos["rows"][:3]],
+            "quotes": [],
+            "builtFrom": "Financial Ombudsman Service published decisions",
+            "link": "/signal-brief-bb/pattern/b",
+        },
+        {
+            "id": "praise",
+            "question": "What do business customers praise most?",
+            "keywords": ["praise", "like", "love", "positive", "good", "best", "happy"],
+            "layer": "public",
+            "answer": f"“{pt}”, in {pn} of {len(pos)} positive items; {pdn} of them are about {pdoor}.",
+            "points": [f"{t}: {n}" for t, n in praise],
+            "quotes": good_q,
+            "builtFrom": "posts and reviews, 7 Nov to 7 Dec 2026",
+            "link": None,
+        },
+        {
+            "id": "door",
+            "question": "Which door has the highest share of negative items?",
+            "keywords": ["door", "negative", "worst", "complaints", "share", "most"],
+            "layer": "public",
+            "answer": f"{worst[1]}: {worst[2]} of {worst[3]} items with a tone are negative.",
+            "points": [f"Most common complaint themes: " + ", ".join(f"{t} ({n})" for t, n in neg)],
+            "quotes": [],
+            "builtFrom": "posts and reviews, 7 Nov to 7 Dec 2026 (doors with five or more items)",
+            "link": None,
+        },
+        {
+            "id": "tyl",
+            "question": "Are Tyl merchants complaining about held payouts?",
+            "keywords": ["tyl", "payout", "payouts", "held", "settlement", "merchants", "card machine"],
+            "layer": "public",
+            "answer": (
+                f"Not in this window: {tyl_c} public items about held payouts. "
+                f"{tyl_pos} of the {len(tyl)} Tyl items are positive. Tyl's site promises “{settle}”."
+            ),
+            "points": [],
+            "quotes": [],
+            "builtFrom": "posts and reviews, 7 Nov to 7 Dec 2026; Tyl by NatWest home page",
+            "link": None,
+        },
+        {
+            "id": "s_form",
+            "question": "Which review-form questions cause most contacts?",
+            "keywords": ["form", "questions", "contacts", "cause", "review form"],
+            "layer": "synthetic",
+            "answer": (
+                "Synthetic example: two questions, on what the business does and its expected turnover, would carry "
+                f"{INTERNAL['b_share']} of review contacts."
+            ),
+            "points": ["The test would measure this from contact-reason summaries."],
+            "quotes": [],
+            "builtFrom": "synthetic example, not NatWest data",
+            "link": "/signal-brief-bb/pattern/b",
+        },
+        {
+            "id": "s_chase",
+            "question": "When do applicants start chasing their application?",
+            "keywords": ["chase", "chasing", "when", "day", "status"],
+            "layer": "synthetic",
+            "answer": (
+                "Synthetic example: most “where is my application” contacts would arrive between day 5 and day 10, "
+                "which is where the recommended status messages sit."
+            ),
+            "points": ["The test would measure this from the application file by date."],
+            "quotes": [],
+            "builtFrom": "synthetic example, not NatWest data",
+            "link": "/signal-brief-bb/pattern/a",
+        },
+        {
+            "id": "s_test",
+            "question": "Where would a 12-week test start?",
+            "keywords": ["test", "12", "twelve", "weeks", "start", "pilot"],
+            "layer": "synthetic",
+            "answer": (
+                "Synthetic example: with the next review deadline week, where contacts run at "
+                f"{INTERNAL['b_weeks'][-1]['value']} usual, and with Mettle applicants past day 5."
+            ),
+            "points": ["Runs in your environment. Read-only. Group-level."],
+            "quotes": [],
+            "builtFrom": "synthetic example, not NatWest data",
+            "link": None,
+        },
+    ]
+    assert not any("tax" in i["question"].lower() for i in intents)
+    return {
+        "shown": True,
+        "intents": intents,
+        "pages": {
+            "brief": ["mettle", "fos", "praise", "door"],
+            "a": ["mettle", "s_chase", "s_test"],
+            "b": ["fos", "s_form", "s_test"],
+            "register": ["door", "praise", "tyl"],
+        },
+    }
+
+
 def build() -> dict:
     rows_all = load()
     rows = [r for r in rows_all if r["business_customer"] == "yes"]
@@ -380,15 +537,41 @@ def build() -> dict:
     assert len(b) == 1, "B is one review in this crawl; the journey strip below is written for that"
     b0 = b[0]
     bq = quote(b0, job=True)
+    newest = fos["rows"][0]
+    stop = next(r for r in fos["rows"] if r["ref"] == "DRN-6512451")
     journey = [
-        {"step": "Letter or prompt sent", "evidence": "An email asking for a details review, which the customer says never arrived."},
-        {"step": "Deadline", "evidence": None},
-        {"step": "Account restricted", "evidence": "The app said the account was restricted because the review was not done."},
-        {"step": "Customer contacts the bank", "evidence": None},
-        {"step": "Complaint", "evidence": None},
+        {
+            "step": "Letter or prompt sent",
+            "evidence": "An email asking for a details review, which the customer says never arrived.",
+            "layer": "public",
+        },
+        {
+            "step": "Deadline",
+            "evidence": f"{stop['ref']}: account stopped when the review was not completed.",
+            "layer": "public",
+        },
+        {
+            "step": "Account restricted",
+            "evidence": "The app said the account was restricted because the review was not done.",
+            "layer": "public",
+        },
+        {
+            "step": "Customer contacts the bank",
+            "evidence": f"Deadline-week contacts {INTERNAL['b_weeks'][-1]['value']} usual.",
+            "layer": "internal",
+        },
+        {
+            "step": "Complaint",
+            "evidence": "About half of complaints would quote the same two form questions.",
+            "layer": "synthetic",
+        },
         {
             "step": "Ombudsman",
-            "evidence": f"{fos['shown']} published decisions: {fos['upheld']} upheld, {fos['shown'] - fos['upheld']} not upheld.",
+            "evidence": (
+                f"{newest['ref']} ({newest['outcome'].lower()}, {newest['dateLabel']}) and {fos['shown'] - 1} more: "
+                f"{fos['upheld']} upheld, {fos['shown'] - fos['upheld']} not upheld."
+            ),
+            "layer": "public",
         },
     ]
 
@@ -466,6 +649,8 @@ def build() -> dict:
     if fn >= 5:  # brief 5.3: the feature row only when the top request has five or more items
         register.insert(3, {"id": "feature", "title": ft, "items": fn})
 
+    ask = ask_intents(rows, a, fos, fx, mettle_stated(fx))
+
     sources_a = sorted({SOURCE_LABEL[r["source"]] for r in a_all})
     by_source = collections.Counter(SOURCE_LABEL[r["source"]] for r in rows)
 
@@ -531,13 +716,14 @@ def build() -> dict:
             "byDoor": dict(d_by_door),
             "quote": quote(sorted(d_items, key=lambda r: r["_d"])[0]) if d_items else None,
             "enough": len(d_items) >= 10,
+            "synthetic": D_SYNTHETIC,
             "source": f"Dates from gov.uk, Making Tax Digital for Income Tax, captured {dlabel(day(fx['6']['captured_uk'][:10]))}",
         },
         "c": {"items": len(tally_items(rows, "C")), "shown": False},
         "featureTop": {"theme": ft, "items": fn, "shown": fn >= 5},
         "register": register,
         "internal": INTERNAL,
-        "ask": {"shown": False},
+        "ask": ask,
     }
 
     # ---- the deadline strip matches the gov.uk capture ----
