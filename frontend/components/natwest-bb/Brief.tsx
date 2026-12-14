@@ -8,7 +8,7 @@ import type { Cell } from "@/lib/natwest-bb/types";
 
 import { BASE } from "./Frame";
 import { useBB } from "./state";
-import { Count, Layer, Panel, plural } from "./ui";
+import { Count, Layer, Panel, plural, useScrollTarget } from "./ui";
 
 /** Screen 1, 1.2: the two "What needs you" cards (V4 breaking cards, one headline figure each). */
 function NeedsYou() {
@@ -282,6 +282,14 @@ function DoorsGrid() {
                                 href={href}
                                 title={title(r.label, c)}
                                 className="cell-link"
+                                onClick={(e) => {
+                                  // same screen: scroll without a #hash in the URL (see SectionLink)
+                                  if (c.pattern !== "d") return;
+                                  e.preventDefault();
+                                  document
+                                    .getElementById("tax")
+                                    ?.scrollIntoView({ block: "start" });
+                                }}
                                 style={{
                                   display: "flex",
                                   alignItems: "center",
@@ -502,6 +510,7 @@ export function Decisions() {
 
 export function Brief() {
   const { b } = useBB();
+  useScrollTarget();
   return (
     <div>
       <section id="brief">

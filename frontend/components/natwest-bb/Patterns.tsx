@@ -6,7 +6,15 @@ import { PATTERNS, TWELVE_WEEKS } from "@/lib/natwest-bb/copy";
 
 import { BASE } from "./Frame";
 import { useBB } from "./state";
-import { Count, Layer, Panel, plural, QuoteCard, Recommendation } from "./ui";
+import {
+  Count,
+  Layer,
+  Panel,
+  plural,
+  QuoteCard,
+  Recommendation,
+  SectionLink,
+} from "./ui";
 
 function Head({
   title,
@@ -204,9 +212,9 @@ export function PatternA() {
       </Panel>
 
       <div>
-        <Link className="btn ghost" href={`${BASE}#decisions`}>
+        <SectionLink className="btn ghost" href={`${BASE}#decisions`}>
           ← Decisions on the brief
-        </Link>
+        </SectionLink>
       </div>
     </div>
   );

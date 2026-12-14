@@ -8,7 +8,7 @@ import type { RegisterRow } from "@/lib/natwest-bb/types";
 
 import { BASE } from "./Frame";
 import { useBB } from "./state";
-import { Count, Decide, Layer, Spark } from "./ui";
+import { Count, Decide, Layer, SectionLink, Spark } from "./ui";
 
 const LAYERS = [
   { id: "public", label: "Public" },
@@ -124,7 +124,7 @@ export function Register() {
                   <tr className="reg-row">
                     <td>
                       {r.href ? (
-                        <Link href={r.href}>{r.title}</Link>
+                        <SectionLink href={r.href}>{r.title}</SectionLink>
                       ) : (
                         <button
                           type="button"

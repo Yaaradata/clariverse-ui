@@ -1,6 +1,7 @@
 "use client";
 
-import type { ReactNode } from "react";
+import Link from "next/link";
+import { type ReactNode, useEffect } from "react";
 
 import type { LayerId, Quote } from "@/lib/natwest-bb/types";
 
@@ -190,4 +191,49 @@ export function Spark({ data }: { data: number[] }) {
 
 export function plural(n: number, one: string, many?: string) {
   return `${n} ${n === 1 ? one : (many ?? `${one}s`)}`;
+}
+
+const SCROLL_KEY = "bb-scroll";
+
+/**
+ * A link to a section on another screen. It never puts a #hash in the URL: after a hash navigation the App Router
+ * treated the rail's plain "/signal-brief-bb" link as a hash-only change and did nothing (handoff QA, 14 Dec 2026).
+ * The target is handed over in sessionStorage and scrolled to by useScrollTarget on arrival.
+ */
+export function SectionLink({
+  href,
+  className,
+  children,
+}: {
+  href: string;
+  className?: string;
+  children: ReactNode;
+}) {
+  const [path, target] = href.split("#");
+  return (
+    <Link
+      href={path}
+      className={className}
+      onClick={() => {
+        if (target) sessionStorage.setItem(SCROLL_KEY, target);
+      }}
+    >
+      {children}
+    </Link>
+  );
+}
+
+/** On the screen that owns the sections: scroll to the section a SectionLink asked for, once. */
+export function useScrollTarget() {
+  useEffect(() => {
+    const t = sessionStorage.getItem(SCROLL_KEY);
+    if (!t) return;
+    sessionStorage.removeItem(SCROLL_KEY);
+    // the router scrolls to the top after a navigation, so scroll again once it has
+    const go = () =>
+      document.getElementById(t)?.scrollIntoView({ block: "start" });
+    requestAnimationFrame(go);
+    const timer = setTimeout(go, 250);
+    return () => clearTimeout(timer);
+  }, []);
 }
