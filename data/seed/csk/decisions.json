@@ -1,5 +1,5 @@
 {
-  "_how": "People decide these. leads: the three signals on the morning brief, one explain, one make, one hold. confirmed: true or false after reading the posts; true is refused if the signal's own test fails. answered: Answered, Partly answered, Still open, or Not one to answer, after reading CSK's own posts. quotes: post ids from the review file; every quote needs checkedBy.",
+  "_how": "People decide these. leads: the three signals on the morning brief, one explain, one make, one hold. confirmed: true or false after reading the posts; true is refused if the signal's own test fails. answered: Answered, Partly answered, Still open, or No reply needed, after reading CSK's own posts. quotes: post ids from the review file; every quote needs checkedBy.",
   "leads": [
     "missing-role",
     "jakhar",
@@ -27,13 +27,6 @@
       "id": "reddit:19u7jgbr5fp0h",
       "signal": "missing-role",
       "side": "opposite",
-      "checkedBy": "Approved by Usha, 23 Dec 2026. Read by Claude in the crawl file"
-    },
-    {
-      "channel": "reddit",
-      "id": "reddit:19u7j7zua2q1u",
-      "signal": "jakhar",
-      "side": "asks",
       "checkedBy": "Approved by Usha, 23 Dec 2026. Read by Claude in the crawl file"
     },
     {
@@ -80,23 +73,9 @@
     },
     {
       "channel": "reddit",
-      "id": "reddit:19u7ae5j2ic0y",
-      "signal": "veer",
-      "side": "opposite",
-      "checkedBy": "Approved by Usha, 23 Dec 2026. Read by Claude in the crawl file"
-    },
-    {
-      "channel": "reddit",
       "id": "reddit:19u7iudxvhgtd",
       "signal": "homecoming",
       "side": "asks",
-      "checkedBy": "Approved by Usha, 23 Dec 2026. Read by Claude in the crawl file"
-    },
-    {
-      "channel": "reddit",
-      "id": "reddit:19ualzgm1l0ec",
-      "signal": "homecoming",
-      "side": "opposite",
       "checkedBy": "Approved by Usha, 23 Dec 2026. Read by Claude in the crawl file"
     },
     {

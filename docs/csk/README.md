@@ -17,6 +17,7 @@ stories, H, T, and D to hide the picked card on the opening.
 - The final copy keeps only items with `original_checked` true, `approved_by` filled, a date, and no unread translation.
 - Wording, added leads and the order of evidence are in `data/seed/csk/demo1/overlay.json`. Step sentences go in `statements`.
 - `source_checks.json` in the same folder holds the result of checking each source page (22 Dec 2026; Reddit posts were checked against text a person copied, because Reddit blocks automated reading) and the corrected wording. It sets `original_checked` for items that match. It never approves.
+- `approvals.json` holds who approved which checked items, and the approved wording. If the wording changes, the item needs approving again.
   Set `thursday.rechecked_on` after checking the fixtures. `show_screen: false` turns Story 3 into a card only.
 - Ranjith BK's files are read as they are from a folder outside the repo (`D:/office/CSK-crawl/ready`). `ready` in `overlay.json`
   says how those steps and sides fit ours: "supports" in Story 2 reactions and the purse means the opposite of ours. Fans' own words are dropped.
@@ -102,3 +103,16 @@ the importer on made-up rows and never writes to the repo.
   changing the list, look for other names fans use: a missing name makes the ranking wrong.
 - `note` on a signal: how many people said something, under given posts (`in`) or since a date (`from`).
 - Live chat is not counted. It mixes fans of every team, some people paste one message many times, and the largest streams stop at about 5,000 messages.
+
+## CSK's own posts and fans' own sides (added 23 Dec)
+
+- `own` in `signals.json`: CSK's main Instagram account only. `players` says how each player is named in CSK's posts; a post
+  naming more than one of them belongs to no one. `choose` lists the posts that ask fans to name or choose a player. "Pick
+  your 6" (15 Dec) is left out on purpose: it offered a prize. Quizzes and guess-who posts are not in the list, and they
+  drew about the usual comments.
+- A usual post is the median of the account's other posts since 1 Dec. Likes and comments are as they stood in the crawl.
+- `lineups`: a side counts when one post names 9 to 14 of the CSK players listed. Only a person's latest side is kept.
+- `moved`: people raising each topic out of everyone commenting in CSK communities, in each period since the auction.
+- Cards and "Who does what" count posts since 16 Dec. Question pages also show the total since 1 Dec.
+- The headline about fans' own sides shows only while the data supports it: the money share has more than halved and the
+  share writing a side has grown.

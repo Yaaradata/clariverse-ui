@@ -6,24 +6,22 @@ import { useState } from "react";
 
 import type { Signal } from "@/lib/csk/types";
 
+import { Moved, Own } from "./Own";
 import { useCsk } from "./state";
 import { Timeline } from "./Timeline";
 import {
   BASE,
   Bar,
-  crore,
   Decide,
   KindTag,
   many,
   num,
   Panel,
-  Rupee,
   Sources,
   Spark,
   Status,
   usePosts,
 } from "./ui";
-import { Wish } from "./Wish";
 
 function Card({ s }: { s: Signal }) {
   const { b } = useCsk();
@@ -46,8 +44,7 @@ function Card({ s }: { s: Signal }) {
         {fan ? (
           <>
             <p>
-              <b className="mono">{num(fan.posts)}</b> {posts} ·{" "}
-              {num(fan.threads)} threads
+              <b className="mono">{num(fan.since)}</b> {posts} since the auction
             </p>
             <Spark
               days={fan.days}
@@ -93,7 +90,7 @@ function Forward() {
         return [
           s.question,
           f
-            ? `How widely: ${many(f.posts, posts)} in ${num(f.threads)} threads. Confidence: ${f.confidence.level}`
+            ? `How widely: ${many(f.since, posts)} since the auction. Confidence: ${f.confidence.level}`
             : "How widely: not checked yet",
           `Only CSK? ${s.onlyUs}`,
           `The call: ${s.call}`,
@@ -172,6 +169,10 @@ function Basis() {
 }
 
 const LEAD = {
+  moved: [
+    "The money talk has faded. More fans are building their own CSK side.",
+    "Here is what to say, what to make and what to leave alone.",
+  ],
   wait: [
     "Is the money talk really about who does the job?",
     "₹19.35 crore was left. The open question may be about a role, not the purse.",
@@ -196,15 +197,36 @@ const LEAD = {
 
 export function Brief() {
   const { b } = useCsk();
-  const p = b.facts.purse;
   const main = b.signals.filter((s) => s.main);
   const rest = b.signals.filter((s) => !s.main);
   // The headline follows a person's confirmation in decisions.json, never the count alone.
   const c = main[0].confirmed;
   const money = b.fan?.signals["purse-again"]?.verdict.result === "yes";
   const yes = b.fan?.coverage.tamilSocial ? "yes" : "part";
+  const own = b.fan?.own;
+  const xi = b.fan?.lineups;
+  const pick = xi?.names.find((x) => x.buy);
+  const m = b.fan?.moved ?? [];
+  const [from, to] = [m[0], m[m.length - 1]];
+  const part = (k: "money" | "lineup", x: (typeof m)[number]) =>
+    x.all ? x[k] / x.all : 0;
+  const moved =
+    !!from &&
+    !!to &&
+    part("money", to) < part("money", from) / 2 &&
+    part("lineup", to) > part("lineup", from);
   const [h, sub] =
-    LEAD[c === true ? yes : c === false ? (money ? "no" : "open") : "wait"];
+    LEAD[
+      c === true
+        ? moved
+          ? "moved"
+          : yes
+        : c === false
+          ? money
+            ? "no"
+            : "open"
+          : "wait"
+    ];
   return (
     <>
       <section className="hero">
@@ -216,26 +238,35 @@ export function Brief() {
           <p>{sub}</p>
         </div>
         <div className="tiles">
-          <div>
-            <b className="mono" data-metric="purse-left">
-              <Rupee n={p.left} />
-            </b>
-            <span>crore left in the purse</span>
-          </div>
-          <div>
-            <b className="mono" data-metric="overseas-open">
-              {p.overseasMax - p.overseas} of {p.overseasMax}
-            </b>
-            <span>overseas places open</span>
-          </div>
-          <div>
-            <b className="mono" data-metric="buys">
-              {b.facts.players.filter((x) => x.group === "buy").length}
-            </b>
-            <span>
-              bought for {crore(p.spent)}, squad of {p.squad}
-            </span>
-          </div>
+          {own?.top && own.top.url === own.best[0].url ? (
+            <div>
+              <b className="mono" data-metric="top-likes">
+                {num(own.top.likes)}
+              </b>
+              <span>
+                likes on {own.best[0].name}'s welcome, CSK's most-liked
+                Instagram post since the auction
+              </span>
+            </div>
+          ) : null}
+          {own ? (
+            <div>
+              <b className="mono" data-metric="choose-times">
+                {Math.floor(own.choose.comments / own.usual.comments)}×
+              </b>
+              <span>the usual comments when CSK asks fans to choose</span>
+            </div>
+          ) : null}
+          {xi && pick ? (
+            <div>
+              <b className="mono" data-metric="top-pick">
+                {num(pick.n)} of {num(xi.people)}
+              </b>
+              <span>
+                fans' own sides include {pick.name}, the most of any arrival
+              </span>
+            </div>
+          ) : null}
         </div>
       </section>
       <div className="three">
@@ -243,8 +274,9 @@ export function Brief() {
           <Card key={s.id} s={s} />
         ))}
       </div>
+      <Own />
+      <Moved />
       <Forward />
-      <Wish />
       <Timeline />
       <div className={b.fan ? "two" : "one"}>
         <Panel title="Also being tracked" tag="mixed">
@@ -267,7 +299,6 @@ export function Brief() {
       </div>
       <Sources
         ids={[
-          ...p.src,
           ...b.facts.events.map((e) => e.src),
           ...b.signals.flatMap((s) => s.src),
         ]}

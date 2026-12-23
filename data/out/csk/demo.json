@@ -1,5 +1,5 @@
 {
- "reviewMode": true,
+ "reviewMode": false,
  "opening": {
   "title": "You know every fact here. This is what happens when they are joined.",
   "leave": "One we would leave alone"
@@ -47,12 +47,7 @@
       "C01",
       "C02",
       "C03",
-      "C37",
-      "E21",
-      "E22",
-      "E23",
-      "E25",
-      "E26"
+      "C37"
      ],
      "facts": [],
      "against": [],
@@ -81,19 +76,7 @@
       "E03",
       "C31",
       "C52",
-      "C27b",
-      "E28",
-      "E29",
-      "E32",
-      "E33",
-      "E34",
-      "E38",
-      "E39",
-      "E40",
-      "E42",
-      "E44",
-      "E45",
-      "E46"
+      "C27b"
      ],
      "facts": [],
      "against": [],
@@ -115,10 +98,7 @@
      "evidence": [
       "E04",
       "E05",
-      "C08",
-      "E36",
-      "E37",
-      "E41"
+      "C08"
      ],
      "facts": [],
      "against": [],
@@ -147,24 +127,9 @@
      "evidence": [
       "E06",
       "E08",
-      "E07",
-      "E24",
-      "E27",
-      "E30",
-      "E31",
-      "E35",
-      "E43"
+      "E07"
      ],
-     "facts": [
-      {
-       "event_id": "ev_kkr_bid",
-       "event_date_ist": "2026-12-16",
-       "statement": "KKR bid against CSK before Jakhar was sold for Rs 5.2 crore",
-       "context_limit": "Bidding does not show KKR's valuation",
-       "official_check": false,
-       "url": "https://inshorts.com/en/news/samant-watches-his-ipl-auction-bidding-with-h-yana-teammates--csk-share-video-1797519394623"
-      }
-     ],
+     "facts": [],
      "against": [],
      "counts": {
       "step": "competitive",
@@ -203,20 +168,10 @@
       "E09",
       "C11",
       "C12",
-      "E10",
       "C04",
       "C38",
       "C39",
-      "C43",
-      "C54",
-      "E50",
-      "E51",
-      "E52",
-      "E54",
-      "E56",
-      "E57",
-      "E58",
-      "E59"
+      "C54"
      ],
      "facts": [],
      "against": [],
@@ -248,20 +203,7 @@
       "C36",
       "C40",
       "C41",
-      "C42",
-      "C44",
-      "E60",
-      "E62",
-      "E65",
-      "E66",
-      "E67",
-      "E68",
-      "E69",
-      "E70",
-      "E71",
-      "E72",
-      "E73",
-      "E74"
+      "C42"
      ],
      "facts": [],
      "against": [],
@@ -284,37 +226,17 @@
       "C17",
       "C18",
       "C19",
-      "C57",
       "E14",
-      "E15",
       "C20",
       "C45",
       "C46",
       "C47",
       "C48",
       "C49",
-      "C50",
       "C51"
      ],
      "facts": [],
-     "against": [
-      {
-       "event_id": "ev_deshpande_released",
-       "event_date_ist": "2026-11-17",
-       "statement": "Rajasthan released Deshpande",
-       "context_limit": "No reason inferred",
-       "official_check": false,
-       "url": "https://iplretention.in/player/tushar-deshpande/"
-      },
-      {
-       "event_id": "ev_deshpande_2026_wickets",
-       "event_date_ist": null,
-       "statement": "CricTracker credits him with 4 wickets in IPL 2026",
-       "context_limit": "Wickets do not measure death bowling",
-       "official_check": false,
-       "url": "https://www.crictracker.com/cricket-news/ipl-2027-auction-ranking-all-7-csk-buys-from-best-to-worst-0999/"
-      }
-     ],
+     "against": [],
      "counts": null
     },
     {
@@ -337,34 +259,9 @@
      "evidence": [
       "C21",
       "C23",
-      "C22",
-      "E47",
-      "E48",
-      "E49",
-      "E53",
-      "E55",
-      "E61",
-      "E63",
-      "E64"
+      "C22"
      ],
-     "facts": [
-      {
-       "event_id": "ev_deshpande_last_over",
-       "event_date_ist": "2026-04-04",
-       "statement": "Defended 11 in the final over for RR against Gujarat, conceding 4 and dismissing Rashid Khan",
-       "context_limit": "One over. RR released him in November 2026",
-       "official_check": false,
-       "url": "https://sports.yahoo.com/articles/ipl-2026-rajasthan-royals-hold-084400971.html"
-      },
-      {
-       "event_id": "ev_avesh_last_over",
-       "event_date_ist": "2024-03-28",
-       "statement": "Defended 17 in the final over for RR against Delhi, conceding 4",
-       "context_limit": "One over, more than two years ago",
-       "official_check": false,
-       "url": "https://sportskeeda.com/cricket/news-the-finisher-again-fans-react-avesh-khan-s-last-over-heroics-rr-vs-dc-clash-ipl-2024"
-      }
-     ],
+     "facts": [],
      "against": [],
      "counts": {
       "step": "competitive",
@@ -409,10 +306,7 @@
      "statement": null,
      "not_checked": false,
      "check_note": null,
-     "evidence": [
-      "E79",
-      "E80"
-     ],
+     "evidence": [],
      "facts": [],
      "against": [],
      "counts": null
@@ -423,12 +317,7 @@
      "not_checked": false,
      "check_note": null,
      "evidence": [
-      "E05",
-      "E78",
-      "E77",
-      "E81",
-      "E75",
-      "E76"
+      "E05"
      ],
      "facts": [],
      "against": [],
@@ -461,7 +350,6 @@
      "not_checked": false,
      "check_note": null,
      "evidence": [
-      "C24",
       "C25"
      ],
      "facts": [],
@@ -487,7 +375,6 @@
    }
   ],
   "evidence": [
-   "E17",
    "E19",
    "C27",
    "E20",
@@ -496,15 +383,7 @@
    "C32",
    "C34",
    "C35",
-   "C53",
-   "E82",
-   "E83",
-   "E84",
-   "E85",
-   "E86",
-   "E87",
-   "E88",
-   "E89"
+   "C53"
   ]
  },
  "close": {
@@ -569,7 +448,7 @@
    "platform": "x",
    "url": "https://x.com/i/status/2133163023028392052",
    "original_checked": true,
-   "approved_by": null
+   "approved_by": "Usha"
   },
   "E02": {
    "evidence_id": "E02",
@@ -589,7 +468,7 @@
    "platform": "x",
    "url": "https://x.com/i/status/2133163023028392052",
    "original_checked": true,
-   "approved_by": null
+   "approved_by": "Usha"
   },
   "E03": {
    "evidence_id": "E03",
@@ -609,7 +488,7 @@
    "platform": "x",
    "url": "https://x.com/i/status/2133719262003069248",
    "original_checked": true,
-   "approved_by": null
+   "approved_by": "Usha"
   },
   "E04": {
    "evidence_id": "E04",
@@ -629,7 +508,7 @@
    "platform": "web",
    "url": "https://thereader.ai/news/sports/at-6-ft-4-samant-jakhars-straight-hits-land-a-csk-deal-6b2612e127a2652e9753b32c",
    "original_checked": true,
-   "approved_by": null
+   "approved_by": "Usha"
   },
   "E05": {
    "evidence_id": "E05",
@@ -649,7 +528,7 @@
    "platform": "web",
    "url": "https://outlookindia.com/sports/cricket/ipl-2027-auction-ms-dhoni-communication-chennai-super-kings-zaheer-khan",
    "original_checked": true,
-   "approved_by": null
+   "approved_by": "Usha"
   },
   "E06": {
    "evidence_id": "E06",
@@ -669,7 +548,7 @@
    "platform": "web",
    "url": "https://thereader.ai/news/sports/at-6-ft-4-samant-jakhars-straight-hits-land-a-csk-deal-6b2612e127a2652e9753b32c",
    "original_checked": true,
-   "approved_by": null
+   "approved_by": "Usha"
   },
   "E07": {
    "evidence_id": "E07",
@@ -689,7 +568,7 @@
    "platform": "x",
    "url": "https://x.com/i/status/2130936320667295747",
    "original_checked": true,
-   "approved_by": null
+   "approved_by": "Usha"
   },
   "E08": {
    "evidence_id": "E08",
@@ -709,7 +588,7 @@
    "platform": "web",
    "url": "https://www.crictracker.com/cricket-news/aakash-chopra-explains-why-mumbai-indians-28-crore-pathirana-bet-could-pay-off-8582/",
    "original_checked": true,
-   "approved_by": null
+   "approved_by": "Usha"
   },
   "E09": {
    "evidence_id": "E09",
@@ -729,27 +608,7 @@
    "platform": "web",
    "url": "https://www.sportskeeda.com/cricket/news-he-might-good-option-csk-bid-s-badrinath-s-massive-remark-12-5-crore-released-star-ahead-ipl-2027-auction",
    "original_checked": true,
-   "approved_by": null
-  },
-  "E10": {
-   "evidence_id": "E10",
-   "item_id": "voice:010",
-   "discovery_id": "D2",
-   "step": "expectation",
-   "side": "supports",
-   "speaker_type": "former_player",
-   "speaker_name": "Sadagoppan Ramesh",
-   "card_text": "Said the trades cost CSK two final-overs bowlers.",
-   "display_text": "Said the trades cost CSK two good bowlers for the final overs.",
-   "is_paraphrase": true,
-   "original_text": null,
-   "translation_checked": false,
-   "date_ist": "2026-11-08",
-   "date_basis": "approximate, from search result page age",
-   "platform": "web",
-   "url": "https://tamil.mykhel.com/cricket/ipl-2027-csk-bought-the-players-from-the-other-team-who-is-struggling-and-lost-hope-says-ramesh-127329.html",
-   "original_checked": false,
-   "approved_by": null
+   "approved_by": "Usha"
   },
   "E11": {
    "evidence_id": "E11",
@@ -769,7 +628,7 @@
    "platform": "x",
    "url": "https://x.com/i/status/2133100936273051854",
    "original_checked": true,
-   "approved_by": null
+   "approved_by": "Usha"
   },
   "E12": {
    "evidence_id": "E12",
@@ -789,7 +648,7 @@
    "platform": "web",
    "url": "https://www.sportskeeda.com/cricket/news-just-luck-factor-k-srikkanth-s-huge-claim-csk-s-3-20-crore-signing-ipl-2027-auction",
    "original_checked": true,
-   "approved_by": null
+   "approved_by": "Usha"
   },
   "E13": {
    "evidence_id": "E13",
@@ -809,7 +668,7 @@
    "platform": "web",
    "url": "https://www.sportskeeda.com/cricket/news-why-didn-t-go-him-former-csk-star-slams-strategy-ipl-2027-auction",
    "original_checked": true,
-   "approved_by": null
+   "approved_by": "Usha"
   },
   "E14": {
    "evidence_id": "E14",
@@ -829,27 +688,7 @@
    "platform": "web",
    "url": "https://newsable.asianetnews.com/sports/ipl-2026-harbhajan-lauds-tushar-deshpandes-brilliant-last-over-articleshow-l20w3v8",
    "original_checked": true,
-   "approved_by": null
-  },
-  "E15": {
-   "evidence_id": "E15",
-   "item_id": "voice:040",
-   "discovery_id": "D2",
-   "step": "emerging_opportunity",
-   "side": "supports",
-   "speaker_type": "former_player",
-   "speaker_name": "Ambati Rayudu",
-   "card_text": "Says Deshpande has the mettle for pressure.",
-   "display_text": "Listed by ESPN as saying Deshpande has the mettle to handle pressure.",
-   "is_paraphrase": true,
-   "original_text": null,
-   "translation_checked": null,
-   "date_ist": "2026-04-04",
-   "date_basis": "video listing date",
-   "platform": "web",
-   "url": "https://www.espn.com/cricket/series/_/id/8082/clt20",
-   "original_checked": false,
-   "approved_by": null
+   "approved_by": "Usha"
   },
   "E16": {
    "evidence_id": "E16",
@@ -869,27 +708,7 @@
    "platform": "web",
    "url": "https://telanganatoday.com/csk-plugged-bowling-gap-with-avesh-khan-tushar-deshpande-says-zaheer-khan",
    "original_checked": true,
-   "approved_by": null
-  },
-  "E17": {
-   "evidence_id": "E17",
-   "item_id": "voice:015",
-   "discovery_id": "HOLD",
-   "step": "background",
-   "side": "opposes",
-   "speaker_type": "former_player",
-   "speaker_name": "R Ashwin",
-   "card_text": "Liked the start, then said CSK lost focus.",
-   "display_text": "Praised the start of the auction, then said CSK lost focus and had no other strategy.",
-   "is_paraphrase": true,
-   "original_text": null,
-   "translation_checked": false,
-   "date_ist": "2026-12-17",
-   "date_basis": "article date, per ChatGPT V3",
-   "platform": "web",
-   "url": "https://tamil.mykhel.com/cricket/r-ashwin-takes-on-csk-strategy-in-the-ipl-auction-2027-128925.html",
-   "original_checked": false,
-   "approved_by": null
+   "approved_by": "Usha"
   },
   "E18": {
    "evidence_id": "E18",
@@ -909,7 +728,7 @@
    "platform": "web",
    "url": "https://www.sportskeeda.com/cricket/news-he-disservice-game-aakash-chopra-recalls-key-incident-involving-star-withdrawn-player-ipl-2027-auction",
    "original_checked": true,
-   "approved_by": null
+   "approved_by": "Usha"
   },
   "E19": {
    "evidence_id": "E19",
@@ -929,7 +748,7 @@
    "platform": "x",
    "url": "https://x.com/i/status/2133173641009594571",
    "original_checked": true,
-   "approved_by": null
+   "approved_by": "Usha"
   },
   "E20": {
    "evidence_id": "E20",
@@ -949,7 +768,7 @@
    "platform": "web",
    "url": "https://indianopinion.org/csk-says-auction-recruits-filled-gaps-despite-retaining-purse",
    "original_checked": true,
-   "approved_by": null
+   "approved_by": "Usha"
   },
   "C01": {
    "evidence_id": "C01",
@@ -969,7 +788,7 @@
    "platform": "reddit",
    "url": "https://www.reddit.com/r/csk/comments/1yhbk2j/",
    "original_checked": true,
-   "approved_by": null
+   "approved_by": "Usha"
   },
   "C02": {
    "evidence_id": "C02",
@@ -989,7 +808,7 @@
    "platform": "reddit",
    "url": "https://www.reddit.com/r/ipl/comments/1yb5fu6/",
    "original_checked": true,
-   "approved_by": null
+   "approved_by": "Usha"
   },
   "C03": {
    "evidence_id": "C03",
@@ -1009,7 +828,7 @@
    "platform": "reddit",
    "url": "https://www.reddit.com/r/csk/comments/1ygy9zm/",
    "original_checked": true,
-   "approved_by": null
+   "approved_by": "Usha"
   },
   "C05": {
    "evidence_id": "C05",
@@ -1029,7 +848,7 @@
    "platform": "reddit",
    "url": "https://www.reddit.com/r/csk/comments/1yn61lr/",
    "original_checked": true,
-   "approved_by": null
+   "approved_by": "Usha"
   },
   "C06": {
    "evidence_id": "C06",
@@ -1049,7 +868,7 @@
    "platform": "reddit",
    "url": "https://www.reddit.com/r/csk/comments/1yq4lb5/",
    "original_checked": true,
-   "approved_by": null
+   "approved_by": "Usha"
   },
   "C07": {
    "evidence_id": "C07",
@@ -1069,7 +888,7 @@
    "platform": "reddit",
    "url": "https://www.reddit.com/r/csk/comments/1yq4lb5/",
    "original_checked": true,
-   "approved_by": null
+   "approved_by": "Usha"
   },
   "C08": {
    "evidence_id": "C08",
@@ -1089,7 +908,7 @@
    "platform": "web",
    "url": "https://www.bcci.tv/matches/240368/More",
    "original_checked": true,
-   "approved_by": null
+   "approved_by": "Usha"
   },
   "C09": {
    "evidence_id": "C09",
@@ -1109,7 +928,7 @@
    "platform": "x",
    "url": "https://x.com/ChennaiIPL/status/2135035195074261404",
    "original_checked": true,
-   "approved_by": null
+   "approved_by": "Usha"
   },
   "C55": {
    "evidence_id": "C55",
@@ -1129,7 +948,7 @@
    "platform": "youtube",
    "url": "https://www.youtube.com/watch?v=mlOgCr92SCc&t=94s",
    "original_checked": true,
-   "approved_by": null
+   "approved_by": "Usha"
   },
   "C56": {
    "evidence_id": "C56",
@@ -1149,7 +968,7 @@
    "platform": "x",
    "url": "https://x.com/ChennaiIPL/status/2133558914356773331",
    "original_checked": true,
-   "approved_by": null
+   "approved_by": "Usha"
   },
   "C10": {
    "evidence_id": "C10",
@@ -1169,7 +988,7 @@
    "platform": "web",
    "url": "https://inshorts.com/en/news/samant-watches-his-ipl-auction-bidding-with-h-yana-teammates--csk-share-video-1797519394623",
    "original_checked": true,
-   "approved_by": null
+   "approved_by": "Usha"
   },
   "C11": {
    "evidence_id": "C11",
@@ -1189,7 +1008,7 @@
    "platform": "reddit",
    "url": "https://www.reddit.com/r/csk/comments/1ycf09w/",
    "original_checked": true,
-   "approved_by": null
+   "approved_by": "Usha"
   },
   "C12": {
    "evidence_id": "C12",
@@ -1209,7 +1028,7 @@
    "platform": "reddit",
    "url": "https://www.reddit.com/r/csk/comments/1yklo49/",
    "original_checked": true,
-   "approved_by": null
+   "approved_by": "Usha"
   },
   "C04": {
    "evidence_id": "C04",
@@ -1229,7 +1048,7 @@
    "platform": "reddit",
    "url": "https://www.reddit.com/r/csk/comments/1ygy9zm/",
    "original_checked": true,
-   "approved_by": null
+   "approved_by": "Usha"
   },
   "C13": {
    "evidence_id": "C13",
@@ -1249,7 +1068,7 @@
    "platform": "reddit",
    "url": "https://www.reddit.com/r/csk/comments/1ymevnt/",
    "original_checked": true,
-   "approved_by": null
+   "approved_by": "Usha"
   },
   "C14": {
    "evidence_id": "C14",
@@ -1269,7 +1088,7 @@
    "platform": "reddit",
    "url": "https://www.reddit.com/r/csk/comments/1ypwokn/",
    "original_checked": true,
-   "approved_by": null
+   "approved_by": "Usha"
   },
   "C14b": {
    "evidence_id": "C14b",
@@ -1289,7 +1108,7 @@
    "platform": "reddit",
    "url": "https://www.reddit.com/r/csk/comments/1ypwokn/",
    "original_checked": true,
-   "approved_by": null
+   "approved_by": "Usha"
   },
   "C15": {
    "evidence_id": "C15",
@@ -1309,7 +1128,7 @@
    "platform": "reddit",
    "url": "https://www.reddit.com/r/csk/comments/1yopwnr/",
    "original_checked": true,
-   "approved_by": null
+   "approved_by": "Usha"
   },
   "C16": {
    "evidence_id": "C16",
@@ -1329,7 +1148,7 @@
    "platform": "reddit",
    "url": "https://www.reddit.com/r/csk/comments/1ym8xhg/",
    "original_checked": true,
-   "approved_by": null
+   "approved_by": "Usha"
   },
   "C17": {
    "evidence_id": "C17",
@@ -1349,7 +1168,7 @@
    "platform": "web",
    "url": "https://www.iplt20.com/news/article/tata-ipl-2026-match-9-gt-vs-rr-match-report",
    "original_checked": true,
-   "approved_by": null
+   "approved_by": "Usha"
   },
   "C18": {
    "evidence_id": "C18",
@@ -1369,7 +1188,7 @@
    "platform": "web",
    "url": "https://www.iplt20.com/news/article/tata-ipl-2024-match-09-rr-vs-dc-match-report",
    "original_checked": true,
-   "approved_by": null
+   "approved_by": "Usha"
   },
   "C19": {
    "evidence_id": "C19",
@@ -1389,7 +1208,7 @@
    "platform": "web",
    "url": "https://www.iplt20.com/news/article/tata-ipl-2025-match-36-rr-vs-lsg-match-report",
    "original_checked": true,
-   "approved_by": null
+   "approved_by": "Usha"
   },
   "C20": {
    "evidence_id": "C20",
@@ -1409,7 +1228,7 @@
    "platform": "web",
    "url": "https://www.thedailyjagran.com/cricket/ipl-2025-lucknow-super-giants-avesh-khan-backs-his-yorkers-after-bowling-matchwinning-final-over-against-rajasthan-royals-mitchell-starc-10231669",
    "original_checked": true,
-   "approved_by": null
+   "approved_by": "Usha"
   },
   "C21": {
    "evidence_id": "C21",
@@ -1429,7 +1248,7 @@
    "platform": "reddit",
    "url": "https://www.reddit.com/r/RajasthanRoyals/comments/1y53v5e/",
    "original_checked": true,
-   "approved_by": null
+   "approved_by": "Usha"
   },
   "C22": {
    "evidence_id": "C22",
@@ -1449,7 +1268,7 @@
    "platform": "reddit",
    "url": "https://www.reddit.com/r/RajasthanRoyals/comments/1scpury/",
    "original_checked": true,
-   "approved_by": null
+   "approved_by": "Usha"
   },
   "C23": {
    "evidence_id": "C23",
@@ -1469,27 +1288,7 @@
    "platform": "web",
    "url": "https://crictoday.com/feature/five-players-rajasthan-royals-could-buy-in-ipl-2027-auction-12881164",
    "original_checked": true,
-   "approved_by": null
-  },
-  "C24": {
-   "evidence_id": "C24",
-   "item_id": "v3:E14",
-   "discovery_id": "D3",
-   "step": "competitive",
-   "side": "supports",
-   "speaker_type": "franchise",
-   "speaker_name": "Rajasthan Royals",
-   "card_text": "Asked fans to shortlist up to three players.",
-   "display_text": "Invited fans to shortlist up to three players and make a case for them.",
-   "is_paraphrase": true,
-   "original_text": null,
-   "translation_checked": null,
-   "date_ist": null,
-   "date_basis": "no date on the page",
-   "platform": "web",
-   "url": "https://www.rajasthanroyals.com/contests/who-should-rr-pick-ipl-auction-2027",
-   "original_checked": false,
-   "approved_by": null
+   "approved_by": "Usha"
   },
   "C25": {
    "evidence_id": "C25",
@@ -1509,7 +1308,7 @@
    "platform": "web",
    "url": "https://www.mumbaiindians.com/mi-contest-player-auction-2027-terms-and-conditions",
    "original_checked": true,
-   "approved_by": null
+   "approved_by": "Usha"
   },
   "C26": {
    "evidence_id": "C26",
@@ -1529,7 +1328,7 @@
    "platform": "reddit",
    "url": "https://www.reddit.com/r/csk/comments/1ym8shw/",
    "original_checked": true,
-   "approved_by": null
+   "approved_by": "Usha"
   },
   "C27": {
    "evidence_id": "C27",
@@ -1549,7 +1348,7 @@
    "platform": "reddit",
    "url": "https://www.reddit.com/r/csk/comments/1ypabri/",
    "original_checked": true,
-   "approved_by": null
+   "approved_by": "Usha"
   },
   "C30": {
    "evidence_id": "C30",
@@ -1569,7 +1368,7 @@
    "platform": "reddit",
    "url": "https://www.reddit.com/r/csk/comments/1ym921a/",
    "original_checked": true,
-   "approved_by": null
+   "approved_by": "Usha"
   },
   "C31": {
    "evidence_id": "C31",
@@ -1589,7 +1388,7 @@
    "platform": "reddit",
    "url": "https://www.reddit.com/r/csk/comments/1ypt0iz/",
    "original_checked": true,
-   "approved_by": null
+   "approved_by": "Usha"
   },
   "C32": {
    "evidence_id": "C32",
@@ -1609,7 +1408,7 @@
    "platform": "reddit",
    "url": "https://www.reddit.com/r/csk/comments/1ym89hr/",
    "original_checked": true,
-   "approved_by": null
+   "approved_by": "Usha"
   },
   "C33": {
    "evidence_id": "C33",
@@ -1629,7 +1428,7 @@
    "platform": "reddit",
    "url": "https://www.reddit.com/r/csk/comments/1ymf8ez/",
    "original_checked": true,
-   "approved_by": null
+   "approved_by": "Usha"
   },
   "C34": {
    "evidence_id": "C34",
@@ -1649,7 +1448,7 @@
    "platform": "reddit",
    "url": "https://www.reddit.com/r/csk/comments/1yn12rr/",
    "original_checked": true,
-   "approved_by": null
+   "approved_by": "Usha"
   },
   "C35": {
    "evidence_id": "C35",
@@ -1669,7 +1468,7 @@
    "platform": "reddit",
    "url": "https://www.reddit.com/r/csk/comments/1ym5dw0/",
    "original_checked": true,
-   "approved_by": null
+   "approved_by": "Usha"
   },
   "C36": {
    "evidence_id": "C36",
@@ -1689,7 +1488,7 @@
    "platform": "reddit",
    "url": "https://www.reddit.com/r/ipl/comments/1ym4ek4/",
    "original_checked": true,
-   "approved_by": null
+   "approved_by": "Usha"
   },
   "C37": {
    "evidence_id": "C37",
@@ -1709,7 +1508,7 @@
    "platform": "reddit",
    "url": "https://www.reddit.com/r/csk/comments/1ym4hak/",
    "original_checked": true,
-   "approved_by": null
+   "approved_by": "Usha"
   },
   "C38": {
    "evidence_id": "C38",
@@ -1729,7 +1528,7 @@
    "platform": "reddit",
    "url": "https://www.reddit.com/r/csk/comments/1yhmp0y/",
    "original_checked": true,
-   "approved_by": null
+   "approved_by": "Usha"
   },
   "C39": {
    "evidence_id": "C39",
@@ -1749,7 +1548,7 @@
    "platform": "reddit",
    "url": "https://www.reddit.com/r/csk/comments/1yfoj8m/",
    "original_checked": true,
-   "approved_by": null
+   "approved_by": "Usha"
   },
   "C40": {
    "evidence_id": "C40",
@@ -1769,7 +1568,7 @@
    "platform": "reddit",
    "url": "https://www.reddit.com/r/ipl/comments/1yn31jz/",
    "original_checked": true,
-   "approved_by": null
+   "approved_by": "Usha"
   },
   "C41": {
    "evidence_id": "C41",
@@ -1789,7 +1588,7 @@
    "platform": "reddit",
    "url": "https://www.reddit.com/r/csk/comments/1ym34xd/",
    "original_checked": true,
-   "approved_by": null
+   "approved_by": "Usha"
   },
   "C42": {
    "evidence_id": "C42",
@@ -1809,47 +1608,7 @@
    "platform": "reddit",
    "url": "https://www.reddit.com/r/csk/comments/1ynradk/",
    "original_checked": true,
-   "approved_by": null
-  },
-  "C43": {
-   "evidence_id": "C43",
-   "item_id": "news:csk-will-buy-these-two-indian-fast-bowlers-says-abhinav-mukund-128731",
-   "discovery_id": "D2",
-   "step": "expectation",
-   "side": "supports",
-   "speaker_type": "former_player",
-   "speaker_name": "Abhinav Mukund",
-   "card_text": null,
-   "display_text": "Expected Chennai to try to bring back Chahar or Deshpande.",
-   "is_paraphrase": true,
-   "original_text": null,
-   "translation_checked": false,
-   "date_ist": "2026-12-13",
-   "date_basis": "article",
-   "platform": "news",
-   "url": "https://tamil.mykhel.com/cricket/csk-will-buy-these-two-indian-fast-bowlers-says-abhinav-mukund-128731.html",
-   "original_checked": false,
-   "approved_by": null
-  },
-  "C44": {
-   "evidence_id": "C44",
-   "item_id": "news:csk-playing-xi-in-ipl-2027-after-auction-buys-strongest-predicted-playing-xi-for-chennai-super-kings-128911",
-   "discovery_id": "D2",
-   "step": "reaction",
-   "side": "supports",
-   "speaker_type": "journalist",
-   "speaker_name": "Aravinthan",
-   "card_text": null,
-   "display_text": "Treats the new signings as addressing weaknesses and proposes an eleven for the coming season.",
-   "is_paraphrase": true,
-   "original_text": null,
-   "translation_checked": false,
-   "date_ist": "2026-12-17",
-   "date_basis": "article",
-   "platform": "news",
-   "url": "https://tamil.mykhel.com/cricket/csk-playing-xi-in-ipl-2027-after-auction-buys-strongest-predicted-playing-xi-for-chennai-super-kings-128911.html",
-   "original_checked": false,
-   "approved_by": null
+   "approved_by": "Usha"
   },
   "C45": {
    "evidence_id": "C45",
@@ -1869,7 +1628,7 @@
    "platform": "reddit",
    "url": "https://www.reddit.com/r/IndiaCricket/comments/1k3226m/",
    "original_checked": true,
-   "approved_by": null
+   "approved_by": "Usha"
   },
   "C46": {
    "evidence_id": "C46",
@@ -1889,7 +1648,7 @@
    "platform": "reddit",
    "url": "https://www.reddit.com/r/ipl/comments/1k3293p/",
    "original_checked": true,
-   "approved_by": null
+   "approved_by": "Usha"
   },
   "C47": {
    "evidence_id": "C47",
@@ -1909,7 +1668,7 @@
    "platform": "reddit",
    "url": "https://www.reddit.com/r/ipl/comments/1k321p4/",
    "original_checked": true,
-   "approved_by": null
+   "approved_by": "Usha"
   },
   "C48": {
    "evidence_id": "C48",
@@ -1929,7 +1688,7 @@
    "platform": "reddit",
    "url": "https://www.reddit.com/r/cricketanalytics/comments/1k49c4p/",
    "original_checked": true,
-   "approved_by": null
+   "approved_by": "Usha"
   },
   "C49": {
    "evidence_id": "C49",
@@ -1949,27 +1708,7 @@
    "platform": "reddit",
    "url": "https://www.reddit.com/r/CricketBriefing/comments/1scibge/",
    "original_checked": true,
-   "approved_by": null
-  },
-  "C50": {
-   "evidence_id": "C50",
-   "item_id": "news:ipl-2024-avesh-khan-reveals-how-sanju-samsons-advice-help-him-in-last-over-against-delhi-capitals-061245",
-   "discovery_id": "D2",
-   "step": "emerging_opportunity",
-   "side": "supports",
-   "speaker_type": "player",
-   "speaker_name": "Avesh Khan",
-   "card_text": null,
-   "display_text": "Avesh credits Samson's field and delivery guidance and describes practising yorkers for the final over.",
-   "is_paraphrase": true,
-   "original_text": null,
-   "translation_checked": false,
-   "date_ist": "2024-03-29",
-   "date_basis": "article",
-   "platform": "news",
-   "url": "https://malayalam.mykhel.com/cricket/ipl-2024-avesh-khan-reveals-how-sanju-samsons-advice-help-him-in-last-over-against-delhi-capitals-061245.html",
-   "original_checked": false,
-   "approved_by": null
+   "approved_by": "Usha"
   },
   "C51": {
    "evidence_id": "C51",
@@ -1989,7 +1728,7 @@
    "platform": "news",
    "url": "https://indianexpress.com/article/sports/cricket/ravi-bishnoi-rr-gt-ipl-2026-rajasthan-royals-gujarat-titans-10619635/",
    "original_checked": true,
-   "approved_by": null
+   "approved_by": "Usha"
   },
   "C52": {
    "evidence_id": "C52",
@@ -2009,7 +1748,7 @@
    "platform": "x",
    "url": "https://x.com/i/status/2133163701507354974",
    "original_checked": true,
-   "approved_by": null
+   "approved_by": "Usha"
   },
   "C53": {
    "evidence_id": "C53",
@@ -2029,7 +1768,7 @@
    "platform": "x",
    "url": "https://x.com/i/status/2133173641009594571",
    "original_checked": true,
-   "approved_by": null
+   "approved_by": "Usha"
   },
   "C54": {
    "evidence_id": "C54",
@@ -2049,7 +1788,7 @@
    "platform": "web",
    "url": "https://www.sportskeeda.com/cricket/news-it-nothing-desperation-former-csk-star-blasts-management-ipl-2027-trades",
    "original_checked": true,
-   "approved_by": null
+   "approved_by": "Usha"
   },
   "C28": {
    "evidence_id": "C28",
@@ -2069,7 +1808,7 @@
    "platform": "x",
    "url": "https://x.com/ChennaiIPL/status/2132432799516815372",
    "original_checked": true,
-   "approved_by": null
+   "approved_by": "Usha"
   },
   "C27b": {
    "evidence_id": "C27b",
@@ -2089,7 +1828,7 @@
    "platform": "reddit",
    "url": "https://www.reddit.com/r/csk/comments/1ym81zx/how_would_you_rate_our_buys/",
    "original_checked": true,
-   "approved_by": null
+   "approved_by": "Usha"
   },
   "C29": {
    "evidence_id": "C29",
@@ -2109,1407 +1848,7 @@
    "platform": "x",
    "url": "https://x.com/ChennaiIPL/status/2133544217263722743",
    "original_checked": true,
-   "approved_by": null
-  },
-  "C57": {
-   "evidence_id": "C57",
-   "item_id": "cricsheet:overs-17-20-2026",
-   "discovery_id": "D2",
-   "step": "emerging_opportunity",
-   "side": "opposes",
-   "speaker_type": "media_or_analyst",
-   "speaker_name": "Cricsheet",
-   "card_text": "Deshpande was costly late in IPL 2026.",
-   "display_text": "In overs 17 to 20 of IPL 2026, Deshpande conceded 13.83 an over across 6 overs, and Avesh 9.75 across 7.",
-   "is_paraphrase": true,
-   "original_text": null,
-   "translation_checked": null,
-   "date_ist": "2026-12-22",
-   "date_basis": "day the overs were counted",
-   "platform": "web",
-   "url": "https://cricsheet.org/downloads/",
-   "original_checked": false,
-   "approved_by": null
-  },
-  "E21": {
-   "evidence_id": "E21",
-   "item_id": "reddit:1y9wtgo",
-   "discovery_id": "D1",
-   "step": "expectation",
-   "side": "supports",
-   "speaker_type": "fan_or_unknown",
-   "speaker_name": null,
-   "card_text": null,
-   "display_text": "Before the auction: suggests a domestic hitter who bats and bowls as CSK's finisher.",
-   "is_paraphrase": true,
-   "original_text": null,
-   "translation_checked": null,
-   "date_ist": "2026-12-01",
-   "date_basis": "original_post",
-   "platform": "reddit",
-   "url": "https://www.reddit.com/r/csk/comments/1y9wtgo/guys_how_about_r_rajkumar_from_tnpl_as_finisher/",
-   "original_checked": false,
-   "approved_by": null
-  },
-  "E22": {
-   "evidence_id": "E22",
-   "item_id": "reddit:19twwf684x7mq",
-   "discovery_id": "D1",
-   "step": "expectation",
-   "side": "supports",
-   "speaker_type": "fan_or_unknown",
-   "speaker_name": null,
-   "card_text": null,
-   "display_text": "Before the auction: using Dube as finisher is clearly not working.",
-   "is_paraphrase": true,
-   "original_text": null,
-   "translation_checked": null,
-   "date_ist": "2026-12-10",
-   "date_basis": "original_post",
-   "platform": "reddit",
-   "url": "https://www.reddit.com/r/csk/comments/1ygpp85/comment/19twwf684x7mq/",
-   "original_checked": false,
-   "approved_by": null
-  },
-  "E23": {
-   "evidence_id": "E23",
-   "item_id": "reddit:19txe4d2hfx1d",
-   "discovery_id": "D1",
-   "step": "expectation",
-   "side": "supports",
-   "speaker_type": "fan_or_unknown",
-   "speaker_name": null,
-   "card_text": null,
-   "display_text": "Before the auction: asks for a domestic all-rounder who can bowl two overs and act as finisher.",
-   "is_paraphrase": true,
-   "original_text": null,
-   "translation_checked": null,
-   "date_ist": "2026-12-11",
-   "date_basis": "original_post",
-   "platform": "reddit",
-   "url": "https://www.reddit.com/r/csk/comments/1ycfi50/comment/19txe4d2hfx1d/",
-   "original_checked": false,
-   "approved_by": null
-  },
-  "E24": {
-   "evidence_id": "E24",
-   "item_id": "youtube:UgwxTV7ESMJli3i-Qgl4AaABAg",
-   "discovery_id": "D1",
-   "step": "competitive",
-   "side": "supports",
-   "speaker_type": "fan_or_unknown",
-   "speaker_name": null,
-   "card_text": null,
-   "display_text": "On KKR's 'who should we buy' video, names him among the uncapped players KKR should get.",
-   "is_paraphrase": true,
-   "original_text": null,
-   "translation_checked": null,
-   "date_ist": "2026-12-11",
-   "date_basis": "original_post",
-   "platform": "youtube",
-   "url": "https://www.youtube.com/watch?v=fFYKQ8dIWHM&lc=UgwxTV7ESMJli3i-Qgl4AaABAg",
-   "original_checked": false,
-   "approved_by": null
-  },
-  "E25": {
-   "evidence_id": "E25",
-   "item_id": "reddit:19u4gtqcpjypu",
-   "discovery_id": "D1",
-   "step": "expectation",
-   "side": "opposes",
-   "speaker_type": "fan_or_unknown",
-   "speaker_name": null,
-   "card_text": null,
-   "display_text": "Before the auction: young players are not ideal finishers; finishing needs experience.",
-   "is_paraphrase": true,
-   "original_text": null,
-   "translation_checked": null,
-   "date_ist": "2026-12-15",
-   "date_basis": "original_post",
-   "platform": "reddit",
-   "url": "https://www.reddit.com/r/csk/comments/1ykrkvs/comment/19u4gtqcpjypu/",
-   "original_checked": false,
-   "approved_by": null
-  },
-  "E26": {
-   "evidence_id": "E26",
-   "item_id": "reddit:1yl9io3",
-   "discovery_id": "D1",
-   "step": "expectation",
-   "side": "supports",
-   "speaker_type": "fan_or_unknown",
-   "speaker_name": null,
-   "card_text": null,
-   "display_text": "Before the auction: squad is mostly set; CSK just need a lower-order finisher and another quality quick.",
-   "is_paraphrase": true,
-   "original_text": null,
-   "translation_checked": null,
-   "date_ist": "2026-12-15",
-   "date_basis": "original_post",
-   "platform": "reddit",
-   "url": "https://www.reddit.com/r/csk/comments/1yl9io3/most_of_our_squad_is_in_place_we_just_need_the/",
-   "original_checked": false,
-   "approved_by": null
-  },
-  "E27": {
-   "evidence_id": "E27",
-   "item_id": "youtube:UgwiEQ0amPxY1FtX0zd4AaABAg",
-   "discovery_id": "D1",
-   "step": "competitive",
-   "side": "supports",
-   "speaker_type": "fan_or_unknown",
-   "speaker_name": null,
-   "card_text": null,
-   "display_text": "Lists him among KKR's must-buys before the auction.",
-   "is_paraphrase": true,
-   "original_text": null,
-   "translation_checked": null,
-   "date_ist": "2026-12-15",
-   "date_basis": "original_post",
-   "platform": "youtube",
-   "url": "https://www.youtube.com/watch?v=FKJEbJC56sE&lc=UgwiEQ0amPxY1FtX0zd4AaABAg",
-   "original_checked": false,
-   "approved_by": null
-  },
-  "E28": {
-   "evidence_id": "E28",
-   "item_id": "reddit:19u7ji70xhtut",
-   "discovery_id": "D1",
-   "step": "reaction",
-   "side": "supports",
-   "speaker_type": "fan_or_unknown",
-   "speaker_name": null,
-   "card_text": null,
-   "display_text": "Describes him as a lower-order hitter who can also bowl, citing a quick domestic knock.",
-   "is_paraphrase": true,
-   "original_text": null,
-   "translation_checked": null,
-   "date_ist": "2026-12-16",
-   "date_basis": "original_post",
-   "platform": "reddit",
-   "url": "https://www.reddit.com/r/csk/comments/1ym81zx/comment/19u7ji70xhtut/",
-   "original_checked": false,
-   "approved_by": null
-  },
-  "E29": {
-   "evidence_id": "E29",
-   "item_id": "reddit:19u7k8ls7xdwh",
-   "discovery_id": "D1",
-   "step": "reaction",
-   "side": "supports",
-   "speaker_type": "fan_or_unknown",
-   "speaker_name": null,
-   "card_text": null,
-   "display_text": "Sees him in the No. 7 finishing role left by Livingstone: long levers and a very good six-hitter.",
-   "is_paraphrase": true,
-   "original_text": null,
-   "translation_checked": null,
-   "date_ist": "2026-12-16",
-   "date_basis": "original_post",
-   "platform": "reddit",
-   "url": "https://www.reddit.com/r/csk/comments/1ym81ca/comment/19u7k8ls7xdwh/",
-   "original_checked": false,
-   "approved_by": null
-  },
-  "E30": {
-   "evidence_id": "E30",
-   "item_id": "youtube:ChwKGkNLci1wS1h6MTVnREZWN0x3Z1FkUDdNY1N3",
-   "discovery_id": "D1",
-   "step": "competitive",
-   "side": "supports",
-   "speaker_type": "fan_or_unknown",
-   "speaker_name": null,
-   "card_text": null,
-   "display_text": "(Bengali, auction live chat) Doesn't know why KKR didn't chase him — 'he was needed'.",
-   "is_paraphrase": true,
-   "original_text": null,
-   "translation_checked": false,
-   "date_ist": "2026-12-16",
-   "date_basis": "original_post",
-   "platform": "youtube",
-   "url": "https://www.youtube.com/watch?v=xJK5sWGw8r0&t=25047s",
-   "original_checked": false,
-   "approved_by": null
-  },
-  "E31": {
-   "evidence_id": "E31",
-   "item_id": "youtube:ChwKGkNPcjg5dWpGMTVnREZUOFlyUVlkZHJvV2hB",
-   "discovery_id": "D1",
-   "step": "competitive",
-   "side": "supports",
-   "speaker_type": "fan_or_unknown",
-   "speaker_name": null,
-   "card_text": null,
-   "display_text": "(Bengali, auction live chat) Asks whether he will come to KKR.",
-   "is_paraphrase": true,
-   "original_text": null,
-   "translation_checked": false,
-   "date_ist": "2026-12-16",
-   "date_basis": "original_post",
-   "platform": "youtube",
-   "url": "https://www.youtube.com/watch?v=xJK5sWGw8r0&t=12927s",
-   "original_checked": false,
-   "approved_by": null
-  },
-  "E32": {
-   "evidence_id": "E32",
-   "item_id": "youtube:Ugw0y82NglYQftHJnqd4AaABAg",
-   "discovery_id": "D1",
-   "step": "reaction",
-   "side": "opposes",
-   "speaker_type": "fan_or_unknown",
-   "speaker_name": null,
-   "card_text": null,
-   "display_text": "Praises the rest of the auction but is not sure about him; CSK could have bought a proven pace all-rounder.",
-   "is_paraphrase": true,
-   "original_text": null,
-   "translation_checked": null,
-   "date_ist": "2026-12-16",
-   "date_basis": "original_post",
-   "platform": "youtube",
-   "url": "https://www.youtube.com/watch?v=mlOgCr92SCc&lc=Ugw0y82NglYQftHJnqd4AaABAg",
-   "original_checked": false,
-   "approved_by": null
-  },
-  "E33": {
-   "evidence_id": "E33",
-   "item_id": "youtube:Ugx-3VA9ZwETfOPv6t54AaABAg",
-   "discovery_id": "D1",
-   "step": "reaction",
-   "side": "supports",
-   "speaker_type": "fan_or_unknown",
-   "speaker_name": null,
-   "card_text": null,
-   "display_text": "Calls him a possible 'next Hardik Pandya' and asks CSK not to leave him on the bench.",
-   "is_paraphrase": true,
-   "original_text": null,
-   "translation_checked": null,
-   "date_ist": "2026-12-16",
-   "date_basis": "original_post",
-   "platform": "youtube",
-   "url": "https://www.youtube.com/watch?v=mlOgCr92SCc&lc=Ugx-3VA9ZwETfOPv6t54AaABAg",
-   "original_checked": false,
-   "approved_by": null
-  },
-  "E34": {
-   "evidence_id": "E34",
-   "item_id": "youtube:UgzDxrGofhE8D_p-0TF4AaABAg",
-   "discovery_id": "D1",
-   "step": "reaction",
-   "side": "opposes",
-   "speaker_type": "fan_or_unknown",
-   "speaker_name": null,
-   "card_text": null,
-   "display_text": "Calls him and another signing unnecessary buys who will neither play nor be capable backups.",
-   "is_paraphrase": true,
-   "original_text": null,
-   "translation_checked": null,
-   "date_ist": "2026-12-16",
-   "date_basis": "original_post",
-   "platform": "youtube",
-   "url": "https://www.youtube.com/watch?v=ymjufh96o4o&lc=UgzDxrGofhE8D_p-0TF4AaABAg",
-   "original_checked": false,
-   "approved_by": null
-  },
-  "E35": {
-   "evidence_id": "E35",
-   "item_id": "youtube:UgzIKcj3WGsJxOeoPm54AaABAg.AeUFXIFlofUAeULB9Yt2Gs",
-   "discovery_id": "D1",
-   "step": "competitive",
-   "side": "supports",
-   "speaker_type": "fan_or_unknown",
-   "speaker_name": null,
-   "card_text": null,
-   "display_text": "On KKR's own video: every buy was fine, but KKR should have gone harder for him instead of another signing.",
-   "is_paraphrase": true,
-   "original_text": null,
-   "translation_checked": null,
-   "date_ist": "2026-12-16",
-   "date_basis": "original_post",
-   "platform": "youtube",
-   "url": "https://www.youtube.com/watch?v=1Wh6aG3cMKE&lc=UgzIKcj3WGsJxOeoPm54AaABAg.AeUFXIFlofUAeULB9Yt2Gs",
-   "original_checked": false,
-   "approved_by": null
-  },
-  "E36": {
-   "evidence_id": "E36",
-   "item_id": "reddit:19u9ktn6uql34",
-   "discovery_id": "D1",
-   "step": "emerging_opportunity",
-   "side": "supports",
-   "speaker_type": "fan_or_unknown",
-   "speaker_name": null,
-   "card_text": null,
-   "display_text": "Would trust his hitting at No. 6 and notes the bowling coach rated him highly after he impressed at the trials.",
-   "is_paraphrase": true,
-   "original_text": null,
-   "translation_checked": null,
-   "date_ist": "2026-12-17",
-   "date_basis": "original_post",
-   "platform": "reddit",
-   "url": "https://www.reddit.com/r/csk/comments/1yn3kti/comment/19u9ktn6uql34/",
-   "original_checked": false,
-   "approved_by": null
-  },
-  "E37": {
-   "evidence_id": "E37",
-   "item_id": "youtube:UgyF_rDXGYOLidFQbC14AaABAg",
-   "discovery_id": "D1",
-   "step": "emerging_opportunity",
-   "side": "supports",
-   "speaker_type": "fan_or_unknown",
-   "speaker_name": null,
-   "card_text": null,
-   "display_text": "Says CSK picked him and another trialist because they trust what they saw at their own trials more than stats; likens his long levers to a young Dube.",
-   "is_paraphrase": true,
-   "original_text": null,
-   "translation_checked": false,
-   "date_ist": "2026-12-17",
-   "date_basis": "original_post",
-   "platform": "youtube",
-   "url": "https://www.youtube.com/watch?v=3lWEsC3rpQ0&lc=UgyF_rDXGYOLidFQbC14AaABAg",
-   "original_checked": false,
-   "approved_by": null
-  },
-  "E38": {
-   "evidence_id": "E38",
-   "item_id": "instagram:18013260225006555",
-   "discovery_id": "D1",
-   "step": "reaction",
-   "side": "supports",
-   "speaker_type": "fan_or_unknown",
-   "speaker_name": null,
-   "card_text": null,
-   "display_text": "Anyone asking about a finisher should look at him: 'massive power', and could replace Dube if Dube starts slowly.",
-   "is_paraphrase": true,
-   "original_text": null,
-   "translation_checked": null,
-   "date_ist": "2026-12-18",
-   "date_basis": "original_post",
-   "platform": "instagram",
-   "url": "https://www.instagram.com/p/DhDUBVlM1Xd/c/18013260225006555/",
-   "original_checked": false,
-   "approved_by": null
-  },
-  "E39": {
-   "evidence_id": "E39",
-   "item_id": "reddit:19uao5b0icvur",
-   "discovery_id": "D1",
-   "step": "reaction",
-   "side": "opposes",
-   "speaker_type": "fan_or_unknown",
-   "speaker_name": null,
-   "card_text": null,
-   "display_text": "Doubts he will play: CSK benched a similar profile in recent seasons.",
-   "is_paraphrase": true,
-   "original_text": null,
-   "translation_checked": null,
-   "date_ist": "2026-12-18",
-   "date_basis": "original_post",
-   "platform": "reddit",
-   "url": "https://www.reddit.com/r/csk/comments/1ynniiw/comment/19uao5b0icvur/",
-   "original_checked": false,
-   "approved_by": null
-  },
-  "E40": {
-   "evidence_id": "E40",
-   "item_id": "reddit:19ubbxag5759f",
-   "discovery_id": "D1",
-   "step": "reaction",
-   "side": "opposes",
-   "speaker_type": "fan_or_unknown",
-   "speaker_name": null,
-   "card_text": null,
-   "display_text": "Would rather trust Overton at seven than use him as the sixth bowler and No. 6 batter.",
-   "is_paraphrase": true,
-   "original_text": null,
-   "translation_checked": null,
-   "date_ist": "2026-12-18",
-   "date_basis": "original_post",
-   "platform": "reddit",
-   "url": "https://www.reddit.com/r/csk/comments/1ynvgns/comment/19ubbxag5759f/",
-   "original_checked": false,
-   "approved_by": null
-  },
-  "E41": {
-   "evidence_id": "E41",
-   "item_id": "reddit:19ud0ct78xa1v",
-   "discovery_id": "D1",
-   "step": "emerging_opportunity",
-   "side": "supports",
-   "speaker_type": "fan_or_unknown",
-   "speaker_name": null,
-   "card_text": null,
-   "display_text": "Says CSK must give a promising finisher like him chances, as other teams did with their uncapped hitters.",
-   "is_paraphrase": true,
-   "original_text": null,
-   "translation_checked": null,
-   "date_ist": "2026-12-19",
-   "date_basis": "original_post",
-   "platform": "reddit",
-   "url": "https://www.reddit.com/r/csk/comments/1yo2lzw/comment/19ud0ct78xa1v/",
-   "original_checked": false,
-   "approved_by": null
-  },
-  "E42": {
-   "evidence_id": "E42",
-   "item_id": "reddit:1yogvy2",
-   "discovery_id": "D1",
-   "step": "reaction",
-   "side": "supports",
-   "speaker_type": "fan_or_unknown",
-   "speaker_name": null,
-   "card_text": null,
-   "display_text": "Asks why not play him at six as a designated finisher, the way other teams use uncapped hitters.",
-   "is_paraphrase": true,
-   "original_text": null,
-   "translation_checked": null,
-   "date_ist": "2026-12-19",
-   "date_basis": "original_post",
-   "platform": "reddit",
-   "url": "https://www.reddit.com/r/csk/comments/1yogvy2/if_shivam_dube_has_to_play_at_6_for_kartik_brevis/",
-   "original_checked": false,
-   "approved_by": null
-  },
-  "E43": {
-   "evidence_id": "E43",
-   "item_id": "reddit:1yotkqo",
-   "discovery_id": "D1",
-   "step": "competitive",
-   "side": "supports",
-   "speaker_type": "fan_or_unknown",
-   "speaker_name": null,
-   "card_text": null,
-   "display_text": "r/KolkataKnightRiders: complains KKR went for him but pulled out, as with other targets.",
-   "is_paraphrase": true,
-   "original_text": null,
-   "translation_checked": null,
-   "date_ist": "2026-12-19",
-   "date_basis": "original_post",
-   "platform": "reddit",
-   "url": "https://www.reddit.com/r/KolkataKnightRiders/comments/1yotkqo/what_is_kkrs_obsession_with_taking_tripathi/",
-   "original_checked": false,
-   "approved_by": null
-  },
-  "E44": {
-   "evidence_id": "E44",
-   "item_id": "reddit:19ueroptai2v8",
-   "discovery_id": "D1",
-   "step": "reaction",
-   "side": "supports",
-   "speaker_type": "fan_or_unknown",
-   "speaker_name": null,
-   "card_text": null,
-   "display_text": "Says he needs to start; would fit him in alongside Dube rather than instead of him.",
-   "is_paraphrase": true,
-   "original_text": null,
-   "translation_checked": null,
-   "date_ist": "2026-12-20",
-   "date_basis": "original_post",
-   "platform": "reddit",
-   "url": "https://www.reddit.com/r/csk/comments/1yn61lr/comment/19ueroptai2v8/",
-   "original_checked": false,
-   "approved_by": null
-  },
-  "E45": {
-   "evidence_id": "E45",
-   "item_id": "reddit:19uhov711mhds",
-   "discovery_id": "D1",
-   "step": "reaction",
-   "side": "supports",
-   "speaker_type": "fan_or_unknown",
-   "speaker_name": null,
-   "card_text": null,
-   "display_text": "Wants him as a starter who covers both pinch-hitting and death bowling alongside Avesh.",
-   "is_paraphrase": true,
-   "original_text": null,
-   "translation_checked": null,
-   "date_ist": "2026-12-22",
-   "date_basis": "original_post",
-   "platform": "reddit",
-   "url": "https://www.reddit.com/r/csk/comments/1yq4vtd/comment/19uhov711mhds/",
-   "original_checked": false,
-   "approved_by": null
-  },
-  "E46": {
-   "evidence_id": "E46",
-   "item_id": "reddit:19uhxievlvug5",
-   "discovery_id": "D1",
-   "step": "reaction",
-   "side": "opposes",
-   "speaker_type": "fan_or_unknown",
-   "speaker_name": null,
-   "card_text": null,
-   "display_text": "Thinks it will be difficult to fit him into the side.",
-   "is_paraphrase": true,
-   "original_text": null,
-   "translation_checked": null,
-   "date_ist": "2026-12-22",
-   "date_basis": "original_post",
-   "platform": "reddit",
-   "url": "https://www.reddit.com/r/csk/comments/1yquwqh/comment/19uhxievlvug5/",
-   "original_checked": false,
-   "approved_by": null
-  },
-  "E47": {
-   "evidence_id": "E47",
-   "item_id": "reddit:1xykkz1",
-   "discovery_id": "D2",
-   "step": "competitive",
-   "side": "opposes",
-   "speaker_type": "fan_or_unknown",
-   "speaker_name": null,
-   "card_text": null,
-   "display_text": "r/RajasthanRoyals: asks RR not to bring back Avesh or Unadkat.",
-   "is_paraphrase": true,
-   "original_text": null,
-   "translation_checked": null,
-   "date_ist": "2026-11-17",
-   "date_basis": "original_post",
-   "platform": "reddit",
-   "url": "https://www.reddit.com/r/RajasthanRoyals/comments/1xykkz1/unadkat_and_avesh/",
-   "original_checked": false,
-   "approved_by": null
-  },
-  "E48": {
-   "evidence_id": "E48",
-   "item_id": "reddit:19sty4fhevvb9",
-   "discovery_id": "D2",
-   "step": "competitive",
-   "side": "opposes",
-   "speaker_type": "fan_or_unknown",
-   "speaker_name": null,
-   "card_text": null,
-   "display_text": "r/RajasthanRoyals: release makes sense on the numbers; the one exception was the GT final over.",
-   "is_paraphrase": true,
-   "original_text": null,
-   "translation_checked": null,
-   "date_ist": "2026-11-18",
-   "date_basis": "original_post",
-   "platform": "reddit",
-   "url": "https://www.reddit.com/r/RajasthanRoyals/comments/1xynymw/comment/19sty4fhevvb9/",
-   "original_checked": false,
-   "approved_by": null
-  },
-  "E49": {
-   "evidence_id": "E49",
-   "item_id": "reddit:1yay00c",
-   "discovery_id": "D2",
-   "step": "competitive",
-   "side": "supports",
-   "speaker_type": "fan_or_unknown",
-   "speaker_name": null,
-   "card_text": null,
-   "display_text": "r/RajasthanRoyals post praising a 75 off 24 by Deshpande (domestic).",
-   "is_paraphrase": true,
-   "original_text": null,
-   "translation_checked": null,
-   "date_ist": "2026-12-02",
-   "date_basis": "original_post",
-   "platform": "reddit",
-   "url": "https://www.reddit.com/r/RajasthanRoyals/comments/1yay00c/goated_innings_by_tushar_7524/",
-   "original_checked": false,
-   "approved_by": null
-  },
-  "E50": {
-   "evidence_id": "E50",
-   "item_id": "reddit:19tk85uy24oeb",
-   "discovery_id": "D2",
-   "step": "expectation",
-   "side": "supports",
-   "speaker_type": "fan_or_unknown",
-   "speaker_name": null,
-   "card_text": null,
-   "display_text": "Before the auction: CSK need Avesh because their death bowling does not look good.",
-   "is_paraphrase": true,
-   "original_text": null,
-   "translation_checked": null,
-   "date_ist": "2026-12-03",
-   "date_basis": "original_post",
-   "platform": "reddit",
-   "url": "https://www.reddit.com/r/csk/comments/1ybazg9/comment/19tk85uy24oeb/",
-   "original_checked": false,
-   "approved_by": null
-  },
-  "E51": {
-   "evidence_id": "E51",
-   "item_id": "reddit:19tllc3zjw37m",
-   "discovery_id": "D2",
-   "step": "expectation",
-   "side": "supports",
-   "speaker_type": "fan_or_unknown",
-   "speaker_name": null,
-   "card_text": null,
-   "display_text": "Before the auction: Kamboj cannot handle death bowling; names Deshpande and Avesh as targets.",
-   "is_paraphrase": true,
-   "original_text": null,
-   "translation_checked": null,
-   "date_ist": "2026-12-04",
-   "date_basis": "original_post",
-   "platform": "reddit",
-   "url": "https://www.reddit.com/r/csk/comments/1ycf09w/comment/19tllc3zjw37m/",
-   "original_checked": false,
-   "approved_by": null
-  },
-  "E52": {
-   "evidence_id": "E52",
-   "item_id": "reddit:19tlohrsprtj4",
-   "discovery_id": "D2",
-   "step": "expectation",
-   "side": "supports",
-   "speaker_type": "fan_or_unknown",
-   "speaker_name": null,
-   "card_text": null,
-   "display_text": "Before the auction: names an overseas pacer as the answer to 'the death bowling issue'.",
-   "is_paraphrase": true,
-   "original_text": null,
-   "translation_checked": null,
-   "date_ist": "2026-12-04",
-   "date_basis": "original_post",
-   "platform": "reddit",
-   "url": "https://www.reddit.com/r/csk/comments/1ycf09w/comment/19tlohrsprtj4/",
-   "original_checked": false,
-   "approved_by": null
-  },
-  "E53": {
-   "evidence_id": "E53",
-   "item_id": "reddit:19to1304j87mt",
-   "discovery_id": "D2",
-   "step": "competitive",
-   "side": "supports",
-   "speaker_type": "fan_or_unknown",
-   "speaker_name": null,
-   "card_text": null,
-   "display_text": "r/RajasthanRoyals mock auction: expects Avesh to go above ₹10 cr as the best Indian fast bowler in the pool.",
-   "is_paraphrase": true,
-   "original_text": null,
-   "translation_checked": null,
-   "date_ist": "2026-12-05",
-   "date_basis": "original_post",
-   "platform": "reddit",
-   "url": "https://www.reddit.com/r/RajasthanRoyals/comments/1ydhz1q/comment/19to1304j87mt/",
-   "original_checked": false,
-   "approved_by": null
-  },
-  "E54": {
-   "evidence_id": "E54",
-   "item_id": "reddit:19twkip535qdh",
-   "discovery_id": "D2",
-   "step": "expectation",
-   "side": "supports",
-   "speaker_type": "fan_or_unknown",
-   "speaker_name": null,
-   "card_text": null,
-   "display_text": "Before the auction: says Deshpande single-handedly took the death-bowling pressure off CSK in key games.",
-   "is_paraphrase": true,
-   "original_text": null,
-   "translation_checked": null,
-   "date_ist": "2026-12-10",
-   "date_basis": "original_post",
-   "platform": "reddit",
-   "url": "https://www.reddit.com/r/csk/comments/1yhbk2j/comment/19twkip535qdh/",
-   "original_checked": false,
-   "approved_by": null
-  },
-  "E55": {
-   "evidence_id": "E55",
-   "item_id": "reddit:19u1azyz4a6lc",
-   "discovery_id": "D2",
-   "step": "competitive",
-   "side": "supports",
-   "speaker_type": "fan_or_unknown",
-   "speaker_name": null,
-   "card_text": null,
-   "display_text": "r/RajasthanRoyals: recalls Deshpande unsettling KL Rahul in the middle overs.",
-   "is_paraphrase": true,
-   "original_text": null,
-   "translation_checked": null,
-   "date_ist": "2026-12-13",
-   "date_basis": "original_post",
-   "platform": "reddit",
-   "url": "https://www.reddit.com/r/RajasthanRoyals/comments/1yjckg3/comment/19u1azyz4a6lc/",
-   "original_checked": false,
-   "approved_by": null
-  },
-  "E56": {
-   "evidence_id": "E56",
-   "item_id": "reddit:19u3z9dr6achv",
-   "discovery_id": "D2",
-   "step": "expectation",
-   "side": "supports",
-   "speaker_type": "fan_or_unknown",
-   "speaker_name": null,
-   "card_text": null,
-   "display_text": "Before the auction: CSK need to go for an experienced death bowler.",
-   "is_paraphrase": true,
-   "original_text": null,
-   "translation_checked": null,
-   "date_ist": "2026-12-14",
-   "date_basis": "original_post",
-   "platform": "reddit",
-   "url": "https://www.reddit.com/r/csk/comments/1yklo49/comment/19u3z9dr6achv/",
-   "original_checked": false,
-   "approved_by": null
-  },
-  "E57": {
-   "evidence_id": "E57",
-   "item_id": "reddit:19u40cqkfgc02",
-   "discovery_id": "D2",
-   "step": "expectation",
-   "side": "supports",
-   "speaker_type": "fan_or_unknown",
-   "speaker_name": null,
-   "card_text": null,
-   "display_text": "Before the auction, asks who the experienced death bowlers in the pool are.",
-   "is_paraphrase": true,
-   "original_text": null,
-   "translation_checked": null,
-   "date_ist": "2026-12-14",
-   "date_basis": "original_post",
-   "platform": "reddit",
-   "url": "https://www.reddit.com/r/csk/comments/1yklo49/comment/19u40cqkfgc02/",
-   "original_checked": false,
-   "approved_by": null
-  },
-  "E58": {
-   "evidence_id": "E58",
-   "item_id": "reddit:19u41rz06cced",
-   "discovery_id": "D2",
-   "step": "expectation",
-   "side": "opposes",
-   "speaker_type": "fan_or_unknown",
-   "speaker_name": null,
-   "card_text": null,
-   "display_text": "Before the auction: Gurjapneet can cover middle and death overs; the only bowling gap left is the powerplay.",
-   "is_paraphrase": true,
-   "original_text": null,
-   "translation_checked": null,
-   "date_ist": "2026-12-14",
-   "date_basis": "original_post",
-   "platform": "reddit",
-   "url": "https://www.reddit.com/r/csk/comments/1yklo49/comment/19u41rz06cced/",
-   "original_checked": false,
-   "approved_by": null
-  },
-  "E59": {
-   "evidence_id": "E59",
-   "item_id": "reddit:1ykmqfs",
-   "discovery_id": "D2",
-   "step": "expectation",
-   "side": "opposes",
-   "speaker_type": "fan_or_unknown",
-   "speaker_name": null,
-   "card_text": null,
-   "display_text": "Before the auction: Gurjapneet is already an excellent death bowler if used properly.",
-   "is_paraphrase": true,
-   "original_text": null,
-   "translation_checked": null,
-   "date_ist": "2026-12-14",
-   "date_basis": "original_post",
-   "platform": "reddit",
-   "url": "https://www.reddit.com/r/csk/comments/1ykmqfs/hope_zaheer_utilizes_gurjapneet_properly_this/",
-   "original_checked": false,
-   "approved_by": null
-  },
-  "E60": {
-   "evidence_id": "E60",
-   "item_id": "reddit:19u7j9uo2j52b",
-   "discovery_id": "D2",
-   "step": "reaction",
-   "side": "supports",
-   "speaker_type": "fan_or_unknown",
-   "speaker_name": null,
-   "card_text": null,
-   "display_text": "Points to Avesh, Deshpande, Kamboj, Edwards and Overton as death options.",
-   "is_paraphrase": true,
-   "original_text": null,
-   "translation_checked": null,
-   "date_ist": "2026-12-16",
-   "date_basis": "original_post",
-   "platform": "reddit",
-   "url": "https://www.reddit.com/r/csk/comments/1ym81zx/comment/19u7j9uo2j52b/",
-   "original_checked": false,
-   "approved_by": null
-  },
-  "E61": {
-   "evidence_id": "E61",
-   "item_id": "reddit:19u7nf14yzkmd",
-   "discovery_id": "D2",
-   "step": "competitive",
-   "side": "supports",
-   "speaker_type": "fan_or_unknown",
-   "speaker_name": null,
-   "card_text": null,
-   "display_text": "r/RajasthanRoyals: for RR's ₹15 cr buy they could have had Chahar, Avesh and Akash Deep together.",
-   "is_paraphrase": true,
-   "original_text": null,
-   "translation_checked": null,
-   "date_ist": "2026-12-16",
-   "date_basis": "original_post",
-   "platform": "reddit",
-   "url": "https://www.reddit.com/r/RajasthanRoyals/comments/1ym9kf7/comment/19u7nf14yzkmd/",
-   "original_checked": false,
-   "approved_by": null
-  },
-  "E62": {
-   "evidence_id": "E62",
-   "item_id": "reddit:19u7sepxe7dut",
-   "discovery_id": "D2",
-   "step": "reaction",
-   "side": "opposes",
-   "speaker_type": "fan_or_unknown",
-   "speaker_name": null,
-   "card_text": null,
-   "display_text": "Finds Mukesh, Deshpande and Avesh overrated and not convincing.",
-   "is_paraphrase": true,
-   "original_text": null,
-   "translation_checked": null,
-   "date_ist": "2026-12-16",
-   "date_basis": "original_post",
-   "platform": "reddit",
-   "url": "https://www.reddit.com/r/csk/comments/1ym8xhg/comment/19u7sepxe7dut/",
-   "original_checked": false,
-   "approved_by": null
-  },
-  "E63": {
-   "evidence_id": "E63",
-   "item_id": "reddit:19u7set91u0ww",
-   "discovery_id": "D2",
-   "step": "competitive",
-   "side": "opposes",
-   "speaker_type": "fan_or_unknown",
-   "speaker_name": null,
-   "card_text": null,
-   "display_text": "r/RajasthanRoyals reply: 'look at Avesh's economy' — defends RR not buying him.",
-   "is_paraphrase": true,
-   "original_text": null,
-   "translation_checked": null,
-   "date_ist": "2026-12-16",
-   "date_basis": "original_post",
-   "platform": "reddit",
-   "url": "https://www.reddit.com/r/RajasthanRoyals/comments/1ym9kf7/comment/19u7set91u0ww/",
-   "original_checked": false,
-   "approved_by": null
-  },
-  "E64": {
-   "evidence_id": "E64",
-   "item_id": "reddit:19u7uuh3wdb1g",
-   "discovery_id": "D2",
-   "step": "competitive",
-   "side": "opposes",
-   "speaker_type": "fan_or_unknown",
-   "speaker_name": null,
-   "card_text": null,
-   "display_text": "r/RajasthanRoyals: releasing Deshpande already made it a successful auction.",
-   "is_paraphrase": true,
-   "original_text": null,
-   "translation_checked": null,
-   "date_ist": "2026-12-16",
-   "date_basis": "original_post",
-   "platform": "reddit",
-   "url": "https://www.reddit.com/r/RajasthanRoyals/comments/1ym9kf7/comment/19u7uuh3wdb1g/",
-   "original_checked": false,
-   "approved_by": null
-  },
-  "E65": {
-   "evidence_id": "E65",
-   "item_id": "youtube:UgxHClnqRMiIKKG9JcN4AaABAg",
-   "discovery_id": "D2",
-   "step": "reaction",
-   "side": "opposes",
-   "speaker_type": "fan_or_unknown",
-   "speaker_name": null,
-   "card_text": null,
-   "display_text": "Death bowling is still a concern even with Deshpande.",
-   "is_paraphrase": true,
-   "original_text": null,
-   "translation_checked": null,
-   "date_ist": "2026-12-16",
-   "date_basis": "original_post",
-   "platform": "youtube",
-   "url": "https://www.youtube.com/watch?v=mlOgCr92SCc&lc=UgxHClnqRMiIKKG9JcN4AaABAg",
-   "original_checked": false,
-   "approved_by": null
-  },
-  "E66": {
-   "evidence_id": "E66",
-   "item_id": "youtube:UgygU1OhDxNrYS775VJ4AaABAg",
-   "discovery_id": "D2",
-   "step": "reaction",
-   "side": "opposes",
-   "speaker_type": "fan_or_unknown",
-   "speaker_name": null,
-   "card_text": null,
-   "display_text": "No death bowler who can put fear into the opposition.",
-   "is_paraphrase": true,
-   "original_text": null,
-   "translation_checked": null,
-   "date_ist": "2026-12-16",
-   "date_basis": "original_post",
-   "platform": "youtube",
-   "url": "https://www.youtube.com/watch?v=3tXc96PMQdk&lc=UgygU1OhDxNrYS775VJ4AaABAg",
-   "original_checked": false,
-   "approved_by": null
-  },
-  "E67": {
-   "evidence_id": "E67",
-   "item_id": "youtube:UgyuSLNmgMal5YzsUTV4AaABAg",
-   "discovery_id": "D2",
-   "step": "reaction",
-   "side": "supports",
-   "speaker_type": "fan_or_unknown",
-   "speaker_name": null,
-   "card_text": null,
-   "display_text": "Big names were not needed: CSK needed a death bowler and got two.",
-   "is_paraphrase": true,
-   "original_text": null,
-   "translation_checked": false,
-   "date_ist": "2026-12-16",
-   "date_basis": "original_post",
-   "platform": "youtube",
-   "url": "https://www.youtube.com/watch?v=mlOgCr92SCc&lc=UgyuSLNmgMal5YzsUTV4AaABAg",
-   "original_checked": false,
-   "approved_by": null
-  },
-  "E68": {
-   "evidence_id": "E68",
-   "item_id": "youtube:UgwvW_cZTc8Y6vQZtLp4AaABAg.AeUmRLyw0ufAeWY69PyUEy",
-   "discovery_id": "D2",
-   "step": "reaction",
-   "side": "supports",
-   "speaker_type": "fan_or_unknown",
-   "speaker_name": null,
-   "card_text": null,
-   "display_text": "Disagrees that nothing improved: CSK addressed its death-bowling concern and now has proven wicket-takers.",
-   "is_paraphrase": true,
-   "original_text": null,
-   "translation_checked": null,
-   "date_ist": "2026-12-17",
-   "date_basis": "original_post",
-   "platform": "youtube",
-   "url": "https://www.youtube.com/watch?v=3lWEsC3rpQ0&lc=UgwvW_cZTc8Y6vQZtLp4AaABAg.AeUmRLyw0ufAeWY69PyUEy",
-   "original_checked": false,
-   "approved_by": null
-  },
-  "E69": {
-   "evidence_id": "E69",
-   "item_id": "youtube:Ugywox4ayq7He4r8JFV4AaABAg.AeVfquv6Ey_AeWUdmjklJh",
-   "discovery_id": "D2",
-   "step": "reaction",
-   "side": "opposes",
-   "speaker_type": "fan_or_unknown",
-   "speaker_name": null,
-   "card_text": null,
-   "display_text": "Asks who will bowl in the powerplay and who CSK's 'clutch' pacer is, saying Avesh and Deshpande are expensive at the death.",
-   "is_paraphrase": true,
-   "original_text": null,
-   "translation_checked": false,
-   "date_ist": "2026-12-17",
-   "date_basis": "original_post",
-   "platform": "youtube",
-   "url": "https://www.youtube.com/watch?v=3lWEsC3rpQ0&lc=Ugywox4ayq7He4r8JFV4AaABAg.AeVfquv6Ey_AeWUdmjklJh",
-   "original_checked": false,
-   "approved_by": null
-  },
-  "E70": {
-   "evidence_id": "E70",
-   "item_id": "youtube:UgzN09VOEvQOPfdzw2x4AaABAg",
-   "discovery_id": "D2",
-   "step": "reaction",
-   "side": "opposes",
-   "speaker_type": "fan_or_unknown",
-   "speaker_name": null,
-   "card_text": null,
-   "display_text": "Lists weak pace bowling in the powerplay and at the death, and lack of a good death bowler, as CSK's problem.",
-   "is_paraphrase": true,
-   "original_text": null,
-   "translation_checked": null,
-   "date_ist": "2026-12-17",
-   "date_basis": "original_post",
-   "platform": "youtube",
-   "url": "https://www.youtube.com/watch?v=3lWEsC3rpQ0&lc=UgzN09VOEvQOPfdzw2x4AaABAg",
-   "original_checked": false,
-   "approved_by": null
-  },
-  "E71": {
-   "evidence_id": "E71",
-   "item_id": "youtube:UgzgET9dN3avzLa9cCF4AaABAg",
-   "discovery_id": "D2",
-   "step": "reaction",
-   "side": "opposes",
-   "speaker_type": "fan_or_unknown",
-   "speaker_name": null,
-   "card_text": null,
-   "display_text": "Says everyone is asking about an overseas death bowler; many feel CSK downgraded.",
-   "is_paraphrase": true,
-   "original_text": null,
-   "translation_checked": null,
-   "date_ist": "2026-12-17",
-   "date_basis": "original_post",
-   "platform": "youtube",
-   "url": "https://www.youtube.com/watch?v=mlOgCr92SCc&lc=UgzgET9dN3avzLa9cCF4AaABAg",
-   "original_checked": false,
-   "approved_by": null
-  },
-  "E72": {
-   "evidence_id": "E72",
-   "item_id": "youtube:UgwZ3z97-9uZ5Jn80S94AaABAg.AeazBJ_kiRPAedj2aWw4dr",
-   "discovery_id": "D2",
-   "step": "reaction",
-   "side": "opposes",
-   "speaker_type": "fan_or_unknown",
-   "speaker_name": null,
-   "card_text": null,
-   "display_text": "Calls the bowling line-up very weak; would have tried another overseas option for the death overs.",
-   "is_paraphrase": true,
-   "original_text": null,
-   "translation_checked": false,
-   "date_ist": "2026-12-20",
-   "date_basis": "original_post",
-   "platform": "youtube",
-   "url": "https://www.youtube.com/watch?v=XQ2kuEPCgH0&lc=UgwZ3z97-9uZ5Jn80S94AaABAg.AeazBJ_kiRPAedj2aWw4dr",
-   "original_checked": false,
-   "approved_by": null
-  },
-  "E73": {
-   "evidence_id": "E73",
-   "item_id": "youtube:UgyAuEcdfsQgzRqXZKt4AaABAg",
-   "discovery_id": "D2",
-   "step": "reaction",
-   "side": "opposes",
-   "speaker_type": "fan_or_unknown",
-   "speaker_name": null,
-   "card_text": null,
-   "display_text": "Happy with the buys but asks why CSK did not buy a top overseas fast bowler for the death with money left.",
-   "is_paraphrase": true,
-   "original_text": null,
-   "translation_checked": null,
-   "date_ist": "2026-12-20",
-   "date_basis": "original_post",
-   "platform": "youtube",
-   "url": "https://www.youtube.com/watch?v=1_vR4bEfl0M&lc=UgyAuEcdfsQgzRqXZKt4AaABAg",
-   "original_checked": false,
-   "approved_by": null
-  },
-  "E74": {
-   "evidence_id": "E74",
-   "item_id": "youtube:UgyxCQg-iVhCE6UWqbF4AaABAg.AeYrgQjFw4CAecjL5gRqjG",
-   "discovery_id": "D2",
-   "step": "reaction",
-   "side": "supports",
-   "speaker_type": "fan_or_unknown",
-   "speaker_name": null,
-   "card_text": null,
-   "display_text": "Says the squad now has decent death-over seamers.",
-   "is_paraphrase": true,
-   "original_text": null,
-   "translation_checked": null,
-   "date_ist": "2026-12-20",
-   "date_basis": "original_post",
-   "platform": "youtube",
-   "url": "https://www.youtube.com/watch?v=Ivqh-Q2DHEQ&lc=UgyxCQg-iVhCE6UWqbF4AaABAg.AeYrgQjFw4CAecjL5gRqjG",
-   "original_checked": false,
-   "approved_by": null
-  },
-  "E75": {
-   "evidence_id": "E75",
-   "item_id": "instagram:18093096812476628",
-   "discovery_id": "D3",
-   "step": "emerging_opportunity",
-   "side": "supports",
-   "speaker_type": "fan_or_unknown",
-   "speaker_name": null,
-   "card_text": null,
-   "display_text": "Asks where CSK's academy is.",
-   "is_paraphrase": true,
-   "original_text": null,
-   "translation_checked": false,
-   "date_ist": "2026-10-16",
-   "date_basis": "original_post",
-   "platform": "instagram",
-   "url": "https://www.instagram.com/p/Deiz2tKEy7D/c/18093096812476628/",
-   "original_checked": false,
-   "approved_by": null
-  },
-  "E76": {
-   "evidence_id": "E76",
-   "item_id": "instagram:17871315474692127",
-   "discovery_id": "D3",
-   "step": "emerging_opportunity",
-   "side": "supports",
-   "speaker_type": "fan_or_unknown",
-   "speaker_name": null,
-   "card_text": null,
-   "display_text": "(Tamil) Asks CSK to open an academy in Visakhapatnam.",
-   "is_paraphrase": true,
-   "original_text": null,
-   "translation_checked": false,
-   "date_ist": "2026-11-27",
-   "date_basis": "original_post",
-   "platform": "instagram",
-   "url": "https://www.instagram.com/p/DgNGJ15zwGh/c/17871315474692127/",
-   "original_checked": false,
-   "approved_by": null
-  },
-  "E77": {
-   "evidence_id": "E77",
-   "item_id": "youtube:ChwKGkNJbVUxZFRTMTVnREZUMUFUQWdkZmlVOWl3",
-   "discovery_id": "D3",
-   "step": "emerging_opportunity",
-   "side": "supports",
-   "speaker_type": "fan_or_unknown",
-   "speaker_name": null,
-   "card_text": null,
-   "display_text": "Asks whether IPL franchises have academies or academy players like football clubs.",
-   "is_paraphrase": true,
-   "original_text": null,
-   "translation_checked": null,
-   "date_ist": "2026-12-16",
-   "date_basis": "original_post",
-   "platform": "youtube",
-   "url": "https://www.youtube.com/watch?v=akvM99-OBPw&t=16173s",
-   "original_checked": false,
-   "approved_by": null
-  },
-  "E78": {
-   "evidence_id": "E78",
-   "item_id": "youtube:ChwKGkNOdWYySmpfMTVnREZZREN3Z1FkY2M4TmFB",
-   "discovery_id": "D3",
-   "step": "emerging_opportunity",
-   "side": "supports",
-   "speaker_type": "fan_or_unknown",
-   "speaker_name": null,
-   "card_text": "Asks if CSK picked anyone from its trials.",
-   "display_text": "Asks (repeatedly, one person) whether CSK picked any player from its trials.",
-   "is_paraphrase": true,
-   "original_text": null,
-   "translation_checked": false,
-   "date_ist": "2026-12-16",
-   "date_basis": "original_post",
-   "platform": "youtube",
-   "url": "https://www.youtube.com/watch?v=1CSRC_HTO2Y&t=2887s",
-   "original_checked": false,
-   "approved_by": null
-  },
-  "E79": {
-   "evidence_id": "E79",
-   "item_id": "youtube:ChwKGkNQVGY4Nk80MkpnREZacm41d01kSDVrQlNn",
-   "discovery_id": "D3",
-   "step": "reaction",
-   "side": "opposes",
-   "speaker_type": "fan_or_unknown",
-   "speaker_name": null,
-   "card_text": "Asks why play domestic cricket if trial videos win bids.",
-   "display_text": "Asks why players grind in domestic cricket if teams spend big on unseen bowlers from trial videos.",
-   "is_paraphrase": true,
-   "original_text": null,
-   "translation_checked": null,
-   "date_ist": "2026-12-16",
-   "date_basis": "original_post",
-   "platform": "youtube",
-   "url": "https://www.youtube.com/watch?v=0uheBZXXFY0&t=2126s",
-   "original_checked": false,
-   "approved_by": null
-  },
-  "E80": {
-   "evidence_id": "E80",
-   "item_id": "reddit:19uapg9y2dt1d",
-   "discovery_id": "D3",
-   "step": "reaction",
-   "side": "opposes",
-   "speaker_type": "fan_or_unknown",
-   "speaker_name": null,
-   "card_text": "Does not trust CSK's trials.",
-   "display_text": "Does not trust CSK trials and net sessions, where even established players hit centuries.",
-   "is_paraphrase": true,
-   "original_text": null,
-   "translation_checked": null,
-   "date_ist": "2026-12-18",
-   "date_basis": "original_post",
-   "platform": "reddit",
-   "url": "https://www.reddit.com/r/csk/comments/1ynniiw/comment/19uapg9y2dt1d/",
-   "original_checked": false,
-   "approved_by": null
-  },
-  "E81": {
-   "evidence_id": "E81",
-   "item_id": "instagram:18126031145097246",
-   "discovery_id": "D3",
-   "step": "emerging_opportunity",
-   "side": "supports",
-   "speaker_type": "fan_or_unknown",
-   "speaker_name": null,
-   "card_text": null,
-   "display_text": "Asks whether the CSK academy is at a named Chennai college.",
-   "is_paraphrase": true,
-   "original_text": null,
-   "translation_checked": null,
-   "date_ist": "2026-12-20",
-   "date_basis": "original_post",
-   "platform": "instagram",
-   "url": "https://www.instagram.com/p/Deg4eJGTKwF/c/18126031145097246/",
-   "original_checked": false,
-   "approved_by": null
-  },
-  "E82": {
-   "evidence_id": "E82",
-   "item_id": "youtube:Ugz8fRkkid6r16zQl6R4AaABAg",
-   "discovery_id": "HOLD",
-   "step": "background",
-   "side": "supports",
-   "speaker_type": "fan_or_unknown",
-   "speaker_name": null,
-   "card_text": null,
-   "display_text": "Answers the many '₹19 crore?' comments: where would extra players even fit?",
-   "is_paraphrase": true,
-   "original_text": null,
-   "translation_checked": null,
-   "date_ist": "2026-12-16",
-   "date_basis": "original_post",
-   "platform": "youtube",
-   "url": "https://www.youtube.com/watch?v=mlOgCr92SCc&lc=Ugz8fRkkid6r16zQl6R4AaABAg",
-   "original_checked": false,
-   "approved_by": null
-  },
-  "E83": {
-   "evidence_id": "E83",
-   "item_id": "youtube:UgwiBBblkjf2toX0v8N4AaABAg",
-   "discovery_id": "HOLD",
-   "step": "background",
-   "side": "opposes",
-   "speaker_type": "fan_or_unknown",
-   "speaker_name": null,
-   "card_text": null,
-   "display_text": "Criticises taking ₹19 cr back unspent while gaps remain.",
-   "is_paraphrase": true,
-   "original_text": null,
-   "translation_checked": null,
-   "date_ist": "2026-12-17",
-   "date_basis": "original_post",
-   "platform": "youtube",
-   "url": "https://www.youtube.com/watch?v=mlOgCr92SCc&lc=UgwiBBblkjf2toX0v8N4AaABAg",
-   "original_checked": false,
-   "approved_by": null
-  },
-  "E84": {
-   "evidence_id": "E84",
-   "item_id": "reddit:19ubrjt1v56cg",
-   "discovery_id": "HOLD",
-   "step": "background",
-   "side": "opposes",
-   "speaker_type": "fan_or_unknown",
-   "speaker_name": null,
-   "card_text": null,
-   "display_text": "With ₹19 cr left, CSK should have bought an overseas backup bowler.",
-   "is_paraphrase": true,
-   "original_text": null,
-   "translation_checked": null,
-   "date_ist": "2026-12-19",
-   "date_basis": "original_post",
-   "platform": "reddit",
-   "url": "https://www.reddit.com/r/csk/comments/1ym81zx/comment/19ubrjt1v56cg/",
-   "original_checked": false,
-   "approved_by": null
-  },
-  "E85": {
-   "evidence_id": "E85",
-   "item_id": "reddit:19ue6vp3049oj",
-   "discovery_id": "HOLD",
-   "step": "background",
-   "side": "supports",
-   "speaker_type": "fan_or_unknown",
-   "speaker_name": null,
-   "card_text": null,
-   "display_text": "Explains the leftover money: targets came cheaper than budgeted.",
-   "is_paraphrase": true,
-   "original_text": null,
-   "translation_checked": null,
-   "date_ist": "2026-12-20",
-   "date_basis": "original_post",
-   "platform": "reddit",
-   "url": "https://www.reddit.com/r/csk/comments/1yna23e/comment/19ue6vp3049oj/",
-   "original_checked": false,
-   "approved_by": null
-  },
-  "E86": {
-   "evidence_id": "E86",
-   "item_id": "reddit:19uekultes7b4",
-   "discovery_id": "HOLD",
-   "step": "background",
-   "side": "supports",
-   "speaker_type": "fan_or_unknown",
-   "speaker_name": null,
-   "card_text": null,
-   "display_text": "Purse has nothing to do with trades, and the 25-player quota is full.",
-   "is_paraphrase": true,
-   "original_text": null,
-   "translation_checked": null,
-   "date_ist": "2026-12-20",
-   "date_basis": "original_post",
-   "platform": "reddit",
-   "url": "https://www.reddit.com/r/csk/comments/1yna23e/comment/19uekultes7b4/",
-   "original_checked": false,
-   "approved_by": null
-  },
-  "E87": {
-   "evidence_id": "E87",
-   "item_id": "youtube:UgwykY_D34c3IFRscCN4AaABAg",
-   "discovery_id": "HOLD",
-   "step": "background",
-   "side": "opposes",
-   "speaker_type": "fan_or_unknown",
-   "speaker_name": null,
-   "card_text": null,
-   "display_text": "Not happy with the team and asks what the ₹19 cr was for.",
-   "is_paraphrase": true,
-   "original_text": null,
-   "translation_checked": null,
-   "date_ist": "2026-12-20",
-   "date_basis": "original_post",
-   "platform": "youtube",
-   "url": "https://www.youtube.com/watch?v=n6NXycFabFw&lc=UgwykY_D34c3IFRscCN4AaABAg",
-   "original_checked": false,
-   "approved_by": null
-  },
-  "E88": {
-   "evidence_id": "E88",
-   "item_id": "youtube:UgxQ9gfkKhey-QjS7WV4AaABAg",
-   "discovery_id": "HOLD",
-   "step": "background",
-   "side": "opposes",
-   "speaker_type": "fan_or_unknown",
-   "speaker_name": null,
-   "card_text": null,
-   "display_text": "Calls finishing with ₹19 cr and two overseas slots open a big blunder unless a trade plan exists.",
-   "is_paraphrase": true,
-   "original_text": null,
-   "translation_checked": null,
-   "date_ist": "2026-12-20",
-   "date_basis": "original_post",
-   "platform": "youtube",
-   "url": "https://www.youtube.com/watch?v=CD2Q8RLFXxk&lc=UgxQ9gfkKhey-QjS7WV4AaABAg",
-   "original_checked": false,
-   "approved_by": null
-  },
-  "E89": {
-   "evidence_id": "E89",
-   "item_id": "youtube:UgxiLGXGGcTbtn0ayk94AaABAg",
-   "discovery_id": "HOLD",
-   "step": "background",
-   "side": "opposes",
-   "speaker_type": "fan_or_unknown",
-   "speaker_name": null,
-   "card_text": null,
-   "display_text": "(Tamil-English) Jokes that, by CSK's logic, leaving ₹19 cr means they already won the IPL.",
-   "is_paraphrase": true,
-   "original_text": null,
-   "translation_checked": false,
-   "date_ist": "2026-12-20",
-   "date_basis": "original_post",
-   "platform": "youtube",
-   "url": "https://www.youtube.com/watch?v=5KrQaD72Kbs&lc=UgxiLGXGGcTbtn0ayk94AaABAg",
-   "original_checked": false,
-   "approved_by": null
+   "approved_by": "Usha"
   }
  }
 }

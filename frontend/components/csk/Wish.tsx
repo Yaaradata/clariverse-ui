@@ -4,7 +4,7 @@ import { useCsk } from "./state";
 import { Bar, num, Panel } from "./ui";
 
 const SHOWN = 8;
-const WORD = ["None", "One", "Two", "Three", "Four", "Five"];
+const WORD = ["None", "One", "Two", "Three", "Four", "Five", "Six", "Seven"];
 
 /** How many people named each player before the auction, with CSK's buys marked. */
 export function Wish() {
@@ -12,15 +12,12 @@ export function Wish() {
   const w = b.fan?.wish;
   if (!w) return null;
   const top = w.names.slice(0, SHOWN);
-  const five = top.slice(0, 5).filter((x) => x.buy).length;
   const all = top.filter((x) => x.buy);
   return (
     <Panel title="Who fans named before the auction" tag="fans">
       <p>
-        {WORD[five]} of the five most named players came to CSK.
-        {all.length
-          ? ` ${all.map((x) => x.name).join(" and ")} did, from the top ${SHOWN}.`
-          : ""}
+        {WORD[all.length]} of the {SHOWN} most named players came to CSK
+        {all.length ? `: ${all.map((x) => x.name).join(" and ")}` : ""}.
       </p>
       <div className="bars wide named">
         {top.map((x) => (

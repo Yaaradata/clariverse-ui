@@ -117,7 +117,7 @@ export function DataMap({ map, brief }: { map: CrawlMap; brief: BriefMap }) {
       <style>{CSS}</style>
       <div className="in">
         <header>
-          <span className="tag">FOR THE TEAM ONLY, NOTHING APPROVED YET</span>
+          <span className="tag">FOR THE TEAM ONLY</span>
           <h1>Where every collected record went</h1>
           <p>
             {map.records.length} records collected on {map.collected}, each with

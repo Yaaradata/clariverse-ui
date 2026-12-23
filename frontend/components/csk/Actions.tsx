@@ -6,8 +6,8 @@ import { useCsk } from "./state";
 import { BASE, Decide, many, Sources, Status, usePosts } from "./ui";
 
 const TEAMS = [
-  ["Digital", "Make, recut or skip"],
-  ["Marketing", "Say, hold or watch"],
+  ["Digital", "What to make, and what to leave"],
+  ["Marketing", "What to make, and what to leave"],
 ] as const;
 
 /** Who answers what, from the brief: one public position, and cricket detail stays with the cricket staff. */
@@ -20,7 +20,10 @@ const ASKED = [
 export function Actions() {
   const { b, choices } = useCsk();
   const posts = usePosts();
-  const size = (id: string) => b.fan?.signals[id].posts ?? 0;
+  const size = (id: string) => b.fan?.signals[id].since ?? 0;
+  // Things to do come before things to leave alone.
+  const idle = (s: { kind: string; action: string }) =>
+    s.kind === "hold" ? 2 : Number(s.action === "Watch");
   const done = b.signals.filter((s) => choices[s.id]).length;
   // Both columns share the same rows, so cards line up across the two teams.
   const owned = (team: string) =>
@@ -30,7 +33,7 @@ export function Actions() {
     <>
       <section className="hero slim">
         <div>
-          <h1>Who does what tomorrow</h1>
+          <h1>Who does what next</h1>
           <p>
             {["Make", "Recut", "Skip", "Hold", "Watch"]
               .map(
@@ -63,8 +66,8 @@ export function Actions() {
             </div>
             {b.signals
               .filter((s) => s.owner === team)
-              .sort((x, y) => size(y.id) - size(x.id))
-              .map((s, i) => (
+              .sort((x, y) => idle(x) - idle(y) || size(y.id) - size(x.id))
+              .map((s) => (
                 <article className={`act b-${s.kind}`} key={s.id}>
                   <span className={`verb k-${s.kind}`}>{s.action}</span>
                   <div>
@@ -76,8 +79,7 @@ export function Actions() {
                     </p>
                     {b.fan ? (
                       <p>
-                        <b>Rank</b> No. {i + 1} for {team},{" "}
-                        {many(size(s.id), posts)}
+                        <b>Fans</b> {many(size(s.id), posts)} since the auction
                       </p>
                     ) : null}
                     {s.format ? (
@@ -89,7 +91,7 @@ export function Actions() {
                       <b>Sign-off to confirm</b> {s.approval}
                     </p>
                     <p>
-                      <b>Proposed date</b> {s.deadline}, look again by{" "}
+                      <b>Proposed date</b> {s.deadline}. Look again by{" "}
                       {s.expires}
                     </p>
                     <Status s={s} />

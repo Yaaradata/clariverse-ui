@@ -60,6 +60,13 @@ assert named["Tushar Deshpande"] == 0 and fan["wish"]["names"][0]["n"] == max(na
 since = [r for r in rows[:fans] if r["team_primary"] == "csk" and r["created_at"][:10] >= "2026-12-16"]
 note = s["missing-role"]["note"]
 assert note["people"] == len({(r["channel"], r["author"]) for r in since}) and note["items"][1]["n"] == len({(r["channel"], r["author"]) for r in since if r["text"] == TEXT["role"]}), "people in a note"
+
+import build_csk as _B  # noqa: E402
+
+# Own posts and fans' own sides
+assert fan["own"] is None and s["jakhar"]["own"] == [], "too few own posts to say what is usual"
+assert _B.first_line("Love the vibe, Nitish! \U0001f929 #WhistlePodu") == "Love the vibe, Nitish" and _B.first_line("3\ufe0f\u20e3/3\ufe0f\u20e3 Wins for Skipper") == "3/3 Wins for Skipper"
+assert _B.middle([3, 1]) == 2 and _B.middle([5, 1, 3]) == 3 and _B.middle([]) == 0
 assert "note" not in s["jakhar"], "no note when nobody commented under that post"
 assert run(HERE / "check_csk.py", out).returncode == 0, run(HERE / "check_csk.py", out).stdout
 print("CSK importer: all tests passed")
@@ -190,6 +197,12 @@ for foul in ("wtf fuck this", "bhenchod", "chutiya", "thevdiya", "ஓத்த�
     assert C.ABUSE.search(foul), foul
 part = B.crawl(gap, datetime(2026, 12, 22, 18, tzinfo=B.IST), spec, facts, {**dec, "quotes": [], "partial": "TEST part"}, None)
 assert all(x["confidence"]["level"] != "High" for x in part["signals"].values()) and part["coverage"]["partial"] and "csk" in part["read"] and "rr" not in part["read"] and "rr" not in part["thin"]
+nine = "TEST Ruturaj Samson Mhatre Brevis Dube Overton Noor Kamboj "
+xi = [{**base, "id": f"l{i}", "author": f"l{i}", "created_at": "2026-12-20T10:00:00Z", "text": nine + "Avesh"} for i in range(31)]
+xi += [{**xi[0], "id": "l0b", "created_at": "2026-12-21T10:00:00Z", "text": nine + "Rana"}, {**xi[0], "id": "short", "author": "s", "text": "TEST Avesh and Rana"}]
+fan = stops(xi)
+who = {x["name"]: x["n"] for x in fan["lineups"]["names"]}
+assert fan["lineups"]["people"] == 31 and who["Avesh Khan"] == 30 and who["Nitish Rana"] == 1 and fan["signals"]["fan-side"]["posts"] == 32, "each person's latest side only, and two names are not a side"
 few = [{**base, "id": f"r{i}", "teams": '["rr"]', "team_primary": "rr", "text": t} for i, t in enumerate(("TEST yorker please", "TEST hello", "TEST good luck"))]
 fan = stops(few)
 assert [x for x in fan["phasesThin"] if x["team"] == "rr"] == [{"team": "rr", "any": 1, "of": 3}] and all(x["team"] != "rr" for x in fan["phases"]), fan["phasesThin"]

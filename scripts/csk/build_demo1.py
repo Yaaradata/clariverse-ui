@@ -98,6 +98,13 @@ def checked(items, checks):
     return out
 
 
+def approve(ev, approvals):
+    """Approval counts only for an item checked at the source, in the wording that was approved."""
+    for i, text in (approvals or {}).get("items", {}).items():
+        if i in ev and ev[i]["original_checked"] is True and ev[i]["display_text"] == text:
+            ev[i]["approved_by"] = approvals["approved_by"]
+
+
 def adapt(rows_, rule):
     """Ranjith BK's evidence rows in the meaning, steps and dates the screens use. The files are not changed."""
     out = []
@@ -143,7 +150,7 @@ def count_rows(folder, places):
     return out
 
 
-def build(starter, overlay, extra=(), counts=(), final=False, checks=None):
+def build(starter, overlay, extra=(), counts=(), final=False, checks=None, approvals=None):
     log, ev = [], {}
     for e in [*checked([*starter["evidence"], *overlay["evidence"]], checks or {}), *extra]:
         i = str(e.get("evidence_id") or "")
@@ -157,6 +164,7 @@ def build(starter, overlay, extra=(), counts=(), final=False, checks=None):
         same = old.get("display_text") == new["display_text"]
         new["card_text"] = new["card_text"] or overlay["card_text"].get(i) if (same or not old) else new["card_text"]
         ev[i] = new
+    approve(ev, approvals)
     placed = {}
     for d, st in overlay["step_evidence"].items():
         for s, ids in st.items():
@@ -237,7 +245,7 @@ def main():
     counts = count_rows(a.ready, rule["count_steps"]) if a.ready else []
     if a.ready and not extra:
         raise SystemExit("No 02_evidence*.json in that folder")
-    demo, log = build(read(SEED / "starter_v5.json"), read(SEED / "overlay.json"), extra, counts, a.final, read(SEED / "source_checks.json")["items"])
+    demo, log = build(read(SEED / "starter_v5.json"), read(SEED / "overlay.json"), extra, counts, a.final, read(SEED / "source_checks.json")["items"], read(SEED / "approvals.json"))
     if a.final and demo["thursday"]["recheck"]:
         log.append("CHECK Thursday: fixtures not rechecked. Set thursday.rechecked_on in overlay.json")
     OUT.parent.mkdir(parents=True, exist_ok=True)

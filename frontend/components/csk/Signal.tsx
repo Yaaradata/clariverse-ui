@@ -113,6 +113,37 @@ function Trend({ f, days }: { f: FanSignal; days: string[] }) {
   );
 }
 
+const SIDES = ["asks", "opposite"] as const;
+
+/** Which arrivals fans put in the sides they write out. */
+function Sides() {
+  const { b } = useCsk();
+  const x = b.fan?.lineups;
+  if (!x) return null;
+  return (
+    <Panel title="Which arrivals are in fans' own sides" tag="fans">
+      <div className="bars wide named">
+        {x.names
+          .filter((n) => n.buy)
+          .map((n) => (
+            <Bar
+              key={n.name}
+              label={n.name}
+              value={n.n}
+              max={x.people}
+              shown={`${num(n.n)} people`}
+            />
+          ))}
+      </div>
+      <p className="note">
+        Out of {num(x.people)} people who wrote a side of 9 to 14 CSK players
+        since the auction. Each person's latest side only. This is what fans
+        wrote, not advice on who should play.
+      </p>
+    </Panel>
+  );
+}
+
 function FanPanels({ s, f }: { s: Signal; f: FanSignal }) {
   const { b } = useCsk();
   const fan = b.fan;
@@ -146,15 +177,15 @@ function FanPanels({ s, f }: { s: Signal; f: FanSignal }) {
           <div className="mini">
             <div>
               <b className="mono">{num(f.posts)}</b>
-              <span>posts</span>
+              <span>posts since 1 Dec</span>
             </div>
             <div>
               <b className="mono">{num(f.people)}</b>
               <span>people</span>
             </div>
             <div>
-              <b className="mono">{num(f.threads)}</b>
-              <span>threads</span>
+              <b className="mono">{num(f.since)}</b>
+              <span>since the auction</span>
             </div>
           </div>
           <div className="bars">
@@ -195,11 +226,12 @@ function FanPanels({ s, f }: { s: Signal; f: FanSignal }) {
               </li>
             ))}
             {c.missing.map((t) => (
-              <li key={t}>Missing: {t}</li>
+              <li key={t}>Not met: {t}</li>
             ))}
           </ul>
           <p className="note">
-            The biggest thread holds {num(f.biggest)} of {num(f.posts)} posts.
+            {num(f.threads)} threads. The biggest holds {num(f.biggest)} of{" "}
+            {num(f.posts)} posts.
           </p>
         </Panel>
       </div>
@@ -257,50 +289,52 @@ function FanPanels({ s, f }: { s: Signal; f: FanSignal }) {
           </p>
         </Panel>
       ) : null}
+      {s.id === "fan-side" ? <Sides /> : null}
       {quotes.length ? (
-        <div className="two">
-          {(["asks", "opposite"] as const).map((side) => (
-            <Panel
-              key={side}
-              title={
-                side === "asks"
-                  ? "In fans' words"
-                  : "The strongest opposite view"
-              }
-              tag="fans"
-            >
-              {quotes
-                .filter((q) => q.side === side)
-                .map((q) => (
-                  <figure key={q.text}>
-                    <blockquote>{q.text}</blockquote>
-                    {q.gloss ? <p>{q.gloss}</p> : null}
-                    <figcaption>
-                      {made ? "Sample post · " : ""}
-                      {GROUPS[q.space as keyof typeof GROUPS]} · {q.lang} ·{" "}
-                      {q.source} · {q.date}
-                      {q.url ? (
-                        <>
-                          {" · "}
-                          <a
-                            href={q.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                          >
-                            {q.source === "YouTube"
-                              ? "Open the video"
-                              : "Open the original"}
-                          </a>
-                        </>
-                      ) : null}
-                    </figcaption>
-                  </figure>
-                ))}
-              {quotes.some((q) => q.side === side) ? null : (
-                <p className="note">None chosen yet.</p>
-              )}
-            </Panel>
-          ))}
+        <div
+          className={new Set(quotes.map((q) => q.side)).size > 1 ? "two" : ""}
+        >
+          {SIDES.filter((side) => quotes.some((q) => q.side === side)).map(
+            (side) => (
+              <Panel
+                key={side}
+                title={
+                  side === "asks"
+                    ? "In fans' words"
+                    : "The strongest opposite view"
+                }
+                tag="fans"
+              >
+                {quotes
+                  .filter((q) => q.side === side)
+                  .map((q) => (
+                    <figure key={q.text}>
+                      <blockquote>{q.text}</blockquote>
+                      {q.gloss ? <p>{q.gloss}</p> : null}
+                      <figcaption>
+                        {made ? "Sample post · " : ""}
+                        {GROUPS[q.space as keyof typeof GROUPS]} · {q.lang} ·{" "}
+                        {q.source} · {q.date}
+                        {q.url ? (
+                          <>
+                            {" · "}
+                            <a
+                              href={q.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                            >
+                              {q.source === "YouTube"
+                                ? "Open the video"
+                                : "Open the original"}
+                            </a>
+                          </>
+                        ) : null}
+                      </figcaption>
+                    </figure>
+                  ))}
+              </Panel>
+            ),
+          )}
         </div>
       ) : null}
     </>
@@ -379,51 +413,53 @@ export function SignalScreen({ id }: { id: string }) {
         </ol>
       </Panel>
       {f ? <FanPanels s={s} f={f} /> : null}
-      <Panel title="Who is saying what" tag="both">
-        <ul className={`said voices n${voices.length + 1}`}>
-          {voices.map((v) => (
-            <li key={v.id}>
+      {voices.length || heard || !f ? (
+        <Panel title="Who is saying what" tag="both">
+          <ul className={`said voices n${voices.length + 1}`}>
+            {voices.map((v) => (
+              <li key={v.id}>
+                <span className="when">
+                  {v.role} · {v.claim} on {v.target} · {v.date}
+                </span>
+                <b>
+                  <a
+                    href={b.facts.sources[v.src].url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {v.who}
+                  </a>
+                </b>
+                <p>{v.said}</p>
+                <span className="when">{v.seen}</span>
+              </li>
+            ))}
+            <li>
+              <span className="when">CSK communities</span>
+              <b>Supporters</b>
+              <p>
+                {heard
+                  ? (heard.gloss ?? heard.text)
+                  : f
+                    ? "No post chosen to show yet"
+                    : "To check against fan posts"}
+              </p>
               <span className="when">
-                {v.role} · {v.claim} on {v.target} · {v.date}
+                {f
+                  ? heard
+                    ? `One of ${many(f.posts, posts)}`
+                    : many(f.posts, posts)
+                  : "Not loaded yet"}
               </span>
-              <b>
-                <a
-                  href={b.facts.sources[v.src].url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {v.who}
-                </a>
-              </b>
-              <p>{v.said}</p>
-              <span className="when">{v.seen}</span>
             </li>
-          ))}
-          <li>
-            <span className="when">CSK communities</span>
-            <b>Supporters</b>
-            <p>
-              {heard
-                ? (heard.gloss ?? heard.text)
-                : f
-                  ? "No post chosen to show yet"
-                  : "To check against fan posts"}
-            </p>
-            <span className="when">
-              {f
-                ? heard
-                  ? `One of ${many(f.posts, posts)}`
-                  : many(f.posts, posts)
-                : "Not loaded yet"}
-            </span>
-          </li>
-        </ul>
-        <p className="note">
-          {voices.length
-            ? "Named voices are not counted as fan posts."
-            : "No named voice found on this so far."}
-        </p>
-      </Panel>
+          </ul>
+          <p className="note">
+            {voices.length
+              ? "Named voices are not counted as fan posts."
+              : "No named voice found on this so far."}
+          </p>
+        </Panel>
+      ) : null}
       <Panel title="What CSK has already said" tag="mixed">
         {s.published.length ? (
           <ul className={`said voices n${s.published.length}`}>
@@ -435,13 +471,37 @@ export function SignalScreen({ id }: { id: string }) {
               </li>
             ))}
           </ul>
-        ) : (
+        ) : f?.own.length ? null : (
           <p className="empty">
             Nothing found in public sources so far. Check CSK's own posts before
             making anything.
           </p>
         )}
-        {f?.official.length ? (
+        {f?.own.length ? (
+          <>
+            <p className="when">
+              {s.id === "fan-side"
+                ? "CSK's Instagram posts that asked fans to choose"
+                : "CSK's own Instagram posts about him since the auction"}
+            </p>
+            <ul className={`said voices n${f.own.length}`}>
+              {f.own.map((x) => (
+                <li key={x.url}>
+                  <span className="when">{x.date}</span>
+                  <b>
+                    <a href={x.url} target="_blank" rel="noopener noreferrer">
+                      {x.line}
+                    </a>
+                  </b>
+                  <p>
+                    {num(x.likes)} likes, {num(x.comments)} comments
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </>
+        ) : null}
+        {f?.official.length && !f.own.length ? (
           <p className="note">
             Also mentioned in CSK's own posts:{" "}
             {f.official
@@ -519,7 +579,7 @@ export function SignalScreen({ id }: { id: string }) {
       </div>
       <section className="panel decision">
         <div>
-          <h2>The decision</h2>
+          <h2>What we suggest</h2>
           <span className="when">LiSN's reading</span>
           <p className="call">{s.call}</p>
           <p className="note">{s.guard}</p>

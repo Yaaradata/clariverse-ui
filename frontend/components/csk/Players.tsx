@@ -6,28 +6,17 @@ import Link from "next/link";
 import type { Player } from "@/lib/csk/types";
 
 import { useCsk } from "./state";
-import { BASE, crore, many, Panel, Sources, usePosts } from "./ui";
-
-const SAYS = {
-  cricket: "More on his cricket than his price",
-  price: "Little on his cricket yet",
-  welcome: "More good wishes than cricket",
-  other: "No clear topic",
-  few: "Too few posts to say",
-};
-const MATCH = {
-  yes: ["st-yes", "In step: fans talk about his cricket"],
-  no: ["st-no", "Not in step: talk is elsewhere"],
-  none: ["st-wait", "No match figures to compare"],
-  few: ["st-wait", "Cannot say yet"],
-};
+import { BASE, crore, many, num, Panel, Sources, usePosts } from "./ui";
 
 function Tile({ p }: { p: Player }) {
   const { b } = useCsk();
   const posts = usePosts();
   const m = p.form[0];
   const fan = b.fan?.players[p.id];
-  const [cls, text] = MATCH[fan?.match ?? "few"];
+  const side = b.fan?.lineups;
+  const inSide = side?.names.find(
+    (x) => x.buy === p.id || p.name.split(" ").includes(x.name),
+  );
   return (
     <article className={`pcard${m ? "" : " quiet"}`}>
       <h3>
@@ -49,7 +38,11 @@ function Tile({ p }: { p: Player }) {
         </span>
         {m ? (
           <p className="form">
-            <b className="mono">{m.figure}</b>
+            {m.soft ? (
+              <span className="soft">{m.soft}</span>
+            ) : (
+              <b className="mono">{m.figure}</b>
+            )}
             <span>
               {m.vs ? `v ${m.vs}, ` : ""}
               {m.date}
@@ -69,11 +62,27 @@ function Tile({ p }: { p: Player }) {
         )}
       </div>
       <div className="pt">
-        <span>What fans say</span>
-        <p>{fan ? SAYS[fan.says] : "To check against fan posts"}</p>
-        {fan ? <em>{many(fan.since, posts)}</em> : null}
+        <span>With fans</span>
+        <p>
+          {side && inSide
+            ? `In ${num(inSide.n)} of ${num(side.people)} fans' own sides`
+            : "To check against fan posts"}
+        </p>
+        {fan ? <em>{many(fan.since, posts)} since the auction</em> : null}
       </div>
-      <span className={`status ${cls}`}>{text}</span>
+      <div className="pt">
+        <span>Best Instagram post</span>
+        {fan?.best ? (
+          <p>
+            <a href={fan.best.url} target="_blank" rel="noopener noreferrer">
+              {num(fan.best.likes)} likes
+            </a>
+            , {fan.best.date}
+          </p>
+        ) : (
+          <p>None found on his own</p>
+        )}
+      </div>
       <div className="pt">
         <span>To find out</span>
         <p>{p.question}</p>

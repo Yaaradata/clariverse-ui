@@ -66,7 +66,7 @@ def convert(rows: dict) -> tuple[list[dict], Counter]:
             "author": r.get("author_key") or "", "parent_id": None if post else r["post_id"], "url": r.get("url") or "", "teams": teams,
             "team_primary": home or "", "audience": "official" if ours and home else "team_community" if home else "neutral",
             "language": str(r.get("language") or "").split("-")[0], "is_official": bool(ours and home), "toxicity_flag": "true" if flag else "",
-            "likes": r.get("score") or 0, "account_group": "creator" if ours and not home else ""})
+            "likes": r.get("score") or 0, "comments": r.get("num_comments") or 0 if ours and home else 0, "account": account if ours and home else "", "account_group": "creator" if ours and not home else ""})
     return out, note
 
 

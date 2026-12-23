@@ -30,6 +30,7 @@ const TAG = {
   scorecard: "Public · scorecards",
   mixed: "Public · official and reported",
   fans: "Public · fan posts",
+  own: "Public · CSK on Instagram",
   players: "Public · scorecards and fan posts",
   lisn: "LiSN's reading",
   both: "Public · facts and fan posts",

@@ -211,7 +211,7 @@
   {
    "id": "pre",
    "label": "Before the auction",
-   "dates": "1 to 15 Dec"
+   "dates": "To 15 Dec"
   },
   {
    "id": "auction_day",
@@ -296,10 +296,11 @@
      "vs": "Jammu and Kashmir",
      "figure": "0/32",
      "note": "6 overs",
-     "src": "scmum1"
+     "src": "scmum1",
+     "soft": "Bowled six overs, no wicket"
     }
    ],
-   "next": "Welcome him back, linked to a current skill",
+   "next": "Show what he bowls now",
    "question": "Do fans recall the past, or ask about his role now?",
    "signal": "homecoming"
   },
@@ -331,11 +332,14 @@
    "price": 0.5,
    "team": null,
    "terms": [
-    "nitish rana"
+    "nitish rana",
+    "rana",
+    "nitish"
    ],
    "form": [],
-   "next": "Ask the role question only if it keeps coming",
-   "question": "Is it about a left-hander, or a certain role?"
+   "next": "Build the next arrival piece around him",
+   "question": "What do fans want to hear from him?",
+   "signal": "rana"
   },
   {
    "id": "veer",
@@ -357,7 +361,7 @@
      "src": "csk21"
     }
    ],
-   "next": "Offer a voluntary cricket story. No price jokes",
+   "next": "A cricket story, if he wants to tell one",
    "question": "What do fans say beyond the price?",
    "signal": "veer"
   },
@@ -443,7 +447,8 @@
      "vs": "Himachal Pradesh",
      "figure": "Out first ball",
      "note": "",
-     "src": "crex"
+     "src": "crex",
+     "soft": "One innings. Too early to read"
     }
    ],
    "question": "Is one innings being read as a trend?",

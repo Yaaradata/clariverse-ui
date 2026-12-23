@@ -82,6 +82,18 @@ else:
         ok(got == sorted(got, reverse=True) and 0 < got[0] <= w["people"], "players named before the auction: order and size")
         ok({x["buy"] for x in w["names"] if x["buy"]} == {x["id"] for x in buys}, "players named before the auction: the seven buys are marked")
         ok(all(x["name"] == next(q["name"] for q in buys if q["id"] == x["buy"]) for x in w["names"] if x["buy"]), "players named before the auction: names match the buys")
+    for i, s in fan["signals"].items():
+        ok(s["since"] == s["posts"] - s["periods"]["pre"] and all(x["line"] and x["url"].startswith("https://www.instagram.com/") for x in s["own"]), f"{i}: posts since the auction, and CSK's own posts have a line and a link")
+    if w := fan["own"]:
+        ok([x["likes"] for x in w["best"]] == sorted((x["likes"] for x in w["best"]), reverse=True) and {x["id"] for x in w["best"]} <= {x["id"] for x in buys}, "own posts: best welcomes are the buys, in order")
+        ok(all(x["likes"] <= w["top"]["likes"] for x in w["best"]), "own posts: nothing beats the most-liked post")
+        ok(w["best"][0]["id"] == "rana" and w["top"]["url"] == w["best"][0]["url"], "the Rana page says his welcome is the most-liked post since the auction")
+        ok(w["choose"]["comments"] >= 2 * w["usual"]["comments"] > 0 and all(x["likes"] < 1.05 * w["usual"]["likes"] for x in w["choose"]["items"]), "own posts: asking fans to choose gets more comments at about usual likes")
+    if w := fan["lineups"]:
+        got = [x["n"] for x in w["names"]]
+        ok(w["people"] >= 30 and got == sorted(got, reverse=True) and got[0] <= w["people"] and sum(got) <= 14 * w["people"], "fans' own sides: size and order")
+        ok({x["buy"] for x in w["names"] if x["buy"]} == {x["id"] for x in buys}, "fans' own sides: the seven buys are marked")
+    ok(all(max(m["role"], m["money"], m["lineup"]) <= m["all"] for m in fan["moved"]), "people raising a topic are part of everyone commenting")
     for t in fan["talk"]:
         ok(max(t["role"], t["money"]) <= t["any"] <= t["role"] + t["money"] and t["any"] >= 30, f"{t['team']}: role and money posts")
     ok(all(t["any"] < 30 and t["any"] <= t["of"] and t["team"] not in {x["team"] for x in fan["phases"]} for t in fan["phasesThin"]), "teams with too few phase posts")

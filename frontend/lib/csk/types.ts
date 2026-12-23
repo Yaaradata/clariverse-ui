@@ -22,7 +22,12 @@ export type Signal = {
   call: string;
   guard: string;
   test: { say: string; no?: string };
-  type: "Missing fact" | "Disagreement" | "Curiosity" | "Welcome" | "Abuse";
+  type:
+    | "Fans want to know"
+    | "Disagreement"
+    | "Curiosity"
+    | "Welcome"
+    | "Abuse";
   /** What kind of reading this is, in V2's five types. */
   lens: string;
   answered: string;
@@ -49,7 +54,20 @@ export type Signal = {
   confirmed: boolean | null;
 };
 
+/** One of CSK's own Instagram posts, as it stood in the crawl. */
+export type OwnPost = {
+  date: string;
+  line: string;
+  likes: number;
+  comments: number;
+  url: string;
+};
+
 export type FanSignal = {
+  /** Posts from auction day on. */
+  since: number;
+  /** CSK's own Instagram posts about this player since the auction, best liked first. */
+  own: OwnPost[];
   posts: number;
   people: number;
   threads: number;
@@ -98,6 +116,8 @@ export type Player = {
     note: string;
     src: string;
     live?: boolean;
+    /** Shown in place of the figure, in normal size. */
+    soft?: string;
     also?: string;
   }[];
   /** The question page about this player, if there is one. */
@@ -113,6 +133,7 @@ export type FanPlayer = {
   price: number;
   says: "cricket" | "price" | "welcome" | "other" | "few";
   match: "yes" | "no" | "none" | "few";
+  best: OwnPost | null;
 };
 
 export type Voice = {
@@ -205,6 +226,26 @@ export type Bundle = {
     lastDays: number;
     hasTamil: boolean;
     signals: Record<string, FanSignal>;
+    own: null | {
+      posts: number;
+      usual: { likes: number; comments: number };
+      best: (OwnPost & { id: string; name: string })[];
+      top: OwnPost | null;
+      choose: { comments: number; items: (OwnPost & { label: string })[] };
+    };
+    /** People who wrote out a full side since the auction, and who they put in it. */
+    lineups: {
+      people: number;
+      names: (Count & { buy: string | null })[];
+    } | null;
+    /** People commenting in each period since the auction, by what they raised. */
+    moved: {
+      id: StageId;
+      all: number;
+      role: number;
+      money: number;
+      lineup: number;
+    }[];
     /** People who named each player before the auction, most first. */
     wish: { people: number; names: (Count & { buy: string | null })[] } | null;
     coverage: {

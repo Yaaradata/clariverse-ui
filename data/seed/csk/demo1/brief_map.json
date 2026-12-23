@@ -105,7 +105,7 @@
   ],
   [
    "Ranjith M",
-   "Approve each item, and one sentence for each step that has only fan posts."
+   "Agree one sentence for each step that has only fan posts."
   ],
   [
    "A Tamil speaker",
@@ -113,7 +113,7 @@
   ],
   [
    "Usha",
-   "Switch the review tags off once items are approved, and rehearse twice offline."
+   "Recheck the two fixtures on 24 Dec, and rehearse twice offline."
   ]
  ],
  "brief": [
@@ -147,8 +147,8 @@
     },
     {
      "point": "Show only checked and approved items in the final copy",
-     "where": "The final build removes everything else. Today that leaves every step empty, as 0 items are approved",
-     "status": "Waiting for data or approval"
+     "where": "71 checked items were approved on 23 Dec. The other 77 are left out until someone opens the original",
+     "status": "On screen"
     },
     {
      "point": "Red \"LEAD, NOT CHECKED\" tag while building, on one switch",

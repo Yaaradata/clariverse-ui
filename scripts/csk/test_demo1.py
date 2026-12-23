@@ -69,4 +69,11 @@ ok("ready: a fan's own words are dropped", bk(speaker_type="fan_or_unknown", spe
 ok("ready: a repeated date leaves the text", bk(display_text="Needs a finisher (10 Dec).")["display_text"] == "Needs a finisher.")
 ok("ready: never checks or approves", bk(original_checked=False, approved_by=None)["original_checked"] is False and bk(approved_by=None)["approved_by"] is None)
 ok("a source check never approves", not any(e["approved_by"] for e in q["evidence"].values()) and not b.build(S, O, final=True, checks=K)[0]["evidence"])
+A = lambda i, t: {"approved_by": "reviewer", "items": {i: t}}
+first = next(i for i, e in q["evidence"].items() if e["original_checked"])
+words = q["evidence"][first]["display_text"]
+unread = next(i for i, e in q["evidence"].items() if not e["original_checked"])
+ok("approval shows a checked item", list(b.build(S, O, final=True, checks=K, approvals=A(first, words))[0]["evidence"]) == [first])
+ok("approval lapses when the wording changes", not b.build(S, O, final=True, checks=K, approvals=A(first, words + " more"))[0]["evidence"])
+ok("approval never covers an unchecked item", not b.build(S, O, final=True, checks=K, approvals=A(unread, q["evidence"][unread]["display_text"]))[0]["evidence"])
 raise SystemExit(1 if bad else 0)

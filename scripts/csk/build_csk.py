@@ -182,6 +182,20 @@ def player_form(folder: Path, facts: dict, cutoff: datetime) -> int:
     return n
 
 
+def first_line(text: str) -> str:
+    """The opening of one of CSK's own posts, without emoji, hashtags or decorative letters."""
+    t = re.sub(r"[#@]\S+", "", unicodedata.normalize("NFKC", text))
+    t = "".join(c for c in t if unicodedata.category(c)[0] in "LNMPZ" or c in "\n+=").replace("\ufe0f", "").replace("\u20e3", "")
+    t = next((x.strip() for x in re.split(r"[!.?\n]", t) if len(re.findall(r"\w", x)) > 2), "")
+    t = re.sub(r"\s+", " ", t).strip(" -–:|")
+    return (t.split(",")[0] if len(t) > 50 else t).removesuffix(",")
+
+
+def middle(xs: list):
+    xs = sorted(xs)
+    return 0 if not xs else (xs[(len(xs) - 1) // 2] + xs[len(xs) // 2]) / 2
+
+
 class Slice:
     """Running counts for one topic."""
 
@@ -250,6 +264,10 @@ def crawl(folder: Path, cutoff: datetime, spec: dict, facts: dict, dec: dict, re
     named_before = {x["name"]: (re.compile(x["pattern"], re.I), set()) for x in wish["names"]}
     wish_from, wish_to, wish_all = datetime.fromisoformat(wish["from"]), datetime.fromisoformat(wish["to"]), set()
     notes = {s["id"]: (s["note"], set(), [(x["label"], re.compile(x["pattern"], re.I), set()) for x in s["note"]["items"]]) for s in spec["signals"] if s.get("note")}
+    own_who = {k: re.compile(v, re.I) for k, v in spec["own"]["players"].items()}
+    names = {k: re.compile(v, re.I) for k, v in spec["lineups"]["names"].items()}
+    least, most = spec["lineups"]["size"]
+    built, moved, own_posts = {}, defaultdict(lambda: defaultdict(set)), []  # line-ups by person; people by period; CSK's own Instagram posts
     talk_items, cover, rr_former, rr_about = [], defaultdict(Counter), 0, Counter()
     covered = set()  # teams whose own communities are in the crawl
     talk = defaultdict(Counter)  # team -> role / money posts from 16 Dec, in that team's own communities
@@ -294,10 +312,18 @@ def crawl(folder: Path, cutoff: datetime, spec: dict, facts: dict, dec: dict, re
         teams = listed(r.get("teams")) or [t for t in TEAMS if stem.lower().startswith(t + "_")]
         where = re.sub(r"[\s-]+", "_", str(r.get("audience") or "").strip().lower())
         hits = [i for i, m in sig.items() if m.search(text)]
+        side = {k for k, m in names.items() if m.search(text)}
+        if least <= len(side) <= most:
+            hits += [s["id"] for s in spec["signals"] if s.get("rule") == "lineup"]
+        else:
+            side = set()
+            hits = [i for i in hits if i not in {s["id"] for s in spec["signals"] if s.get("rule") == "lineup"}]
         if truthy(r.get("is_official")) or truthy(r.get("is_csk_reply")) or where == "official":
             if "csk" in teams and at.date() >= date(2026, 12, 16):
                 for i in hits:
                     official[i].append((at.date().isoformat(), channel))
+            if primary_of(r, teams) == "CSK" and channel == "instagram" and str(r.get("account") or "") == spec["own"]["account"]:
+                own_posts.append((at, int(float(r.get("likes") or 0)), int(float(r.get("comments") or 0)), unicodedata.normalize("NFKC", text), str(r.get("url") or "")))
             if key in want:
                 drop(key, "an official post")
             continue
@@ -355,6 +381,11 @@ def crawl(folder: Path, cutoff: datetime, spec: dict, facts: dict, dec: dict, re
             if at.date() < date(2026, 12, 16):
                 cover["before"].update({"role": role, "money": money, "any": role or money})
             cover["periods"][period(at.date())] += 1
+            for k, yes in (("all", True), ("role", "missing-role" in hits), ("money", "purse-again" in hits), ("lineup", bool(side))):
+                if yes:
+                    moved[period(at.date())][k].add(row["who"])
+            if side and at.date() >= date(2026, 12, 16) and (row["who"] not in built or built[row["who"]][0] <= at):
+                built[row["who"]] = (at, side)  # a person's latest line-up only
             cover["tamil"][channel] += row["lang"] in ("Tamil", "Tanglish")
         if row["space"] == "team_community":
             if wish_from <= at < wish_to:
@@ -440,12 +471,12 @@ def crawl(folder: Path, cutoff: datetime, spec: dict, facts: dict, dec: dict, re
             if gone:
                 return "few", f"Few or no posts were collected on {' or '.join(map(str, gone))} Dec, so we cannot say"
             a, b = (sum(x <= p[0].day <= x + 1 for p in posts) / 2 for x in (18, 20))
-            return "yes" if b >= t["min"] * max(a, 1) else "no", f"{b:,.0f} posts a day on 20 and 21 Dec, {a:,.0f} on the two days before"
+            return "yes" if b >= t["min"] * max(a, 1) else "no", f"{b:,.0f} posts a day on 20 and 21 Dec, {a:,.0f} a day on the two days before"
         if t["type"] == "beyond_price":
             a, b = len(since), sum(x[2] for x in since)
             if a < MIN:
                 return "few", f"{a} fan posts since the auction. We need at least {MIN}"
-            return "yes" if b / a >= t["min"] else "no", "Enough of the talk since the auction is about more than his fee" if b / a >= t["min"] else "Too little of the talk since the auction is about his cricket"
+            return "yes" if b / a >= t["min"] else "no", ("Enough of the talk since the auction is about his cricket" if s["id"] == "veer" else f"{b:,} of {a:,} posts since the auction are about more than his fee") if b / a >= t["min"] else "Too little of the talk since the auction is about his cricket"
         return ("yes" if len(posts) >= t["min"] else "few"), f"{len(posts):,} fan posts in CSK communities"
 
     def without_biggest(xs: list, at: int) -> list:
@@ -469,9 +500,9 @@ def crawl(folder: Path, cutoff: datetime, spec: dict, facts: dict, dec: dict, re
     def confidence(f: dict, v: dict) -> dict:
         """How far to trust the reading: plain checks, not a model score. A part-collected crawl is never "High"."""
         checks = [(f["posts"] >= 100, "100 posts or more"), (f["threads"] >= 20, "20 threads or more"), (len(f["sources"]) >= 3, "Three sources or more"),
-                  (any(x["name"] in ("Tamil", "Tanglish") for x in f["langs"]), "Tamil or Tanglish posts"), (v["holds"], "Holds without the biggest thread")]
+                  (any(x["name"] in ("Tamil", "Tanglish") for x in f["langs"]), "Tamil or Tanglish posts"), (v["holds"], "Still true without the busiest thread")]
         if dec.get("partial"):
-            checks.append((False, "Every post, not a selection"))
+            checks.append((False, "Every post was collected"))
         got = sum(c for c, _ in checks)
         return {"level": "Too few posts" if v["result"] == "few" else "High" if got == len(checks) else "Medium" if got >= 3 else "Low", "met": [t for c, t in checks if c], "missing": [t for c, t in checks if not c]}
 
@@ -497,14 +528,44 @@ def crawl(folder: Path, cutoff: datetime, spec: dict, facts: dict, dec: dict, re
         else:
             says = top if a[top] else "other"
             match = "none" if not form else "yes" if says == "cricket" else "no"
-        return {"posts": f["posts"], "since": since, "cricket": a["cricket"], "price": a["price"], "says": says, "match": match}
+        return {"posts": f["posts"], "since": since, "cricket": a["cricket"], "price": a["price"], "says": says, "match": match, "best": (own_of(i) or [None])[0]}
 
+    def post(x) -> dict:
+        return {"date": f"{x[0].day} Dec", "line": first_line(x[3]), "likes": x[1], "comments": x[2], "url": x[4]}
+
+    def own_of(i: str) -> list[dict]:
+        """CSK's own Instagram posts about one player since the auction, best liked first. A post naming several is no one's."""
+        mine = [x for x in own_posts if x[0].date() >= date(2026, 12, 16) and [k for k, m in own_who.items() if m.search(x[3])] == [i]]
+        return [post(x) for x in sorted(mine, key=lambda x: -x[1])]
+
+    def own() -> dict | None:
+        """What CSK's own Instagram posts showed. None when the crawl holds too few to say what is usual."""
+        if len(own_posts) < MIN:
+            return None
+        chosen = []
+        for c in spec["own"]["choose"]:
+            got = [x for x in own_posts if x[0].date().isoformat() == c["date"] and c["match"].lower() in x[3].lower()]
+            if len(got) != 1:
+                sys.exit(f"signals.json own.choose: {c['match']} on {c['date']} matches {len(got)} posts")
+            chosen.append((c["label"], got[0]))
+        rest = [x for x in own_posts if x not in [x for _, x in chosen]]
+        after = [x for x in own_posts if x[0].date() >= date(2026, 12, 16)]
+        top = max(after, key=lambda x: x[1]) if after else None
+        best = [{"id": p["id"], "name": p["name"], **own_of(p["id"])[0]} for p in facts["players"] if p["group"] == "buy" and own_of(p["id"])]
+        return {"posts": len(own_posts), "usual": {"likes": round(middle([x[1] for x in rest])), "comments": round(middle([x[2] for x in rest]))},
+                "best": sorted(best, key=lambda x: -x["likes"]), "top": post(top) if top else None,
+                "choose": {"comments": round(middle([x[2] for _, x in chosen])), "items": sorted(({**post(x), "label": k} for k, x in chosen), key=lambda x: -x["comments"])}}
+
+    buyers = {k: next((p["id"] for p in facts["players"] if p["group"] == "buy" and p["name"] == k), None) for k in names}
+    lineups = {"people": len(built), "names": sorted(({"name": k, "n": sum(k in x for _, x in built.values()), "buy": buyers[k]} for k in names), key=lambda x: -x["n"])}
+    shown = own()
+    chosen = [{k: v for k, v in x.items() if k != "label"} for x in shown["choose"]["items"]] if shown else []
     signals = {}
     for s in spec["signals"]:
         f = fan(S[s["id"]])
         offs = Counter(official[s["id"]])
         v = verdict(s, f)
-        signals[s["id"]] = {**f, "verdict": v, "confidence": confidence(f, v), "around": around(s), "official": [{"date": d, "channel": named(c), "n": n} for (d, c), n in sorted(offs.items())[:6]]}
+        signals[s["id"]] = {**f, "verdict": v, "confidence": confidence(f, v), "around": around(s), "since": sum(f["periods"][k] for k in ("auction_day", "reaction", "latest")), "own": own_of(s["player"])[:3] if s.get("player") else chosen[:3] if s.get("rule") == "lineup" else [], "official": [{"date": d, "channel": named(c), "n": n} for (d, c), n in sorted(offs.items())[:6]]}
         if s["id"] in notes and len(notes[s["id"]][1]) >= MIN:
             note, everyone, parts = notes[s["id"]]
             signals[s["id"]]["note"] = {"title": note["title"], "people": len(everyone), "items": [{"name": k, "n": len(who)} for k, _, who in parts], "where": note["where"], "say": note["say"]}
@@ -537,6 +598,8 @@ def crawl(folder: Path, cutoff: datetime, spec: dict, facts: dict, dec: dict, re
             "phases": [{"team": t, "any": phases[t]["any"], "by": [{"name": k, "n": phases[t][k]} for k in phase]} for t in ("csk", "rr") if phases[t]["any"] >= MIN],
             "phasesThin": [{"team": t, "any": phases[t]["any"], "of": phases[t]["posts"]} for t in ("csk", "rr") if t in covered and phases[t]["any"] < MIN], "former": {"n": rr_former, "about": max(topic, key=lambda k: rr_about[k]) if rr_former >= MIN and rr_about else None},
             "wish": {"people": len(wish_all), "names": ranked} if len(wish_all) >= MIN else None,
+            "own": shown, "lineups": lineups if len(built) >= MIN else None,
+            "moved": [{"id": k, **{t: len(moved[k][t]) for t in ("all", "role", "money", "lineup")}} for k in ("auction_day", "reaction", "latest")],
             "signals": signals, "players": {i: player(i) for i in ppl},
             "talk": [{"team": t, "any": talk[t]["any"], "role": talk[t]["role"], "money": talk[t]["money"]} for t in TEAMS if talk[t]["any"] >= MIN], "thin": [t for t in ("rr", "lsg", "pbks") if t in covered and talk[t]["any"] < MIN], "read": [t for t in TEAMS if t in covered], "quotes": quotes}
 
@@ -570,7 +633,7 @@ def main():
                 sys.exit(f"{p} is inside the repo. Keep fan posts outside it")
         fan = crawl(a.crawl, datetime.fromisoformat(a.cutoff).replace(tzinfo=IST), spec, facts, dec, a.review)
     leads = dec.get("leads") or [s["id"] for s in spec["signals"] if s["main"]]
-    signals = [{k: v for k, v in s.items() if k not in ("terms", "moment", "note")} | {"confirmed": dec["confirmed"].get(s["id"]), "main": s["id"] in leads, "answered": dec.get("answered", {}).get(s["id"], s["answered"])} for s in spec["signals"]]
+    signals = [{k: v for k, v in s.items() if k not in ("terms", "moment", "note", "rule", "player")} | {"confirmed": dec["confirmed"].get(s["id"]), "main": s["id"] in leads, "answered": dec.get("answered", {}).get(s["id"], s["answered"])} for s in spec["signals"]]
     for s in signals:
         if fan and s["confirmed"] and fan["signals"][s["id"]]["verdict"]["result"] != "yes":
             sys.exit(f"decisions.json confirms {s['id']}, but its own test does not pass: {fan['signals'][s['id']]['verdict']['detail']}")
