@@ -1,5 +1,6 @@
 """Tests for build_demo1.py. Made-up rows stay in memory; nothing is written."""
 import copy
+import json
 
 import build_demo1 as b
 
@@ -34,9 +35,17 @@ def stops(**k):
 rev, log = b.build(S, O)
 fin, _ = b.build(S, O, final=True)
 ok("every shipped item is usable", not log)
-ok("review copy holds all 20 starter leads", all(f"E{n:02}" in rev["evidence"] for n in range(1, 21)))
+ok("review copy holds all 20 starter leads", all(f"E{n:02}" in rev["evidence"] for n in range(1, 21) if f"E{n:02}" not in O["leave_out"]["ids"]))
 ok("final copy of unapproved leads is empty", not fin["evidence"] and not fin["reviewMode"])
-ok("final copy has no unapproved sentence or fact", all(not x["statement"] and not x["facts"] and not x["against"] for s in fin["stories"] for x in s["steps"]))
+ok("final copy has only sentences and facts given in overlay.json", all(
+    x["statement"] == O["statements"][s["id"]].get(x["key"]) and x["facts"] == O["facts"].get(s["id"], {}).get(x["key"], []) and not x["against"]
+    for s in fin["stories"] for x in s["steps"]))
+ok("no left-out item is on a screen", not set(O["leave_out"]["ids"]) & set(rev["evidence"]))
+B = b.read(b.ROOT / "data/out/csk/bundle.json")
+flat = json.dumps(B)
+ok("numbers on the picking story and the hold screen are in the dashboard file", all(f": {n}" in flat for n in (10830, 5776, 4868)))
+said = json.dumps(O, ensure_ascii=False)
+ok("numbers Ranjith BK corrected on 23 Dec are the ones shown", all(x in said for x in ("270 of 1,580", "168 talked", "523 of the 601", "132 posts", "About 13 a day")) and not any(x in said for x in ("1,550", "171 of", "173 posts", "About 4 a day")))
 ok("every step survives in the final copy", all([x["key"] for x in s["steps"]] == b.STEPS for s in fin["stories"]))
 f2, _ = b.build(S, O, [item()], final=True)
 ok("checked and approved item is shown", list(f2["evidence"]) == ["E21"] and "E21" in f2["stories"][0]["steps"][0]["evidence"])
@@ -55,10 +64,10 @@ ok("Supported refused without counts", stops(story={"label": "supported", "check
 ok("Supported refused without the check", stops(story={"label": "supported"}, counts=[c]))
 ok("Supported refused if one thread carries it", stops(story={"label": "supported", "checks_done": True}, counts=[{**c, "people_without_largest": 2}]))
 ok("Supported accepted when met", not stops(story={"label": "supported", "checks_done": True}, counts=[c]))
-ok("Early signal refused without counts", stops(story={"label": "early_signal"}))
+ok("Early signal refused without counts", stops(story={"label": "early_signal", "people": 0}))
 K = b.read(b.SEED / "source_checks.json")["items"]
 q, _ = b.build(S, O, checks=K)
-ok("every shipped item has a source check", set(K) == set(q["evidence"]))
+ok("every shipped item has a source check", set(K) - set(O["leave_out"]["ids"]) == set(q["evidence"]))
 ok("only matched or corrected items count as checked", all(e["original_checked"] is (K[i]["result"] in {"matches", "corrected"}) for i, e in q["evidence"].items()))
 R = O["ready"]
 bk = lambda **k: b.adapt([item(**k)], R)[0]

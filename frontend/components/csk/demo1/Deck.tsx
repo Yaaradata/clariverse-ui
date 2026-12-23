@@ -1,12 +1,17 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 
 import type { Demo, Evidence, Fact, Step, Story } from "@/lib/csk/demo1";
 
 import { CSS } from "./styles";
 
-const NONE = "Not established in this sample";
 const HEAD = [
   "What they wanted",
   "How they reacted",
@@ -56,6 +61,28 @@ const day = (iso: string | null) =>
 const when = (e: Evidence) =>
   (/approx/i.test(e.date_basis ?? "") && e.date_ist ? "About " : "") +
   day(e.date_ist);
+/** Grows the words in a box that has little to say, until they fill the box. */
+function fill(slide: HTMLElement) {
+  const boxes = [
+    ...slide.querySelectorAll<HTMLElement>(".step:not(.off),.call>div"),
+  ];
+  for (const b of boxes) b.style.removeProperty("--k");
+  // Stacked boxes on a phone are already as tall as their words.
+  if (getComputedStyle(slide.closest(".d1") ?? slide).position !== "fixed")
+    return;
+  const room = boxes.map((b) => b.clientHeight);
+  boxes.forEach((b, i) => {
+    const most = b.matches(".step") ? 1.5 : 1.3;
+    for (let k = most; k > 1; k -= 0.02) {
+      b.style.setProperty("--k", k.toFixed(2));
+      if (b.scrollHeight <= room[i] && b.clientHeight <= room[i]) return;
+    }
+    b.style.removeProperty("--k");
+  });
+}
+/** Keeps a hyphenated word on one line. */
+const whole = (text: string) =>
+  text.split(/(\S+-\S+)/).map((x, i) => (i % 2 ? <em key={x}>{x}</em> : x));
 const cleared = (e: Evidence) => e.original_checked && !!e.approved_by;
 
 function Who({ e }: { e: Evidence }) {
@@ -123,7 +150,9 @@ function FactItem({ f }: { f: Fact }) {
   return (
     <div className="bit">
       <div className="tags">
-        <span className="who">Reported fact</span>
+        <span className={`who${f.tag ? " w-club" : ""}`}>
+          {f.tag ?? "Reported fact"}
+        </span>
         {f.official_check ? null : <Lead />}
       </div>
       <p>{f.statement}</p>
@@ -132,9 +161,25 @@ function FactItem({ f }: { f: Fact }) {
           .filter(Boolean)
           .join(" · ")}
       </small>
-      <a href={f.url} target="_blank" rel="noreferrer">
-        Open the source
-      </a>
+      {f.url ? (
+        <a href={f.url} target="_blank" rel="noreferrer">
+          Open the source
+        </a>
+      ) : null}
+    </div>
+  );
+}
+
+/** Short form of a fact, used on a step. */
+function FactBit({ f }: { f: Fact }) {
+  return (
+    <div className="bit">
+      <span className={`who w-${f.tag?.startsWith("Fans") ? "fan" : "club"}`}>
+        {f.tag ?? "Reported fact"}
+      </span>
+      <p>{f.card ?? f.statement}</p>
+      {f.event_date_ist ? <small>{day(f.event_date_ist)}</small> : null}
+      {f.official_check ? null : <Lead />}
     </div>
   );
 }
@@ -144,7 +189,6 @@ type Open = {
   ids: string[];
   facts: Fact[];
   against: Fact[];
-  counts: Step["counts"];
   heads: [string, string];
 };
 
@@ -159,11 +203,11 @@ function Drawer({
 }) {
   const ref = useRef<HTMLButtonElement>(null);
   useEffect(() => ref.current?.focus(), []);
-  const c = open.counts;
   const col = (side: "supports" | "opposes", head: string, facts: Fact[]) => {
     const list = open.ids
       .map((i) => demo.evidence[i])
       .filter((e) => e.side === side);
+    if (!list.length && !facts.length) return null;
     return (
       <section className={side === "opposes" ? "opp" : ""}>
         <h3>{head}</h3>
@@ -173,7 +217,6 @@ function Drawer({
         {list.map((e) => (
           <Full key={e.evidence_id} e={e} />
         ))}
-        {list.length + facts.length ? null : <p className="empty">{NONE}</p>}
       </section>
     );
   };
@@ -192,12 +235,6 @@ function Drawer({
             Close
           </button>
         </header>
-        {c ? (
-          <p className="cnt">
-            {c.people} people in {c.threads} threads, from {c.comments} relevant
-            comments
-          </p>
-        ) : null}
         <div className="cols">
           {col("supports", open.heads[0], open.facts)}
           {col("opposes", open.heads[1], open.against)}
@@ -214,6 +251,7 @@ function StepCard({
   on,
   compact,
   joined,
+  tight,
   show,
 }: {
   demo: Demo;
@@ -222,6 +260,7 @@ function StepCard({
   on: boolean;
   compact: boolean;
   joined: boolean;
+  tight: boolean;
   show: () => void;
 }) {
   const title = (
@@ -232,8 +271,14 @@ function StepCard({
   );
   if (!on) return <div className="step off">{title}</div>;
   const total = step.evidence.length + step.facts.length + step.against.length;
-  const seen = step.evidence.slice(0, 2).map((i) => demo.evidence[i]);
-  const extra = total - (compact ? 0 : seen.length);
+  // A short sentence leaves room for a third item.
+  const long = step.statement?.length ?? 0;
+  const room = long > 115 && tight ? 1 : long < 75 && !tight ? 3 : 2;
+  const known = step.facts.slice(0, room);
+  const seen = step.evidence
+    .slice(0, room - known.length)
+    .map((i) => demo.evidence[i]);
+  const extra = total - (compact ? 0 : known.length + seen.length);
   return (
     <button
       type="button"
@@ -242,17 +287,9 @@ function StepCard({
     >
       {title}
       <div className="line">
-        {step.statement ? (
-          <p className="say">{step.statement}</p>
-        ) : (
-          <p className="none">{NONE}</p>
-        )}
-        {step.not_checked && !compact ? (
-          <p className="sub">
-            {step.check_note ?? "CSK's own posts are still being checked"}
-          </p>
-        ) : null}
+        {step.statement ? <p className="say">{step.statement}</p> : null}
       </div>
+      {compact ? null : known.map((f) => <FactBit key={f.event_id} f={f} />)}
       {compact ? null : seen.map((e) => <Bit key={e.evidence_id} e={e} />)}
       {extra > 0 ? (
         <span className="more">
@@ -274,12 +311,25 @@ function StoryScreen({
   phase: number;
   open: (o: Open) => void;
 }) {
+  const ref = useRef<HTMLDivElement>(null);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: fit again when the story or the step changes
+  useLayoutEffect(() => {
+    const run = () => ref.current && fill(ref.current);
+    run();
+    document.fonts.ready.then(run);
+    window.addEventListener("resize", run);
+    return () => window.removeEventListener("resize", run);
+  }, [s.id, phase]);
   const at = s.join_steps.map((k) => s.steps.findIndex((x) => x.key === k));
   const [from, to] = [Math.min(...at), Math.max(...at)];
   const joined = phase > 5;
   const compact = phase >= LAST;
+  // Larger words when the story has little to show, so the space is used.
+  const short = s.steps.every((x) => (x.statement?.length ?? 0) < 100);
+  const few = s.steps.every((x) => x.evidence.length + x.facts.length < 3);
+  const size = (compact ? short : few) ? " roomy" : "";
   return (
-    <div className={`slide${compact ? " compact" : ""}`}>
+    <div ref={ref} className={`slide${compact ? " compact" : ""}${size}`}>
       <div className="head">
         <h1>{s.headline}</h1>
         <span className={`label ${s.label}`}>{LABEL[s.label]}</span>
@@ -294,13 +344,13 @@ function StoryScreen({
             on={phase > n}
             compact={compact}
             joined={joined && at.includes(n)}
+            tight={joined}
             show={() =>
               open({
                 title: HEAD[n],
                 ids: x.evidence,
                 facts: x.facts,
                 against: x.against,
-                counts: x.counts,
                 heads: ["For", "Against"],
               })
             }
@@ -328,12 +378,12 @@ function StoryScreen({
         <div className="call">
           <div className="do">
             <span>We recommend</span>
-            <b>{s.recommendation}</b>
-            <p>{s.recommendation_detail}</p>
+            <b>{whole(s.recommendation)}</b>
+            <p>{whole(s.recommendation_detail)}</p>
           </div>
           <div>
             <span>The limit</span>
-            <p>{s.limit}</p>
+            <p>{whole(s.limit)}</p>
           </div>
           <div>
             <span>What would change our mind</span>
@@ -354,17 +404,15 @@ function Hold({ demo, open }: { demo: Demo; open: (o: Open) => void }) {
       <h1>{h.headline}</h1>
       <p className="stop">{h.call}</p>
       <p className="big">{h.line}</p>
+      <p className="tally">{h.count_line}</p>
       <div className="two">
         {h.sides.map(({ side, heading }) => {
           const ids = by(side);
+          if (!ids.length) return null;
           return (
             <div className="side" key={side}>
               <h2>{heading}</h2>
-              {ids.length ? (
-                <Bit e={demo.evidence[ids[0]]} />
-              ) : (
-                <p className="mid">{NONE}</p>
-              )}
+              <Bit e={demo.evidence[ids[0]]} />
               {ids.length > 1 ? (
                 <button
                   type="button"
@@ -375,7 +423,6 @@ function Hold({ demo, open }: { demo: Demo; open: (o: Open) => void }) {
                       ids: h.evidence,
                       facts: [],
                       against: [],
-                      counts: null,
                       heads: [
                         h.sides.find((x) => x.side === "supports")?.heading ??
                           "For",
@@ -592,6 +639,7 @@ export function Deck({ demo }: { demo: Demo }) {
         {pos.slide === "close" ? (
           <div className="slide close">
             <h1>{demo.close.line}</h1>
+            <h2>{demo.close.ask}</h2>
             <p>{demo.close.under}</p>
           </div>
         ) : null}

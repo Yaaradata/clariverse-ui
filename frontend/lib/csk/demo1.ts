@@ -20,16 +20,16 @@ export type Evidence = {
 export type Fact = {
   event_id: string;
   event_date_ist: string | null;
+  tag?: string;
+  card?: string;
   statement: string;
   context_limit: string;
   official_check: boolean;
-  url: string;
+  url: string | null;
 };
 export type Step = {
   key: string;
   statement: string | null;
-  not_checked: boolean;
-  check_note?: string | null;
   evidence: string[];
   facts: Fact[];
   against: Fact[];
@@ -64,6 +64,7 @@ export type Demo = {
     headline: string;
     call: string;
     line: string;
+    count_line: string;
     changes_our_mind: string;
     sides: { side: Side; heading: string }[];
     evidence: string[];
@@ -82,6 +83,6 @@ export type Demo = {
     }[];
     rules: [string, string][];
   };
-  close: { line: string; under: string };
+  close: { line: string; ask: string; under: string };
   evidence: Record<string, Evidence>;
 };

@@ -24,25 +24,23 @@
  "stories": [
   {
    "id": "D1",
-   "headline": "Twenty sixes in Chennai",
-   "connection": "The trial may be a better story than the price.",
-   "card_line": "The best Jakhar story may be the trial, not the price.",
-   "recommendation": "Show the trial, not the price.",
-   "recommendation_detail": "A 60 to 90 second Tamil-led piece: trial film if it exists, the coach's straight-hitting rule, then Jakhar explaining one shot.",
-   "limit": "The trial account comes from his personal coach. His 29 not out on 21 December came in a comfortable chase.",
-   "changes_our_mind": "CSK has already told this story, or its records do not support the coach.",
-   "label": "editorial_idea",
-   "show_screen": true,
+   "headline": "Will he play?",
    "join_steps": [
-    "emerging_opportunity",
+    "reaction",
     "communication"
    ],
+   "connection": "Fans aren't asking how he got here. They're asking if he'll play.",
+   "card_line": "Fans aren't asking how he got here. They're asking if he'll play.",
+   "recommendation": "Tell his story as a short film.",
+   "recommendation_detail": "Use the 20 sixes at the trials to show he is ready.",
+   "limit": "The 20 sixes come from his coach, in one report. CSK should confirm. Don't promise he will play.",
+   "changes_our_mind": "CSK already has this film planned.",
+   "label": "early_signal",
+   "show_screen": true,
    "steps": [
     {
      "key": "expectation",
-     "statement": null,
-     "not_checked": false,
-     "check_note": null,
+     "statement": "Fans asked for a finisher before the auction.",
      "evidence": [
       "C01",
       "C02",
@@ -63,9 +61,7 @@
     },
     {
      "key": "reaction",
-     "statement": null,
-     "not_checked": false,
-     "check_note": null,
+     "statement": "Under CSK's trials clip, about 270 of 1,580 people compared him to Hardik. 168 talked about the bench or getting a chance.",
      "evidence": [
       "C05",
       "E02",
@@ -92,9 +88,7 @@
     },
     {
      "key": "emerging_opportunity",
-     "statement": "His coach describes a trial in Chennai. Zaheer Khan credits CSK's trials.",
-     "not_checked": false,
-     "check_note": null,
+     "statement": "CSK bought him for ₹5.2 crore.",
      "evidence": [
       "E04",
       "E05",
@@ -106,9 +100,7 @@
     },
     {
      "key": "communication",
-     "statement": null,
-     "not_checked": true,
-     "check_note": "CSK's own channels checked 22 Dec, except its app and Stories",
+     "statement": "Zaheer said he looked ready at the trials. CSK posted a showreel.",
      "evidence": [
       "C55",
       "C56",
@@ -121,13 +113,10 @@
     },
     {
      "key": "competitive",
-     "statement": "KKR also trialled him, by his own account, then bid against CSK.",
-     "not_checked": false,
-     "check_note": null,
+     "statement": "Kolkata and Bengaluru fans had named him before the auction.",
      "evidence": [
-      "E06",
-      "E08",
-      "E07"
+      "E07",
+      "E06"
      ],
      "facts": [],
      "against": [],
@@ -146,24 +135,22 @@
   {
    "id": "D2",
    "headline": "The last over",
-   "connection": "Part of the answer to a Chennai question sits in Rajasthan's archive.",
-   "card_line": "Both your new Indian quicks have already closed one out.",
-   "recommendation": "Two last overs, one new dressing room.",
-   "recommendation_detail": "Each bowler talks through his over, ball by ball.",
-   "limit": "A few overs are not a record. Rajasthan released Deshpande in November.",
-   "changes_our_mind": "The fuller last-over record contradicts it.",
-   "label": "editorial_idea",
-   "show_screen": true,
    "join_steps": [
     "emerging_opportunity",
     "competitive"
    ],
+   "connection": "Part of the answer to a Chennai question sits in Rajasthan's archive.",
+   "card_line": "Both your new Indian quicks have already closed one out.",
+   "recommendation": "Show the overs they defended.",
+   "recommendation_detail": "Don't say the last over is solved.",
+   "limit": "With under 20 to defend in the final over, Avesh and Deshpande held on 4 times in 9.",
+   "changes_our_mind": "The fuller last-over record contradicts it.",
+   "label": "early_signal",
+   "show_screen": true,
    "steps": [
     {
      "key": "expectation",
-     "statement": null,
-     "not_checked": false,
-     "check_note": null,
+     "statement": "Fans and a former player asked who would bowl at the end.",
      "evidence": [
       "E09",
       "C11",
@@ -187,9 +174,7 @@
     },
     {
      "key": "reaction",
-     "statement": null,
-     "not_checked": false,
-     "check_note": null,
+     "statement": "Some fans liked the pair for the end. Two former players had doubts.",
      "evidence": [
       "C13",
       "E12",
@@ -220,8 +205,6 @@
     {
      "key": "emerging_opportunity",
      "statement": "Both new Indian quicks have defended a final over in the IPL.",
-     "not_checked": false,
-     "check_note": null,
      "evidence": [
       "C17",
       "C18",
@@ -241,9 +224,7 @@
     },
     {
      "key": "communication",
-     "statement": null,
-     "not_checked": true,
-     "check_note": null,
+     "statement": "Zaheer said both quicks fill the bowling gap.",
      "evidence": [
       "E16"
      ],
@@ -253,13 +234,9 @@
     },
     {
      "key": "competitive",
-     "statement": "Both did it for Rajasthan Royals.",
-     "not_checked": false,
-     "check_note": null,
+     "statement": "Rajasthan and Kolkata fans raised the same worry.",
      "evidence": [
-      "C21",
-      "C23",
-      "C22"
+      "C23"
      ],
      "facts": [],
      "against": [],
@@ -277,82 +254,134 @@
   },
   {
    "id": "D3",
-   "headline": "From trial to Chepauk",
-   "connection": "Rivals ask fans to guess the pick. CSK could show how it is earned.",
-   "card_line": "Rivals ask fans to guess the pick. You could show how it is earned.",
-   "recommendation": "Make Jakhar's piece episode one.",
-   "recommendation_detail": "WSTL members choose the next challenge. Approach a partner only if it works.",
-   "limit": "No fan demand has been shown yet.",
-   "changes_our_mind": "Nobody asks about trials, or CSK already runs this.",
-   "label": "editorial_idea",
-   "show_screen": true,
+   "headline": "The auction ended. Fans kept picking.",
    "join_steps": [
-    "emerging_opportunity",
+    "reaction",
     "competitive"
    ],
+   "connection": "Fans are still picking. Rajasthan put a partner on it.",
+   "card_line": "Fans are still picking. Rajasthan put a partner on it.",
+   "recommendation": "Run one more pick-your-side round.",
+   "recommendation_detail": "Count sign-ups. Then talk to a partner.",
+   "limit": "Comments are not sign-ups. Only CSK has that number.",
+   "changes_our_mind": "Few fans sign up.",
+   "label": "early_signal",
+   "show_screen": true,
    "steps": [
     {
      "key": "expectation",
-     "statement": null,
-     "not_checked": false,
-     "check_note": null,
+     "statement": "On 13 Dec, CSK's \"can catch only one\" post drew 10,830 comments.",
      "evidence": [],
-     "facts": [],
+     "facts": [
+      {
+       "event_id": "post_catch",
+       "event_date_ist": "2026-12-13",
+       "tag": "CSK post",
+       "card": "Asked fans which one player they would catch.",
+       "statement": "CSK asked fans which one player they would catch. 10,830 comments.",
+       "context_limit": "Instagram",
+       "official_check": true,
+       "url": "https://www.instagram.com/p/Dg305WrwTFF/"
+      },
+      {
+       "event_id": "post_gems",
+       "event_date_ist": "2026-12-15",
+       "tag": "CSK post",
+       "card": "Asked fans if they knew any hidden gems. 4,868 comments.",
+       "statement": "CSK asked fans if they knew any hidden gems. 4,868 comments.",
+       "context_limit": "Instagram",
+       "official_check": true,
+       "url": "https://www.instagram.com/p/Dg89YJWF184/"
+      }
+     ],
      "against": [],
      "counts": null
     },
     {
      "key": "reaction",
-     "statement": null,
-     "not_checked": false,
-     "check_note": null,
+     "statement": "On 20 Dec, \"Add impact player too\" drew 5,776. A typical December post gets about 325.",
      "evidence": [],
-     "facts": [],
+     "facts": [
+      {
+       "event_id": "post_impact",
+       "event_date_ist": "2026-12-20",
+       "tag": "CSK post",
+       "card": "Asked fans to add an impact player.",
+       "statement": "CSK asked fans to add an impact player. 5,776 comments.",
+       "context_limit": "Instagram. 325 is the middle value of CSK's 244 Instagram posts, 1 to 22 Dec",
+       "official_check": true,
+       "url": "https://www.instagram.com/p/DhLKfEbDIq0/"
+      }
+     ],
      "against": [],
      "counts": null
     },
     {
      "key": "emerging_opportunity",
-     "statement": "Zaheer Khan credits CSK's trials.",
-     "not_checked": false,
-     "check_note": null,
-     "evidence": [
-      "E05"
+     "statement": "Avesh is in 523 of the 601 sides fans built.",
+     "evidence": [],
+     "facts": [
+      {
+       "event_id": "sides",
+       "event_date_ist": null,
+       "tag": "Fans' own sides",
+       "card": "Counts one side per person. Each side names nine or more CSK players.",
+       "statement": "601 people named nine or more CSK players after the auction. Avesh is in 523 of those sides. One side per person.",
+       "context_limit": "Public comments and posts, 16 to 22 Dec",
+       "official_check": true,
+       "url": null
+      }
      ],
-     "facts": [],
      "against": [],
-     "counts": {
-      "step": "emerging_opportunity",
-      "comments": 5,
-      "people": 5,
-      "threads": 5,
-      "comments_without_largest": 4,
-      "people_without_largest": 4,
-      "threads_without_largest": 4
-     }
+     "counts": null
     },
     {
      "key": "communication",
-     "statement": null,
-     "not_checked": true,
-     "check_note": null,
-     "evidence": [
-      "C28",
-      "C29"
+     "statement": "CSK ran Super Auction and Pick your 6 before the auction.",
+     "evidence": [],
+     "facts": [
+      {
+       "event_id": "super_auction",
+       "event_date_ist": "2026-12-13",
+       "tag": "CSK post",
+       "card": "Invited fans to build a squad in Super Auction.",
+       "statement": "CSK invited fans to build a squad in Super Auction.",
+       "context_limit": "X",
+       "official_check": true,
+       "url": "https://x.com/i/status/2132095803288346722"
+      },
+      {
+       "event_id": "pick_six",
+       "event_date_ist": "2026-12-15",
+       "tag": "CSK post",
+       "card": "Invited fans to pick their 6 before the auction.",
+       "statement": "CSK invited fans to pick their 6 before the auction.",
+       "context_limit": "X",
+       "official_check": true,
+       "url": "https://x.com/i/status/2132768032049279263"
+      }
      ],
-     "facts": [],
      "against": [],
      "counts": null
     },
     {
      "key": "competitive",
-     "statement": "Rajasthan and Mumbai invited fans to choose players.",
-     "not_checked": false,
-     "check_note": null,
+     "statement": "Rajasthan's fan contest was powered by HMD and claims 28,000+ entries.",
      "evidence": [
       "C25"
      ],
-     "facts": [],
+     "facts": [
+      {
+       "event_id": "rr_selector",
+       "event_date_ist": "2026-12-14",
+       "tag": "Rajasthan post",
+       "card": "Chose fan analysts from the entries.",
+       "statement": "Rajasthan's SupeRR Selector 2.0, powered by HMD, says it had 28,000+ entries.",
+       "context_limit": "Rajasthan's own number, on YouTube",
+       "official_check": true,
+       "url": "https://www.youtube.com/watch?v=fvA24gn0I0E"
+      }
+     ],
      "against": [],
      "counts": null
     }
@@ -363,6 +392,7 @@
   "headline": "The ₹19.35 crore debate.",
   "call": "Hold.",
   "line": "Ashwin raised it by 17 December. Your MD has answered it. Joining in now would restart it.",
+  "count_line": "132 posts on auction day. About 13 a day since 18 December.",
   "changes_our_mind": "We would change this if independent discussion rose after 19 December, or a false claim spread.",
   "sides": [
    {
@@ -376,7 +406,6 @@
   ],
   "evidence": [
    "E19",
-   "C27",
    "E20",
    "E18",
    "C26",
@@ -387,7 +416,8 @@
   ]
  },
  "close": {
-  "line": "One auction. Public information only. Imagine this with your content library and your judgement.",
+  "line": "One auction. Public information only.",
+  "ask": "Pick one idea. We test it together.",
   "under": "Founding sports design partner"
  },
  "thursday": {
@@ -396,7 +426,7 @@
   "rules": [
    [
     "Jakhar bats in a tight finish",
-    "Publish the trial piece with the new innings"
+    "Publish the Jakhar piece with the new innings"
    ],
    [
     "Jakhar takes wickets",
@@ -404,7 +434,7 @@
    ],
    [
     "He fails or does not play",
-    "The trial piece still stands. No performance claim"
+    "The Jakhar piece still stands. No performance claim"
    ],
    [
     "Fans raise a new question",
@@ -412,7 +442,7 @@
    ]
   ],
   "date_ist": "2026-12-24",
-  "recheck": true,
+  "recheck": false,
   "source_url": "https://www.espn.com/cricket/scores/series/8890/season/2026/vijay-hazare-trophy",
   "fixtures": [
    {
@@ -538,7 +568,7 @@
    "side": "supports",
    "speaker_type": "player",
    "speaker_name": "Samant Jakhar",
-   "card_text": "Says he trialled for CSK, KKR and two more.",
+   "card_text": "Said he had trialled for RCB, RR, CSK and KKR and never expected such a price.",
    "display_text": "Said he had trialled for RCB, RR, CSK and KKR and never expected such a price.",
    "is_paraphrase": true,
    "original_text": null,
@@ -558,7 +588,7 @@
    "side": "supports",
    "speaker_type": "fan_or_unknown",
    "speaker_name": null,
-   "card_text": null,
+   "card_text": "Said before the auction that he fits what Bengaluru need.",
    "display_text": "An RCB fan account, before the auction: he attended RCB trials and fits what RCB need most, a batting all-rounder who can bowl pace as a sixth option.",
    "is_paraphrase": true,
    "original_text": null,
@@ -567,26 +597,6 @@
    "date_basis": "original_post",
    "platform": "x",
    "url": "https://x.com/i/status/2130936320667295747",
-   "original_checked": true,
-   "approved_by": "Usha"
-  },
-  "E08": {
-   "evidence_id": "E08",
-   "item_id": "voice:023",
-   "discovery_id": "D1",
-   "step": "competitive",
-   "side": "supports",
-   "speaker_type": "franchise",
-   "speaker_name": "Akash Ambani",
-   "card_text": "Said Mumbai tracked Pathirana for years.",
-   "display_text": "Said MI had tracked Pathirana for close to six years and valued his unusual action.",
-   "is_paraphrase": true,
-   "original_text": null,
-   "translation_checked": null,
-   "date_ist": "2026-12-18",
-   "date_basis": "publication date",
-   "platform": "web",
-   "url": "https://www.crictracker.com/cricket-news/aakash-chopra-explains-why-mumbai-indians-28-crore-pathirana-bet-could-pay-off-8582/",
    "original_checked": true,
    "approved_by": "Usha"
   },
@@ -698,7 +708,7 @@
    "side": "supports",
    "speaker_type": "coach",
    "speaker_name": "Zaheer Khan",
-   "card_text": "Says both quicks filled the bowling gap.",
+   "card_text": "Said experienced Indian quicks were a key auction priority after the trades left a bowling gap, which Avesh and Deshpande filled.",
    "display_text": "Said experienced Indian quicks were a key auction priority after the trades left a bowling gap, which Avesh and Deshpande filled.",
    "is_paraphrase": true,
    "original_text": null,
@@ -898,7 +908,7 @@
    "side": "opposes",
    "speaker_type": "league",
    "speaker_name": null,
-   "card_text": "Haryana won that chase by seven wickets.",
+   "card_text": "Made 29 not out off 13 balls. Haryana won the chase by seven wickets.",
    "display_text": "Jakhar finished 29 not out off 13 balls as Haryana beat Gujarat by seven wickets. A comfortable chase, not a pressure finish.",
    "is_paraphrase": true,
    "original_text": null,
@@ -1230,46 +1240,6 @@
    "original_checked": true,
    "approved_by": "Usha"
   },
-  "C21": {
-   "evidence_id": "C21",
-   "item_id": "reddit:1y53v5e",
-   "discovery_id": "D2",
-   "step": "competitive",
-   "side": "supports",
-   "speaker_type": "fan_or_unknown",
-   "speaker_name": null,
-   "card_text": "Would take Avesh, but only under ₹4 to 5 crore.",
-   "display_text": "One reply says Rajasthan should take Avesh only under ₹4 to 5 crore.",
-   "is_paraphrase": true,
-   "original_text": null,
-   "translation_checked": null,
-   "date_ist": "2026-11-25",
-   "date_basis": "approximate, day shown on the post",
-   "platform": "reddit",
-   "url": "https://www.reddit.com/r/RajasthanRoyals/comments/1y53v5e/",
-   "original_checked": true,
-   "approved_by": "Usha"
-  },
-  "C22": {
-   "evidence_id": "C22",
-   "item_id": "reddit:1scpury",
-   "discovery_id": "D2",
-   "step": "competitive",
-   "side": "supports",
-   "speaker_type": "fan_or_unknown",
-   "speaker_name": null,
-   "card_text": "Enjoyed Deshpande getting Rashid Khan at the end.",
-   "display_text": "Frames Deshpande's final-over dismissal of Rashid Khan as payback for an earlier encounter.",
-   "is_paraphrase": true,
-   "original_text": null,
-   "translation_checked": null,
-   "date_ist": "2026-04-05",
-   "date_basis": "approximate, day shown on the post",
-   "platform": "reddit",
-   "url": "https://www.reddit.com/r/RajasthanRoyals/comments/1scpury/",
-   "original_checked": true,
-   "approved_by": "Usha"
-  },
   "C23": {
    "evidence_id": "C23",
    "item_id": "news:five-players-rajasthan-royals-could-buy",
@@ -1278,7 +1248,7 @@
    "side": "supports",
    "speaker_type": "journalist",
    "speaker_name": "Ashwin C, CricToday",
-   "card_text": "Proposed Avesh as a death bowler.",
+   "card_text": "Proposed a return to Rajasthan for Avesh because he could bowl first change and at the death.",
    "display_text": "Proposed a return to Rajasthan for Avesh because he could bowl first change and at the death.",
    "is_paraphrase": true,
    "original_text": null,
@@ -1327,26 +1297,6 @@
    "date_basis": "approximate, day shown on the post",
    "platform": "reddit",
    "url": "https://www.reddit.com/r/csk/comments/1ym8shw/",
-   "original_checked": true,
-   "approved_by": "Usha"
-  },
-  "C27": {
-   "evidence_id": "C27",
-   "item_id": "reddit:1ypabri",
-   "discovery_id": "HOLD",
-   "step": "background",
-   "side": "opposes",
-   "speaker_type": "fan_or_unknown",
-   "speaker_name": null,
-   "card_text": "Compares the money left with the money spent.",
-   "display_text": "Says the money left is more than the money spent, but calls several buys steals. The only purse post collected after 19 December.",
-   "is_paraphrase": true,
-   "original_text": null,
-   "translation_checked": null,
-   "date_ist": "2026-12-20",
-   "date_basis": "approximate, day shown on the post",
-   "platform": "reddit",
-   "url": "https://www.reddit.com/r/csk/comments/1ypabri/",
    "original_checked": true,
    "approved_by": "Usha"
   },
@@ -1790,26 +1740,6 @@
    "original_checked": true,
    "approved_by": "Usha"
   },
-  "C28": {
-   "evidence_id": "C28",
-   "item_id": "v3:E01",
-   "discovery_id": "D3",
-   "step": "communication",
-   "side": "opposes",
-   "speaker_type": "franchise",
-   "speaker_name": "CSK",
-   "card_text": "Asked fans for their own auction picks.",
-   "display_text": "CSK shared Superfans' auction picks and asked others for theirs. One reply asked them not to buy Deshpande.",
-   "is_paraphrase": true,
-   "original_text": null,
-   "translation_checked": null,
-   "date_ist": "2026-12-14",
-   "date_basis": "post",
-   "platform": "x",
-   "url": "https://x.com/ChennaiIPL/status/2132432799516815372",
-   "original_checked": true,
-   "approved_by": "Usha"
-  },
   "C27b": {
    "evidence_id": "C27b",
    "item_id": "v3:E05",
@@ -1827,26 +1757,6 @@
    "date_basis": "discussion",
    "platform": "reddit",
    "url": "https://www.reddit.com/r/csk/comments/1ym81zx/how_would_you_rate_our_buys/",
-   "original_checked": true,
-   "approved_by": "Usha"
-  },
-  "C29": {
-   "evidence_id": "C29",
-   "item_id": "v3:E08",
-   "discovery_id": "D3",
-   "step": "communication",
-   "side": "opposes",
-   "speaker_type": "franchise",
-   "speaker_name": "CSK",
-   "card_text": "Held an auction watch-along for members.",
-   "display_text": "CSK described an auction watch-along with WSTL members, with discussion of the picks.",
-   "is_paraphrase": true,
-   "original_text": null,
-   "translation_checked": null,
-   "date_ist": "2026-12-17",
-   "date_basis": "recap publication",
-   "platform": "x",
-   "url": "https://x.com/ChennaiIPL/status/2133544217263722743",
    "original_checked": true,
    "approved_by": "Usha"
   }

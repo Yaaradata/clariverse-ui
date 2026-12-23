@@ -76,14 +76,14 @@ def cleared(e):
         and e.get("translation_checked") is not False
 
 
-def label_error(label, counts, checked):
+def label_error(label, counts, checked, people=0):
     c = [x for x in counts if all(isinstance(x.get(k), int) for k in COUNT)]
     if label not in LABELS:
         return "unknown label"
     if label == "supported" and not (checked and any(
             x["people"] >= 5 and x["threads"] >= 3 and x["people_without_largest"] >= 5 and x["threads_without_largest"] >= 2 for x in c)):
         return "Supported needs 5 people in 3 threads, still true without the largest thread, and checks 1 or 2 done"
-    if label == "early_signal" and not any(x["people"] >= 2 for x in c):
+    if label == "early_signal" and people < 2 and not any(x["people"] >= 2 for x in c):
         return "Early signal needs at least 2 independent people in the counts"
     return None
 
@@ -152,9 +152,12 @@ def count_rows(folder, places):
 
 def build(starter, overlay, extra=(), counts=(), final=False, checks=None, approvals=None):
     log, ev = [], {}
+    leave = set(overlay["leave_out"]["ids"])
     for e in [*checked([*starter["evidence"], *overlay["evidence"]], checks or {}), *extra]:
         i = str(e.get("evidence_id") or "")
         bad = ["no evidence_id"] if not i else problems(e)
+        if i in leave:
+            continue
         if bad:
             log.append(f"SKIPPED {i or '?'}: {'; '.join(bad)}")
             continue
@@ -163,6 +166,7 @@ def build(starter, overlay, extra=(), counts=(), final=False, checks=None, appro
         # A resent lead with new words must not keep the old short text.
         same = old.get("display_text") == new["display_text"]
         new["card_text"] = new["card_text"] or overlay["card_text"].get(i) if (same or not old) else new["card_text"]
+        new["card_text"] = overlay["short_text"].get(i, new["card_text"])
         ev[i] = new
     approve(ev, approvals)
     placed = {}
@@ -204,24 +208,25 @@ def build(starter, overlay, extra=(), counts=(), final=False, checks=None, appro
         for s in d["steps"]:
             k = s["capability"]
             ids = show(placed.get((i, k), []))
-            text = overlay["statements"].get(i, {}).get(k) or s["statement"]
-            if final and not ids:
-                text = None
+            # A sentence in overlay.json was given for this screen. One from the starter file needs evidence behind it.
+            text = overlay["statements"].get(i, {}).get(k)
+            if not text and not (final and not ids):
+                text = s["statement"]
             if ids and not text and final:
                 log.append(f"CHECK {i} {k}: approved evidence but no sentence. Add one to statements in overlay.json")
-            steps.append({"key": k, "statement": text, "not_checked": s["status"] == "not_checked", "check_note": overlay.get("check_notes", {}).get(i, {}).get(k), "evidence": ids,
-                          "facts": facts(left(s["event_ids"], ids)), "against": facts(left(d["counter_event_ids"], ids)) if k == "emerging_opportunity" else [],
+            steps.append({"key": k, "statement": text, "evidence": ids,
+                          "facts": overlay["facts"].get(i, {}).get(k, []) + ([] if i in overlay["facts"] else facts(left(s["event_ids"], ids))), "against": facts(left(d["counter_event_ids"], ids)) if k == "emerging_opportunity" else [],
                           "counts": next((c for c in by_count.get(i, []) if c["step"] == k), None)})
-        err = label_error(o["label"], by_count.get(i, []), o.get("checks_done"))
+        err = label_error(o["label"], by_count.get(i, []), o.get("checks_done"), o.get("people", 0))
         if err:
             raise SystemExit(f"{i}: {err}")
-        stories.append({"id": i, "headline": d["headline"], **{k: o[k] for k in o if k != "checks_done"}, "join_steps": d["join"]["steps"], "steps": steps})
+        stories.append({"id": i, "headline": d["headline"], "join_steps": d["join"]["steps"], **{k: o[k] for k in o if k not in {"checks_done", "people"}}, "steps": steps})
     h, t = overlay["hold"], overlay["thursday"]
     fx = []
     for f in t["fixtures"]:
         m = next(x for x in starter["thursday_test"]["fixtures"] if f["watch"] in x["watch"])
         fx.append({"match": f["show"], "player": f["player"], "venue": m["venue"], "start_ist": m["start_ist"]})
-    hold = {k: h[k] for k in ("headline", "call", "line", "changes_our_mind", "sides")}
+    hold = {k: h[k] for k in ("headline", "call", "line", "count_line", "changes_our_mind", "sides")}
     hold["evidence"] = show(placed[("HOLD", "background")])
     on = {i for s in stories for x in s["steps"] for i in x["evidence"]} | set(hold["evidence"])
     return {
