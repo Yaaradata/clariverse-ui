@@ -17,8 +17,10 @@ import {
   ShoppingCart,
   Sparkles,
   Target,
+  Trophy,
   Users,
 } from "lucide-react";
+import { CSK_AUCTION_ROLE_ID, CSK_INDUSTRY_ID } from "./cskIndustry";
 import {
   HDFC_BANK_INDUSTRY_ID,
   HDFC_PULSE_V1_ROLE_ID,
@@ -525,6 +527,24 @@ export const INDUSTRIES = [
       { ...NATWEST_ROLE_COPY[1], icon: Users, defaultLens: "ops", primaryTile: 0 },
       { ...NATWEST_ROLE_COPY[2], icon: Landmark, defaultLens: "ops", primaryTile: 0 },
       { ...NATWEST_ROLE_COPY[3], icon: Briefcase, defaultLens: "ops", primaryTile: 0 },
+    ],
+  },
+  {
+    // Chennai Super Kings: one role, opening /csk-pulse (cskIndustry.ts).
+    id: CSK_INDUSTRY_ID,
+    name: "CSK",
+    icon: Trophy,
+    color: "#1d4ed8",
+    desc: "Chennai Super Kings · fan questions after the IPL 2027 auction",
+    roles: [
+      {
+        id: CSK_AUCTION_ROLE_ID,
+        name: "Marketing and Digital",
+        icon: Radio,
+        sub: "Morning brief · follow a question · player by player · CSK and the others · who does what",
+        defaultLens: "ops",
+        primaryTile: 0,
+      },
     ],
   },
   {

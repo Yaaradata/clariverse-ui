@@ -1,0 +1,2551 @@
+{
+ "state": "loaded",
+ "facts": {
+  "asOf": "22 Dec 2026",
+  "sources": {
+   "ipl": {
+    "label": "IPL, 2027 auction: team purses",
+    "kind": "official",
+    "url": "https://www.iplt20.com/auction/2027",
+    "published": null,
+    "updated": null,
+    "observed": null
+   },
+   "outlook": {
+    "label": "Outlook India, 16 Dec 2026, quoting CSK's post",
+    "kind": "reported",
+    "url": "https://www.outlookindia.com/sports/cricket/liam-livingstone-ipl-retirement-pakistan-super-league-move-csk-2027-auction-purse",
+    "published": "16 Dec 2026",
+    "updated": null,
+    "observed": null
+   },
+   "squad": {
+    "label": "Outlook India, 16 Dec 2026: CSK buys and prices",
+    "kind": "reported",
+    "url": "https://www.outlookindia.com/sports/cricket/csk-full-squad-ipl-2027-auction-complete-players-list-price-chennai-super-kings-nitish-rana-avesh-khan-tushar-deshpande",
+    "published": "16 Dec 2026",
+    "updated": null,
+    "observed": null
+   },
+   "md": {
+    "label": "Indian Opinion, 18 Dec 2026, reporting The Hindu's interview",
+    "kind": "reported",
+    "url": "https://indianopinion.org/csk-says-auction-recruits-filled-gaps-despite-retaining-purse",
+    "published": "18 Dec 2026",
+    "updated": null,
+    "observed": null
+   },
+   "ashwin": {
+    "label": "Sportskeeda, 17 Dec 2026, 15:20 IST: Ashwin on CSK's auction",
+    "kind": "reported",
+    "url": "https://hindi3.sportskeeda.com/cricket/news-i-know-left-behind-r-ashwin-questions-csk-s-strategy-ipl-2027-auction",
+    "published": "17 Dec 2026",
+    "updated": null,
+    "observed": null
+   },
+   "jakharclip": {
+    "label": "Inshorts, 17 Dec 2026: CSK's Jakhar video",
+    "kind": "reported",
+    "url": "https://inshorts.com/en/news/samant-watches-his-ipl-auction-bidding-with-h-yana-teammates--csk-share-video-1797519394623",
+    "published": "17 Dec 2026",
+    "updated": null,
+    "observed": null
+   },
+   "zaheer": {
+    "label": "CSK on YouTube, 16 Dec 2026: auction review with Zaheer Khan",
+    "kind": "official",
+    "url": "https://www.youtube.com/watch?v=mlOgCr92SCc",
+    "published": "16 Dec 2026",
+    "updated": null,
+    "observed": null
+   },
+   "ht": {
+    "label": "Hindustan Times, 17 Dec 2026: Zaheer Khan on Prashant Veer",
+    "kind": "reported",
+    "url": "https://www.hindustantimes.com/cricket/ipl-auction-getting-prashant-veer-back-was-about-showing-faith-says-zaheer-khan-101797471833419.html",
+    "published": "17 Dec 2026",
+    "updated": null,
+    "observed": null
+   },
+   "khelnow": {
+    "label": "Khel Now, 16 Dec 2026: updated purses and withdrawals",
+    "kind": "reported",
+    "url": "https://khelnow.com/cricket/ipl-2027-auction-updated-purse-slots-all-teams-202612",
+    "published": "16 Dec 2026",
+    "updated": null,
+    "observed": null
+   },
+   "squads": {
+    "label": "Khel Now: Vijay Hazare Trophy squads",
+    "kind": "reported",
+    "url": "https://khelnow.com/cricket/vijay-hazare-trophy-2026-27-all-details-202612",
+    "published": null,
+    "updated": null,
+    "observed": null
+   },
+   "gulf": {
+    "label": "Gulf News: Pathirana to Mumbai Indians",
+    "kind": "reported",
+    "url": "https://gulfnews.com/sport/cricket/ipl-mini-auction-turns-historic-as-matheesha-pathirana-gets-rs-280-million-deal-from-mumbai-indians-1.500786275",
+    "published": null,
+    "updated": null,
+    "observed": null
+   },
+   "rcb": {
+    "label": "Royal Challengers: Mo Bobat on the signings",
+    "kind": "official",
+    "url": "https://www.royalchallengers.com/rcb-cricket-news/news/were-pretty-happy-with-our-squad-mo-bobat-on-rcbs-ipl-2027-auction-signings?amp=",
+    "published": null,
+    "updated": null,
+    "observed": null
+   },
+   "sc65": {
+    "label": "Sports Tak scorecard: Gujarat v Haryana, 21 Dec 2026",
+    "kind": "scorecard",
+    "url": "https://thesportstak.com/cricket/match/guj-vs-har-match-65-vijay-hazare-trophy-21-december-2026-272901/live",
+    "published": null,
+    "updated": null,
+    "observed": null
+   },
+   "schar": {
+    "label": "ESPN scorecard: Jammu and Kashmir v Haryana, 19 Dec 2026",
+    "kind": "scorecard",
+    "url": "https://www.espn.com/cricket/series/8890/scorecard/1546843/jammu-&-kashmir-vs-haryana-elite-group-b-vijay-hazare-trophy-2026-27",
+    "published": null,
+    "updated": null,
+    "observed": null
+   },
+   "scmp": {
+    "label": "ESPN scorecard: Madhya Pradesh v Vidarbha, 16 Dec 2026",
+    "kind": "scorecard",
+    "url": "https://www.espn.com/cricket/series/8890/scorecard/1546821/madhya-pradesh-vs-vidarbha-elite-group-a-vijay-hazare-trophy-2026-27",
+    "published": null,
+    "updated": null,
+    "observed": null
+   },
+   "scmum1": {
+    "label": "ESPN scorecard: Jammu and Kashmir v Mumbai, 16 Dec 2026",
+    "kind": "scorecard",
+    "url": "https://www.espn.com/cricket/series/8890/scorecard/1546823/jammu-&-kashmir-vs-mumbai-elite-group-b-vijay-hazare-trophy-2026-27",
+    "published": null,
+    "updated": null,
+    "observed": null
+   },
+   "scmum2": {
+    "label": "ESPN scorecard: Mumbai v Jharkhand, 19 Dec 2026",
+    "kind": "scorecard",
+    "url": "https://www.espn.com/cricket/series/8890/scorecard/1546845/mumbai-vs-jharkhand-elite-group-b-vijay-hazare-trophy-2026-27",
+    "published": null,
+    "updated": null,
+    "observed": null
+   },
+   "ashwinta": {
+    "label": "myKhel Tamil, 17 Dec 2026, 20:45 IST: the same remarks",
+    "kind": "reported",
+    "url": "https://tamil.mykhel.com/cricket/r-ashwin-takes-on-csk-strategy-in-the-ipl-auction-2027-128925.html",
+    "published": "17 Dec 2026",
+    "updated": null,
+    "observed": null
+   },
+   "ashwin21": {
+    "label": "NDTV Sports via Kiosk, 21 Dec 2026: the same remarks again",
+    "kind": "reported",
+    "url": "https://kiosknews.app/article/7687033bf12c7bc8",
+    "published": "21 Dec 2026",
+    "updated": null,
+    "observed": null
+   },
+   "srikkanth": {
+    "label": "Sportskeeda, 17 Dec 2026: Srikkanth on CSK's buys",
+    "kind": "reported",
+    "url": "https://www.sportskeeda.com/cricket/news-just-luck-factor-k-srikkanth-s-huge-claim-csk-s-3-20-crore-signing-ipl-2027-auction",
+    "published": "17 Dec 2026",
+    "updated": null,
+    "observed": null
+   },
+   "badrinath": {
+    "label": "Sportskeeda, 18 Dec 2026: Badrinath on CSK's strategy",
+    "kind": "reported",
+    "url": "https://www.sportskeeda.com/cricket/news-why-didn-t-go-him-former-csk-star-slams-strategy-ipl-2027-auction",
+    "published": "18 Dec 2026",
+    "updated": null,
+    "observed": null
+   },
+   "csk21": {
+    "label": "CSK on X, 21 Dec 2026, seen through a public mirror",
+    "kind": "reported",
+    "url": "https://teapawt.net/ChennaiIPL/status/2135035195074261404",
+    "published": "21 Dec 2026",
+    "updated": null,
+    "observed": null
+   },
+   "toi": {
+    "label": "Times of India: Jakhar and coach Narinder Gulia",
+    "kind": "reported",
+    "url": "https://timesofindia.indiatimes.com/sports/cricket/news/at-6-ft-4-samant-jakhars-straight-hits-land-a-csk-deal/articleshow/136868186.cms",
+    "published": null,
+    "updated": null,
+    "observed": null
+   },
+   "rr": {
+    "label": "Rajasthan Royals, 16 Dec 2026: auction buys",
+    "kind": "official",
+    "url": "https://www.rajasthanroyals.com/latest-news/ipl-2027-auction-rajasthan-royals-buys-squad-full-players-list",
+    "published": "16 Dec 2026",
+    "updated": null,
+    "observed": null
+   },
+   "rrcontest": {
+    "label": "Rajasthan Royals: who should RR pick",
+    "kind": "official",
+    "url": "https://www.rajasthanroyals.com/contests/who-should-rr-pick-ipl-auction-2027",
+    "published": null,
+    "updated": null,
+    "observed": null
+   },
+   "zaheerpre": {
+    "label": "CSK on YouTube: auction preview",
+    "kind": "official",
+    "url": "https://www.youtube.com/watch?v=BGrBQIl4ecI",
+    "published": null,
+    "updated": null,
+    "observed": null
+   },
+   "zaheerpace": {
+    "label": "YouTube: Zaheer Khan on the new pace recruits",
+    "kind": "reported",
+    "url": "https://www.youtube.com/watch?v=cJRR-wFMO1M",
+    "published": null,
+    "updated": null,
+    "observed": null
+   },
+   "ashwinpre": {
+    "label": "Times of India: Ashwin names a player for CSK to target",
+    "kind": "reported",
+    "url": "https://timesofindia.indiatimes.com/sports/cricket/news/ben-stokes-is-a-worse-gamble-ashwin-names-the-player-csk-must-target-at-ipl-2027-auction/articleshow/136310676.cms",
+    "published": null,
+    "updated": null,
+    "observed": null
+   },
+   "sstamil": {
+    "label": "Star Sports Tamil on YouTube: auction discussion",
+    "kind": "reported",
+    "url": "https://www.youtube.com/watch?v=NUC4PxrHi_c",
+    "published": null,
+    "updated": null,
+    "observed": null
+   },
+   "trade": {
+    "label": "Outlook India, Nov 2026: the four-player trade with Hyderabad",
+    "kind": "reported",
+    "url": "https://www.outlookindia.com/sports/cricket/ipl-2027-csk-srh-trade-liam-livingstone-jack-edwards-khaleel-ahmed-nathan-ellis-four-player-deal",
+    "published": null,
+    "updated": null,
+    "observed": null
+   },
+   "dhoni": {
+    "label": "The Week, 17 Nov 2026: Dhoni retires and becomes mentor",
+    "kind": "reported",
+    "url": "https://www.theweek.in/news/sports/2026/11/17/dhoni-retires-ahead-of-ipl-2027-retention-deadline-to-mentor-csk.amp.html",
+    "published": "17 Nov 2026",
+    "updated": null,
+    "observed": null
+   },
+   "smithtest": {
+    "label": "Sunday Guardian, 21 Dec 2026: New Zealand beat Australia in Adelaide",
+    "kind": "reported",
+    "url": "https://sundayguardianlive.com/sports/cricket-aus-vs-nz-2nd-test-nathan-smith-matthew-fisher-star-as-new-zealand-national-cricket-team-beat-australia-national-cricket-team-77-runs-adelaide-after-15-years-aus-vs-nz-test-full-scorecard-339184/",
+    "published": "21 Dec 2026",
+    "updated": null,
+    "observed": null
+   },
+   "crex": {
+    "label": "Crex, 21 Dec 2026: Vijay Hazare Trophy, day 4",
+    "kind": "reported",
+    "url": "https://crex.com/cricket-news/vht-2026-27-day-4-yashasvi-jaiswal-slams-century-ruturaj-gaikwad-flops-6b292654013c1be656a712ab",
+    "published": "21 Dec 2026",
+    "updated": null,
+    "observed": null
+   },
+   "samson": {
+    "label": "Rajasthan Royals: the trade that took Samson to CSK",
+    "kind": "official",
+    "url": "https://www.rajasthanroyals.com/ipl-2026-trade-rr-ravindra-jadeja-sam-curran-sanju-samson-csk",
+    "published": null,
+    "updated": null,
+    "observed": null
+   },
+   "rrvideo": {
+    "label": "Star Sports on YouTube: Rajasthan's new pace attack",
+    "kind": "reported",
+    "url": "https://www.youtube.com/watch?v=-T_l6vQSk-4",
+    "published": null,
+    "updated": null,
+    "observed": null
+   },
+   "deshpande": {
+    "label": "New Kerala, Dec 2026: Deshpande on coming back to CSK",
+    "kind": "reported",
+    "url": "https://www.newkerala.com/news/a/ipl-2027-auction-feels-very-special-back-csk-110.htm",
+    "published": null,
+    "updated": null,
+    "observed": null
+   }
+  },
+  "purse": {
+   "start": 28.05,
+   "returned": 6.0,
+   "entered": 34.05,
+   "spent": 14.7,
+   "left": 19.35,
+   "overseas": 6,
+   "overseasMax": 8,
+   "squad": 25,
+   "src": [
+    "ipl",
+    "outlook",
+    "squad"
+   ]
+  },
+  "stages": [
+   {
+    "id": "pre",
+    "label": "Before the auction",
+    "dates": "1 to 15 Dec"
+   },
+   {
+    "id": "auction_day",
+    "label": "Auction day",
+    "dates": "16 Dec"
+   },
+   {
+    "id": "reaction",
+    "label": "CSK's answer",
+    "dates": "17 to 18 Dec"
+   },
+   {
+    "id": "latest",
+    "label": "Since then",
+    "dates": "19 Dec onwards"
+   }
+  ],
+  "players": [
+   {
+    "id": "jakhar",
+    "name": "Samant Jakhar",
+    "group": "buy",
+    "price": 5.2,
+    "team": "Haryana",
+    "form": [
+     {
+      "date": "21 Dec 2026",
+      "vs": "Gujarat",
+      "figure": "29* off 13",
+      "note": "Two fours, three sixes",
+      "src": "sc65",
+      "also": "1/40 with the ball, to check"
+     }
+    ],
+    "next": "Skills piece. Leave selection to the coaches",
+    "question": "Is the question how he finishes, or whether he plays?",
+    "signal": "jakhar"
+   },
+   {
+    "id": "avesh",
+    "name": "Avesh Khan",
+    "group": "buy",
+    "price": 3.2,
+    "team": "Madhya Pradesh",
+    "form": [
+     {
+      "date": "16 Dec 2026",
+      "vs": "Vidarbha",
+      "figure": "3/52",
+      "note": "10 overs",
+      "src": "scmp"
+     }
+    ],
+    "next": "Reuse the head coach's answer, or ask one new question",
+    "question": "Which phase do fans expect him to cover?"
+   },
+   {
+    "id": "deshpande",
+    "name": "Tushar Deshpande",
+    "group": "buy",
+    "price": 3.2,
+    "team": "Mumbai",
+    "form": [
+     {
+      "date": "16 Dec 2026",
+      "vs": "Jammu and Kashmir",
+      "figure": "0/32",
+      "note": "6 overs",
+      "src": "scmum1"
+     }
+    ],
+    "next": "Welcome him back, linked to a current skill",
+    "question": "Do fans recall the past, or ask about his role now?",
+    "signal": "homecoming"
+   },
+   {
+    "id": "smith",
+    "name": "Nathan Smith",
+    "group": "buy",
+    "price": 2.0,
+    "team": "New Zealand",
+    "form": [
+     {
+      "date": "21 Dec 2026",
+      "vs": "Australia",
+      "figure": "5/45",
+      "note": "Second Test, player of the match",
+      "src": "smithtest"
+     }
+    ],
+    "next": "Introduce him in his own words",
+    "question": "Do fans know which skill he adds?"
+   },
+   {
+    "id": "rana",
+    "name": "Nitish Rana",
+    "group": "buy",
+    "price": 0.5,
+    "team": null,
+    "form": [],
+    "next": "Ask the role question only if it keeps coming",
+    "question": "Is it about a left-hander, or a certain role?"
+   },
+   {
+    "id": "veer",
+    "name": "Prashant Veer",
+    "group": "buy",
+    "price": 0.3,
+    "team": "Uttar Pradesh",
+    "form": [
+     {
+      "date": "21 Dec 2026",
+      "vs": "",
+      "figure": "A fifty",
+      "note": "",
+      "src": "csk21"
+     }
+    ],
+    "next": "Offer a voluntary cricket story. No price jokes",
+    "question": "What do fans say beyond the price?",
+    "signal": "veer"
+   },
+   {
+    "id": "kamra",
+    "name": "Daksh Kamra",
+    "group": "buy",
+    "price": 0.3,
+    "team": null,
+    "form": [],
+    "next": "A short, checked introduction if fans ask",
+    "question": "What do fans want to know about him?"
+   },
+   {
+    "id": "kamboj",
+    "name": "Anshul Kamboj",
+    "group": "retained",
+    "price": null,
+    "team": "Haryana",
+    "form": [
+     {
+      "date": "21 Dec 2026",
+      "vs": "Gujarat",
+      "figure": "3/30",
+      "note": "Player of the match",
+      "src": "sc65"
+     },
+     {
+      "date": "19 Dec 2026",
+      "vs": "Jammu and Kashmir",
+      "figure": "3/56",
+      "note": "10 overs",
+      "src": "schar"
+     }
+    ],
+    "next": "Recut existing footage",
+    "question": "Do fans want a closer look at his wickets?",
+    "signal": "kamboj"
+   },
+   {
+    "id": "sarfaraz",
+    "name": "Sarfaraz Khan",
+    "group": "retained",
+    "price": null,
+    "team": "Mumbai, captain",
+    "form": [
+     {
+      "date": "19 Dec 2026",
+      "vs": "Jharkhand",
+      "figure": "91* off 61",
+      "note": "Eight fours",
+      "src": "scmum2"
+     }
+    ],
+    "next": "Watch for middle-order questions",
+    "question": "Do fans see him in the middle order?"
+   },
+   {
+    "id": "ruturaj",
+    "name": "Ruturaj Gaikwad",
+    "group": "retained",
+    "price": null,
+    "team": "Maharashtra",
+    "form": [
+     {
+      "date": "21 Dec 2026",
+      "vs": "Himachal Pradesh",
+      "figure": "Out first ball",
+      "note": "",
+      "src": "crex"
+     }
+    ],
+    "question": "Is one innings being read as a trend?",
+    "next": "Watch only. One innings is not a trend"
+   }
+  ],
+  "teams": [
+   {
+    "id": "csk",
+    "name": "CSK",
+    "left": 19.35,
+    "overseas": 6,
+    "lost": {
+     "player": "Liam Livingstone",
+     "returned": 6.0,
+     "src": "outlook"
+    }
+   },
+   {
+    "id": "lsg",
+    "name": "Lucknow",
+    "left": 16.8,
+    "overseas": 6,
+    "lost": {
+     "player": "Mitchell Marsh",
+     "returned": 3.4,
+     "src": "khelnow"
+    }
+   },
+   {
+    "id": "pbks",
+    "name": "Punjab",
+    "left": 11.95,
+    "overseas": 8,
+    "lost": {
+     "player": "Marco Jansen",
+     "returned": 7.0,
+     "src": "khelnow"
+    }
+   },
+   {
+    "id": "kkr",
+    "name": "Kolkata",
+    "left": 10.25,
+    "overseas": 8,
+    "lost": null
+   },
+   {
+    "id": "rcb",
+    "name": "Bengaluru",
+    "left": 9.65,
+    "overseas": 8,
+    "lost": null
+   },
+   {
+    "id": "rr",
+    "name": "Rajasthan",
+    "left": 1.35,
+    "overseas": 8,
+    "lost": null
+   },
+   {
+    "id": "mi",
+    "name": "Mumbai",
+    "left": 0.15,
+    "overseas": 7,
+    "lost": null
+   }
+  ],
+  "contrasts": [
+   {
+    "team": "Rajasthan",
+    "fact": "Asked fans to pick up to three players and say why",
+    "ask": "CSK could ask fans for one match situation and put one question to a new player",
+    "src": "rrcontest"
+   },
+   {
+    "team": "Bengaluru",
+    "fact": "Published its own explanation of its signings",
+    "ask": "A format CSK could adapt for roles",
+    "src": "rcb"
+   },
+   {
+    "team": "Mumbai",
+    "fact": "₹28 crore on one bowler, Matheesha Pathirana",
+    "ask": "Next to read: does spending big end the questions?",
+    "src": "gulf"
+   }
+  ],
+  "voices": [
+   {
+    "id": "md",
+    "who": "K.S. Viswanathan",
+    "role": "CSK managing director",
+    "group": "CSK",
+    "date": "18 Dec 2026",
+    "said": "The gaps were filled, the pace buys cost less than planned, and no trades were planned at that time",
+    "src": "md",
+    "seen": "Second-hand report of an interview",
+    "signals": [
+     "purse-again",
+     "missing-role"
+    ],
+    "claim": "opinion",
+    "target": "picks"
+   },
+   {
+    "id": "zaheer",
+    "who": "Zaheer Khan",
+    "role": "CSK head coach",
+    "group": "CSK",
+    "date": "17 Dec 2026",
+    "said": "Bringing Veer back was about showing faith in him",
+    "src": "ht",
+    "seen": "Reported interview",
+    "signals": [
+     "veer"
+    ],
+    "claim": "opinion",
+    "target": "role"
+   },
+   {
+    "id": "zaheerpace",
+    "who": "Zaheer Khan",
+    "role": "CSK head coach",
+    "group": "CSK",
+    "date": "16 Dec 2026",
+    "said": "Explains the auction strategy and the new pace bowlers",
+    "src": "zaheerpace",
+    "seen": "Title only. Listen before quoting",
+    "signals": [
+     "homecoming"
+    ],
+    "claim": "opinion",
+    "target": "role"
+   },
+   {
+    "id": "ashwinprice",
+    "who": "R Ashwin",
+    "role": "Former CSK player, on his channel",
+    "group": "Cricket voice",
+    "date": "17 Dec 2026",
+    "said": "Praised the start and the low prices for Avesh and Deshpande",
+    "src": "ashwin",
+    "seen": "One video, carried by three outlets. Recording time not known",
+    "signals": [
+     "homecoming"
+    ],
+    "claim": "opinion",
+    "target": "price"
+   },
+   {
+    "id": "ashwin",
+    "who": "R Ashwin",
+    "role": "Former CSK player, on his channel",
+    "group": "Cricket voice",
+    "date": "17 Dec 2026",
+    "said": "Questioned the last few picks",
+    "src": "ashwin",
+    "seen": "One video, carried by three outlets. Recording time not known",
+    "signals": [
+     "purse-again",
+     "missing-role"
+    ],
+    "claim": "opinion",
+    "target": "picks"
+   },
+   {
+    "id": "srikkanth",
+    "who": "K. Srikkanth",
+    "role": "Former India captain, on his channel",
+    "group": "Cricket voice",
+    "date": "17 Dec 2026",
+    "said": "Liked the Veer buy, was not convinced by the pace buys, and asked about Hetmyer",
+    "src": "srikkanth",
+    "seen": "Press report of his video",
+    "signals": [
+     "homecoming",
+     "veer"
+    ],
+    "claim": "opinion",
+    "target": "picks"
+   },
+   {
+    "id": "badrinath",
+    "who": "S. Badrinath",
+    "role": "Former CSK batter",
+    "group": "Cricket voice",
+    "date": "18 Dec 2026",
+    "said": "Asked why CSK did not go for Boult or Hetmyer with money left",
+    "src": "badrinath",
+    "seen": "Press report",
+    "signals": [
+     "missing-role",
+     "purse-again"
+    ],
+    "claim": "question",
+    "target": "picks"
+   },
+   {
+    "id": "gulia",
+    "who": "Narinder Gulia",
+    "role": "Jakhar's own coach",
+    "group": "Player or coach",
+    "date": "Dec 2026",
+    "said": "Coached him to hit straight and moved him down the order",
+    "src": "toi",
+    "seen": "One coach, carried by two outlets. Article to be opened",
+    "signals": [
+     "jakhar"
+    ],
+    "claim": "fact",
+    "target": "role"
+   },
+   {
+    "id": "jakhar",
+    "who": "Samant Jakhar",
+    "role": "The player",
+    "group": "Player or coach",
+    "date": "Dec 2026",
+    "said": "Described watching the bidding with his team-mates",
+    "src": "toi",
+    "seen": "From the brief. Article to be opened",
+    "signals": [
+     "jakhar"
+    ],
+    "claim": "fact",
+    "target": "auction"
+   }
+  ],
+  "events": [
+   {
+    "stage": "pre",
+    "date": "Early Nov 2026",
+    "lens": "cricket",
+    "text": "Livingstone and Jack Edwards join. Khaleel Ahmed and Nathan Ellis go to Hyderabad",
+    "src": "trade",
+    "claim": "fact",
+    "id": "pre-1",
+    "observed": null,
+    "updated": null
+   },
+   {
+    "stage": "pre",
+    "date": "Reported 17 Nov",
+    "lens": "cricket",
+    "text": "MS Dhoni retires as a player and becomes mentor",
+    "src": "dhoni",
+    "claim": "fact",
+    "id": "pre-2",
+    "observed": null,
+    "updated": null
+   },
+   {
+    "stage": "pre",
+    "date": "Before 16 Dec",
+    "lens": "csk",
+    "text": "CSK publishes its auction preview",
+    "src": "zaheerpre",
+    "claim": "fact",
+    "id": "pre-3",
+    "observed": null,
+    "updated": null
+   },
+   {
+    "stage": "pre",
+    "date": "Date to check",
+    "lens": "voice",
+    "text": "Ashwin names a player for CSK to target",
+    "src": "ashwinpre",
+    "claim": "opinion",
+    "id": "pre-4",
+    "observed": null,
+    "updated": null
+   },
+   {
+    "stage": "auction_day",
+    "date": "16 Dec, morning",
+    "lens": "cricket",
+    "text": "Livingstone leaves the IPL. The purse rises to ₹34.05 crore",
+    "src": "outlook",
+    "claim": "fact",
+    "id": "auction_day-5",
+    "observed": null,
+    "updated": null
+   },
+   {
+    "stage": "auction_day",
+    "date": "16 Dec",
+    "lens": "cricket",
+    "text": "CSK buys seven players for ₹14.7 crore",
+    "src": "squad",
+    "claim": "fact",
+    "id": "auction_day-6",
+    "observed": null,
+    "updated": null
+   },
+   {
+    "stage": "auction_day",
+    "date": "16 Dec",
+    "lens": "csk",
+    "text": "CSK publishes its auction review with the head coach",
+    "src": "zaheer",
+    "claim": "fact",
+    "id": "auction_day-7",
+    "observed": null,
+    "updated": null
+   },
+   {
+    "stage": "reaction",
+    "date": "17 Dec",
+    "lens": "csk",
+    "text": "CSK posts Jakhar watching his own bidding",
+    "src": "jakharclip",
+    "claim": "fact",
+    "id": "reaction-8",
+    "observed": null,
+    "updated": null
+   },
+   {
+    "stage": "reaction",
+    "date": "Reported 17 Dec",
+    "lens": "voice",
+    "text": "Ashwin's and Srikkanth's views are reported",
+    "src": "ashwin",
+    "claim": "opinion",
+    "id": "reaction-9",
+    "observed": null,
+    "updated": null
+   },
+   {
+    "stage": "reaction",
+    "date": "Reported 18 Dec",
+    "lens": "voice",
+    "text": "Badrinath's question about Boult and Hetmyer is reported",
+    "src": "badrinath",
+    "claim": "question",
+    "id": "reaction-10",
+    "observed": null,
+    "updated": null
+   },
+   {
+    "stage": "reaction",
+    "date": "Reported 18 Dec",
+    "lens": "csk",
+    "text": "The managing director explains the purse",
+    "src": "md",
+    "claim": "fact",
+    "id": "reaction-11",
+    "observed": null,
+    "updated": null
+   },
+   {
+    "stage": "reaction",
+    "date": "Date to check",
+    "lens": "voice",
+    "text": "Jakhar and his coach talk to the press",
+    "src": "toi",
+    "claim": "fact",
+    "id": "reaction-12",
+    "observed": null,
+    "updated": null
+   },
+   {
+    "stage": "reaction",
+    "date": "Date to check",
+    "lens": "voice",
+    "text": "Star Sports Tamil discusses the auction",
+    "src": "sstamil",
+    "claim": "opinion",
+    "id": "reaction-13",
+    "observed": null,
+    "updated": null
+   },
+   {
+    "stage": "latest",
+    "date": "19 Dec",
+    "lens": "cricket",
+    "text": "Sarfaraz 91* off 61. Kamboj 3/56",
+    "src": "scmum2",
+    "claim": "fact",
+    "id": "latest-14",
+    "observed": null,
+    "updated": null
+   },
+   {
+    "stage": "latest",
+    "date": "21 Dec",
+    "lens": "cricket",
+    "text": "Jakhar 29* off 13 and Kamboj 3/30 in one match",
+    "src": "sc65",
+    "claim": "fact",
+    "id": "latest-15",
+    "observed": null,
+    "updated": null
+   },
+   {
+    "stage": "latest",
+    "date": "21 Dec",
+    "lens": "csk",
+    "text": "CSK posts about its players' domestic form",
+    "src": "csk21",
+    "claim": "fact",
+    "id": "latest-16",
+    "observed": null,
+    "updated": null
+   },
+   {
+    "stage": "latest",
+    "date": "Reported 21 Dec",
+    "lens": "voice",
+    "text": "Ashwin's earlier remarks are reported again",
+    "src": "ashwin21",
+    "claim": "opinion",
+    "id": "latest-17",
+    "observed": null,
+    "updated": null
+   }
+  ],
+  "overs": {
+   "question": "Who bowls the difficult overs?",
+   "sides": [
+    {
+     "team": "csk",
+     "buys": "Avesh Khan ₹3.2 crore, Tushar Deshpande ₹3.2 crore",
+     "club": "The head coach explains the new pace bowlers on video",
+     "src": "zaheerpace",
+     "reaction": "Ashwin liked the prices. Srikkanth was not convinced",
+     "spent": 6.4,
+     "on": "two pace bowlers"
+    },
+    {
+     "team": "rr",
+     "buys": "Nahid Rana ₹15 crore, from a ₹27.05 crore purse. Mohammed Shami by trade",
+     "club": "Lists its buys and prices. A broadcaster's video on the pace attack is still to be heard",
+     "src": "rr",
+     "reaction": "No independent view checked yet",
+     "spent": 15,
+     "on": "Nahid Rana"
+    }
+   ],
+   "decision": "Make one explainer by phase, without giving away plans",
+   "moves": "Samson came to CSK from Rajasthan in 2025. Deshpande played there for two seasons before coming back"
+  },
+  "match": {
+   "date": "21 Dec 2026",
+   "vs": "Gujarat",
+   "by": [
+    "kamboj",
+    "jakhar"
+   ],
+   "title": "Two CSK players helped win the same match",
+   "text": "Haryana beat Gujarat on 21 Dec. CSK has already posted about it, so the next piece needs a new angle."
+  }
+ },
+ "signals": [
+  {
+   "id": "missing-role",
+   "main": true,
+   "kind": "explain",
+   "owner": "Digital",
+   "approval": "Head coach clears the cricket detail",
+   "action": "Make",
+   "deadline": "24 Dec 2026",
+   "question": "Who does Livingstone's job?",
+   "changed": "He left hours before the auction. No overseas replacement was bought.",
+   "onlyUs": "No. Lucknow also left two overseas places open",
+   "call": "Have the head coach explain how the job is shared, by phase of play",
+   "guard": "No playing eleven, no selection debate",
+   "test": {
+    "type": "role_share",
+    "min": 0.2,
+    "say": "Fans ask about the role, and not only the money"
+   },
+   "dropIf": "Fans rarely mention the role, a finisher or overseas places",
+   "track": {
+    "pre": "Livingstone is in the CSK squad after a trade",
+    "auction_day": "Livingstone leaves the IPL. ₹6 crore returns to the purse",
+    "reaction": "The managing director says the gaps were filled",
+    "latest": "Former players' questions are still being repeated"
+   },
+   "published": [
+    {
+     "date": "16 Dec 2026",
+     "what": "Auction review video with the head coach",
+     "src": "zaheer",
+     "gap": "To check: does it cover the role?"
+    },
+    {
+     "date": "18 Dec 2026",
+     "what": "Managing director on the purse and trades",
+     "src": "md",
+     "gap": "Covers the money. Next: who does which job"
+    }
+   ],
+   "type": "Missing fact",
+   "answered": "Partly answered",
+   "open": "How the job is shared between the players CSK now has",
+   "against": "The head coach may already have answered it in his review video",
+   "stands": "No answer by phase of play has been found in public yet",
+   "ask": [
+    "Question for the head coach",
+    "Who covers the powerplay, the middle overs and the last overs now?"
+   ],
+   "again": "CSK's review video has been checked line by line",
+   "lens": "Reaction",
+   "format": "Short video with the head coach, Tamil first",
+   "src": [
+    "trade",
+    "outlook",
+    "md",
+    "badrinath",
+    "ashwin21"
+   ],
+   "caveat": "Role and money are counted apart. Purse talk is not always about Livingstone",
+   "expires": "26 Dec 2026",
+   "confirmed": true
+  },
+  {
+   "id": "jakhar",
+   "main": true,
+   "kind": "make",
+   "owner": "Digital",
+   "approval": "Player agrees first. Clip rights checked",
+   "action": "Make",
+   "deadline": "24 Dec 2026",
+   "question": "What does Samant Jakhar bring?",
+   "changed": "29 not out off 13 balls on 21 Dec. There is now cricket to show.",
+   "onlyUs": "Yes. He is CSK's top buy",
+   "call": "Make a skills piece, Tamil first, with a longer cut on the app",
+   "guard": "Do not ask if he should replace a team-mate",
+   "test": {
+    "type": "beyond_price",
+    "min": 0.5,
+    "say": "Most Jakhar posts are about more than his price"
+   },
+   "dropIf": "The talk is only about ₹5.2 crore, or CSK has already covered it",
+   "track": {
+    "pre": "Not yet a CSK player",
+    "auction_day": "CSK buys Jakhar for ₹5.2 crore",
+    "reaction": "CSK posts him watching his own bidding on the team bus",
+    "latest": "29* off 13 for Haryana against Gujarat"
+   },
+   "published": [
+    {
+     "date": "17 Dec 2026",
+     "what": "Jakhar watches his bidding on the Haryana team bus",
+     "src": "jakharclip",
+     "gap": "A warm welcome. Next: his skills"
+    },
+    {
+     "date": "21 Dec 2026",
+     "what": "Post on Haryana's CSK players",
+     "src": "csk21",
+     "gap": "Shares the result. Next: how he does it"
+    }
+   ],
+   "type": "Curiosity",
+   "answered": "Still open",
+   "open": "How he decides when to hit, in his own words",
+   "against": "Haryana were 131/3, chasing 175. They needed 44 from 205 balls, so there was little pressure",
+   "stands": "The piece is about his skill, not proof of a finisher",
+   "ask": [
+    "Question for Jakhar",
+    "Your coach told you to hit straight. Which ball makes you go for it, and what changes if you need 12 off six?"
+   ],
+   "again": "His next match, or CSK posts this answer",
+   "lens": "New opening",
+   "format": "Short Tamil-hosted piece at the nets, English captions. Fans send in a match situation",
+   "src": [
+    "sc65",
+    "squad",
+    "csk21",
+    "toi"
+   ],
+   "caveat": "His 21 Dec match may explain the rise that day",
+   "expires": "26 Dec 2026",
+   "confirmed": null
+  },
+  {
+   "id": "purse-again",
+   "main": true,
+   "kind": "hold",
+   "owner": "Marketing",
+   "approval": "Managing director, only if a statement is needed",
+   "action": "Hold",
+   "deadline": "24 Dec 2026",
+   "question": "Why is ₹19.35 crore unspent?",
+   "changed": "Ashwin's 17 Dec remarks were reported again on 21 Dec.",
+   "onlyUs": "No. Lucknow kept ₹16.8 crore",
+   "call": "Leave it alone. The managing director has already answered",
+   "guard": "Reuse that answer only if a false trade claim spreads",
+   "test": {
+    "type": "rise",
+    "min": 1.25,
+    "say": "Purse talk rose again on 20 and 21 Dec",
+    "no": "No new rise, so hold"
+   },
+   "dropIf": "There is no rise after 20 and 21 Dec",
+   "track": {
+    "pre": "CSK plans for ₹28.05 crore",
+    "auction_day": "Seven players bought for ₹14.7 crore",
+    "reaction": "Ashwin's view is reported on 17 Dec. CSK's answer on 18 Dec",
+    "latest": "The same remarks are reported again on 21 Dec"
+   },
+   "published": [
+    {
+     "date": "18 Dec 2026",
+     "what": "Managing director on the purse and trades",
+     "src": "md",
+     "gap": "Answers the question directly"
+    }
+   ],
+   "type": "Disagreement",
+   "answered": "Answered",
+   "open": "Nothing new. The 21 Dec report repeats 17 Dec remarks",
+   "against": "Two former players have asked about it in public",
+   "stands": "Both reports came before or on the day of CSK's answer",
+   "ask": null,
+   "again": "A false trade claim starts to spread",
+   "lens": "Communication",
+   "src": [
+    "ipl",
+    "md",
+    "ashwin",
+    "ashwinta",
+    "ashwin21"
+   ],
+   "reply": [
+    "Does the managing director need to speak again?",
+    "No. He has answered, and no new question has come up"
+   ],
+   "caveat": "A repeat in the press is not a new question from fans",
+   "recur": "Recurrence unverified",
+   "expires": "26 Dec 2026",
+   "confirmed": null
+  },
+  {
+   "id": "veer",
+   "main": false,
+   "kind": "hold",
+   "owner": "Digital",
+   "approval": "Player and player liaison",
+   "action": "Skip",
+   "deadline": "24 Dec 2026",
+   "question": "What is next for Prashant Veer?",
+   "changed": "Back at CSK. CSK's 21 Dec post mentions a fifty.",
+   "onlyUs": "Yes. Player care comes first",
+   "call": "Skip price content. Offer a voluntary cricket story",
+   "guard": "Keep partners away from this one",
+   "test": {
+    "type": "beyond_price",
+    "min": 0.5,
+    "say": "Most Veer posts are about more than his price",
+    "no": "Little on his cricket yet, so skip"
+   },
+   "dropIf": "Fans say little about his cricket",
+   "track": {
+    "pre": "Released by CSK",
+    "auction_day": "CSK brings him back",
+    "reaction": "The head coach says it shows faith in him",
+    "latest": "CSK's own post mentions a fifty. Match to be checked"
+   },
+   "published": [
+    {
+     "date": "17 Dec 2026",
+     "what": "Head coach on bringing Veer back",
+     "src": "ht",
+     "gap": "Shows faith in him. Next: his cricket"
+    },
+    {
+     "date": "21 Dec 2026",
+     "what": "Post mentions his fifty",
+     "src": "csk21",
+     "gap": "A cricket mention, with no price"
+    }
+   ],
+   "type": "Welcome",
+   "answered": "Not one to answer",
+   "open": "What he wants to talk about, if anything",
+   "against": "Fans may want to celebrate his batting",
+   "stands": "A cricket story is fine. A price story is not",
+   "ask": [
+    "Question for Veer, if he is willing",
+    "What are you working on in your game this season?"
+   ],
+   "again": "He agrees to a cricket story",
+   "lens": "Reaction",
+   "format": "His choice of story and time",
+   "src": [
+    "squad",
+    "ht",
+    "csk21"
+   ],
+   "caveat": "Price talk is not shown in detail here, on purpose",
+   "expires": "26 Dec 2026",
+   "confirmed": null
+  },
+  {
+   "id": "homecoming",
+   "main": false,
+   "kind": "make",
+   "owner": "Marketing",
+   "approval": "Digital, and a partner rights check",
+   "action": "Watch",
+   "deadline": "24 Dec 2026",
+   "question": "Is Deshpande's return the welcome story?",
+   "changed": "Tushar Deshpande is back at CSK for ₹3.2 crore.",
+   "onlyUs": "Not enough data. Rajasthan fans may have a view",
+   "call": "Watch for warmth first, then line up a welcome-back piece with a partner",
+   "guard": "Confirm partner rights before any offer",
+   "test": {
+    "type": "volume",
+    "min": 30,
+    "say": "Enough fans are talking about his return"
+   },
+   "dropIf": "Fans are indifferent or critical",
+   "track": {
+    "pre": "Not a CSK player",
+    "auction_day": "CSK buys him back for ₹3.2 crore",
+    "reaction": "The managing director says the auction filled the gaps",
+    "latest": "The Vijay Hazare season runs to 8 Jan"
+   },
+   "published": [
+    {
+     "date": "16 Dec 2026",
+     "what": "Head coach on the new pace bowlers",
+     "src": "zaheerpace",
+     "gap": "To check: what it says about his role"
+    }
+   ],
+   "type": "Welcome",
+   "answered": "Still open",
+   "open": "What his role is this time",
+   "against": "Some may recall his past seasons, not his role now",
+   "stands": "Warmth is the safest place for a partner",
+   "ask": [
+    "Question for Deshpande",
+    "What is different about your bowling since you were last here?"
+   ],
+   "again": "Enough warm posts, and partner rights cleared",
+   "lens": "New opening",
+   "format": "Tamil-first welcome clip with one current skill",
+   "src": [
+    "squad",
+    "srikkanth"
+   ],
+   "caveat": "Warm words on the day may not last",
+   "expires": "26 Dec 2026",
+   "confirmed": null
+  },
+  {
+   "id": "kamboj",
+   "main": false,
+   "kind": "make",
+   "owner": "Digital",
+   "approval": "Footage rights check",
+   "action": "Recut",
+   "deadline": "24 Dec 2026",
+   "question": "Are fans noticing Anshul Kamboj?",
+   "changed": "Six wickets in two matches since the auction.",
+   "onlyUs": "Yes. He was already in the squad",
+   "call": "Recut what exists into one short clip on his wickets",
+   "guard": "These are 50-over matches. No T20 predictions",
+   "test": {
+    "type": "volume",
+    "min": 30,
+    "say": "Fans have started to notice him"
+   },
+   "dropIf": "CSK is already doing it",
+   "track": {
+    "pre": "Retained by CSK",
+    "auction_day": "Seven new players arrive",
+    "reaction": "The managing director speaks about the purse",
+    "latest": "3/56 on 19 Dec, then 3/30 on 21 Dec"
+   },
+   "published": [
+    {
+     "date": "21 Dec 2026",
+     "what": "Post on Haryana's CSK players",
+     "src": "csk21",
+     "gap": "Shares the news. Next: how he took the wickets"
+    }
+   ],
+   "type": "Curiosity",
+   "answered": "Partly answered",
+   "open": "A closer look at how he took the wickets",
+   "against": "CSK already posted about him on 21 Dec",
+   "stands": "A recut adds detail without a new shoot",
+   "ask": [
+    "Question for Kamboj",
+    "Which of the six wickets did you plan?"
+   ],
+   "again": "His next match",
+   "lens": "New opening",
+   "format": "Short recut, Tamil first",
+   "src": [
+    "sc65",
+    "schar",
+    "csk21"
+   ],
+   "caveat": "His 21 Dec match may explain the rise that day",
+   "expires": "26 Dec 2026",
+   "confirmed": null
+  },
+  {
+   "id": "pathirana",
+   "main": false,
+   "kind": "hold",
+   "owner": "Marketing",
+   "approval": "None needed",
+   "action": "Hold",
+   "deadline": "24 Dec 2026",
+   "question": "Do fans miss Matheesha Pathirana?",
+   "changed": "The former CSK bowler went to Mumbai for ₹28 crore.",
+   "onlyUs": "No. Mostly a Mumbai story",
+   "call": "Leave it alone. Do not feed another team's story",
+   "guard": "No comparison posts",
+   "test": {
+    "type": "volume",
+    "min": 30,
+    "say": "Enough CSK fans raise it to keep watching"
+   },
+   "dropIf": "CSK fans barely react",
+   "track": {
+    "pre": "Available at the auction",
+    "auction_day": "Mumbai buys him for ₹28 crore",
+    "reaction": "Now a Mumbai Indians player",
+    "latest": "Nothing here that needs a CSK reply"
+   },
+   "published": [],
+   "type": "Disagreement",
+   "answered": "Not one to answer",
+   "open": "Nothing for CSK to add",
+   "against": "Fans may want to hear why he was not bought",
+   "stands": "Any reply feeds another team's story",
+   "ask": null,
+   "again": "CSK fans keep raising it for a week",
+   "lens": "Other teams",
+   "src": [
+    "gulf"
+   ],
+   "reply": [
+    "Does CSK need to reply?",
+    "No. There is nothing for CSK to add"
+   ],
+   "caveat": "A player leaving always draws posts",
+   "expires": "26 Dec 2026",
+   "confirmed": null
+  }
+ ],
+ "fan": {
+  "cutoff": "22 Dec 2026, 21:39 IST",
+  "total": 22503,
+  "days": [
+   "1 Dec",
+   "2 Dec",
+   "3 Dec",
+   "4 Dec",
+   "5 Dec",
+   "6 Dec",
+   "7 Dec",
+   "8 Dec",
+   "9 Dec",
+   "10 Dec",
+   "11 Dec",
+   "12 Dec",
+   "13 Dec",
+   "14 Dec",
+   "15 Dec",
+   "16 Dec",
+   "17 Dec",
+   "18 Dec",
+   "19 Dec",
+   "20 Dec",
+   "21 Dec",
+   "22 Dec"
+  ],
+  "lastDays": 3.9,
+  "hasTamil": true,
+  "coverage": {
+   "posts": 7439,
+   "sources": [
+    {
+     "name": "YouTube",
+     "n": 3301
+    },
+    {
+     "name": "Reddit",
+     "n": 2505
+    },
+    {
+     "name": "Instagram",
+     "n": 1333
+    },
+    {
+     "name": "Facebook",
+     "n": 300
+    }
+   ],
+   "langs": [
+    {
+     "name": "English",
+     "n": 6828
+    },
+    {
+     "name": "Hindi",
+     "n": 354
+    },
+    {
+     "name": "Tanglish",
+     "n": 234
+    },
+    {
+     "name": "Tamil",
+     "n": 23
+    }
+   ],
+   "groups": {
+    "team_community": 7439,
+    "rival_community": 725,
+    "neutral": 1026,
+    "unknown": 0
+   },
+   "periods": {
+    "pre": 2113,
+    "auction_day": 2040,
+    "reaction": 2304,
+    "latest": 982
+   },
+   "emptyDays": [],
+   "before": {
+    "any": 168,
+    "role": 161,
+    "money": 16
+   },
+   "abusive": 81,
+   "tamilSocial": true,
+   "partDay": "21:39",
+   "partial": "Not every post was collected. On YouTube, only a few videos have all their comments; the rest have replies only. Most Reddit threads were found by search."
+  },
+  "phases": [
+   {
+    "team": "csk",
+    "any": 216,
+    "by": [
+     {
+      "name": "Powerplay",
+      "n": 112
+     },
+     {
+      "name": "Middle overs",
+      "n": 53
+     },
+     {
+      "name": "Last overs",
+      "n": 119
+     }
+    ]
+   }
+  ],
+  "former": {
+   "n": 6,
+   "about": null
+  },
+  "signals": {
+   "missing-role": {
+    "posts": 525,
+    "people": 363,
+    "threads": 113,
+    "biggest": 58,
+    "sources": [
+     {
+      "name": "Reddit",
+      "n": 300
+     },
+     {
+      "name": "YouTube",
+      "n": 182
+     },
+     {
+      "name": "Instagram",
+      "n": 36
+     },
+     {
+      "name": "Facebook",
+      "n": 7
+     }
+    ],
+    "langs": [
+     {
+      "name": "English",
+      "n": 499
+     },
+     {
+      "name": "Hindi",
+      "n": 22
+     },
+     {
+      "name": "Tanglish",
+      "n": 4
+     }
+    ],
+    "days": [
+     3,
+     0,
+     4,
+     25,
+     16,
+     6,
+     5,
+     8,
+     2,
+     19,
+     7,
+     2,
+     8,
+     20,
+     33,
+     201,
+     68,
+     41,
+     23,
+     15,
+     14,
+     5
+    ],
+    "periods": {
+     "pre": 158,
+     "auction_day": 201,
+     "reaction": 109,
+     "latest": 57
+    },
+    "spaces": {
+     "team_community": 525,
+     "rival_community": 77,
+     "neutral": 78,
+     "unknown": 0
+    },
+    "verdict": {
+     "result": "yes",
+     "detail": "401 of 548 posts on role or money mention the role · 73%",
+     "holds": true
+    },
+    "confidence": {
+     "level": "Medium",
+     "met": [
+      "100 posts or more",
+      "20 threads or more",
+      "Three sources or more",
+      "Tamil or Tanglish posts",
+      "Holds without the biggest thread"
+     ],
+     "missing": [
+      "Every post, not a selection"
+     ]
+    },
+    "around": {
+     "what": "the auction began",
+     "when": "16 Dec, 11:00 IST",
+     "before": 41,
+     "after": 201
+    },
+    "official": [
+     {
+      "date": "2026-12-16",
+      "channel": "Facebook",
+      "n": 1
+     },
+     {
+      "date": "2026-12-16",
+      "channel": "Instagram",
+      "n": 1
+     },
+     {
+      "date": "2026-12-16",
+      "channel": "X",
+      "n": 3
+     }
+    ]
+   },
+   "jakhar": {
+    "posts": 166,
+    "people": 136,
+    "threads": 49,
+    "biggest": 33,
+    "sources": [
+     {
+      "name": "Reddit",
+      "n": 90
+     },
+     {
+      "name": "YouTube",
+      "n": 49
+     },
+     {
+      "name": "Instagram",
+      "n": 24
+     },
+     {
+      "name": "Facebook",
+      "n": 3
+     }
+    ],
+    "langs": [
+     {
+      "name": "English",
+      "n": 157
+     },
+     {
+      "name": "Hindi",
+      "n": 8
+     },
+     {
+      "name": "Tanglish",
+      "n": 1
+     }
+    ],
+    "days": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     30,
+     47,
+     37,
+     12,
+     13,
+     13,
+     14
+    ],
+    "periods": {
+     "pre": 0,
+     "auction_day": 30,
+     "reaction": 84,
+     "latest": 52
+    },
+    "spaces": {
+     "team_community": 166,
+     "rival_community": 4,
+     "neutral": 43,
+     "unknown": 0
+    },
+    "verdict": {
+     "result": "yes",
+     "detail": "Enough of the talk since the auction is about more than his fee",
+     "holds": true
+    },
+    "confidence": {
+     "level": "Medium",
+     "met": [
+      "100 posts or more",
+      "20 threads or more",
+      "Three sources or more",
+      "Tamil or Tanglish posts",
+      "Holds without the biggest thread"
+     ],
+     "missing": [
+      "Every post, not a selection"
+     ]
+    },
+    "around": null,
+    "official": [
+     {
+      "date": "2026-12-16",
+      "channel": "Facebook",
+      "n": 2
+     },
+     {
+      "date": "2026-12-16",
+      "channel": "Instagram",
+      "n": 2
+     },
+     {
+      "date": "2026-12-16",
+      "channel": "X",
+      "n": 2
+     }
+    ]
+   },
+   "purse-again": {
+    "posts": 206,
+    "people": 179,
+    "threads": 55,
+    "biggest": 72,
+    "sources": [
+     {
+      "name": "YouTube",
+      "n": 104
+     },
+     {
+      "name": "Reddit",
+      "n": 101
+     },
+     {
+      "name": "Instagram",
+      "n": 1
+     }
+    ],
+    "langs": [
+     {
+      "name": "English",
+      "n": 190
+     },
+     {
+      "name": "Hindi",
+      "n": 11
+     },
+     {
+      "name": "Tanglish",
+      "n": 5
+     }
+    ],
+    "days": [
+     1,
+     1,
+     2,
+     2,
+     1,
+     0,
+     1,
+     1,
+     0,
+     1,
+     1,
+     0,
+     0,
+     6,
+     7,
+     129,
+     32,
+     10,
+     1,
+     9,
+     1,
+     0
+    ],
+    "periods": {
+     "pre": 24,
+     "auction_day": 129,
+     "reaction": 42,
+     "latest": 11
+    },
+    "spaces": {
+     "team_community": 206,
+     "rival_community": 7,
+     "neutral": 19,
+     "unknown": 0
+    },
+    "verdict": {
+     "result": "no",
+     "detail": "5 posts a day on 20 and 21 Dec, 6 on the two days before",
+     "holds": true
+    },
+    "confidence": {
+     "level": "Medium",
+     "met": [
+      "100 posts or more",
+      "20 threads or more",
+      "Three sources or more",
+      "Tamil or Tanglish posts",
+      "Holds without the biggest thread"
+     ],
+     "missing": [
+      "Every post, not a selection"
+     ]
+    },
+    "around": {
+     "what": "Ashwin's view was first reported",
+     "when": "17 Dec, 15:20 IST",
+     "before": 136,
+     "after": 19
+    },
+    "official": [
+     {
+      "date": "2026-12-16",
+      "channel": "Facebook",
+      "n": 1
+     },
+     {
+      "date": "2026-12-16",
+      "channel": "Instagram",
+      "n": 1
+     },
+     {
+      "date": "2026-12-16",
+      "channel": "X",
+      "n": 3
+     },
+     {
+      "date": "2026-12-22",
+      "channel": "Instagram",
+      "n": 1
+     }
+    ]
+   },
+   "veer": {
+    "posts": 283,
+    "people": 179,
+    "threads": 63,
+    "biggest": 23,
+    "sources": [
+     {
+      "name": "Reddit",
+      "n": 214
+     },
+     {
+      "name": "YouTube",
+      "n": 47
+     },
+     {
+      "name": "Instagram",
+      "n": 17
+     },
+     {
+      "name": "Facebook",
+      "n": 5
+     }
+    ],
+    "langs": [
+     {
+      "name": "English",
+      "n": 274
+     },
+     {
+      "name": "Hindi",
+      "n": 8
+     },
+     {
+      "name": "Tanglish",
+      "n": 1
+     }
+    ],
+    "days": [
+     0,
+     0,
+     1,
+     4,
+     4,
+     1,
+     3,
+     1,
+     1,
+     5,
+     3,
+     1,
+     0,
+     3,
+     4,
+     115,
+     49,
+     30,
+     13,
+     18,
+     16,
+     11
+    ],
+    "periods": {
+     "pre": 31,
+     "auction_day": 115,
+     "reaction": 79,
+     "latest": 58
+    },
+    "spaces": {
+     "team_community": 283,
+     "rival_community": 15,
+     "neutral": 87,
+     "unknown": 0
+    },
+    "verdict": {
+     "result": "yes",
+     "detail": "Enough of the talk since the auction is about more than his fee",
+     "holds": true
+    },
+    "confidence": {
+     "level": "Medium",
+     "met": [
+      "100 posts or more",
+      "20 threads or more",
+      "Three sources or more",
+      "Tamil or Tanglish posts",
+      "Holds without the biggest thread"
+     ],
+     "missing": [
+      "Every post, not a selection"
+     ]
+    },
+    "around": null,
+    "official": [
+     {
+      "date": "2026-12-16",
+      "channel": "Facebook",
+      "n": 1
+     },
+     {
+      "date": "2026-12-16",
+      "channel": "Instagram",
+      "n": 1
+     },
+     {
+      "date": "2026-12-16",
+      "channel": "X",
+      "n": 1
+     },
+     {
+      "date": "2026-12-17",
+      "channel": "Facebook",
+      "n": 1
+     },
+     {
+      "date": "2026-12-17",
+      "channel": "Instagram",
+      "n": 1
+     },
+     {
+      "date": "2026-12-17",
+      "channel": "X",
+      "n": 1
+     }
+    ]
+   },
+   "homecoming": {
+    "posts": 150,
+    "people": 131,
+    "threads": 51,
+    "biggest": 22,
+    "sources": [
+     {
+      "name": "Reddit",
+      "n": 70
+     },
+     {
+      "name": "YouTube",
+      "n": 62
+     },
+     {
+      "name": "Instagram",
+      "n": 14
+     },
+     {
+      "name": "Facebook",
+      "n": 4
+     }
+    ],
+    "langs": [
+     {
+      "name": "English",
+      "n": 144
+     },
+     {
+      "name": "Hindi",
+      "n": 5
+     },
+     {
+      "name": "Tanglish",
+      "n": 1
+     }
+    ],
+    "days": [
+     1,
+     0,
+     3,
+     5,
+     3,
+     4,
+     1,
+     2,
+     0,
+     4,
+     1,
+     1,
+     0,
+     1,
+     1,
+     55,
+     33,
+     16,
+     8,
+     3,
+     3,
+     5
+    ],
+    "periods": {
+     "pre": 27,
+     "auction_day": 55,
+     "reaction": 49,
+     "latest": 19
+    },
+    "spaces": {
+     "team_community": 150,
+     "rival_community": 9,
+     "neutral": 90,
+     "unknown": 0
+    },
+    "verdict": {
+     "result": "yes",
+     "detail": "150 fan posts in CSK communities",
+     "holds": true
+    },
+    "confidence": {
+     "level": "Medium",
+     "met": [
+      "100 posts or more",
+      "20 threads or more",
+      "Three sources or more",
+      "Tamil or Tanglish posts",
+      "Holds without the biggest thread"
+     ],
+     "missing": [
+      "Every post, not a selection"
+     ]
+    },
+    "around": null,
+    "official": [
+     {
+      "date": "2026-12-16",
+      "channel": "Facebook",
+      "n": 1
+     },
+     {
+      "date": "2026-12-16",
+      "channel": "Instagram",
+      "n": 2
+     },
+     {
+      "date": "2026-12-16",
+      "channel": "X",
+      "n": 1
+     }
+    ]
+   },
+   "kamboj": {
+    "posts": 238,
+    "people": 180,
+    "threads": 66,
+    "biggest": 29,
+    "sources": [
+     {
+      "name": "Reddit",
+      "n": 138
+     },
+     {
+      "name": "YouTube",
+      "n": 72
+     },
+     {
+      "name": "Instagram",
+      "n": 23
+     },
+     {
+      "name": "Facebook",
+      "n": 5
+     }
+    ],
+    "langs": [
+     {
+      "name": "English",
+      "n": 232
+     },
+     {
+      "name": "Hindi",
+      "n": 4
+     },
+     {
+      "name": "Tanglish",
+      "n": 2
+     }
+    ],
+    "days": [
+     1,
+     0,
+     1,
+     11,
+     3,
+     2,
+     3,
+     3,
+     1,
+     12,
+     1,
+     1,
+     0,
+     6,
+     3,
+     70,
+     43,
+     28,
+     13,
+     11,
+     13,
+     12
+    ],
+    "periods": {
+     "pre": 48,
+     "auction_day": 70,
+     "reaction": 71,
+     "latest": 49
+    },
+    "spaces": {
+     "team_community": 238,
+     "rival_community": 2,
+     "neutral": 145,
+     "unknown": 0
+    },
+    "verdict": {
+     "result": "yes",
+     "detail": "238 fan posts in CSK communities",
+     "holds": true
+    },
+    "confidence": {
+     "level": "Medium",
+     "met": [
+      "100 posts or more",
+      "20 threads or more",
+      "Three sources or more",
+      "Tamil or Tanglish posts",
+      "Holds without the biggest thread"
+     ],
+     "missing": [
+      "Every post, not a selection"
+     ]
+    },
+    "around": null,
+    "official": []
+   },
+   "pathirana": {
+    "posts": 91,
+    "people": 83,
+    "threads": 36,
+    "biggest": 15,
+    "sources": [
+     {
+      "name": "YouTube",
+      "n": 37
+     },
+     {
+      "name": "Reddit",
+      "n": 33
+     },
+     {
+      "name": "Instagram",
+      "n": 19
+     },
+     {
+      "name": "Facebook",
+      "n": 2
+     }
+    ],
+    "langs": [
+     {
+      "name": "English",
+      "n": 83
+     },
+     {
+      "name": "Hindi",
+      "n": 7
+     },
+     {
+      "name": "Tanglish",
+      "n": 1
+     }
+    ],
+    "days": [
+     1,
+     0,
+     2,
+     18,
+     10,
+     2,
+     4,
+     1,
+     1,
+     5,
+     1,
+     0,
+     1,
+     1,
+     4,
+     21,
+     8,
+     8,
+     1,
+     1,
+     0,
+     1
+    ],
+    "periods": {
+     "pre": 51,
+     "auction_day": 21,
+     "reaction": 16,
+     "latest": 3
+    },
+    "spaces": {
+     "team_community": 91,
+     "rival_community": 321,
+     "neutral": 34,
+     "unknown": 0
+    },
+    "verdict": {
+     "result": "yes",
+     "detail": "91 fan posts in CSK communities",
+     "holds": true
+    },
+    "confidence": {
+     "level": "Medium",
+     "met": [
+      "20 threads or more",
+      "Three sources or more",
+      "Tamil or Tanglish posts",
+      "Holds without the biggest thread"
+     ],
+     "missing": [
+      "100 posts or more",
+      "Every post, not a selection"
+     ]
+    },
+    "around": null,
+    "official": [
+     {
+      "date": "2026-12-16",
+      "channel": "YouTube",
+      "n": 5
+     },
+     {
+      "date": "2026-12-17",
+      "channel": "YouTube",
+      "n": 1
+     }
+    ]
+   }
+  },
+  "players": {
+   "jakhar": {
+    "posts": 166,
+    "since": 166,
+    "cricket": 67,
+    "price": 4,
+    "says": "cricket",
+    "match": "yes"
+   },
+   "avesh": {
+    "posts": 386,
+    "since": 349,
+    "cricket": 162,
+    "price": 18,
+    "says": "cricket",
+    "match": "yes"
+   },
+   "deshpande": {
+    "posts": 293,
+    "since": 258,
+    "cricket": 120,
+    "price": 17,
+    "says": "cricket",
+    "match": "yes"
+   },
+   "smith": {
+    "posts": 102,
+    "since": 100,
+    "cricket": 54,
+    "price": 8,
+    "says": "cricket",
+    "match": "yes"
+   },
+   "rana": {
+    "posts": 104,
+    "since": 90,
+    "cricket": 36,
+    "price": 3,
+    "says": "cricket",
+    "match": "none"
+   },
+   "veer": {
+    "posts": 283,
+    "since": 252,
+    "cricket": 134,
+    "price": 18,
+    "says": "cricket",
+    "match": "yes"
+   },
+   "kamra": {
+    "posts": 42,
+    "since": 42,
+    "cricket": 20,
+    "price": 3,
+    "says": "cricket",
+    "match": "none"
+   },
+   "kamboj": {
+    "posts": 238,
+    "since": 190,
+    "cricket": 88,
+    "price": 5,
+    "says": "cricket",
+    "match": "yes"
+   },
+   "sarfaraz": {
+    "posts": 122,
+    "since": 101,
+    "cricket": 46,
+    "price": 4,
+    "says": "cricket",
+    "match": "yes"
+   },
+   "ruturaj": {
+    "posts": 216,
+    "since": 175,
+    "cricket": 73,
+    "price": 9,
+    "says": "cricket",
+    "match": "yes"
+   }
+  },
+  "talk": [
+   {
+    "team": "csk",
+    "any": 548,
+    "role": 401,
+    "money": 172
+   },
+   {
+    "team": "rr",
+    "any": 36,
+    "role": 35,
+    "money": 3
+   },
+   {
+    "team": "mi",
+    "any": 63,
+    "role": 46,
+    "money": 18
+   },
+   {
+    "team": "kkr",
+    "any": 56,
+    "role": 52,
+    "money": 5
+   }
+  ],
+  "thin": [],
+  "read": [
+   "csk",
+   "rr",
+   "mi",
+   "kkr"
+  ],
+  "quotes": [
+   {
+    "signal": "kamboj",
+    "side": "asks",
+    "text": "Damn good pace attack Deshpande Avesh khan Kamboj Mukesh Overton Edwards Gurjapneet",
+    "gloss": null,
+    "lang": "English",
+    "space": "team_community",
+    "source": "Reddit",
+    "date": "16 Dec 2026",
+    "url": "https://www.reddit.com/r/csk/comments/1ym3p7h/_/19u766kdqdx6t/"
+   },
+   {
+    "signal": "homecoming",
+    "side": "asks",
+    "text": "7/10 apart from the overseas pacer being absent we got some really good value buys Avesh, Deshpande, Overton, Noor and Akeal should be our main bowling lineup.",
+    "gloss": null,
+    "lang": "English",
+    "space": "team_community",
+    "source": "Reddit",
+    "date": "16 Dec 2026",
+    "url": "https://www.reddit.com/r/csk/comments/1ym81zx/_/19u7iudxvhgtd/"
+   },
+   {
+    "signal": "purse-again",
+    "side": "opposite",
+    "text": "the thing is we all expected avesh and tushar go almost 18-20 cr combined but they both costed only 6.4 cr so that's the reason their purse is so much.",
+    "gloss": null,
+    "lang": "English",
+    "space": "team_community",
+    "source": "Reddit",
+    "date": "17 Dec 2026",
+    "url": "https://www.reddit.com/r/csk/comments/1ymdwcw/_/19u90qhkqj069/"
+   },
+   {
+    "signal": "homecoming",
+    "side": "opposite",
+    "text": "Imagine Jakhar scoring 50 in 25 deliveries and Deshpande giving away 60 in 4 overs. 🙄",
+    "gloss": null,
+    "lang": "English",
+    "space": "team_community",
+    "source": "Reddit",
+    "date": "18 Dec 2026",
+    "url": "https://www.reddit.com/r/csk/comments/1ynniiw/_/19ualzgm1l0ec/"
+   },
+   {
+    "signal": "veer",
+    "side": "asks",
+    "text": "Veer without price tag pressure and proper backing with role clarity is gonna be the key for our team balance. All eyes on him for this season!",
+    "gloss": null,
+    "lang": "English",
+    "space": "team_community",
+    "source": "Reddit",
+    "date": "21 Dec 2026",
+    "url": "https://www.reddit.com/r/csk/comments/1yq4fb5/_/19ugdor6w84o0/"
+   },
+   {
+    "signal": "jakhar",
+    "side": "asks",
+    "text": "Samath Jakhar from CSK trials Maybe the finisher at no.7?",
+    "gloss": null,
+    "lang": "English",
+    "space": "team_community",
+    "source": "Reddit",
+    "date": "17 Dec 2026",
+    "url": "https://www.reddit.com/r/csk/comments/1yn4o13/"
+   },
+   {
+    "signal": "veer",
+    "side": "opposite",
+    "text": "Replace veer with Edwards and impact can be Urvil or bowler dependeing on situation",
+    "gloss": null,
+    "lang": "English",
+    "space": "team_community",
+    "source": "Reddit",
+    "date": "16 Dec 2026",
+    "url": "https://www.reddit.com/r/csk/comments/1ym4zs4/_/19u7ae5j2ic0y/"
+   },
+   {
+    "signal": "kamboj",
+    "side": "opposite",
+    "text": "overton is not a death bowler, and kamboj needs support",
+    "gloss": null,
+    "lang": "English",
+    "space": "team_community",
+    "source": "Reddit",
+    "date": "16 Dec 2026",
+    "url": "https://www.reddit.com/r/csk/comments/1ym81zx/_/19u7j5diqlopx/"
+   },
+   {
+    "signal": "jakhar",
+    "side": "asks",
+    "text": "How is Jakhar convincing? No one even has seen him play",
+    "gloss": null,
+    "lang": "English",
+    "space": "team_community",
+    "source": "Reddit",
+    "date": "16 Dec 2026",
+    "url": "https://www.reddit.com/r/csk/comments/1ym81zx/_/19u7j7zua2q1u/"
+   },
+   {
+    "signal": "missing-role",
+    "side": "asks",
+    "text": "Why don't we fill the 2 overseas slots? Where is a gun overseas, fast bowler?",
+    "gloss": null,
+    "lang": "English",
+    "space": "team_community",
+    "source": "Reddit",
+    "date": "16 Dec 2026",
+    "url": "https://www.reddit.com/r/csk/comments/1ym89hr/_/19u7jdhtkuo2t/"
+   },
+   {
+    "signal": "missing-role",
+    "side": "opposite",
+    "text": "Bro overton and edwards are good bowlers and also can hit a few if needed ...and we got nathan smith as backup...edwards can do the death bowling as well",
+    "gloss": null,
+    "lang": "English",
+    "space": "team_community",
+    "source": "Reddit",
+    "date": "16 Dec 2026",
+    "url": "https://www.reddit.com/r/csk/comments/1ym89hr/_/19u7jgbr5fp0h/"
+   },
+   {
+    "signal": "pathirana",
+    "side": "opposite",
+    "text": "Apart from getting injured, he's become more predictable to batters. Not the pathirana we used to know",
+    "gloss": null,
+    "lang": "English",
+    "space": "team_community",
+    "source": "Reddit",
+    "date": "16 Dec 2026",
+    "url": "https://www.reddit.com/r/csk/comments/1ym81zx/_/19u7pfjqsxysi/"
+   },
+   {
+    "signal": "jakhar",
+    "side": "opposite",
+    "text": "I see some merit in the argument but we have had made 14 cr sir idle too. Probably Jakhar might be sitting out mostly.",
+    "gloss": null,
+    "lang": "English",
+    "space": "team_community",
+    "source": "Reddit",
+    "date": "17 Dec 2026",
+    "url": "https://www.reddit.com/r/csk/comments/1ymdwcw/_/19u8ndh0lyqw3/"
+   },
+   {
+    "signal": "missing-role",
+    "side": "asks",
+    "text": "What good bro we still dont have a good finisher and good death bowler like last year which was our weaknes",
+    "gloss": null,
+    "lang": "English",
+    "space": "team_community",
+    "source": "YouTube",
+    "date": "16 Dec 2026",
+    "url": "https://www.youtube.com/watch?v=ymjufh96o4o"
+   },
+   {
+    "signal": "purse-again",
+    "side": "asks",
+    "text": "19.35 Cr left? Whyyyy😭😭 Could have bought 2 quality overseas death bowlers.",
+    "gloss": null,
+    "lang": "English",
+    "space": "team_community",
+    "source": "YouTube",
+    "date": "16 Dec 2026",
+    "url": "https://www.youtube.com/watch?v=mlOgCr92SCc"
+   },
+   {
+    "signal": "purse-again",
+    "side": "asks",
+    "text": "Just explain me what you will doo with the reaming 19.5cr purse",
+    "gloss": null,
+    "lang": "English",
+    "space": "team_community",
+    "source": "YouTube",
+    "date": "16 Dec 2026",
+    "url": "https://www.youtube.com/watch?v=mlOgCr92SCc"
+   },
+   {
+    "signal": "pathirana",
+    "side": "asks",
+    "text": "Not happy You have to buy TRENT BOLT MATHEESA PATHIRANA DEEPAK CHAHAR❤",
+    "gloss": null,
+    "lang": "English",
+    "space": "team_community",
+    "source": "YouTube",
+    "date": "17 Dec 2026",
+    "url": "https://www.youtube.com/watch?v=mlOgCr92SCc"
+   }
+  ]
+ }
+}

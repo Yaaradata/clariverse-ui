@@ -53,6 +53,8 @@ const nextConfig = {
       // Swedbank pulse (SW-D01): never indexed, like NatWest.
       { source: '/swedbank-pulse', headers: noindex },
       { source: '/swedbank-pulse/:path*', headers: noindex },
+      { source: '/csk-pulse', headers: noindex },
+      { source: '/csk-pulse/:path*', headers: noindex },
       { source: '/role-based/natwest_bank', headers: noindex },
       { source: '/role-based/natwest_bank/:path*', headers: noindex },
       // v3 Group Executive brief (docs/spec 00_NOTE "Vercel"): neutral path, never indexed.

@@ -1,0 +1,396 @@
+{
+ "conclusion": [
+  [
+   "Story 2, the last over, has the most behind it",
+   "There are 8 separate posts about CSK before, during and after the auction, and IPL reports for all three final overs. Srikkanth and Badrinath have doubts, and their views sit beside it. In overs 17 to 20 of IPL 2026, Deshpande conceded 13.83 an over and Avesh 9.75."
+  ],
+  [
+   "Story 1, the Jakhar trial, needs a decision",
+   "Fans asked for a finisher before the auction. The coach, Zaheer Khan and Jakhar have all spoken about trials. CSK has said he came through its trials, in a coach's video and a showreel. It has not given the details on the channels checked."
+  ],
+  [
+   "Story 3 is only an idea",
+   "Five people talk about trials or academies in December. None asks how to get a trial. CSK already asked fans for picks and ran a WSTL watch-along."
+  ],
+  [
+   "Hold on the purse still fits",
+   "The posts fade: 5 on auction day, 2 in the next two days, 1 after 19 Dec."
+  ],
+  [
+   "None of this is proven yet",
+   "71 of the 148 story items match their source, after we corrected 11. Most of the rest are Ranjith BK's new items, which nobody has opened yet. These are leads, so they cannot be read as what most fans think."
+  ]
+ ],
+ "buys": [
+  [
+   "Samant Jakhar",
+   "₹5.2 crore"
+  ],
+  [
+   "Avesh Khan",
+   "₹3.2 crore"
+  ],
+  [
+   "Tushar Deshpande",
+   "₹3.2 crore"
+  ],
+  [
+   "Nathan Smith",
+   "₹2 crore"
+  ],
+  [
+   "Nitish Rana",
+   "₹50 lakh"
+  ],
+  [
+   "Prashant Veer",
+   "₹30 lakh"
+  ],
+  [
+   "Daksh Kamra",
+   "₹30 lakh"
+  ]
+ ],
+ "questions": [
+  [
+   "Has CSK already told Jakhar's trial story?",
+   "Partly. Zaheer Khan said it on 16 Dec and CSK posted a showreel on 17 Dec. No details of the trial. The app and Stories were not checked.",
+   "Partly"
+  ],
+  [
+   "Do fans ask what Jakhar can do, beyond his price?",
+   "20 people in 19 threads talk about his role, mostly his hitting. A few mention his bowling.",
+   "Partly"
+  ],
+  [
+   "Did fans ask for a finisher before the auction?",
+   "Yes, in 3 separate posts.",
+   "Lead"
+  ],
+  [
+   "Do CSK fans ask who bowls the last over?",
+   "20 people in 13 threads: 8 before the auction and 12 from 16 Dec.",
+   "Lead"
+  ],
+  [
+   "What do Rajasthan fans say about Deshpande and Avesh?",
+   "Split. Some wanted Avesh. Others point to his economy or are glad Deshpande left. 6 people in 4 threads.",
+   "Partly"
+  ],
+  [
+   "What is the fuller last-over record of both?",
+   "IPL 2026, overs 17 to 20: Deshpande 13.83 an over, Avesh 9.75. All three final overs were defended.",
+   "Lead"
+  ],
+  [
+   "Do people ask how to get a trial?",
+   "Not in December. Five people ask about academies or trials in general.",
+   "Lead"
+  ],
+  [
+   "What did KKR fans say about losing Jakhar?",
+   "Six people in 5 threads. They wanted him, or say KKR should have bid more.",
+   "Lead"
+  ],
+  [
+   "Did talk about the purse rise after 19 Dec?",
+   "No. It faded on YouTube and r/csk. Of the items kept, 3 are up to 19 Dec and 5 after.",
+   "Lead"
+  ]
+ ],
+ "next": [
+  [
+   "Ranjith BK",
+   "Open the 69 new items at the original and mark them checked. Upload the four large raw files."
+  ],
+  [
+   "Ranjith M",
+   "Approve each item, and one sentence for each step that has only fan posts."
+  ],
+  [
+   "A Tamil speaker",
+   "Read the Tamil posts and the Tamil articles."
+  ],
+  [
+   "Usha",
+   "Switch the review tags off once items are approved, and rehearse twice offline."
+  ]
+ ],
+ "brief": [
+  {
+   "section": "1. Purpose",
+   "points": [
+    {
+     "point": "Three stories, one call to leave alone, one live test, in nine minutes",
+     "where": "Opening, Stories 1 to 3, Leave alone, Thursday, Close. 27 key presses in all. Nobody has timed a spoken run yet",
+     "status": "Before the meeting"
+    },
+    {
+     "point": "Not a dashboard",
+     "where": "One story at a time. This data page is for the team and is not in the meeting file",
+     "status": "On screen"
+    }
+   ]
+  },
+  {
+   "section": "2. Data file",
+   "points": [
+    {
+     "point": "Build on the starter file",
+     "where": "All 20 starter leads are loaded",
+     "status": "On screen"
+    },
+    {
+     "point": "Load Ranjith BK's checks, evidence and counts",
+     "where": "Loaded on 23 Dec: 70 evidence items, both checks and the counts. 69 of the 70 have not been opened at the original",
+     "status": "On screen"
+    },
+    {
+     "point": "Show only checked and approved items in the final copy",
+     "where": "The final build removes everything else. Today that leaves every step empty, as 0 items are approved",
+     "status": "Waiting for data or approval"
+    },
+    {
+     "point": "Red \"LEAD, NOT CHECKED\" tag while building, on one switch",
+     "where": "On every unchecked item in the review copy",
+     "status": "On screen"
+    }
+   ]
+  },
+  {
+   "section": "3. Rules",
+   "points": [
+    {
+     "point": "Name LiSN and the footer line",
+     "where": "Every screen and the browser tab",
+     "status": "On screen"
+    },
+    {
+     "point": "One page, one file, runs offline",
+     "where": "Single HTML file, tested with the network off",
+     "status": "On screen"
+    },
+    {
+     "point": "16:9, body text at least 20 px",
+     "where": "Sizes follow the screen. Full screen at 1920 is the safest. Smaller laptop screens fall below 20 px",
+     "status": "Before the meeting"
+    },
+    {
+     "point": "No logo, player photos or match footage",
+     "where": "None used",
+     "status": "On screen"
+    },
+    {
+     "point": "No scores, percentages, league tables, search, filters or chatbot",
+     "where": "None in the story screens",
+     "status": "On screen"
+    },
+    {
+     "point": "Speakers look different, fans never named",
+     "where": "Seven kinds of tag. Fans read \"Public post\"",
+     "status": "On screen"
+    },
+    {
+     "point": "Never type a number that is not in the file",
+     "where": "Every figure comes from the data file",
+     "status": "On screen"
+    },
+    {
+     "point": "Empty step says \"Not established in this sample\"",
+     "where": "Story 3, steps 1 and 2",
+     "status": "On screen"
+    },
+    {
+     "point": "Not checked never becomes \"CSK has not said this\"",
+     "where": "Step 4 of Story 1 says which channels were checked. Stories 2 and 3 say it is still being checked",
+     "status": "On screen"
+    }
+   ]
+  },
+  {
+   "section": "4. Opening",
+   "points": [
+    {
+     "point": "Title, three cards, small print, quiet fourth link",
+     "where": "Opening screen, with the brief's wording",
+     "status": "On screen"
+    }
+   ]
+  },
+  {
+   "section": "4. Story screen",
+   "points": [
+    {
+     "point": "Headline, and a label always in view",
+     "where": "Top of each story. All three say Editorial idea",
+     "status": "On screen"
+    },
+    {
+     "point": "Five steps, one click each",
+     "where": "Presses 1 to 5",
+     "status": "On screen"
+    },
+    {
+     "point": "One sentence, up to two pieces of evidence, date and speaker",
+     "where": "On each step. The rest is in the drawer",
+     "status": "On screen"
+    },
+    {
+     "point": "A sentence for the steps that only have fan posts",
+     "where": "No sentence yet. Ranjith M needs to approve one for each",
+     "status": "Waiting for data or approval"
+    },
+    {
+     "point": "Line between the joined steps, then the connection",
+     "where": "Press 6",
+     "status": "On screen"
+    },
+    {
+     "point": "Recommendation, limit and what would change our mind",
+     "where": "Press 7, with the brief's wording",
+     "status": "On screen"
+    }
+   ]
+  },
+  {
+   "section": "4. Evidence drawer",
+   "points": [
+    {
+     "point": "Wording, date, platform, speaker and link",
+     "where": "Click any step",
+     "status": "On screen"
+    },
+    {
+     "point": "\"Paraphrased\", with no quotation marks",
+     "where": "Every item so far is a paraphrase",
+     "status": "On screen"
+    },
+    {
+     "point": "Opposing view beside the supporting one, equal width",
+     "where": "For and Against columns",
+     "status": "On screen"
+    },
+    {
+     "point": "Counts in the brief's wording",
+     "where": "Top of the drawer, for seven steps",
+     "status": "On screen"
+    }
+   ]
+  },
+  {
+   "section": "4. Leave alone",
+   "points": [
+    {
+     "point": "₹19.35 crore, Hold, one line, both sides, what would change it",
+     "where": "Press H",
+     "status": "On screen"
+    },
+    {
+     "point": "Tell Ranjith M if the debate is growing",
+     "where": "No growth in what was collected: 5 posts on 16 Dec, 2 on 17 to 18 Dec, 1 after 19 Dec",
+     "status": "On screen"
+    }
+   ]
+  },
+  {
+   "section": "4. Thursday and close",
+   "points": [
+    {
+     "point": "Two matches and the \"Agreed before the match\" table",
+     "where": "Press T",
+     "status": "On screen"
+    },
+    {
+     "point": "Recheck the fixtures on the morning",
+     "where": "Tagged in red until someone does",
+     "status": "Before the meeting"
+    },
+    {
+     "point": "Closing line and \"Founding sports design partner\"",
+     "where": "Last screen",
+     "status": "On screen"
+    }
+   ]
+  },
+  {
+   "section": "5. Behaviour",
+   "points": [
+    {
+     "point": "Arrow keys, space, click, Esc, 1, 2, 3, H, T and D",
+     "where": "All tested",
+     "status": "On screen"
+    },
+    {
+     "point": "Links open in a new tab, and the demo works if they fail",
+     "where": "Tested offline",
+     "status": "On screen"
+    }
+   ]
+  },
+  {
+   "section": "6. Build order",
+   "points": [
+    {
+     "point": "Recording of Story 1 for Ranjith M",
+     "where": "Made. Usha to send",
+     "status": "Before the meeting"
+    },
+    {
+     "point": "Offline copy on a second laptop and a PDF of every screen",
+     "where": "Files made. Usha to copy them over",
+     "status": "Before the meeting"
+    }
+   ]
+  },
+  {
+   "section": "7. If the data changes the story",
+   "points": [
+    {
+     "point": "CSK has already told the trial story",
+     "where": "Not known. Someone must go through CSK's own channels",
+     "status": "Waiting for data or approval"
+    },
+    {
+     "point": "The last-over record is poor",
+     "where": "Partly known. In IPL 2026 Deshpande went at 11.96 an over and Avesh at 11.07, in all overs. Last overs alone are not collected",
+     "status": "Waiting for data or approval"
+    },
+    {
+     "point": "Fans are not asking the question",
+     "where": "They are, for Stories 1 and 2, in leads that still need opening",
+     "status": "Waiting for data or approval"
+    },
+    {
+     "point": "No one asks about trials",
+     "where": "Nobody does in what was collected. If Ranjith BK finds the same, Story 3 becomes one card with no story screen. One switch does it",
+     "status": "Waiting for data or approval"
+    },
+    {
+     "point": "Very little fan data arrives",
+     "where": "Stories 1 and 2 still run on public facts",
+     "status": "On screen"
+    }
+   ]
+  },
+  {
+   "section": "8. Final checklist",
+   "points": [
+    {
+     "point": "Review tags off, all items approved, Tamil read by a Tamil speaker",
+     "where": "Not possible until the checks are in",
+     "status": "Before the meeting"
+    },
+    {
+     "point": "No fan names, handles or photos",
+     "where": "The builder refuses them",
+     "status": "On screen"
+    },
+    {
+     "point": "Two full runs offline on the laptop you will use",
+     "where": "Not done",
+     "status": "Before the meeting"
+    }
+   ]
+  }
+ ]
+}

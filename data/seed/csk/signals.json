@@ -1,0 +1,587 @@
+{
+ "themes": {
+  "role": [
+   "livingstone",
+   "replacement",
+   "finisher",
+   "death overs",
+   "death bowling",
+   "death bowler",
+   "overseas slot",
+   "overseas slots",
+   "overseas option",
+   "two overseas",
+   "all-rounder",
+   "all rounder",
+   "number 6",
+   "no. 7",
+   "who will finish",
+   "boult",
+   "hetmyer",
+   "overseas illa",
+   "வெளிநாட்டு வீரர்",
+   "பினிஷர்",
+   "கடைசி ஓவர்",
+   "லிவிங்ஸ்டன்"
+  ],
+  "money": [
+   "purse",
+   "19.35",
+   "19 crore",
+   "19 cr",
+   "19cr",
+   "money left",
+   "unspent",
+   "unused",
+   "பர்ஸ்"
+  ],
+  "price": [
+   "5.2 crore",
+   "5.2 cr",
+   "5.2cr",
+   "30 lakh",
+   "30l",
+   "14.2",
+   "pay cut",
+   "price drop",
+   "price",
+   "crore"
+  ]
+ },
+ "signals": [
+  {
+   "id": "missing-role",
+   "main": true,
+   "kind": "explain",
+   "owner": "Digital",
+   "approval": "Head coach clears the cricket detail",
+   "action": "Make",
+   "deadline": "24 Dec 2026",
+   "question": "Who does Livingstone's job?",
+   "changed": "He left hours before the auction. No overseas replacement was bought.",
+   "onlyUs": "No. Lucknow also left two overseas places open",
+   "call": "Have the head coach explain how the job is shared, by phase of play",
+   "guard": "No playing eleven, no selection debate",
+   "terms": [
+    "livingstone",
+    "replacement",
+    "finisher",
+    "death overs",
+    "death bowling",
+    "death bowler",
+    "overseas slot",
+    "overseas slots",
+    "overseas option",
+    "two overseas",
+    "number 6",
+    "no. 7",
+    "who will finish",
+    "boult",
+    "hetmyer",
+    "overseas illa",
+    "வெளிநாட்டு வீரர்",
+    "பினிஷர்",
+    "கடைசி ஓவர்",
+    "லிவிங்ஸ்டன்"
+   ],
+   "test": {
+    "type": "role_share",
+    "min": 0.2,
+    "say": "Fans ask about the role, and not only the money"
+   },
+   "dropIf": "Fans rarely mention the role, a finisher or overseas places",
+   "track": {
+    "pre": "Livingstone is in the CSK squad after a trade",
+    "auction_day": "Livingstone leaves the IPL. ₹6 crore returns to the purse",
+    "reaction": "The managing director says the gaps were filled",
+    "latest": "Former players' questions are still being repeated"
+   },
+   "published": [
+    {
+     "date": "16 Dec 2026",
+     "what": "Auction review video with the head coach",
+     "src": "zaheer",
+     "gap": "To check: does it cover the role?"
+    },
+    {
+     "date": "18 Dec 2026",
+     "what": "Managing director on the purse and trades",
+     "src": "md",
+     "gap": "Covers the money. Next: who does which job"
+    }
+   ],
+   "type": "Missing fact",
+   "answered": "Partly answered",
+   "open": "How the job is shared between the players CSK now has",
+   "against": "The head coach may already have answered it in his review video",
+   "stands": "No answer by phase of play has been found in public yet",
+   "ask": [
+    "Question for the head coach",
+    "Who covers the powerplay, the middle overs and the last overs now?"
+   ],
+   "again": "CSK's review video has been checked line by line",
+   "lens": "Reaction",
+   "format": "Short video with the head coach, Tamil first",
+   "src": [
+    "trade",
+    "outlook",
+    "md",
+    "badrinath",
+    "ashwin21"
+   ],
+   "caveat": "Role and money are counted apart. Purse talk is not always about Livingstone",
+   "moment": {
+    "at": "2026-12-16T11:00+05:30",
+    "what": "the auction began",
+    "when": "16 Dec, 11:00 IST"
+   },
+   "expires": "26 Dec 2026"
+  },
+  {
+   "id": "jakhar",
+   "main": true,
+   "kind": "make",
+   "owner": "Digital",
+   "approval": "Player agrees first. Clip rights checked",
+   "action": "Make",
+   "deadline": "24 Dec 2026",
+   "question": "What does Samant Jakhar bring?",
+   "changed": "29 not out off 13 balls on 21 Dec. There is now cricket to show.",
+   "onlyUs": "Yes. He is CSK's top buy",
+   "call": "Make a skills piece, Tamil first, with a longer cut on the app",
+   "guard": "Do not ask if he should replace a team-mate",
+   "terms": [
+    "samant jakhar",
+    "samanth",
+    "jakhar",
+    "jhakhar",
+    "jhakar",
+    "ஜாகர்"
+   ],
+   "test": {
+    "type": "beyond_price",
+    "min": 0.5,
+    "say": "Most Jakhar posts are about more than his price"
+   },
+   "dropIf": "The talk is only about ₹5.2 crore, or CSK has already covered it",
+   "track": {
+    "pre": "Not yet a CSK player",
+    "auction_day": "CSK buys Jakhar for ₹5.2 crore",
+    "reaction": "CSK posts him watching his own bidding on the team bus",
+    "latest": "29* off 13 for Haryana against Gujarat"
+   },
+   "published": [
+    {
+     "date": "17 Dec 2026",
+     "what": "Jakhar watches his bidding on the Haryana team bus",
+     "src": "jakharclip",
+     "gap": "A warm welcome. Next: his skills"
+    },
+    {
+     "date": "21 Dec 2026",
+     "what": "Post on Haryana's CSK players",
+     "src": "csk21",
+     "gap": "Shares the result. Next: how he does it"
+    }
+   ],
+   "type": "Curiosity",
+   "answered": "Still open",
+   "open": "How he decides when to hit, in his own words",
+   "against": "Haryana were 131/3, chasing 175. They needed 44 from 205 balls, so there was little pressure",
+   "stands": "The piece is about his skill, not proof of a finisher",
+   "ask": [
+    "Question for Jakhar",
+    "Your coach told you to hit straight. Which ball makes you go for it, and what changes if you need 12 off six?"
+   ],
+   "again": "His next match, or CSK posts this answer",
+   "lens": "New opening",
+   "format": "Short Tamil-hosted piece at the nets, English captions. Fans send in a match situation",
+   "src": [
+    "sc65",
+    "squad",
+    "csk21",
+    "toi"
+   ],
+   "caveat": "His 21 Dec match may explain the rise that day",
+   "expires": "26 Dec 2026"
+  },
+  {
+   "id": "purse-again",
+   "main": true,
+   "kind": "hold",
+   "owner": "Marketing",
+   "approval": "Managing director, only if a statement is needed",
+   "action": "Hold",
+   "deadline": "24 Dec 2026",
+   "question": "Why is ₹19.35 crore unspent?",
+   "changed": "Ashwin's 17 Dec remarks were reported again on 21 Dec.",
+   "onlyUs": "No. Lucknow kept ₹16.8 crore",
+   "call": "Leave it alone. The managing director has already answered",
+   "guard": "Reuse that answer only if a false trade claim spreads",
+   "terms": [
+    "purse",
+    "19.35",
+    "19 crore",
+    "19 cr",
+    "19cr",
+    "money left",
+    "unspent",
+    "why didn't csk",
+    "no other strategy",
+    "sai kishore",
+    "viswanathan",
+    "filled the gaps",
+    "no trades",
+    "பர்ஸ்"
+   ],
+   "test": {
+    "type": "rise",
+    "min": 1.25,
+    "say": "Purse talk rose again on 20 and 21 Dec",
+    "no": "No new rise, so hold"
+   },
+   "dropIf": "There is no rise after 20 and 21 Dec",
+   "track": {
+    "pre": "CSK plans for ₹28.05 crore",
+    "auction_day": "Seven players bought for ₹14.7 crore",
+    "reaction": "Ashwin's view is reported on 17 Dec. CSK's answer on 18 Dec",
+    "latest": "The same remarks are reported again on 21 Dec"
+   },
+   "published": [
+    {
+     "date": "18 Dec 2026",
+     "what": "Managing director on the purse and trades",
+     "src": "md",
+     "gap": "Answers the question directly"
+    }
+   ],
+   "type": "Disagreement",
+   "answered": "Answered",
+   "open": "Nothing new. The 21 Dec report repeats 17 Dec remarks",
+   "against": "Two former players have asked about it in public",
+   "stands": "Both reports came before or on the day of CSK's answer",
+   "ask": null,
+   "again": "A false trade claim starts to spread",
+   "lens": "Communication",
+   "src": [
+    "ipl",
+    "md",
+    "ashwin",
+    "ashwinta",
+    "ashwin21"
+   ],
+   "moment": {
+    "at": "2026-12-17T15:20+05:30",
+    "what": "Ashwin's view was first reported",
+    "when": "17 Dec, 15:20 IST"
+   },
+   "reply": [
+    "Does the managing director need to speak again?",
+    "No. He has answered, and no new question has come up"
+   ],
+   "caveat": "A repeat in the press is not a new question from fans",
+   "recur": "Recurrence unverified",
+   "expires": "26 Dec 2026"
+  },
+  {
+   "id": "veer",
+   "main": false,
+   "kind": "hold",
+   "owner": "Digital",
+   "approval": "Player and player liaison",
+   "action": "Skip",
+   "deadline": "24 Dec 2026",
+   "question": "What is next for Prashant Veer?",
+   "changed": "Back at CSK. CSK's 21 Dec post mentions a fifty.",
+   "onlyUs": "Yes. Player care comes first",
+   "call": "Skip price content. Offer a voluntary cricket story",
+   "guard": "Keep partners away from this one",
+   "terms": [
+    "prashant veer",
+    "veer",
+    "பிரசாந்த் வீர்"
+   ],
+   "test": {
+    "type": "beyond_price",
+    "min": 0.5,
+    "say": "Most Veer posts are about more than his price",
+    "no": "Little on his cricket yet, so skip"
+   },
+   "dropIf": "Fans say little about his cricket",
+   "track": {
+    "pre": "Released by CSK",
+    "auction_day": "CSK brings him back",
+    "reaction": "The head coach says it shows faith in him",
+    "latest": "CSK's own post mentions a fifty. Match to be checked"
+   },
+   "published": [
+    {
+     "date": "17 Dec 2026",
+     "what": "Head coach on bringing Veer back",
+     "src": "ht",
+     "gap": "Shows faith in him. Next: his cricket"
+    },
+    {
+     "date": "21 Dec 2026",
+     "what": "Post mentions his fifty",
+     "src": "csk21",
+     "gap": "A cricket mention, with no price"
+    }
+   ],
+   "type": "Welcome",
+   "answered": "Not one to answer",
+   "open": "What he wants to talk about, if anything",
+   "against": "Fans may want to celebrate his batting",
+   "stands": "A cricket story is fine. A price story is not",
+   "ask": [
+    "Question for Veer, if he is willing",
+    "What are you working on in your game this season?"
+   ],
+   "again": "He agrees to a cricket story",
+   "lens": "Reaction",
+   "format": "His choice of story and time",
+   "src": [
+    "squad",
+    "ht",
+    "csk21"
+   ],
+   "caveat": "Price talk is not shown in detail here, on purpose",
+   "expires": "26 Dec 2026"
+  },
+  {
+   "id": "homecoming",
+   "main": false,
+   "kind": "make",
+   "owner": "Marketing",
+   "approval": "Digital, and a partner rights check",
+   "action": "Watch",
+   "deadline": "24 Dec 2026",
+   "question": "Is Deshpande's return the welcome story?",
+   "changed": "Tushar Deshpande is back at CSK for ₹3.2 crore.",
+   "onlyUs": "Not enough data. Rajasthan fans may have a view",
+   "call": "Watch for warmth first, then line up a welcome-back piece with a partner",
+   "guard": "Confirm partner rights before any offer",
+   "terms": [
+    "tushar deshpande",
+    "deshpande",
+    "welcome back",
+    "back home",
+    "homecoming",
+    "தேஷ்பாண்டே"
+   ],
+   "test": {
+    "type": "volume",
+    "min": 30,
+    "say": "Enough fans are talking about his return"
+   },
+   "dropIf": "Fans are indifferent or critical",
+   "track": {
+    "pre": "Not a CSK player",
+    "auction_day": "CSK buys him back for ₹3.2 crore",
+    "reaction": "The managing director says the auction filled the gaps",
+    "latest": "The Vijay Hazare season runs to 8 Jan"
+   },
+   "published": [
+    {
+     "date": "16 Dec 2026",
+     "what": "Head coach on the new pace bowlers",
+     "src": "zaheerpace",
+     "gap": "To check: what it says about his role"
+    }
+   ],
+   "type": "Welcome",
+   "answered": "Still open",
+   "open": "What his role is this time",
+   "against": "Some may recall his past seasons, not his role now",
+   "stands": "Warmth is the safest place for a partner",
+   "ask": [
+    "Question for Deshpande",
+    "What is different about your bowling since you were last here?"
+   ],
+   "again": "Enough warm posts, and partner rights cleared",
+   "lens": "New opening",
+   "format": "Tamil-first welcome clip with one current skill",
+   "src": [
+    "squad",
+    "srikkanth"
+   ],
+   "caveat": "Warm words on the day may not last",
+   "expires": "26 Dec 2026"
+  },
+  {
+   "id": "kamboj",
+   "main": false,
+   "kind": "make",
+   "owner": "Digital",
+   "approval": "Footage rights check",
+   "action": "Recut",
+   "deadline": "24 Dec 2026",
+   "question": "Are fans noticing Anshul Kamboj?",
+   "changed": "Six wickets in two matches since the auction.",
+   "onlyUs": "Yes. He was already in the squad",
+   "call": "Recut what exists into one short clip on his wickets",
+   "guard": "These are 50-over matches. No T20 predictions",
+   "terms": [
+    "anshul kamboj",
+    "kamboj",
+    "கம்போஜ்"
+   ],
+   "test": {
+    "type": "volume",
+    "min": 30,
+    "say": "Fans have started to notice him"
+   },
+   "dropIf": "CSK is already doing it",
+   "track": {
+    "pre": "Retained by CSK",
+    "auction_day": "Seven new players arrive",
+    "reaction": "The managing director speaks about the purse",
+    "latest": "3/56 on 19 Dec, then 3/30 on 21 Dec"
+   },
+   "published": [
+    {
+     "date": "21 Dec 2026",
+     "what": "Post on Haryana's CSK players",
+     "src": "csk21",
+     "gap": "Shares the news. Next: how he took the wickets"
+    }
+   ],
+   "type": "Curiosity",
+   "answered": "Partly answered",
+   "open": "A closer look at how he took the wickets",
+   "against": "CSK already posted about him on 21 Dec",
+   "stands": "A recut adds detail without a new shoot",
+   "ask": [
+    "Question for Kamboj",
+    "Which of the six wickets did you plan?"
+   ],
+   "again": "His next match",
+   "lens": "New opening",
+   "format": "Short recut, Tamil first",
+   "src": [
+    "sc65",
+    "schar",
+    "csk21"
+   ],
+   "caveat": "His 21 Dec match may explain the rise that day",
+   "expires": "26 Dec 2026"
+  },
+  {
+   "id": "pathirana",
+   "main": false,
+   "kind": "hold",
+   "owner": "Marketing",
+   "approval": "None needed",
+   "action": "Hold",
+   "deadline": "24 Dec 2026",
+   "question": "Do fans miss Matheesha Pathirana?",
+   "changed": "The former CSK bowler went to Mumbai for ₹28 crore.",
+   "onlyUs": "No. Mostly a Mumbai story",
+   "call": "Leave it alone. Do not feed another team's story",
+   "guard": "No comparison posts",
+   "terms": [
+    "pathirana",
+    "baby malinga",
+    "28 crore",
+    "should have kept",
+    "let him go",
+    "பத்திரனா"
+   ],
+   "test": {
+    "type": "volume",
+    "min": 30,
+    "say": "Enough CSK fans raise it to keep watching"
+   },
+   "dropIf": "CSK fans barely react",
+   "track": {
+    "pre": "Available at the auction",
+    "auction_day": "Mumbai buys him for ₹28 crore",
+    "reaction": "Now a Mumbai Indians player",
+    "latest": "Nothing here that needs a CSK reply"
+   },
+   "published": [],
+   "type": "Disagreement",
+   "answered": "Not one to answer",
+   "open": "Nothing for CSK to add",
+   "against": "Fans may want to hear why he was not bought",
+   "stands": "Any reply feeds another team's story",
+   "ask": null,
+   "again": "CSK fans keep raising it for a week",
+   "lens": "Other teams",
+   "src": [
+    "gulf"
+   ],
+   "reply": [
+    "Does CSK need to reply?",
+    "No. There is nothing for CSK to add"
+   ],
+   "caveat": "A player leaving always draws posts",
+   "expires": "26 Dec 2026"
+  }
+ ],
+ "phases": {
+  "Powerplay": [
+   "powerplay",
+   "power play",
+   "new ball"
+  ],
+  "Middle overs": [
+   "middle overs",
+   "middle over"
+  ],
+  "Last overs": [
+   "death overs",
+   "death bowling",
+   "death bowler",
+   "last over",
+   "last overs",
+   "yorker",
+   "கடைசி ஓவர்"
+  ]
+ },
+ "topics": {
+  "cricket": [
+   "hits",
+   "hitting",
+   "finish",
+   "finisher",
+   "bowl",
+   "bowled",
+   "bowling",
+   "bowler",
+   "bat",
+   "batting",
+   "wicket",
+   "wickets",
+   "innings",
+   "fifty",
+   "yorker",
+   "swing",
+   "skill",
+   "role",
+   "powerplay"
+  ],
+  "price": [
+   "5.2 crore",
+   "5.2 cr",
+   "5.2cr",
+   "30 lakh",
+   "30l",
+   "14.2",
+   "pay cut",
+   "price drop",
+   "price",
+   "crore"
+  ],
+  "welcome": [
+   "welcome",
+   "back home",
+   "happy to see",
+   "good to see"
+  ]
+ },
+ "former": [
+  "deshpande",
+  "samson"
+ ]
+}

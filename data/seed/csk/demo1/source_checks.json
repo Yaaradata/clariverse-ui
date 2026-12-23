@@ -1,0 +1,392 @@
+{
+ "checked_on": "2026-12-22",
+ "checked_by": "Claude, against the linked page or, for Reddit, the post text Usha copied",
+ "items": {
+  "E01": {
+   "result": "matches",
+   "note": ""
+  },
+  "E02": {
+   "result": "matches",
+   "note": ""
+  },
+  "E03": {
+   "result": "corrected",
+   "note": "We had written \"CSK trials\" and \"MI's trial of Pathirana\". The post does not say either",
+   "fix": {
+    "display_text": "Links Jakhar to trials and reels, and mentions Pathirana bowling 15 overs for MI on 9 Dec.",
+    "card_text": "Links Jakhar to trials and reels."
+   }
+  },
+  "E04": {
+   "result": "matches",
+   "note": "",
+   "fix": {
+    "date_basis": "publication date"
+   }
+  },
+  "E05": {
+   "result": "matches",
+   "note": ""
+  },
+  "E06": {
+   "result": "matches",
+   "note": "",
+   "fix": {
+    "date_basis": "publication date"
+   }
+  },
+  "E07": {
+   "result": "corrected",
+   "note": "The text was cut off in the crawl. The post says RCB trials",
+   "fix": {
+    "display_text": "Fan account said before the auction that Jakhar had attended RCB trials, and hoped RCB would pick him.",
+    "card_text": "Said he had attended RCB trials."
+   }
+  },
+  "E08": {
+   "result": "matches",
+   "note": "",
+   "fix": {
+    "date_basis": "publication date"
+   }
+  },
+  "E09": {
+   "result": "matches",
+   "note": "",
+   "fix": {
+    "date_basis": "publication date"
+   }
+  },
+  "E10": {
+   "result": "needs_reader",
+   "note": "The page opens and seems to match. A Tamil speaker needs to confirm the wording"
+  },
+  "E11": {
+   "result": "matches",
+   "note": "Same account as the reply in E01, so they count as one person"
+  },
+  "E12": {
+   "result": "matches",
+   "note": "",
+   "fix": {
+    "date_basis": "publication date"
+   }
+  },
+  "E13": {
+   "result": "corrected",
+   "note": "We had shown him as praising both bowlers. He also said they cannot be completely trusted",
+   "fix": {
+    "side": "opposes",
+    "display_text": "Said the squad had got weaker, and that you cannot completely trust Avesh and Deshpande. Asked why CSK passed on Boult and Hetmyer.",
+    "card_text": "Said neither can be completely trusted.",
+    "date_basis": "publication date"
+   }
+  },
+  "E14": {
+   "result": "matches",
+   "note": "",
+   "fix": {
+    "date_basis": "publication date"
+   }
+  },
+  "E15": {
+   "result": "failed",
+   "note": "The link opens an unrelated ESPN page, and a search did not find the quote"
+  },
+  "E16": {
+   "result": "matches",
+   "note": ""
+  },
+  "E17": {
+   "result": "needs_reader",
+   "note": "The page opens and seems to match. A Tamil speaker needs to confirm the wording"
+  },
+  "E18": {
+   "result": "matches",
+   "note": "",
+   "fix": {
+    "date_basis": "publication date"
+   }
+  },
+  "E19": {
+   "result": "matches",
+   "note": ""
+  },
+  "E20": {
+   "result": "matches",
+   "note": "A summary of The Hindu interview, not the interview"
+  },
+  "C01": {
+   "result": "matches",
+   "note": "Checked against the full post text in Ranjith BK's crawl"
+  },
+  "C02": {
+   "result": "matches",
+   "note": "Checked against the post text Usha copied from Reddit. Same account as C40, so the two count as one person"
+  },
+  "C03": {
+   "result": "matches",
+   "note": "Checked against the post text Usha copied from Reddit. Same post as C04, so the two count as one person"
+  },
+  "C05": {
+   "result": "matches",
+   "note": "Checked against the post text Usha copied from Reddit"
+  },
+  "C06": {
+   "result": "corrected",
+   "note": "Checked against the post text Usha copied from Reddit. It says CSK were looking for this, not the poster",
+   "fix": {
+    "display_text": "Praises Jakhar's unbeaten 29 off 13 as the all-round contribution CSK were looking for."
+   }
+  },
+  "C07": {
+   "result": "matches",
+   "note": "Checked against the post text Usha copied from Reddit. Three replies dispute the pressure"
+  },
+  "C08": {
+   "result": "matches",
+   "note": ""
+  },
+  "C09": {
+   "result": "matches",
+   "note": ""
+  },
+  "C10": {
+   "result": "matches",
+   "note": "A news summary of CSK's video, not the video"
+  },
+  "C11": {
+   "result": "corrected",
+   "note": "Checked against the post text Usha copied from Reddit. The wording matches. The date was a day late",
+   "fix": {
+    "date_ist": "2026-12-03"
+   }
+  },
+  "C12": {
+   "result": "matches",
+   "note": "Checked against the post text Usha copied from Reddit"
+  },
+  "C04": {
+   "result": "matches",
+   "note": "Checked against the post text Usha copied from Reddit. Same post as C03, so the two count as one person"
+  },
+  "C13": {
+   "result": "matches",
+   "note": "Checked against the full post text in Ranjith BK's crawl"
+  },
+  "C14": {
+   "result": "corrected",
+   "note": "Checked against the post text Usha copied from Reddit. We had shown it as a question and as opposing. It says both bowlers improve the death bowling. Same post as C14b",
+   "fix": {
+    "side": "supports",
+    "display_text": "Lists early wickets, finishing and death bowling as CSK's three gaps. Says Avesh and Deshpande improve the death bowling, though their form has dipped.",
+    "card_text": "Says both improve the death bowling, though form has dipped."
+   }
+  },
+  "C14b": {
+   "result": "matches",
+   "note": "Checked against the post text Usha copied from Reddit. Same post as C14, so the two count as one person"
+  },
+  "C15": {
+   "result": "corrected",
+   "note": "Checked against the post text Usha copied from Reddit. The short text on the card was too strong",
+   "fix": {
+    "card_text": "Calls proven Indian quicks the wiser choice for Chepauk."
+   }
+  },
+  "C16": {
+   "result": "matches",
+   "note": "Checked against the post text Usha copied from Reddit"
+  },
+  "C17": {
+   "result": "matches",
+   "note": "This report says 10 were needed. The scores make it 11 to win and 10 to tie"
+  },
+  "C18": {
+   "result": "matches",
+   "note": ""
+  },
+  "C19": {
+   "result": "matches",
+   "note": ""
+  },
+  "C20": {
+   "result": "matches",
+   "note": ""
+  },
+  "C21": {
+   "result": "corrected",
+   "note": "Checked against the post text Usha copied from Reddit. It is a reply, not the post, and we had the date of a later reply. 25 November is before the collection window",
+   "fix": {
+    "date_ist": "2026-11-25",
+    "display_text": "One reply says Rajasthan should take Avesh only under ₹4 to 5 crore.",
+    "card_text": "Would take Avesh, but only under ₹4 to 5 crore."
+   }
+  },
+  "C22": {
+   "result": "matches",
+   "note": "Checked against the post text Usha copied from Reddit"
+  },
+  "C23": {
+   "result": "matches",
+   "note": ""
+  },
+  "C24": {
+   "result": "no_date",
+   "note": "The page matches but shows no date, and the brief asks for one on every item"
+  },
+  "C25": {
+   "result": "matches",
+   "note": ""
+  },
+  "C26": {
+   "result": "matches",
+   "note": "Checked against the post text Usha copied from Reddit"
+  },
+  "C27": {
+   "result": "corrected",
+   "note": "Checked against the post text Usha copied from Reddit. The poster also calls several buys steals, which we had left out",
+   "fix": {
+    "display_text": "Says the money left is more than the money spent, but calls several buys steals. The only purse post collected after 19 December."
+   }
+  },
+  "C30": {
+   "result": "matches",
+   "note": "Checked against the post text Usha copied from Reddit"
+  },
+  "C31": {
+   "result": "matches",
+   "note": "Checked against the post text Usha copied from Reddit"
+  },
+  "C32": {
+   "result": "matches",
+   "note": "Checked against the post text Usha copied from Reddit"
+  },
+  "C33": {
+   "result": "matches",
+   "note": "Checked against the post text Usha copied from Reddit"
+  },
+  "C34": {
+   "result": "matches",
+   "note": "Checked against the post text Usha copied from Reddit"
+  },
+  "C35": {
+   "result": "matches",
+   "note": "Checked against the post text Usha copied from Reddit"
+  },
+  "C36": {
+   "result": "matches",
+   "note": "Checked against the post text Usha copied from Reddit"
+  },
+  "C37": {
+   "result": "matches",
+   "note": "Checked against the post text Usha copied from Reddit"
+  },
+  "C38": {
+   "result": "matches",
+   "note": "Checked against the post text Usha copied from Reddit"
+  },
+  "C39": {
+   "result": "corrected",
+   "note": "Checked against the post text Usha copied from Reddit. The wording matches. The date was a day late",
+   "fix": {
+    "date_ist": "2026-12-07"
+   }
+  },
+  "C40": {
+   "result": "matches",
+   "note": "Checked against the post text Usha copied from Reddit. Same account as C02, so the two count as one person"
+  },
+  "C41": {
+   "result": "matches",
+   "note": "Checked against the post text Usha copied from Reddit. The post does not name Avesh. The replies do"
+  },
+  "C42": {
+   "result": "matches",
+   "note": "Checked against the post text Usha copied from Reddit"
+  },
+  "C43": {
+   "result": "needs_reader",
+   "note": "The page says Chahar or Deshpande, one of the two. We had written both, so the wording is corrected. A Tamil speaker still needs to confirm it",
+   "fix": {
+    "display_text": "Expected Chennai to try to bring back Chahar or Deshpande."
+   }
+  },
+  "C44": {
+   "result": "needs_reader",
+   "note": "The page opens and seems to match. A Tamil speaker needs to confirm the wording"
+  },
+  "C45": {
+   "result": "matches",
+   "note": "Checked against the post text Usha copied from Reddit"
+  },
+  "C46": {
+   "result": "matches",
+   "note": "Checked against the post text Usha copied from Reddit"
+  },
+  "C47": {
+   "result": "matches",
+   "note": "Checked against the post text Usha copied from Reddit"
+  },
+  "C48": {
+   "result": "matches",
+   "note": "Checked against the post text Usha copied from Reddit. The copied text shows no date. The date is from the crawl"
+  },
+  "C49": {
+   "result": "matches",
+   "note": "Checked against the post text Usha copied from Reddit. The copied text shows no date. The date is from the crawl. It also says Deshpande defended 11"
+  },
+  "C50": {
+   "result": "needs_reader",
+   "note": "The page opens and seems to match. A Malayalam speaker needs to confirm the wording"
+  },
+  "C51": {
+   "result": "matches",
+   "note": ""
+  },
+  "C52": {
+   "result": "matches",
+   "note": ""
+  },
+  "C53": {
+   "result": "matches",
+   "note": ""
+  },
+  "C54": {
+   "result": "matches",
+   "note": "",
+   "fix": {
+    "date_basis": "publication date"
+   }
+  },
+  "C28": {
+   "result": "corrected",
+   "note": "The replies we could see were not both for and against. One was against",
+   "fix": {
+    "display_text": "CSK shared Superfans' auction picks and asked others for theirs. One reply asked them not to buy Deshpande.",
+    "card_text": "Asked fans for their own auction picks."
+   }
+  },
+  "C27b": {
+   "result": "matches",
+   "note": "Checked against the post text Usha copied from Reddit"
+  },
+  "C29": {
+   "result": "matches",
+   "note": ""
+  },
+  "C55": {
+   "result": "matches",
+   "note": "Checked in the player by Ranjith BK, 1:34 to 2:10, from automatic captions"
+  },
+  "C56": {
+   "result": "matches",
+   "note": "Opened on X. Ranjith BK watched the clip"
+  },
+  "C57": {
+   "result": "not_opened",
+   "note": "Ranjith BK counted this from Cricsheet's ball-by-ball files. The sums agree. Nobody else has counted it yet"
+  }
+ }
+}

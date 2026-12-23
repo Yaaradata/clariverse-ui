@@ -1,0 +1,1150 @@
+{
+  "purpose": "Build against this file. Fan evidence is leads only until Ranjith BK checks originals.",
+  "version": "V5-starter",
+  "as_of_ist": "2026-12-22",
+  "display_ready": false,
+  "rules": [
+    "No synthetic fan content",
+    "Do not display a step marked not_established as a finding",
+    "Do not display not_checked as 'CSK has not said'",
+    "Verify every event officially, then set official_check to true",
+    "Show an evidence item only when original_checked is true and approved_by is filled",
+    "speaker_name is null for fans, always"
+  ],
+  "additional_sources": [
+    {
+      "id": "N01",
+      "wave": 1,
+      "label": "CSK YouTube channel, all items since 1 Dec",
+      "url": null,
+      "answers": [
+        "Q1"
+      ],
+      "collection_status": "pending_team_check",
+      "note": "Open the official channel from chennaisuperkings.com. List items by date."
+    },
+    {
+      "id": "N02",
+      "wave": 1,
+      "label": "CSK Instagram, all items since 1 Dec",
+      "url": "https://www.instagram.com/chennaiipl/",
+      "answers": [
+        "Q1"
+      ],
+      "collection_status": "pending_team_check",
+      "note": "Verify handle. Approved access or manual reading only."
+    },
+    {
+      "id": "N03",
+      "wave": 1,
+      "label": "CSK on X, all items since 1 Dec",
+      "url": "https://x.com/ChennaiIPL",
+      "answers": [
+        "Q1"
+      ],
+      "collection_status": "pending_team_check",
+      "note": "Originals only. No mirrors."
+    },
+    {
+      "id": "N04",
+      "wave": 1,
+      "label": "CSK website and app news",
+      "url": "https://www.chennaisuperkings.com/",
+      "answers": [
+        "Q1"
+      ],
+      "collection_status": "pending_team_check",
+      "note": null
+    },
+    {
+      "id": "N05",
+      "wave": 1,
+      "label": "Outlook, Zaheer on trials and Dhoni, 20 Dec",
+      "url": "https://outlookindia.com/sports/cricket/ipl-2027-auction-ms-dhoni-communication-chennai-super-kings-zaheer-khan",
+      "answers": [
+        "Q1"
+      ],
+      "collection_status": "pending_team_check",
+      "note": "Find the original interview."
+    },
+    {
+      "id": "N06",
+      "wave": 1,
+      "label": "Deshpande final over, RR v GT, 4 Apr 2026",
+      "url": "https://sports.yahoo.com/articles/ipl-2026-rajasthan-royals-hold-084400971.html",
+      "answers": [
+        "Q6"
+      ],
+      "collection_status": "pending_team_check",
+      "note": "Confirm on official ball-by-ball. Reports differ on 10 or 11 needed."
+    },
+    {
+      "id": "N07",
+      "wave": 1,
+      "label": "Avesh Khan final over, RR v DC, 28 Mar 2024",
+      "url": "https://sportskeeda.com/cricket/news-the-finisher-again-fans-react-avesh-khan-s-last-over-heroics-rr-vs-dc-clash-ipl-2024",
+      "answers": [
+        "Q6"
+      ],
+      "collection_status": "pending_team_check",
+      "note": "Confirm on official ball-by-ball."
+    },
+    {
+      "id": "N08",
+      "wave": 1,
+      "label": "Death-over records, overs 17-20, both bowlers",
+      "url": null,
+      "answers": [
+        "Q6"
+      ],
+      "collection_status": "pending_team_check",
+      "note": "Licensed or approved cricket data source to be chosen by the team."
+    },
+    {
+      "id": "N09",
+      "wave": 2,
+      "label": "Rajasthan Royals community on Deshpande and Avesh",
+      "url": "https://www.reddit.com/r/RajasthanRoyals/",
+      "answers": [
+        "Q5"
+      ],
+      "collection_status": "pending_team_check",
+      "note": "Windows A1, A2, A3 and W2-W4."
+    },
+    {
+      "id": "N10",
+      "wave": 2,
+      "label": "KKR community on Jakhar and Avesh",
+      "url": "https://www.reddit.com/r/KolkataKnightRiders/",
+      "answers": [
+        "Q8"
+      ],
+      "collection_status": "pending_team_check",
+      "note": null
+    },
+    {
+      "id": "N11",
+      "wave": 2,
+      "label": "Questions about trials under CSK posts",
+      "url": null,
+      "answers": [
+        "Q7"
+      ],
+      "collection_status": "pending_team_check",
+      "note": "Window A4 plus W2-W4."
+    },
+    {
+      "id": "N12",
+      "wave": 2,
+      "label": "Super Kings Academy public pages and post comments",
+      "url": "https://www.superkingsacademy.com/",
+      "answers": [
+        "Q7"
+      ],
+      "collection_status": "pending_team_check",
+      "note": "No details of children."
+    },
+    {
+      "id": "N13",
+      "wave": 2,
+      "label": "Ashwin's original auction video",
+      "url": null,
+      "answers": [
+        "Q9"
+      ],
+      "collection_status": "pending_team_check",
+      "note": "Locate the first recording and its publication time."
+    },
+    {
+      "id": "N14",
+      "wave": 2,
+      "label": "Harbhajan on Deshpande's over; Rayudu clip listed by ESPN",
+      "url": "https://newsable.asianetnews.com/sports/ipl-2026-harbhajan-lauds-tushar-deshpandes-brilliant-last-over-articleshow-l20w3v8",
+      "answers": [
+        "Q4"
+      ],
+      "collection_status": "pending_team_check",
+      "note": "Rayudu listing seen at https://www.espn.com/cricket/series/_/id/8082/clt20 . Watch the clip before quoting."
+    },
+    {
+      "id": "N15",
+      "wave": 3,
+      "label": "LSG and PBKS communities on Marsh and Jansen",
+      "url": null,
+      "answers": [
+        "reserve"
+      ],
+      "collection_status": "pending_team_check",
+      "note": "Pre-auction withdrawals listed by Wisden: https://www.wisden.com/series/ipl-2027/cricket-news/ipl-2027-auction-live-updates"
+    }
+  ],
+  "events": [
+    {
+      "event_id": "ev_trial_claim",
+      "type": "coach_statement",
+      "entity_ids": [
+        "player.samant_jakhar",
+        "person.narinder_gulia"
+      ],
+      "event_date_ist": null,
+      "statement": "Coach Narinder Gulia says Jakhar hit 20 sixes at the Chennai trials and a 30-ball hundred in Kolkata",
+      "context_limit": "The coach's claim. Trial date unknown. CSK to confirm",
+      "source_urls": [
+        "https://timesofindia.indiatimes.com/sports/cricket/news/at-6-ft-4-samant-jakhars-straight-hits-land-a-csk-deal/articleshow/136868186.cms",
+        "https://thereader.ai/news/sports/at-6-ft-4-samant-jakhars-straight-hits-land-a-csk-deal-6b2612e127a2652e9753b32c"
+      ],
+      "status": "reported",
+      "official_check": false
+    },
+    {
+      "event_id": "ev_straight_hitting",
+      "type": "coach_statement",
+      "entity_ids": [
+        "player.samant_jakhar",
+        "person.narinder_gulia"
+      ],
+      "event_date_ist": null,
+      "statement": "Gulia says he stopped him sweeping and told him tall players should hit straight",
+      "context_limit": "One coach's account",
+      "source_urls": [
+        "https://timesofindia.indiatimes.com/sports/cricket/news/at-6-ft-4-samant-jakhars-straight-hits-land-a-csk-deal/articleshow/136868186.cms",
+        "https://thereader.ai/news/sports/at-6-ft-4-samant-jakhars-straight-hits-land-a-csk-deal-6b2612e127a2652e9753b32c"
+      ],
+      "status": "reported",
+      "official_check": false
+    },
+    {
+      "event_id": "ev_zaheer_trials",
+      "type": "coach_statement",
+      "entity_ids": [
+        "person.zaheer_khan",
+        "team.csk"
+      ],
+      "event_date_ist": "2026-12-20",
+      "statement": "Zaheer Khan said CSK's trials for the season had played a very big role",
+      "context_limit": "Date is article publication. He did not describe Jakhar's trial",
+      "source_urls": [
+        "https://outlookindia.com/sports/cricket/ipl-2027-auction-ms-dhoni-communication-chennai-super-kings-zaheer-khan"
+      ],
+      "status": "reported",
+      "official_check": false
+    },
+    {
+      "event_id": "ev_jakhar_20261221",
+      "type": "performance",
+      "entity_ids": [
+        "player.samant_jakhar"
+      ],
+      "event_date_ist": "2026-12-21",
+      "statement": "29 not out off 13 balls and 1/40 for Haryana against Gujarat",
+      "context_limit": "50-over match. V3 reads the scorecard as 44 needed from 205 balls when the third wicket fell. Not a pressure finish",
+      "source_urls": [
+        "https://www.bcci.tv/matches/240368/More/recent-matches",
+        "https://cskden.in/news/csk-players-vijay-hazare-trophy-2026-27-round-4-wrap-up-performance"
+      ],
+      "status": "reported",
+      "official_check": false
+    },
+    {
+      "event_id": "ev_jakhar_bowling",
+      "type": "career_record",
+      "entity_ids": [
+        "player.samant_jakhar"
+      ],
+      "event_date_ist": null,
+      "statement": "22 wickets in 18 T20s, best 5/23",
+      "context_limit": "Press figure from 17 Dec. Check official record",
+      "source_urls": [
+        "https://thesportstak.com/cricket/ipl/story/who-is-samant-jakhar-an-alumnus-of-sehwags-school-who-sparked-rs-52-cr-csk-deal-at-ipl-2027-auction-abste-3570594-2026-12-17"
+      ],
+      "status": "reported",
+      "official_check": false
+    },
+    {
+      "event_id": "ev_kkr_bid",
+      "type": "auction",
+      "entity_ids": [
+        "player.samant_jakhar",
+        "team.kkr",
+        "team.csk"
+      ],
+      "event_date_ist": "2026-12-16",
+      "statement": "KKR bid against CSK before Jakhar was sold for Rs 5.2 crore",
+      "context_limit": "Bidding does not show KKR's valuation",
+      "source_urls": [
+        "https://inshorts.com/en/news/samant-watches-his-ipl-auction-bidding-with-h-yana-teammates--csk-share-video-1797519394623"
+      ],
+      "status": "reported",
+      "official_check": false
+    },
+    {
+      "event_id": "ev_deshpande_last_over",
+      "type": "archive_performance",
+      "entity_ids": [
+        "player.tushar_deshpande",
+        "team.rr"
+      ],
+      "event_date_ist": "2026-04-04",
+      "statement": "Defended 11 in the final over for RR against Gujarat, conceding 4 and dismissing Rashid Khan",
+      "context_limit": "One over. RR released him in November 2026",
+      "source_urls": [
+        "https://sports.yahoo.com/articles/ipl-2026-rajasthan-royals-hold-084400971.html",
+        "https://www.businessupturn.com/sports/cricket/ipl/ipl-2026-gt-vs-rr-live-deshpande-turns-game-on-its-head-in-last-over-defends-11-as-rr-edge-gt-in-thriller/"
+      ],
+      "status": "reported",
+      "official_check": false
+    },
+    {
+      "event_id": "ev_avesh_last_over",
+      "type": "archive_performance",
+      "entity_ids": [
+        "player.avesh_khan",
+        "team.rr"
+      ],
+      "event_date_ist": "2024-03-28",
+      "statement": "Defended 17 in the final over for RR against Delhi, conceding 4",
+      "context_limit": "One over, more than two years ago",
+      "source_urls": [
+        "https://sportskeeda.com/cricket/news-the-finisher-again-fans-react-avesh-khan-s-last-over-heroics-rr-vs-dc-clash-ipl-2024"
+      ],
+      "status": "reported",
+      "official_check": false
+    },
+    {
+      "event_id": "ev_deshpande_released",
+      "type": "counter_evidence",
+      "entity_ids": [
+        "player.tushar_deshpande",
+        "team.rr"
+      ],
+      "event_date_ist": "2026-11-17",
+      "statement": "Rajasthan released Deshpande",
+      "context_limit": "No reason inferred",
+      "source_urls": [
+        "https://iplretention.in/player/tushar-deshpande/"
+      ],
+      "status": "reported",
+      "official_check": false
+    },
+    {
+      "event_id": "ev_deshpande_2026_wickets",
+      "type": "counter_evidence",
+      "entity_ids": [
+        "player.tushar_deshpande"
+      ],
+      "event_date_ist": null,
+      "statement": "CricTracker credits him with 4 wickets in IPL 2026",
+      "context_limit": "Wickets do not measure death bowling",
+      "source_urls": [
+        "https://www.crictracker.com/cricket-news/ipl-2027-auction-ranking-all-7-csk-buys-from-best-to-worst-0999/"
+      ],
+      "status": "reported",
+      "official_check": false
+    },
+    {
+      "event_id": "ev_ashwin",
+      "type": "expert_statement",
+      "entity_ids": [
+        "person.r_ashwin",
+        "team.csk"
+      ],
+      "event_date_ist": null,
+      "statement": "Ashwin praised the early pace buys and questioned the later picks",
+      "context_limit": "Reported by 17 Dec. A 21 Dec article is repeat coverage",
+      "source_urls": [
+        "https://hindi3.sportskeeda.com/cricket/news-i-know-left-behind-r-ashwin-questions-csk-s-strategy-ipl-2027-auction",
+        "https://kiosknews.app/article/7687033bf12c7bc8"
+      ],
+      "status": "reported",
+      "official_check": false
+    },
+    {
+      "event_id": "ev_md_purse",
+      "type": "franchise_statement",
+      "entity_ids": [
+        "team.csk"
+      ],
+      "event_date_ist": null,
+      "statement": "The MD said gaps were filled and ruled out further trades",
+      "context_limit": "Reported 18 Dec. Check the current position",
+      "source_urls": [
+        "https://www.thehindu.com/sport/cricket/ipl-auction-chennai-super-kings-believes-it-has-filled-the-gaps-despite-a-quiet-show/article71827583.ece",
+        "https://indianopinion.org/csk-says-auction-recruits-filled-gaps-despite-retaining-purse"
+      ],
+      "status": "reported",
+      "official_check": false
+    },
+    {
+      "event_id": "ev_avesh_last_over_2025",
+      "type": "archive_performance",
+      "entity_ids": [
+        "player.avesh_khan",
+        "team.lsg"
+      ],
+      "event_date_ist": "2025-04-19",
+      "statement": "Defended 9 in the final over for Lucknow against Rajasthan; Lucknow won by two runs",
+      "context_limit": "One over",
+      "source_urls": [
+        "https://sportskeeda.com/cricket/news-avesh-khan-desi-starc-fans-hail-pacer-match-winning-performance-rr-vs-lsg-ipl-2025-match"
+      ],
+      "status": "reported",
+      "official_check": false
+    }
+  ],
+  "discoveries": [
+    {
+      "discovery_id": "D1",
+      "headline": "Twenty sixes in Chennai",
+      "for_role": "Digital",
+      "label": "editorial_idea",
+      "steps": [
+        {
+          "capability": "expectation",
+          "statement": null,
+          "event_ids": [],
+          "fan_evidence_ids": [],
+          "status": "not_established",
+          "counts": {
+            "items": null,
+            "people": null,
+            "threads": null,
+            "eligible_items": null
+          },
+          "evidence_ids": []
+        },
+        {
+          "capability": "reaction",
+          "statement": null,
+          "event_ids": [],
+          "fan_evidence_ids": [],
+          "status": "not_established",
+          "counts": {
+            "items": null,
+            "people": null,
+            "threads": null,
+            "eligible_items": null
+          },
+          "evidence_ids": [
+            "E01",
+            "E02",
+            "E03"
+          ]
+        },
+        {
+          "capability": "emerging_opportunity",
+          "statement": "His coach describes a trial in Chennai. Zaheer Khan credits CSK's trials.",
+          "event_ids": [
+            "ev_trial_claim",
+            "ev_zaheer_trials",
+            "ev_straight_hitting"
+          ],
+          "fan_evidence_ids": [],
+          "status": "public_fact_unverified",
+          "counts": {
+            "items": null,
+            "people": null,
+            "threads": null,
+            "eligible_items": null
+          },
+          "evidence_ids": [
+            "E04",
+            "E05"
+          ]
+        },
+        {
+          "capability": "communication",
+          "statement": null,
+          "event_ids": [],
+          "fan_evidence_ids": [],
+          "status": "not_checked",
+          "counts": {
+            "items": null,
+            "people": null,
+            "threads": null,
+            "eligible_items": null
+          },
+          "evidence_ids": []
+        },
+        {
+          "capability": "competitive",
+          "statement": "KKR also trialled him, by his own account, then bid against CSK.",
+          "event_ids": [
+            "ev_kkr_bid"
+          ],
+          "fan_evidence_ids": [],
+          "status": "public_fact_unverified",
+          "counts": {
+            "items": null,
+            "people": null,
+            "threads": null,
+            "eligible_items": null
+          },
+          "evidence_ids": [
+            "E06",
+            "E07",
+            "E08"
+          ]
+        }
+      ],
+      "join": {
+        "steps": [
+          "emerging_opportunity",
+          "communication"
+        ],
+        "statement": "The trial may be a better story than the price."
+      },
+      "call": "make",
+      "recommendation": "Show the trial, not the price: a 60 to 90 second Tamil-led piece, with a longer cut on the app.",
+      "limit": "The trial account comes from his coach. His 29 not out came in a comfortable one-day chase.",
+      "changes_our_mind": "CSK has already told this story, or its records do not support the coach's account.",
+      "counter_event_ids": [
+        "ev_jakhar_20261221"
+      ],
+      "counter_fan_evidence_ids": [],
+      "approved_by": null
+    },
+    {
+      "discovery_id": "D2",
+      "headline": "The last over",
+      "for_role": "Digital and Marketing",
+      "label": "editorial_idea",
+      "steps": [
+        {
+          "capability": "expectation",
+          "statement": null,
+          "event_ids": [],
+          "fan_evidence_ids": [],
+          "status": "not_established",
+          "counts": {
+            "items": null,
+            "people": null,
+            "threads": null,
+            "eligible_items": null
+          },
+          "evidence_ids": [
+            "E09",
+            "E10"
+          ]
+        },
+        {
+          "capability": "reaction",
+          "statement": null,
+          "event_ids": [],
+          "fan_evidence_ids": [],
+          "status": "not_established",
+          "counts": {
+            "items": null,
+            "people": null,
+            "threads": null,
+            "eligible_items": null
+          },
+          "evidence_ids": [
+            "E11",
+            "E12",
+            "E13"
+          ]
+        },
+        {
+          "capability": "emerging_opportunity",
+          "statement": "Both new Indian quicks have defended a final over in the IPL.",
+          "event_ids": [
+            "ev_deshpande_last_over",
+            "ev_avesh_last_over",
+            "ev_avesh_last_over_2025"
+          ],
+          "fan_evidence_ids": [],
+          "status": "public_fact_unverified",
+          "counts": {
+            "items": null,
+            "people": null,
+            "threads": null,
+            "eligible_items": null
+          },
+          "evidence_ids": [
+            "E14",
+            "E15"
+          ]
+        },
+        {
+          "capability": "communication",
+          "statement": null,
+          "event_ids": [],
+          "fan_evidence_ids": [],
+          "status": "not_checked",
+          "counts": {
+            "items": null,
+            "people": null,
+            "threads": null,
+            "eligible_items": null
+          },
+          "evidence_ids": [
+            "E16"
+          ]
+        },
+        {
+          "capability": "competitive",
+          "statement": "Both did it for Rajasthan Royals.",
+          "event_ids": [
+            "ev_deshpande_last_over",
+            "ev_avesh_last_over"
+          ],
+          "fan_evidence_ids": [],
+          "status": "public_fact_unverified",
+          "counts": {
+            "items": null,
+            "people": null,
+            "threads": null,
+            "eligible_items": null
+          },
+          "evidence_ids": []
+        }
+      ],
+      "join": {
+        "steps": [
+          "emerging_opportunity",
+          "competitive"
+        ],
+        "statement": "Part of the answer to a Chennai question sits in Rajasthan's archive."
+      },
+      "call": "make",
+      "recommendation": "Two last overs, one new dressing room: each bowler talks through his over.",
+      "limit": "Two overs are not a record.",
+      "changes_our_mind": "The fuller death-over record contradicts the story.",
+      "counter_event_ids": [
+        "ev_deshpande_released",
+        "ev_deshpande_2026_wickets"
+      ],
+      "counter_fan_evidence_ids": [],
+      "approved_by": null
+    },
+    {
+      "discovery_id": "D3",
+      "headline": "From trial to Chepauk",
+      "for_role": "Marketing",
+      "label": "editorial_idea",
+      "steps": [
+        {
+          "capability": "expectation",
+          "statement": null,
+          "event_ids": [],
+          "fan_evidence_ids": [],
+          "status": "not_established",
+          "counts": {
+            "items": null,
+            "people": null,
+            "threads": null,
+            "eligible_items": null
+          },
+          "evidence_ids": []
+        },
+        {
+          "capability": "reaction",
+          "statement": null,
+          "event_ids": [],
+          "fan_evidence_ids": [],
+          "status": "not_established",
+          "counts": {
+            "items": null,
+            "people": null,
+            "threads": null,
+            "eligible_items": null
+          },
+          "evidence_ids": []
+        },
+        {
+          "capability": "emerging_opportunity",
+          "statement": "Zaheer Khan credits CSK's trials.",
+          "event_ids": [
+            "ev_zaheer_trials"
+          ],
+          "fan_evidence_ids": [],
+          "status": "public_fact_unverified",
+          "counts": {
+            "items": null,
+            "people": null,
+            "threads": null,
+            "eligible_items": null
+          },
+          "evidence_ids": []
+        },
+        {
+          "capability": "communication",
+          "statement": null,
+          "event_ids": [],
+          "fan_evidence_ids": [],
+          "status": "not_checked",
+          "counts": {
+            "items": null,
+            "people": null,
+            "threads": null,
+            "eligible_items": null
+          },
+          "evidence_ids": []
+        },
+        {
+          "capability": "competitive",
+          "statement": "Rajasthan and Mumbai invited fans to choose players (V3: rrcontest, mic).",
+          "event_ids": [],
+          "fan_evidence_ids": [],
+          "status": "public_fact_unverified",
+          "counts": {
+            "items": null,
+            "people": null,
+            "threads": null,
+            "eligible_items": null
+          },
+          "evidence_ids": []
+        }
+      ],
+      "join": {
+        "steps": [
+          "emerging_opportunity",
+          "competitive"
+        ],
+        "statement": "Rivals ask fans to guess the pick. CSK could show how it is earned."
+      },
+      "call": "test",
+      "recommendation": "Make Jakhar's piece episode one. Let WSTL members choose the next challenge. Approach a partner only if it works.",
+      "limit": "No fan demand has been shown yet.",
+      "changes_our_mind": "No one asks about trials or joining, or CSK already runs this.",
+      "counter_event_ids": [],
+      "counter_fan_evidence_ids": [],
+      "approved_by": null
+    }
+  ],
+  "hold": {
+    "headline": "The Rs 19.35 crore debate",
+    "call": "hold",
+    "event_ids": [
+      "ev_ashwin",
+      "ev_md_purse"
+    ],
+    "recurrence_after_19_dec": null,
+    "changes_our_mind": "Independent discussion rises after 19 December, or a false claim spreads",
+    "evidence_ids": [
+      "E17",
+      "E18",
+      "E19",
+      "E20"
+    ]
+  },
+  "thursday_test": {
+    "date_ist": "2026-12-24",
+    "fixtures": [
+      {
+        "match": "Services v Haryana",
+        "venue": "Bengaluru",
+        "start_ist": "09:00",
+        "watch": [
+          "player.samant_jakhar"
+        ]
+      },
+      {
+        "match": "Madhya Pradesh v Baroda",
+        "venue": "Rajkot",
+        "start_ist": "09:00",
+        "watch": [
+          "player.avesh_khan"
+        ]
+      },
+      {
+        "match": "Uttar Pradesh v Assam",
+        "venue": "Ranchi",
+        "start_ist": "08:45",
+        "watch": [
+          "player.prashant_veer"
+        ]
+      }
+    ],
+    "source_url": "https://www.espn.com/cricket/scores/series/8890/season/2026/vijay-hazare-trophy",
+    "recheck_required": true
+  },
+  "meta": {
+    "collection_window": "1 to 22 December 2026",
+    "sources_covered": [],
+    "languages_covered": [],
+    "built_at_ist": null
+  },
+  "evidence": [
+    {
+      "evidence_id": "E01",
+      "item_id": "social:001",
+      "discovery_id": "D1",
+      "step": "reaction",
+      "side": "supports",
+      "speaker_type": "fan_or_unknown",
+      "speaker_name": null,
+      "display_text": "Calls Jakhar a very good buy at the price, as a hitter who can also handle bouncers.",
+      "is_paraphrase": true,
+      "original_text": null,
+      "translation_checked": null,
+      "date_ist": "2026-12-16",
+      "date_basis": "post date",
+      "platform": "x",
+      "url": "https://x.com/i/status/2133163023028392052",
+      "original_checked": false,
+      "approved_by": null
+    },
+    {
+      "evidence_id": "E02",
+      "item_id": "social:002",
+      "discovery_id": "D1",
+      "step": "reaction",
+      "side": "opposes",
+      "speaker_type": "fan_or_unknown",
+      "speaker_name": null,
+      "display_text": "Checked his statistics, found them below average, and hopes he proves his worth.",
+      "is_paraphrase": true,
+      "original_text": null,
+      "translation_checked": null,
+      "date_ist": "2026-12-16",
+      "date_basis": "post date",
+      "platform": "x",
+      "url": "https://x.com/i/status/2133163023028392052",
+      "original_checked": false,
+      "approved_by": null
+    },
+    {
+      "evidence_id": "E03",
+      "item_id": "social:004",
+      "discovery_id": "D1",
+      "step": "reaction",
+      "side": "supports",
+      "speaker_type": "fan_or_unknown",
+      "speaker_name": null,
+      "display_text": "Links Jakhar to CSK trials and to MI's trial of Pathirana on 9 Dec, and mentions reels.",
+      "is_paraphrase": true,
+      "original_text": null,
+      "translation_checked": null,
+      "date_ist": "2026-12-18",
+      "date_basis": "post date",
+      "platform": "x",
+      "url": "https://x.com/i/status/2133719262003069248",
+      "original_checked": false,
+      "approved_by": null
+    },
+    {
+      "evidence_id": "E04",
+      "item_id": "voice:035",
+      "discovery_id": "D1",
+      "step": "emerging_opportunity",
+      "side": "supports",
+      "speaker_type": "coach",
+      "speaker_name": "Narinder Gulia",
+      "display_text": "Said Jakhar hit 20 sixes at the Chennai trials and a 30-ball hundred in Kolkata, and that he taught him to hit straight.",
+      "is_paraphrase": true,
+      "original_text": null,
+      "translation_checked": null,
+      "date_ist": "2026-12-19",
+      "date_basis": "approximate, from search result page age",
+      "platform": "web",
+      "url": "https://thereader.ai/news/sports/at-6-ft-4-samant-jakhars-straight-hits-land-a-csk-deal-6b2612e127a2652e9753b32c",
+      "original_checked": false,
+      "approved_by": null
+    },
+    {
+      "evidence_id": "E05",
+      "item_id": "voice:029",
+      "discovery_id": "D1",
+      "step": "emerging_opportunity",
+      "side": "supports",
+      "speaker_type": "coach",
+      "speaker_name": "Zaheer Khan",
+      "display_text": "Said trials had played a very big role this season and that Jakhar could take his talent further with guidance.",
+      "is_paraphrase": true,
+      "original_text": null,
+      "translation_checked": null,
+      "date_ist": "2026-12-20",
+      "date_basis": "article published 18:44 IST",
+      "platform": "web",
+      "url": "https://outlookindia.com/sports/cricket/ipl-2027-auction-ms-dhoni-communication-chennai-super-kings-zaheer-khan",
+      "original_checked": false,
+      "approved_by": null
+    },
+    {
+      "evidence_id": "E06",
+      "item_id": "voice:034",
+      "discovery_id": "D1",
+      "step": "competitive",
+      "side": "supports",
+      "speaker_type": "player",
+      "speaker_name": "Samant Jakhar",
+      "display_text": "Said he had trialled for RCB, RR, CSK and KKR and never expected such a price.",
+      "is_paraphrase": true,
+      "original_text": null,
+      "translation_checked": null,
+      "date_ist": "2026-12-19",
+      "date_basis": "approximate, from search result page age",
+      "platform": "web",
+      "url": "https://thereader.ai/news/sports/at-6-ft-4-samant-jakhars-straight-hits-land-a-csk-deal-6b2612e127a2652e9753b32c",
+      "original_checked": false,
+      "approved_by": null
+    },
+    {
+      "evidence_id": "E07",
+      "item_id": "social:041",
+      "discovery_id": "D1",
+      "step": "competitive",
+      "side": "supports",
+      "speaker_type": "fan_or_unknown",
+      "speaker_name": null,
+      "display_text": "Fan account described Jakhar before the auction as a tall Haryana player who had attended something (text cut off, possibly trials) and hoped RCB would pick him.",
+      "is_paraphrase": true,
+      "original_text": null,
+      "translation_checked": null,
+      "date_ist": "2026-12-10",
+      "date_basis": "post date",
+      "platform": "x",
+      "url": "https://x.com/i/status/2133163499815608597",
+      "original_checked": false,
+      "approved_by": null
+    },
+    {
+      "evidence_id": "E08",
+      "item_id": "voice:023",
+      "discovery_id": "D1",
+      "step": "competitive",
+      "side": "supports",
+      "speaker_type": "franchise",
+      "speaker_name": "Akash Ambani",
+      "display_text": "Said MI had tracked Pathirana for close to six years and valued his unusual action.",
+      "is_paraphrase": true,
+      "original_text": null,
+      "translation_checked": null,
+      "date_ist": "2026-12-18",
+      "date_basis": "approximate, from search result page age",
+      "platform": "web",
+      "url": "https://www.crictracker.com/cricket-news/aakash-chopra-explains-why-mumbai-indians-28-crore-pathirana-bet-could-pay-off-8582/",
+      "original_checked": false,
+      "approved_by": null
+    },
+    {
+      "evidence_id": "E09",
+      "item_id": "voice:002",
+      "discovery_id": "D2",
+      "step": "expectation",
+      "side": "supports",
+      "speaker_type": "former_player",
+      "speaker_name": "S Badrinath",
+      "display_text": "Asked who would bowl in the powerplay and at the death after Ellis and Khaleel left. Suggested Trent Boult.",
+      "is_paraphrase": true,
+      "original_text": null,
+      "translation_checked": null,
+      "date_ist": "2026-11-24",
+      "date_basis": "approximate, from search result page age",
+      "platform": "web",
+      "url": "https://www.sportskeeda.com/cricket/news-he-might-good-option-csk-bid-s-badrinath-s-massive-remark-12-5-crore-released-star-ahead-ipl-2027-auction",
+      "original_checked": false,
+      "approved_by": null
+    },
+    {
+      "evidence_id": "E10",
+      "item_id": "voice:010",
+      "discovery_id": "D2",
+      "step": "expectation",
+      "side": "supports",
+      "speaker_type": "former_player",
+      "speaker_name": "Sadagoppan Ramesh",
+      "display_text": "Said the trades cost CSK two good bowlers for the final overs.",
+      "is_paraphrase": true,
+      "original_text": null,
+      "translation_checked": false,
+      "date_ist": "2026-11-08",
+      "date_basis": "approximate, from search result page age",
+      "platform": "web",
+      "url": "https://tamil.mykhel.com/cricket/ipl-2027-csk-bought-the-players-from-the-other-team-who-is-struggling-and-lost-hope-says-ramesh-127329.html",
+      "original_checked": false,
+      "approved_by": null
+    },
+    {
+      "evidence_id": "E11",
+      "item_id": "social:007",
+      "discovery_id": "D2",
+      "step": "reaction",
+      "side": "supports",
+      "speaker_type": "fan_or_unknown",
+      "speaker_name": null,
+      "display_text": "Praises the third buy and calls Deshpande a yorker specialist.",
+      "is_paraphrase": true,
+      "original_text": null,
+      "translation_checked": null,
+      "date_ist": "2026-12-16",
+      "date_basis": "post date",
+      "platform": "x",
+      "url": "https://x.com/i/status/2133100936273051854",
+      "original_checked": false,
+      "approved_by": null
+    },
+    {
+      "evidence_id": "E12",
+      "item_id": "voice:008",
+      "discovery_id": "D2",
+      "step": "reaction",
+      "side": "opposes",
+      "speaker_type": "former_player",
+      "speaker_name": "Kris Srikkanth",
+      "display_text": "Called Avesh and Deshpande ordinary picks with economy rates over 10, and the auction disappointing. Liked the price for Veer.",
+      "is_paraphrase": true,
+      "original_text": null,
+      "translation_checked": null,
+      "date_ist": "2026-12-17",
+      "date_basis": "approximate, from search result page age",
+      "platform": "web",
+      "url": "https://www.sportskeeda.com/cricket/news-just-luck-factor-k-srikkanth-s-huge-claim-csk-s-3-20-crore-signing-ipl-2027-auction",
+      "original_checked": false,
+      "approved_by": null
+    },
+    {
+      "evidence_id": "E13",
+      "item_id": "voice:005",
+      "discovery_id": "D2",
+      "step": "reaction",
+      "side": "supports",
+      "speaker_type": "former_player",
+      "speaker_name": "S Badrinath",
+      "display_text": "Rated the auction poor apart from Avesh and Deshpande. Asked why CSK passed on Boult and Hetmyer with money left.",
+      "is_paraphrase": true,
+      "original_text": null,
+      "translation_checked": null,
+      "date_ist": "2026-12-18",
+      "date_basis": "approximate, from search result page age",
+      "platform": "web",
+      "url": "https://www.sportskeeda.com/cricket/news-why-didn-t-go-him-former-csk-star-slams-strategy-ipl-2027-auction",
+      "original_checked": false,
+      "approved_by": null
+    },
+    {
+      "evidence_id": "E14",
+      "item_id": "voice:039",
+      "discovery_id": "D2",
+      "step": "emerging_opportunity",
+      "side": "supports",
+      "speaker_type": "former_player",
+      "speaker_name": "Harbhajan Singh",
+      "display_text": "Praised Deshpande for defending 11 in the final over against Gujarat.",
+      "is_paraphrase": true,
+      "original_text": null,
+      "translation_checked": null,
+      "date_ist": "2026-04-05",
+      "date_basis": "approximate, from search result page age",
+      "platform": "web",
+      "url": "https://newsable.asianetnews.com/sports/ipl-2026-harbhajan-lauds-tushar-deshpandes-brilliant-last-over-articleshow-l20w3v8",
+      "original_checked": false,
+      "approved_by": null
+    },
+    {
+      "evidence_id": "E15",
+      "item_id": "voice:040",
+      "discovery_id": "D2",
+      "step": "emerging_opportunity",
+      "side": "supports",
+      "speaker_type": "former_player",
+      "speaker_name": "Ambati Rayudu",
+      "display_text": "Listed by ESPN as saying Deshpande has the mettle to handle pressure.",
+      "is_paraphrase": true,
+      "original_text": null,
+      "translation_checked": null,
+      "date_ist": "2026-04-04",
+      "date_basis": "video listing date",
+      "platform": "web",
+      "url": "https://www.espn.com/cricket/series/_/id/8082/clt20",
+      "original_checked": false,
+      "approved_by": null
+    },
+    {
+      "evidence_id": "E16",
+      "item_id": "voice:031",
+      "discovery_id": "D2",
+      "step": "communication",
+      "side": "supports",
+      "speaker_type": "coach",
+      "speaker_name": "Zaheer Khan",
+      "display_text": "Said experienced Indian quicks were a key auction priority after the trades left a bowling gap, which Avesh and Deshpande filled.",
+      "is_paraphrase": true,
+      "original_text": null,
+      "translation_checked": null,
+      "date_ist": "2026-12-20",
+      "date_basis": "article updated 17:01 IST",
+      "platform": "web",
+      "url": "https://telanganatoday.com/csk-plugged-bowling-gap-with-avesh-khan-tushar-deshpande-says-zaheer-khan",
+      "original_checked": false,
+      "approved_by": null
+    },
+    {
+      "evidence_id": "E17",
+      "item_id": "voice:015",
+      "discovery_id": "HOLD",
+      "step": "background",
+      "side": "opposes",
+      "speaker_type": "former_player",
+      "speaker_name": "R Ashwin",
+      "display_text": "Praised the start of the auction, then said CSK lost focus and had no other strategy.",
+      "is_paraphrase": true,
+      "original_text": null,
+      "translation_checked": false,
+      "date_ist": "2026-12-17",
+      "date_basis": "article date, per ChatGPT V3",
+      "platform": "web",
+      "url": "https://tamil.mykhel.com/cricket/r-ashwin-takes-on-csk-strategy-in-the-ipl-auction-2027-128925.html",
+      "original_checked": false,
+      "approved_by": null
+    },
+    {
+      "evidence_id": "E18",
+      "item_id": "voice:016",
+      "discovery_id": "HOLD",
+      "step": "background",
+      "side": "supports",
+      "speaker_type": "commentator",
+      "speaker_name": "Aakash Chopra",
+      "display_text": "Thought CSK were lucky that Livingstone left, and right not to overpay for lower-middle-order options from a thin pool.",
+      "is_paraphrase": true,
+      "original_text": null,
+      "translation_checked": null,
+      "date_ist": "2026-12-17",
+      "date_basis": "approximate, from search result page age",
+      "platform": "web",
+      "url": "https://www.sportskeeda.com/cricket/news-he-disservice-game-aakash-chopra-recalls-key-incident-involving-star-withdrawn-player-ipl-2027-auction",
+      "original_checked": false,
+      "approved_by": null
+    },
+    {
+      "evidence_id": "E19",
+      "item_id": "social:009",
+      "discovery_id": "HOLD",
+      "step": "background",
+      "side": "opposes",
+      "speaker_type": "fan_or_unknown",
+      "speaker_name": null,
+      "display_text": "Asks CSK directly what it plans to do with the remaining purse.",
+      "is_paraphrase": true,
+      "original_text": null,
+      "translation_checked": null,
+      "date_ist": "2026-12-16",
+      "date_basis": "post date",
+      "platform": "x",
+      "url": "https://x.com/i/status/2133173641009594571",
+      "original_checked": false,
+      "approved_by": null
+    },
+    {
+      "evidence_id": "E20",
+      "item_id": "voice:032",
+      "discovery_id": "HOLD",
+      "step": "background",
+      "side": "supports",
+      "speaker_type": "franchise",
+      "speaker_name": "K.S. Viswanathan",
+      "display_text": "Said gaps were filled and ruled out further trades.",
+      "is_paraphrase": true,
+      "original_text": null,
+      "translation_checked": null,
+      "date_ist": "2026-12-18",
+      "date_basis": "print date, per ChatGPT V3",
+      "platform": "web",
+      "url": "https://indianopinion.org/csk-says-auction-recruits-filled-gaps-despite-retaining-purse",
+      "original_checked": false,
+      "approved_by": null
+    }
+  ]
+}

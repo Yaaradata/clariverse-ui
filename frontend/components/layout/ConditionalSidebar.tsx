@@ -31,6 +31,7 @@ export default function ConditionalSidebar({
   // NatWest Group pulse (docs/natwest): a full-width demo with its own rail, like /hdfc-pulse.
   const isNatWestRoute =
     pathname?.startsWith("/natwest-pulse") || pathname?.startsWith("/signal-brief");
+  const isCskRoute = pathname?.startsWith("/csk-pulse");
   const isRootPage = pathname === "/";
   const isRoleBasedRoute =
     pathname === "/role-based" || pathname?.startsWith("/role-based/");
@@ -44,6 +45,7 @@ export default function ConditionalSidebar({
     isStandardCharteredRoute ||
     isHdfcRoute ||
     isNatWestRoute ||
+    isCskRoute ||
     isRootPage ||
     isRoleBasedRoute ||
     isRoleBasedUnderscoreRoute;

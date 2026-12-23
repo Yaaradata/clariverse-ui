@@ -6,6 +6,7 @@ import { use, useEffect } from "react";
 import { useRouter } from "next/navigation";
 
 import { SWEDBANK_DASHBOARD_THEME } from "@/lib/role-based-dashboard/swedbank-compliance-theme";
+import { CSK_INDUSTRY_ID, CSK_ROLE_HREF } from "@/lib/role-based-dashboard/cskIndustry";
 import { NATWEST_BANK_INDUSTRY_ID, NATWEST_ROLE_HREF } from "@/lib/role-based-dashboard/natwestBankIndustry";
 import { SWEDBANK_BANK_INDUSTRY_ID, SWEDBANK_ROLE_HREF } from "@/lib/role-based-dashboard/swedbankBankIndustry";
 import { HDFC_PULSE_ROLE_HREF } from "@/lib/role-based-dashboard/hdfcBankIndustry";
@@ -122,7 +123,9 @@ export default function RoleBasedRoleDashboardPage({ params }: PageProps) {
           ? NATWEST_ROLE_HREF[roleId]
           : industryId === SWEDBANK_BANK_INDUSTRY_ID
             ? SWEDBANK_ROLE_HREF[roleId]
-            : undefined;
+            : industryId === CSK_INDUSTRY_ID
+              ? CSK_ROLE_HREF[roleId]
+              : undefined;
 
   useEffect(() => {
     if (pulseHref) {

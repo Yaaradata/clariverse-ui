@@ -1,0 +1,141 @@
+{
+  "_how": "People decide these. leads: the three signals on the morning brief, one explain, one make, one hold. confirmed: true or false after reading the posts; true is refused if the signal's own test fails. answered: Answered, Partly answered, Still open, or Not one to answer, after reading CSK's own posts. quotes: post ids from the review file; every quote needs checkedBy.",
+  "leads": [
+    "missing-role",
+    "jakhar",
+    "purse-again"
+  ],
+  "confirmed": {"missing-role": true},
+  "answered": {},
+  "quotes": [
+    {
+      "channel": "reddit",
+      "id": "reddit:19u7jdhtkuo2t",
+      "signal": "missing-role",
+      "side": "asks",
+      "checkedBy": "Approved by Usha, 23 Dec 2026. Read by Claude in the crawl file"
+    },
+    {
+      "channel": "youtube",
+      "id": "youtube:Ugwam549X1wgvxDJwhp4AaABAg.AeTwbdCLfwAAeU97BCbYBk",
+      "signal": "missing-role",
+      "side": "asks",
+      "checkedBy": "Approved by Usha, 23 Dec 2026. Read by Claude in the crawl file"
+    },
+    {
+      "channel": "reddit",
+      "id": "reddit:19u7jgbr5fp0h",
+      "signal": "missing-role",
+      "side": "opposite",
+      "checkedBy": "Approved by Usha, 23 Dec 2026. Read by Claude in the crawl file"
+    },
+    {
+      "channel": "reddit",
+      "id": "reddit:19u7j7zua2q1u",
+      "signal": "jakhar",
+      "side": "asks",
+      "checkedBy": "Approved by Usha, 23 Dec 2026. Read by Claude in the crawl file"
+    },
+    {
+      "channel": "reddit",
+      "id": "reddit:1yn4o13",
+      "signal": "jakhar",
+      "side": "asks",
+      "checkedBy": "Approved by Usha, 23 Dec 2026. Read by Claude in the crawl file"
+    },
+    {
+      "channel": "reddit",
+      "id": "reddit:19u8ndh0lyqw3",
+      "signal": "jakhar",
+      "side": "opposite",
+      "checkedBy": "Approved by Usha, 23 Dec 2026. Read by Claude in the crawl file"
+    },
+    {
+      "channel": "youtube",
+      "id": "youtube:UgwsqrKSwk2sW-NUj954AaABAg",
+      "signal": "purse-again",
+      "side": "asks",
+      "checkedBy": "Approved by Usha, 23 Dec 2026. Read by Claude in the crawl file"
+    },
+    {
+      "channel": "youtube",
+      "id": "youtube:UgwqDFRnzR2dIOHCVtV4AaABAg",
+      "signal": "purse-again",
+      "side": "asks",
+      "checkedBy": "Approved by Usha, 23 Dec 2026. Read by Claude in the crawl file"
+    },
+    {
+      "channel": "reddit",
+      "id": "reddit:19u90qhkqj069",
+      "signal": "purse-again",
+      "side": "opposite",
+      "checkedBy": "Approved by Usha, 23 Dec 2026. Read by Claude in the crawl file"
+    },
+    {
+      "channel": "reddit",
+      "id": "reddit:19ugdor6w84o0",
+      "signal": "veer",
+      "side": "asks",
+      "checkedBy": "Approved by Usha, 23 Dec 2026. Read by Claude in the crawl file"
+    },
+    {
+      "channel": "reddit",
+      "id": "reddit:19u7ae5j2ic0y",
+      "signal": "veer",
+      "side": "opposite",
+      "checkedBy": "Approved by Usha, 23 Dec 2026. Read by Claude in the crawl file"
+    },
+    {
+      "channel": "reddit",
+      "id": "reddit:19u7iudxvhgtd",
+      "signal": "homecoming",
+      "side": "asks",
+      "checkedBy": "Approved by Usha, 23 Dec 2026. Read by Claude in the crawl file"
+    },
+    {
+      "channel": "reddit",
+      "id": "reddit:19ualzgm1l0ec",
+      "signal": "homecoming",
+      "side": "opposite",
+      "checkedBy": "Approved by Usha, 23 Dec 2026. Read by Claude in the crawl file"
+    },
+    {
+      "channel": "reddit",
+      "id": "reddit:19u766kdqdx6t",
+      "signal": "kamboj",
+      "side": "asks",
+      "checkedBy": "Approved by Usha, 23 Dec 2026. Read by Claude in the crawl file"
+    },
+    {
+      "channel": "reddit",
+      "id": "reddit:19u7j5diqlopx",
+      "signal": "kamboj",
+      "side": "opposite",
+      "checkedBy": "Approved by Usha, 23 Dec 2026. Read by Claude in the crawl file"
+    },
+    {
+      "channel": "youtube",
+      "id": "youtube:UgxSTqPueKmIXj7DbvZ4AaABAg",
+      "signal": "pathirana",
+      "side": "asks",
+      "checkedBy": "Approved by Usha, 23 Dec 2026. Read by Claude in the crawl file"
+    },
+    {
+      "channel": "reddit",
+      "id": "reddit:19u7pfjqsxysi",
+      "signal": "pathirana",
+      "side": "opposite",
+      "checkedBy": "Approved by Usha, 23 Dec 2026. Read by Claude in the crawl file"
+    }
+  ],
+  "_quoteExample": {
+    "channel": "youtube",
+    "id": "abc",
+    "signal": "missing-role",
+    "side": "asks or opposite",
+    "lang": "Tanglish, only if the importer got it wrong",
+    "gloss": "English meaning, if not in English",
+    "checkedBy": "initials"
+  },
+  "partial": "Not every post was collected. On YouTube, only a few videos have all their comments; the rest have replies only. Most Reddit threads were found by search."
+}

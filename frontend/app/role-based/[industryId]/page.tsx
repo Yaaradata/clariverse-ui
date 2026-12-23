@@ -5,6 +5,7 @@ import { use } from "react";
 import { ArrowLeft, ChevronRight } from "lucide-react";
 
 import { useRoleBasedUi } from "@/components/role-based-dashboard/RoleBasedChrome";
+import { CSK_ROLE_HREF } from "@/lib/role-based-dashboard/cskIndustry";
 import { NATWEST_ROLE_HREF } from "@/lib/role-based-dashboard/natwestBankIndustry";
 import { SWEDBANK_ROLE_HREF } from "@/lib/role-based-dashboard/swedbankBankIndustry";
 import { HDFC_PULSE_ROLE_HREF, HDFC_PULSE_VERSIONS } from "@/lib/role-based-dashboard/hdfcBankIndustry";
@@ -113,6 +114,7 @@ export default function RoleBasedIndustryRolesPage({ params }: PageProps) {
             INDUSIND_PULSE_ROLE_HREF[role.id] ??
             NATWEST_ROLE_HREF[role.id] ??
             SWEDBANK_ROLE_HREF[role.id] ??
+            CSK_ROLE_HREF[role.id] ??
             `/role-based/${industry.id}/${role.id}`;
           const isNetworkHealth = industry.id === "ecommerce" && role.id === "network_health";
           const cardStyle = {
