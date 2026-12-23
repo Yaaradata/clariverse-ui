@@ -175,6 +175,9 @@ for foul in ("wtf fuck this", "bhenchod", "chutiya", "thevdiya", "ஓத்த�
     assert C.ABUSE.search(foul), foul
 part = B.crawl(gap, datetime(2026, 12, 22, 18, tzinfo=B.IST), spec, facts, {**dec, "quotes": [], "partial": "TEST part"}, None)
 assert all(x["confidence"]["level"] != "High" for x in part["signals"].values()) and part["coverage"]["partial"] and "csk" in part["read"] and "rr" not in part["read"] and "rr" not in part["thin"]
+few = [{**base, "id": f"r{i}", "teams": '["rr"]', "team_primary": "rr", "text": t} for i, t in enumerate(("TEST yorker please", "TEST hello", "TEST good luck"))]
+fan = stops(few)
+assert [x for x in fan["phasesThin"] if x["team"] == "rr"] == [{"team": "rr", "any": 1, "of": 3}] and all(x["team"] != "rr" for x in fan["phases"]), fan["phasesThin"]
 print("CSK converter: all tests passed")
 
 # The sample goes through the same importer, is marked as sample, and cannot pass as live or mix with a crawl.

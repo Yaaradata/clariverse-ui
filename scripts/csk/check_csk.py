@@ -77,6 +77,7 @@ else:
         ok(s["spaces"]["team_community"] == s["posts"] and s["biggest"] <= s["posts"], f"{i}: CSK community count")
     for t in fan["talk"]:
         ok(max(t["role"], t["money"]) <= t["any"] <= t["role"] + t["money"] and t["any"] >= 30, f"{t['team']}: role and money posts")
+    ok(all(t["any"] < 30 and t["any"] <= t["of"] and t["team"] not in {x["team"] for x in fan["phases"]} for t in fan["phasesThin"]), "teams with too few phase posts")
     ok(all(not HANDLE.search(t) and not risky(t) and tidy(t) == t for q in fan["quotes"] for t in (q["text"], q["gloss"] or "")), "no handles or links in quotes")
     ok(all(q["gloss"] or (q["lang"] == "English" and not TAMIL.search(q["text"])) for q in fan["quotes"]), "every quote not in English has its meaning")
     c = fan["coverage"]

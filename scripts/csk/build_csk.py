@@ -324,6 +324,7 @@ def crawl(folder: Path, cutoff: datetime, spec: dict, facts: dict, dec: dict, re
         role, money = bool(theme["role"].search(text)), bool(theme["money"].search(text))
         if own and primary in TEAMS and at.date() >= date(2026, 12, 16):
             covered.add(primary)
+            phases[primary]["posts"] += 1
             talk[primary]["any"] += role or money
             talk[primary]["role"] += role
             talk[primary]["money"] += money
@@ -512,7 +513,8 @@ def crawl(folder: Path, cutoff: datetime, spec: dict, facts: dict, dec: dict, re
                          "groups": {k: cover["groups"][k] for k in (*FAN_SPACES, "unknown")}, "periods": {k: cover["periods"][k] for k in ("pre", "auction_day", "reaction", "latest")},
                          "emptyDays": [f"{d.day} Dec" for d in gaps], "before": {k: cover["before"][k] for k in ("any", "role", "money")},
                          "abusive": skipped["flagged as abusive"], "tamilSocial": sum(cover["tamil"][c] for c in ("youtube", "instagram", "x")) >= MIN, "partDay": f"{cutoff:%H:%M}" if cutoff.hour < 23 else None, "partial": dec.get("partial")},
-            "phases": [{"team": t, "any": phases[t]["any"], "by": [{"name": k, "n": phases[t][k]} for k in phase]} for t in ("csk", "rr") if phases[t]["any"] >= MIN], "former": {"n": rr_former, "about": max(topic, key=lambda k: rr_about[k]) if rr_former >= MIN and rr_about else None},
+            "phases": [{"team": t, "any": phases[t]["any"], "by": [{"name": k, "n": phases[t][k]} for k in phase]} for t in ("csk", "rr") if phases[t]["any"] >= MIN],
+            "phasesThin": [{"team": t, "any": phases[t]["any"], "of": phases[t]["posts"]} for t in ("csk", "rr") if t in covered and phases[t]["any"] < MIN], "former": {"n": rr_former, "about": max(topic, key=lambda k: rr_about[k]) if rr_former >= MIN and rr_about else None},
             "signals": signals, "players": {i: player(i) for i in ppl},
             "talk": [{"team": t, "any": talk[t]["any"], "role": talk[t]["role"], "money": talk[t]["money"]} for t in TEAMS if talk[t]["any"] >= MIN], "thin": [t for t in ("rr", "lsg", "pbks") if t in covered and talk[t]["any"] < MIN], "read": [t for t in TEAMS if t in covered], "quotes": quotes}
 

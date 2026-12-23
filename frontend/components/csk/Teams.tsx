@@ -45,6 +45,7 @@ export function Teams() {
         <div className="two sides">
           {overs.sides.map((x) => {
             const ph = b.fan?.phases.find((y) => y.team === x.team);
+            const thin = b.fan?.phasesThin.find((y) => y.team === x.team);
             return (
               <article key={x.team} className={x.team === "csk" ? "us" : ""}>
                 <h3>{name(x.team)}</h3>
@@ -68,7 +69,11 @@ export function Teams() {
                       ))}
                     </div>
                   ) : (
-                    <p>Not enough posts to say</p>
+                    <p>
+                      {thin
+                        ? `${thin.any ? `Only ${num(thin.any)}` : "None"} of ${many(thin.of, posts)} ${thin.any === 1 ? "names" : "name"} a part of the innings. Too few to compare`
+                        : "No fan posts read yet"}
+                    </p>
                   )}
                 </div>
                 <div className="pt">

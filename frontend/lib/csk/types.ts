@@ -211,6 +211,8 @@ export type Bundle = {
       partial?: string | null;
     };
     phases: { team: string; any: number; by: Count[] }[];
+    /** Too few posts name a phase to compare: how many did, out of all read. */
+    phasesThin: { team: string; any: number; of: number }[];
     former: { n: number; about: "cricket" | "price" | "welcome" | null };
     players: Record<string, FanPlayer>;
     talk: { team: string; any: number; role: number; money: number }[];
