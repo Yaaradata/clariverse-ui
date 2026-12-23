@@ -38,8 +38,8 @@ CSK, run `python scripts/csk/check_csk.py --live`: it fails while any sample dat
 
 Keep the crawl folder outside the repo. It needs the CSV or JSONL files with the fields of the crawl brief, section 16.
 
-The 22 Dec crawl came as raw JSONL with other field names. It is loaded now. To load it again, for example when the full
-CSK YouTube comments file arrives, put the new files in the raw folder and convert first:
+The 22 Dec crawl came as raw JSONL with other field names. It is loaded now. To load it again, for example when more
+comments arrive, put the new files in the raw folder and convert first:
 
     python scripts/csk/convert_crawl.py D:/office/CSK-crawl/raw D:/office/CSK-crawl/converted
 
@@ -94,3 +94,11 @@ the importer on made-up rows and never writes to the repo.
 
 - `data/out/` can be ignored on your machine. Add the bundle with `git add -f data/out/csk/bundle.json`, or the deploy fails.
 - A note on this machine says the repo is public. Check that before committing a bundle that holds fan counts or quotes.
+
+## People counts (added 23 Dec)
+
+- `wish` in `signals.json`: how many people named each player in CSK communities, 1 Dec to the start of the auction. Each
+  person counts once per player. The patterns catch common spellings, so treat the figures as close, not exact. Before
+  changing the list, look for other names fans use: a missing name makes the ranking wrong.
+- `note` on a signal: how many people said something, under given posts (`in`) or since a date (`from`).
+- Live chat is not counted. It mixes fans of every team, some people paste one message many times, and the largest streams stop at about 5,000 messages.

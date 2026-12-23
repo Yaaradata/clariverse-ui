@@ -23,6 +23,7 @@ import {
   Status,
   usePosts,
 } from "./ui";
+import { Wish } from "./Wish";
 
 function Card({ s }: { s: Signal }) {
   const { b } = useCsk();
@@ -243,6 +244,7 @@ export function Brief() {
         ))}
       </div>
       <Forward />
+      <Wish />
       <Timeline />
       <div className={b.fan ? "two" : "one"}>
         <Panel title="Also being tracked" tag="mixed">

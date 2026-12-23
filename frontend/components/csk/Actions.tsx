@@ -22,6 +22,10 @@ export function Actions() {
   const posts = usePosts();
   const size = (id: string) => b.fan?.signals[id].posts ?? 0;
   const done = b.signals.filter((s) => choices[s.id]).length;
+  // Both columns share the same rows, so cards line up across the two teams.
+  const owned = (team: string) =>
+    b.signals.filter((s) => s.owner === team).length;
+  const rows = Math.max(owned("Digital"), owned("Marketing"));
   return (
     <>
       <section className="hero slim">
@@ -48,7 +52,11 @@ export function Actions() {
       </section>
       <div className="two teams">
         {TEAMS.map(([team, verbs]) => (
-          <section className="panel" key={team}>
+          <section
+            className="panel"
+            key={team}
+            style={{ gridRow: `span ${rows + 1}` }}
+          >
             <div className="panel-h">
               <h2>{team}</h2>
               <span className="when">{verbs} · LiSN's reading</span>
@@ -89,25 +97,23 @@ export function Actions() {
                   </div>
                 </article>
               ))}
-            {team === "Marketing" ? (
-              <article className="act say">
-                <span className="verb k-explain">Say</span>
-                <div>
-                  <h3>If the question comes up</h3>
-                  <ul className="said">
-                    {ASKED.map(([when, say]) => (
-                      <li key={when}>
-                        <span className="when">{when}</span>
-                        <b>{say}</b>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </article>
-            ) : null}
           </section>
         ))}
       </div>
+      <section className="panel">
+        <div className="panel-h">
+          <h2>If the question comes up</h2>
+          <span className="when">Marketing says · LiSN's reading</span>
+        </div>
+        <ul className="said voices n3">
+          {ASKED.map(([when, say]) => (
+            <li key={when}>
+              <span className="when">{when}</span>
+              <b>{say}</b>
+            </li>
+          ))}
+        </ul>
+      </section>
       <Sources ids={b.signals.flatMap((s) => s.src)} />
     </>
   );

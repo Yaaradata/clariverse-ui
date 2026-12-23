@@ -246,6 +246,10 @@ def crawl(folder: Path, cutoff: datetime, spec: dict, facts: dict, dec: dict, re
     former = matcher(spec["former"])
     about = defaultdict(Counter)  # player -> what the posts since the auction are about
     phases = defaultdict(Counter)  # team -> posts that name a phase of play, from 16 Dec, in its own communities
+    wish = spec["wish"]
+    named_before = {x["name"]: (re.compile(x["pattern"], re.I), set()) for x in wish["names"]}
+    wish_from, wish_to, wish_all = datetime.fromisoformat(wish["from"]), datetime.fromisoformat(wish["to"]), set()
+    notes = {s["id"]: (s["note"], set(), [(x["label"], re.compile(x["pattern"], re.I), set()) for x in s["note"]["items"]]) for s in spec["signals"] if s.get("note")}
     talk_items, cover, rr_former, rr_about = [], defaultdict(Counter), 0, Counter()
     covered = set()  # teams whose own communities are in the crawl
     talk = defaultdict(Counter)  # team -> role / money posts from 16 Dec, in that team's own communities
@@ -352,6 +356,18 @@ def crawl(folder: Path, cutoff: datetime, spec: dict, facts: dict, dec: dict, re
                 cover["before"].update({"role": role, "money": money, "any": role or money})
             cover["periods"][period(at.date())] += 1
             cover["tamil"][channel] += row["lang"] in ("Tamil", "Tanglish")
+        if row["space"] == "team_community":
+            if wish_from <= at < wish_to:
+                wish_all.add(row["who"])
+                for m, who in named_before.values():
+                    if m.search(text):
+                        who.add(row["who"])
+            for note, everyone, parts in notes.values():
+                if at.date().isoformat() >= note.get("from", "") and ("in" not in note or str(r.get("parent_id")) in note["in"]):
+                    everyone.add(row["who"])
+                    for _, m, who in parts:
+                        if m.search(text):
+                            who.add(row["who"])
         for i in hits:
             S[i].add(row)
             if row["space"] == "team_community":
@@ -489,6 +505,11 @@ def crawl(folder: Path, cutoff: datetime, spec: dict, facts: dict, dec: dict, re
         offs = Counter(official[s["id"]])
         v = verdict(s, f)
         signals[s["id"]] = {**f, "verdict": v, "confidence": confidence(f, v), "around": around(s), "official": [{"date": d, "channel": named(c), "n": n} for (d, c), n in sorted(offs.items())[:6]]}
+        if s["id"] in notes and len(notes[s["id"]][1]) >= MIN:
+            note, everyone, parts = notes[s["id"]]
+            signals[s["id"]]["note"] = {"title": note["title"], "people": len(everyone), "items": [{"name": k, "n": len(who)} for k, _, who in parts], "where": note["where"], "say": note["say"]}
+    buy = {x["name"]: x.get("buy") for x in wish["names"]}
+    ranked = sorted(({"name": k, "n": len(who), "buy": buy[k]} for k, (_, who) in named_before.items()), key=lambda x: -x["n"])
     if review:
         with open(review, "w", encoding="utf-8-sig", newline="") as fh:
             w = csv.writer(fh)
@@ -515,6 +536,7 @@ def crawl(folder: Path, cutoff: datetime, spec: dict, facts: dict, dec: dict, re
                          "abusive": skipped["flagged as abusive"], "tamilSocial": sum(cover["tamil"][c] for c in ("youtube", "instagram", "x")) >= MIN, "partDay": f"{cutoff:%H:%M}" if cutoff.hour < 23 else None, "partial": dec.get("partial")},
             "phases": [{"team": t, "any": phases[t]["any"], "by": [{"name": k, "n": phases[t][k]} for k in phase]} for t in ("csk", "rr") if phases[t]["any"] >= MIN],
             "phasesThin": [{"team": t, "any": phases[t]["any"], "of": phases[t]["posts"]} for t in ("csk", "rr") if t in covered and phases[t]["any"] < MIN], "former": {"n": rr_former, "about": max(topic, key=lambda k: rr_about[k]) if rr_former >= MIN and rr_about else None},
+            "wish": {"people": len(wish_all), "names": ranked} if len(wish_all) >= MIN else None,
             "signals": signals, "players": {i: player(i) for i in ppl},
             "talk": [{"team": t, "any": talk[t]["any"], "role": talk[t]["role"], "money": talk[t]["money"]} for t in TEAMS if talk[t]["any"] >= MIN], "thin": [t for t in ("rr", "lsg", "pbks") if t in covered and talk[t]["any"] < MIN], "read": [t for t in TEAMS if t in covered], "quotes": quotes}
 
@@ -548,7 +570,7 @@ def main():
                 sys.exit(f"{p} is inside the repo. Keep fan posts outside it")
         fan = crawl(a.crawl, datetime.fromisoformat(a.cutoff).replace(tzinfo=IST), spec, facts, dec, a.review)
     leads = dec.get("leads") or [s["id"] for s in spec["signals"] if s["main"]]
-    signals = [{k: v for k, v in s.items() if k not in ("terms", "moment")} | {"confirmed": dec["confirmed"].get(s["id"]), "main": s["id"] in leads, "answered": dec.get("answered", {}).get(s["id"], s["answered"])} for s in spec["signals"]]
+    signals = [{k: v for k, v in s.items() if k not in ("terms", "moment", "note")} | {"confirmed": dec["confirmed"].get(s["id"]), "main": s["id"] in leads, "answered": dec.get("answered", {}).get(s["id"], s["answered"])} for s in spec["signals"]]
     for s in signals:
         if fan and s["confirmed"] and fan["signals"][s["id"]]["verdict"]["result"] != "yes":
             sys.exit(f"decisions.json confirms {s['id']}, but its own test does not pass: {fan['signals'][s['id']]['verdict']['detail']}")

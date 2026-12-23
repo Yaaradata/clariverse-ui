@@ -135,7 +135,23 @@
     "what": "the auction began",
     "when": "16 Dec, 11:00 IST"
    },
-   "expires": "26 Dec 2026"
+   "expires": "26 Dec 2026",
+   "note": {
+    "title": "The two jobs fans name",
+    "from": "2026-12-16",
+    "items": [
+     {
+      "label": "A last-overs or overseas bowler",
+      "pattern": "death (?:over|bowl)|(?:overseas|foreign|\\bos\\b).{0,25}(?:pacer|bowler|fast|seamer)|(?:pacer|bowler).{0,25}(?:overseas|foreign)"
+     },
+     {
+      "label": "A finisher",
+      "pattern": "\\bfinish(?:er|ers|ing)\\b"
+     }
+    ],
+    "say": "Some say CSK already has the player for it",
+    "where": "commented in CSK communities since the auction"
+   }
   },
   {
    "id": "jakhar",
@@ -149,7 +165,7 @@
    "changed": "29 not out off 13 balls on 21 Dec. There is now cricket to show.",
    "onlyUs": "Yes. He is CSK's top buy",
    "call": "Make a skills piece, Tamil first, with a longer cut on the app",
-   "guard": "Do not ask if he should replace a team-mate",
+   "guard": "Show his skills, promise no games, and avoid the Hardik Pandya comparison. Do not ask if he should replace a team-mate",
    "terms": [
     "samant jakhar",
     "samanth",
@@ -203,7 +219,27 @@
     "toi"
    ],
    "caveat": "His 21 Dec match may explain the rise that day",
-   "expires": "26 Dec 2026"
+   "expires": "26 Dec 2026",
+   "note": {
+    "title": "Under CSK's trials clip, 17 Dec",
+    "in": [
+     "youtube:Ivqh-Q2DHEQ",
+     "instagram:4054172142385976797",
+     "facebook:1673708341467610"
+    ],
+    "items": [
+     {
+      "label": "Compare him to Hardik Pandya",
+      "pattern": "hard[iy]+k|pand[iy]+a|pandey"
+     },
+     {
+      "label": "Talk of the bench or chances",
+      "pattern": "\\bbench|(?:let|play|give|put) him.{0,20}(?:xi|11|chance|play)|chance"
+     }
+    ],
+    "say": "Most do not type his name, so they are not in the counts above. We saw little of this under his other clips",
+    "where": "commented on YouTube, Instagram and Facebook"
+   }
   },
   {
    "id": "purse-again",
@@ -406,7 +442,8 @@
     "srikkanth"
    ],
    "caveat": "Warm words on the day may not last",
-   "expires": "26 Dec 2026"
+   "expires": "26 Dec 2026",
+   "wish": true
   },
   {
    "id": "kamboj",
@@ -517,6 +554,87 @@
    ],
    "caveat": "A player leaving always draws posts",
    "expires": "26 Dec 2026"
+  },
+  {
+   "id": "batting-coach",
+   "main": false,
+   "kind": "explain",
+   "owner": "Marketing",
+   "approval": "Head coach clears the wording",
+   "action": "Watch",
+   "deadline": "24 Dec 2026",
+   "question": "Who coaches the batters?",
+   "changed": "CSK showed its support staff on 4 and 5 Dec. Fans asked about a batting coach.",
+   "onlyUs": "Not checked for other teams",
+   "call": "Have a one-line answer ready on who works with the batters",
+   "guard": "Do not suggest a name. Check the staff list first",
+   "terms": [
+    "batting coach",
+    "batting coaches",
+    "bating coach",
+    "batting couch",
+    "batting mentor",
+    "batting consultant"
+   ],
+   "test": {
+    "type": "volume",
+    "min": 30,
+    "say": "Fans ask about it beyond the staff video"
+   },
+   "dropIf": "The answer is already in a CSK video we have not heard",
+   "track": {
+    "pre": "CSK says there will be no batting coach, as reported on 29 Oct. The staff video follows on 5 Dec",
+    "auction_day": "The head coach reviews the auction on video",
+    "reaction": "The managing director speaks about the purse",
+    "latest": "No CSK post on this found in the crawl"
+   },
+   "published": [
+    {
+     "date": "29 Oct 2026",
+     "what": "Reported: CSK will not have a batting coach",
+     "src": "nocoach",
+     "gap": "To check: is it still so?"
+    },
+    {
+     "date": "5 Dec 2026",
+     "what": "Support squad reveal video",
+     "src": "squadvideo",
+     "gap": "To check: does it say who helps the batters?"
+    }
+   ],
+   "type": "Missing fact",
+   "answered": "Partly answered",
+   "open": "Who works with the batters day to day",
+   "against": "It was reported on 29 Oct, and few fans have raised it since the auction",
+   "stands": "Fans still asked five weeks after that report",
+   "ask": [
+    "Question for the head coach",
+    "Who do the batters go to when they want to change something?"
+   ],
+   "again": "CSK names someone, or posts this answer",
+   "lens": "Communication",
+   "format": "One line, only if fans ask again",
+   "src": [
+    "nocoach",
+    "squadvideo"
+   ],
+   "caveat": "Most of these comments sit under one video",
+   "expires": "26 Dec 2026",
+   "note": {
+    "title": "Under the support staff reveal",
+    "in": [
+     "youtube:OxGhg8NmE88",
+     "instagram:4044781662319251665"
+    ],
+    "items": [
+     {
+      "label": "Ask about a batting coach",
+      "pattern": "bat+ing.{0,3}coach"
+     }
+    ],
+    "say": "A few more fans ask elsewhere",
+    "where": "commented on YouTube and Instagram"
+   }
   }
  ],
  "phases": {
@@ -583,5 +701,78 @@
  "former": [
   "deshpande",
   "samson"
- ]
+ ],
+ "wish": {
+  "from": "2026-12-01T00:00+05:30",
+  "to": "2026-12-16T11:00+05:30",
+  "names": [
+   {
+    "name": "Deepak Chahar",
+    "pattern": "(?<!rahul )(?<!rahul  )chahar|\\bd(?:ee|i)pak\\b(?!\\s*hood)"
+   },
+   {
+    "name": "Matheesha Pathirana",
+    "pattern": "path+[iu]?r[ai]*na|\\bpathi\\b|baby malinga|பத்திரன"
+   },
+   {
+    "name": "Trent Boult",
+    "pattern": "\\bbou?lt\\b|\\btrent\\b"
+   },
+   {
+    "name": "Ben Stokes",
+    "pattern": "\\bstokes?\\b"
+   },
+   {
+    "name": "Sonny Baker",
+    "pattern": "\\bbaker\\b|\\bson+y\\b"
+   },
+   {
+    "name": "Shai Hope",
+    "pattern": "\\bsh?[ae]i\\s*hope\\b"
+   },
+   {
+    "name": "Tushar Deshpande",
+    "buy": "deshpande",
+    "pattern": "\\bth?ushar\\b|desh?\\s?pande|தேஷ்பாண்டே"
+   },
+   {
+    "name": "Avesh Khan",
+    "buy": "avesh",
+    "pattern": "\\ba+[vw]+esh\\b"
+   },
+   {
+    "name": "Mahli Beardman",
+    "pattern": "beardman|breadman|\\bmahli\\b"
+   },
+   {
+    "name": "Nehal Wadhera",
+    "pattern": "\\bnehal\\b|wadhera"
+   },
+   {
+    "name": "Prashant Veer",
+    "buy": "veer",
+    "pattern": "prash?ant|\\bveer\\b|பிரசாந்த் வீர்"
+   },
+   {
+    "name": "Nitish Rana",
+    "buy": "rana",
+    "pattern": "\\bnitish\\b(?!\\s*kumar)|\\brana\\b"
+   },
+   {
+    "name": "Nathan Smith",
+    "buy": "smith",
+    "pattern": "nathan smith"
+   },
+   {
+    "name": "Samant Jakhar",
+    "buy": "jakhar",
+    "pattern": "ja?k?h?a?khar|jhakar|samanth?\\b|ஜாகர்"
+   },
+   {
+    "name": "Daksh Kamra",
+    "buy": "kamra",
+    "pattern": "\\bkamra\\b|\\bdaksh\\b"
+   }
+  ]
+ }
 }

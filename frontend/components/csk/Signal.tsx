@@ -19,6 +19,7 @@ import {
   Status,
   usePosts,
 } from "./ui";
+import { Wish } from "./Wish";
 
 const GROUPS = {
   team_community: "CSK communities",
@@ -220,6 +221,25 @@ function FanPanels({ s, f }: { s: Signal; f: FanSignal }) {
           </p>
         </Panel>
       ) : null}
+      {f.note ? (
+        <Panel title={f.note.title} tag="fans">
+          <div className="bars wide named">
+            {f.note.items.map((x) => (
+              <Bar
+                key={x.name}
+                label={x.name}
+                value={x.n}
+                max={f.note?.people ?? 1}
+                shown={`${num(x.n)} people`}
+              />
+            ))}
+          </div>
+          <p className="note">
+            Out of {num(f.note.people)} people who {f.note.where}. {f.note.say}.
+          </p>
+        </Panel>
+      ) : null}
+      {s.wish ? <Wish /> : null}
       {role ? (
         <Panel title="Role or money, since the auction" tag="fans">
           <div className="mini pairs">
@@ -385,10 +405,16 @@ export function SignalScreen({ id }: { id: string }) {
             <p>
               {heard
                 ? (heard.gloss ?? heard.text)
-                : "To check against fan posts"}
+                : f
+                  ? "No post chosen to show yet"
+                  : "To check against fan posts"}
             </p>
             <span className="when">
-              {f ? `One of ${many(f.posts, posts)}` : "Not loaded yet"}
+              {f
+                ? heard
+                  ? `One of ${many(f.posts, posts)}`
+                  : many(f.posts, posts)
+                : "Not loaded yet"}
             </span>
           </li>
         </ul>

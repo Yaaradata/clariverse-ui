@@ -75,6 +75,13 @@ else:
         ok(sum(s["days"]) == s["posts"] == sum(s["periods"].values()), f"{i}: days and periods add up")
         ok(sum(x["n"] for x in s["sources"]) == s["posts"] == sum(x["n"] for x in s["langs"]), f"{i}: sources and languages add up")
         ok(s["spaces"]["team_community"] == s["posts"] and s["biggest"] <= s["posts"], f"{i}: CSK community count")
+        if t := s.get("note"):
+            ok(t["people"] >= 30 and all(0 <= x["n"] <= t["people"] for x in t["items"]), f"{i}: people in the note add up")
+    if w := fan["wish"]:
+        got = [x["n"] for x in w["names"]]
+        ok(got == sorted(got, reverse=True) and 0 < got[0] <= w["people"], "players named before the auction: order and size")
+        ok({x["buy"] for x in w["names"] if x["buy"]} == {x["id"] for x in buys}, "players named before the auction: the seven buys are marked")
+        ok(all(x["name"] == next(q["name"] for q in buys if q["id"] == x["buy"]) for x in w["names"] if x["buy"]), "players named before the auction: names match the buys")
     for t in fan["talk"]:
         ok(max(t["role"], t["money"]) <= t["any"] <= t["role"] + t["money"] and t["any"] >= 30, f"{t['team']}: role and money posts")
     ok(all(t["any"] < 30 and t["any"] <= t["of"] and t["team"] not in {x["team"] for x in fan["phases"]} for t in fan["phasesThin"]), "teams with too few phase posts")

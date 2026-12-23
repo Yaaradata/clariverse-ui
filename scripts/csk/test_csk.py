@@ -53,6 +53,14 @@ assert s["purse-again"]["verdict"]["result"] == "yes" and s["missing-role"]["ver
 assert s["veer"]["verdict"]["result"] == "no", "price-only talk fails the test"
 assert s["kamboj"]["verdict"]["result"] == "few", "eight posts give no verdict"
 assert s["jakhar"]["official"] == [{"date": "2026-12-17", "channel": s["jakhar"]["official"][0]["channel"], "n": 1}]
+early = {(r["channel"], r["author"]) for r in rows if r["text"] == TEXT["path"] and r["team_primary"] == "csk" and r["audience"] == "team_community" and r["created_at"] < "2026-12-16T05:30"}
+named = {x["name"]: x["n"] for x in fan["wish"]["names"]}
+assert named["Matheesha Pathirana"] == len(early) < 5 * 16, "each person once, and only before the auction began"
+assert named["Tushar Deshpande"] == 0 and fan["wish"]["names"][0]["n"] == max(named.values()), "names from after the auction do not count"
+since = [r for r in rows[:fans] if r["team_primary"] == "csk" and r["created_at"][:10] >= "2026-12-16"]
+note = s["missing-role"]["note"]
+assert note["people"] == len({(r["channel"], r["author"]) for r in since}) and note["items"][1]["n"] == len({(r["channel"], r["author"]) for r in since if r["text"] == TEXT["role"]}), "people in a note"
+assert "note" not in s["jakhar"], "no note when nobody commented under that post"
 assert run(HERE / "check_csk.py", out).returncode == 0, run(HERE / "check_csk.py", out).stdout
 print("CSK importer: all tests passed")
 
@@ -92,6 +100,13 @@ for raw in ("U/Some_Fan", "/u/fan", "instagram.com/some.handle", "t.me/bobfan", 
 assert B.tidy("He made 3/30 and 1.5 a ball. Good.In form") == "He made 3/30 and 1.5 a ball. Good.In form"
 assert B.open_link("https://www.youtube.com/watch?v=abcdefghijk&ab_channel=BobTheFan") == "https://www.youtube.com/watch?v=abcdefghijk"
 assert B.open_link("https://www.reddit.com/r/csk/comments/ab1/by_bob/cd2/?utm=bob") == "https://www.reddit.com/r/csk/comments/ab1/_/cd2/"
+
+
+import re  # noqa: E402
+
+for who, yes, no in (("Deepak Chahar", ("chahar bring him back", "Dipak"), ("Rahul Chahar", "Deepak Hooda")), ("Shai Hope", ("shai hope",), ("I hope so",)), ("Trent Boult", ("bolt", "Trent"), ("revolt",)), ("Sonny Baker", ("sony", "Baker"), ("bakery",)), ("Avesh Khan", ("aavesh",), ("wavesh",))):
+    m = re.compile(next(x["pattern"] for x in spec["wish"]["names"] if x["name"] == who), re.I)
+    assert all(m.search(t) for t in yes) and not any(m.search(t) for t in no), who
 
 
 def stops(extra, quote=None, cutoff=datetime(2026, 12, 22, 18, tzinfo=B.IST), drop_days=()):

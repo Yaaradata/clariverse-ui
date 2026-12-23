@@ -37,6 +37,8 @@ export type Signal = {
   expires: string;
   /** What the numbers cannot show. */
   caveat: string;
+  /** Show who fans named before the auction on this page. */
+  wish?: boolean;
   /** Shown until real posts are loaded. */
   recur?: string;
   src: string[];
@@ -61,6 +63,14 @@ export type FanSignal = {
   confidence: { level: string; met: string[]; missing: string[] };
   around: { what: string; when: string; before: number; after: number } | null;
   official: { date: string; channel: string; n: number }[];
+  /** People who said a certain thing, in one place or since a date. */
+  note?: {
+    title: string;
+    people: number;
+    items: Count[];
+    where: string;
+    say: string;
+  };
 };
 
 export type Quote = {
@@ -195,6 +205,8 @@ export type Bundle = {
     lastDays: number;
     hasTamil: boolean;
     signals: Record<string, FanSignal>;
+    /** People who named each player before the auction, most first. */
+    wish: { people: number; names: (Count & { buy: string | null })[] } | null;
     coverage: {
       posts: number;
       sources: Count[];
